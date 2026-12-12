@@ -1,0 +1,36 @@
+/* Initial, source-linked records. Approximate map coordinates are NOT surveyed pins. */
+window.CAMPUS_DATA = {
+  checked: '2026-12-13',
+  sources: {
+    fare:'https://www.city.kyoto.lg.jp/kotsu/page/0000240757.html',
+    bus4:'https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/70410001.htm',
+    comfort:'https://ja.kyoto.travel/comfort/',
+    kyoto:'https://www.jorudan.co.jp/norikae/route/%E6%9D%BE%E3%83%B6%E5%B4%8E%EF%BC%88%E4%BA%AC%E9%83%BD%EF%BC%89_%E4%BA%AC%E9%83%BD.html',
+    shijo:'https://www.navitime.co.jp/transfer/searchlist?dnvStationCode=00003185&orvStationCode=00003815',
+    kawara:'https://www.navitime.co.jp/transfer/searchlist?dnvStationCode=00001061&orvStationCode=00003815',
+    kitaoji:'https://transit.yahoo.co.jp/search/result/%E6%9D%BE%E3%82%B1%E5%B4%8E%28%E4%BA%AC%E9%83%BD%E5%BA%9C%29-%E5%8C%97%E5%A4%A7%E8%B7%AF',
+    reverse:'https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00056810&orvStationCode=00056595',
+    menu:'https://www.saizeriya.co.jp/menu-popular/2101/'
+  },
+  areas: [
+    {id:'matsu',name:'松ヶ崎',station:'松ヶ崎駅 京都市',code:'K02',tag:'大学・日常',desc:'大学周辺で食事や買い物を済ませる。',lat:35.0511,lng:135.7776,zone:'LOCAL',tip:'授業終了直後や昼休みを外して利用する案。学内の時間割と食堂の営業日を確認。',routes:[{mode:'徒歩',name:'松ヶ崎駅周辺',fare:0,time:null,transfers:0,detail:'目的地までの距離で変動',source:null}]},
+    {id:'kita',name:'北大路',station:'北大路駅 京都市',code:'K04',tag:'買い物・食事',desc:'駅直結の商業施設で日常の用事をまとめる。',lat:35.0448,lng:135.7585,zone:'LOCAL',tip:'休日の昼食時間を外す案。駅直結施設を活用して屋外移動を減らす。',routes:[{mode:'地下鉄',name:'烏丸線 直通',fare:220,time:4,transfers:0,detail:'乗換なし・乗車時間の実例',source:'kitaoji'},{mode:'自転車',name:'自転車で移動',fare:null,time:null,transfers:0,detail:'駐輪料金・実走時間を調査予定',source:null}]},
+    {id:'demachi',name:'出町柳',station:'出町柳駅 京都市',code:'KH42',tag:'学生街・映画',desc:'商店街やミニシアター、鴨川周辺。',lat:35.0303,lng:135.7731,zone:'LOCAL',tip:'バスの運行状況を確認し、混雑時は徒歩・自転車も検討。駐輪場を利用する。',routes:[{mode:'バス',name:'市バス4号系統',fare:230,time:null,transfers:0,detail:'松ヶ崎駅前→出町柳駅前。往路時間は要調査（逆方向の検索例は12分）',source:'bus4'},{mode:'自転車',name:'自転車で移動',fare:null,time:null,transfers:0,detail:'駐輪料金・実走時間を調査予定',source:null}]},
+    {id:'shijo',name:'四条・烏丸',station:'四条駅 京都市営地下鉄',code:'K09',tag:'映画・食事',desc:'地下鉄一本で市内中心部へ。',lat:35.0020,lng:135.7595,zone:'CITY',tip:'朝夕の通勤・通学時間帯やランチのピークを避ける案。地下鉄は道路渋滞の影響を受けにくい。',routes:[{mode:'地下鉄',name:'烏丸線 直通',fare:260,time:13,transfers:0,detail:'乗換なし・乗車時間の実例',source:'shijo'}]},
+    {id:'kawara',name:'京都河原町',station:'京都河原町駅',code:'HK86',tag:'遊び・食事',desc:'繁華街の店舗を比較して楽しむ。',lat:35.0035,lng:135.7687,zone:'CITY',tip:'繁華街・錦市場の混雑は公式の観光快適度マップで確認。四条烏丸から徒歩で移動する案も検討。',routes:[{mode:'地下鉄＋徒歩',name:'四条駅から徒歩',fare:260,time:28,transfers:0,detail:'地下鉄13分＋徒歩約15分の仮定。待ち時間除外・現地未計測',source:'shijo',estimate:true},{mode:'地下鉄＋阪急',name:'四条・烏丸で乗換',fare:430,time:25,transfers:1,detail:'乗換検索の一例・普通運賃',source:'kawara'},{mode:'バス',name:'市バス4号系統',fare:230,time:null,transfers:0,detail:'四条河原町まで直通。渋滞・待ち時間を確認',source:'bus4'}]},
+    {id:'kyoto',name:'京都駅',station:'京都駅',code:'K11',tag:'映画・買い物',desc:'駅周辺の大型施設へ。交通費と滞在費を比較。',lat:34.9852,lng:135.7585,zone:'CITY',tip:'大きな荷物を持つ旅行者が多い時間は余裕を持つ。烏丸口・八条口の目的地別に出口を選ぶ。',routes:[{mode:'地下鉄',name:'烏丸線 直通',fare:290,time:17,transfers:0,detail:'乗換なし・乗車時間の実例',source:'kyoto'},{mode:'バス',name:'市バス4号系統',fare:230,time:57,transfers:0,detail:'駅までの徒歩を含む検索例。渋滞で変動',source:'kyoto'}]}
+  ],
+  places: [
+    {id:'ortus',area:'matsu',name:'カフェテリア オルタス',category:'食事',type:'大学生協',lat:35.0495,lng:135.7810,address:'京都工芸繊維大学 松ヶ崎キャンパス KIT HOUSE 1F',price:null,regular:null,unit:'食事',conditions:'通常期 月〜金 10:45〜20:00。利用条件・メニュー価格は現地確認。',access:'KIT HOUSE 1F',source:'https://kit.u-coop.net/shop_info/shop/',walk:null,notes:'学生の日常利用向け。価格調査を募集。'},
+    {id:'kitshop',area:'matsu',name:'KIT SHOP 書籍',category:'買い物',type:'組合員割引',lat:35.0495,lng:135.7810,address:'京都工芸繊維大学 KIT HOUSE 2F',price:null,regular:null,discount:10,unit:'対象の雑誌・文庫新書',conditions:'生協組合員は雑誌・文庫新書10%引き、その他書籍5%引き。',access:'KIT HOUSE 2F',source:'https://www.kit.ac.jp/campus_index/life_fee/store/',walk:null,notes:'学割ではなく組合員割引。'},
+    {id:'saiz-kita',area:'kita',name:'サイゼリヤ イオンモール北大路店',category:'食事',type:'格安候補',lat:35.0448,lng:135.7592,address:'イオンモール北大路 2F',price:null,reference:320,regular:null,unit:'ミラノ風ドリア',conditions:'公式共通メニュー税込320円〜。当店舗の価格は未確認。',access:'イオンモール北大路 2F',source:'https://kitaoji.aeonmall.jp/gourmet',walk:null,chain:'saiz',notes:'学割ではない。店舗実価格の調査対象。'},
+    {id:'demachiza',area:'demachi',name:'出町座',category:'娯楽',type:'U25割引',lat:35.0305,lng:135.7686,address:'京都市上京区三芳町133',price:1000,regular:2000,unit:'映画1回',conditions:'25歳以下・身分証提示。作品・イベントにより料金変動。',access:'出町柳駅5番出口から徒歩5分',source:'https://demachiza.com/price',accessSource:'https://demachiza.com/access',walk:5,notes:'学生に限らない年齢割引。'},
+    {id:'saiz-hyaku',area:'demachi',name:'サイゼリヤ 百万遍店',category:'食事',type:'格安候補',lat:35.0298,lng:135.7794,address:'京都市左京区田中門前町28-10 京大上日光ビル2F',price:null,reference:320,regular:null,unit:'ミラノ風ドリア',conditions:'公式共通メニュー税込320円〜。当店舗の価格は未確認。',access:'百万遍交差点付近',source:'https://shop.saizeriya.co.jp/sz_restaurant/station/spot/list?node=00001061&radius=3',walk:null,chain:'saiz',notes:'学割ではない。店舗実価格の調査対象。'},
+    {id:'cinema',area:'shijo',name:'京都シネマ',category:'娯楽',type:'学割',lat:35.0029,lng:135.7591,address:'京都市下京区 COCON烏丸3F',price:1100,regular:2000,unit:'映画1回',conditions:'大学生・専門学生、要証明書。特別上映は別料金の場合あり。',access:'地下鉄四条駅2番出口直結',source:'https://www.kyotocinema.jp/menu/category/about/',accessSource:'https://kyoto-artbox.jp/facilities/15270/',walk:null,notes:'独立系映画館。上映作品を確認。'},
+    {id:'saiz-shijo',area:'shijo',name:'サイゼリヤ 京都四条烏丸店',category:'食事',type:'格安候補',lat:35.0017,lng:135.7598,address:'京都市下京区上柳町310 太陽生命京都ビルB1F',price:null,reference:320,regular:null,unit:'ミラノ風ドリア',conditions:'公式共通メニュー税込320円〜。当店舗の価格は未確認。',access:'四条駅5番口 約1分',source:'https://shop.saizeriya.co.jp/sz_restaurant/spot/detail?code=0942',walk:1,chain:'saiz',notes:'学割ではない。店舗実価格の調査対象。'},
+    {id:'jankara-kawa',area:'kawara',name:'ジャンカラ 四条河原町店',category:'娯楽',type:'学割',lat:35.0029,lng:135.7690,address:'京都市下京区順風町305 四条河原町ビル8〜9F',price:160,regular:320,member:130,unit:'昼30分／1人',conditions:'12/17までの通常平日（例：12/14〜17）、11〜19時・2名以上・学生非会員。学生証を求められる場合あり。',validUntil:'2026-12-17',access:'京都河原町駅2番出口 徒歩2分',source:'https://jankara.ne.jp/shop/053/',walk:2,chain:'jankara',notes:'年末年始・金土日祝前・1名利用は別料金。'},
+    {id:'saiz-kawa',area:'kawara',name:'サイゼリヤ 京都河原町通店',category:'食事',type:'格安候補',lat:35.0061,lng:135.7688,address:'京都市中京区奈良屋町295 2F',price:null,reference:320,regular:null,unit:'ミラノ風ドリア',conditions:'公式共通メニュー税込320円〜。当店舗の価格は未確認。',access:'京都河原町駅3A口 約4分',source:'https://shop.saizeriya.co.jp/sz_restaurant/spot/detail?code=0909',walk:4,chain:'saiz',notes:'学割ではない。店舗実価格の調査対象。'},
+    {id:'jankara-kyoto',area:'kyoto',name:'ジャンカラ 京都駅前店',category:'娯楽',type:'学割',lat:34.9870,lng:135.7600,address:'京都市下京区東塩小路町849 セレマビル6〜7F',price:230,regular:370,member:220,unit:'昼30分／1人',conditions:'12/17までの通常平日（例：12/14〜17）、11〜19時・2名以上・学生非会員。学生証を求められる場合あり。',validUntil:'2026-12-17',access:'JR京都駅中央出口 徒歩5分',source:'https://jankara.ne.jp/shop/146/',walk:5,chain:'jankara',notes:'年末年始・金土日祝前・1名利用は別料金。'},
+    {id:'tjoy',area:'kyoto',name:'T・ジョイ京都',category:'娯楽',type:'学割',lat:34.9820,lng:135.7558,address:'京都市南区西九条鳥居口町1 イオンモールKYOTO Sakura館5F',price:1600,regular:2200,unit:'映画1回',conditions:'大学生・専門学校生、学生証確認の場合あり。特別上映・追加料金は別。',access:'京都駅八条口方面 イオンモールKYOTO',source:'https://tjoy.jp/t-joy_kyoto/price',walk:null,notes:'上映作品や設備に合わせて選択。'}
+  ]
+};
