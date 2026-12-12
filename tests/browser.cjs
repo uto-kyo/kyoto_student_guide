@@ -18,15 +18,16 @@ async function run(){
     await p.waitForTimeout(420);
     const data=await p.evaluate(()=>{
       const rect=s=>document.querySelector(s)?.getBoundingClientRect();
-      const labels=[...document.querySelectorAll('.pin span')].map(e=>e.getBoundingClientRect());
+      const items=[...document.querySelectorAll('.pin span,.stop span')].filter(e=>e.offsetWidth);
+      const labels=items.map(e=>e.getBoundingClientRect());
       const overlap=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
       const problems=labels.filter((a,i)=>labels.slice(i+1).some(b=>overlap(a,b)));
       const credit=rect('.leaflet-control-attribution');
-      const small=[...document.querySelectorAll('button:not(.point), input:not([type=checkbox]),select,summary')]
+      const small=[...document.querySelectorAll('button:not(.point,.node), input:not([type=checkbox]),select,summary')]
         .filter(el=>el.offsetWidth&&(el.offsetHeight<44||el.offsetWidth<44)).map(el=>el.id||el.textContent);
       return {overflow:['body','#panel','#body'].filter(s=>{const e=document.querySelector(s);return e.scrollWidth>e.clientWidth+1}),
        collisions:problems.length,small,labels:labels.length,
-       credit:credit&&credit.bottom<=rect('#canvas').bottom+1&&credit.right<=innerWidth+1&&
+       credit:document.getElementById('paper').hidden===false||credit&&credit.bottom<=rect('#canvas').bottom+1&&credit.right<=innerWidth+1&&
          !overlap(credit,rect('#mapnote'))&&getComputedStyle(document.getElementById('overlay')).clipPath!=='none'&&
          credit.top>=rect('#canvas').bottom-20,
        real:document.getElementById('street').getAttribute('aria-pressed')};
@@ -37,14 +38,21 @@ async function run(){
     assert.equal(data.collisions,0);
     assert.deepEqual(data.small,[]);
     assert.ok(data.credit);
-    assert.equal(data.real,'true');
+    assert.equal(data.real,['01-map','03-route'].includes(name)?'false':'true');
   }
   await p.goto(url);
   for(const width of widths.length?widths:[360,390,768,1280,1920]){
     await p.setViewportSize({width,height:width===1280?800:width===1920?1080:width===768?1024:844});
-    await click('#reset');
+    await click('.wordmark');
+    await p.mouse.move(0,0);
     await shot('01-map',width);
-    await click('.pin[data-station=kawara]');
+    if(width<=880){
+      await click('#compareAll');
+      assert.equal(await p.locator('#rows .option').count(),3);
+      assert.equal(await p.locator('#handle').getAttribute('aria-expanded'),'true');
+      await click('#reset');
+    }
+    await click('.stop[data-station=kawara] span');
     await shot('02-station',width);
     await click('#rows [data-route=kawara-shijo]');
     await shot('03-route',width);
@@ -52,7 +60,9 @@ async function run(){
     for(const s of ['170円節約','340円節約','＋3分','徒歩13分'])assert.ok(text.includes(s),s);
     await click('#walkOnly');
     assert.match(await p.locator('#walkOnly').innerText(),/全体/);
+    await shot('03-walk',width);
     await click('[data-tab=places]');
+    await shot('04-list',width);
     await click('.pin[data-place=jankara-kawa]');
     await shot('04-place',width);
     await click('nav [data-dialog=post]');
@@ -60,9 +70,10 @@ async function run(){
     await p.keyboard.press('Escape');
   }
   await click('#reset');
+  await click('#choose');
   await p.fill('#query','かわらまち');
   await p.keyboard.press('Tab');await p.keyboard.press('Enter');
-  assert.equal(await p.locator('h1').innerText(),'京都河原町');
+  assert.equal(await p.locator('#destination').innerText(),'京都河原町');
   await click('#filters summary');
   await p.selectOption('#walk','10');
   assert.equal(await p.locator('#rows [data-route=kawara-shijo]').count(),0);
@@ -70,13 +81,13 @@ async function run(){
   await p.selectOption('#extra','5');
   assert.equal(await p.locator('#rows [data-route=kawara-shijo]').count(),1);
   await p.fill('[data-pass=kawara-base]','0');
-  assert.match(await p.locator('#rows').innerText(),/260円増/);
+  assert.match(await p.locator('#rows [data-route=kawara-base]').innerText(),/往復 0円/);
   await p.fill('[data-pass=kawara-base]','');
   await click('nav [data-dialog=cost]');
   await p.selectOption('#target','saiz');
   assert.match(await p.locator('#budgets').innerText(),/合計　未確認/);
   await click('#close');
-  await click('#reset');await click('#list [data-station=kura]');
+  await click('#reset');await click('#choose');await click('#list [data-station=kura]');
   await click('[data-tab=places]');
   assert.match(await p.locator('#spots').innerText(),/該当する施設/);
   await click('nav [data-dialog=post]');
@@ -97,6 +108,19 @@ async function run(){
   assert.equal(file.suggestedFilename(),'kyoto-campus-submission.json');
   const draft=JSON.parse(require('node:fs').readFileSync(await file.path(),'utf8'));
   assert.equal(draft.body,'烏丸通 & 徒歩');
+  await click('#close');
+  await click('nav [data-dialog=crowd]');
+  assert.match(await p.locator('#body').innerText(),/祇園祭/);
+  await click('#close');
+  await click('.wordmark');
+  await click('[data-tab=area]');
+  assert.match(await p.locator('#panel').innerText(),/四条大橋/);
+  await click('[data-tab=places]');
+  await click('.shopfilters summary');
+  await p.selectOption('#category','娯楽');
+  assert.equal(await p.locator('#spots button').count(),1);
+  await p.fill('#find','該当なし');
+  assert.match(await p.locator('#spots').innerText(),/該当する施設/);
   assert.deepEqual(errors,[]);
   for(const failure of ['leaflet','tile']){
     const off=await ctx.newPage();
@@ -104,11 +128,12 @@ async function run(){
     await off.route(failure==='tile'?'https://tile.openstreetmap.org/**':'https://unpkg.com/**',r=>r.abort());
     await off.goto(url);
     await off.waitForFunction(()=>document.querySelector('#diagram[aria-pressed=true]'));
-    await off.click('.pin[data-station=ima]');await off.click('[data-route=ima-kura]');
+    await off.click('.stop[data-station=ima] span');await off.click('[data-route=ima-kura]');
     assert.match(await off.locator('#panel').innerText(),/40円節約/);
-    await off.click('#reset');await off.click('#list [data-station=kyoto]');
+    await off.click('#reset');await off.click('.stop[data-station=kyoto] span');
     await off.click('[data-tab=places]');await off.click('#spots [data-place=tjoy]');
     assert.match(await off.locator('#panel').innerText(),/T・ジョイ/);
+    await off.waitForFunction(()=>document.querySelector('#mapnote').textContent.includes('概略'));
     await off.screenshot({path:path.join(output,failure+'-fallback.png')});
     await off.close();
   }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {xy} from '../assets/city.js';
 import {stations,byId,sources,lines,around} from '../data/stations.js';
 import {prices,terms} from '../data/prices.js';
 import {places} from '../data/places.js';
@@ -34,7 +35,10 @@ function url(s){assert.equal(new URL(s).protocol,'https:')}
 unique([...stations,...places,...routes,...observations]);
 unique(lines.map(l=>({id:l.id.toLowerCase()})));
 for(const [name,u] of Object.values(sources)){check(name,'Missing label');url(u)}
+assert.deepEqual(Object.keys(xy).sort(),stations.map(s=>s.id).sort());
 for(const s of stations){
+  const [x,y]=xy[s.id];
+  check(Number.isFinite(x)&&x>=0&&x<=1000&&Number.isFinite(y)&&y>=0&&y<=820,s.id+' invalid atlas position');
   text(s,['name','code','kana']);point(s);date(s.checked);
   amount(s.fare,true);amount(s.ride,true);
   assert.equal(s.fare==null,s.ride==null);

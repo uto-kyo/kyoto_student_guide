@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="松ヶ崎駅から京都市内へ。地下鉄、市バス、徒歩の時間と往復費用を比べ、学割や駅出口を地図で確認。">
-<title>KYOTO Campus Navi | 学生の街・京都 再興計画</title>
+<title>京都のりかえ帖 | 学生の街・京都 再興計画</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
 <link id="leaf-css" rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" media="print" onload="this.media='all'">
@@ -12,30 +12,47 @@
 <script type="module" src="assets/app.js"></script>
 </head>
 <body>
-<a class="skip" href="#panel">案内へ移動</a>
+<a href="#panel" class="skip">経路の比較へ</a>
 <header>
-<button data-home class="brand"><img src="assets/mark.svg" width="36" height="36" alt="">KYOTO Campus Navi</button>
-<nav aria-label="メイン">
-<button data-home class="current"><i data-icon="map"></i>駅マップ</button>
-<button data-dialog="cost"><i data-icon="wallet"></i>費用比較</button>
-<button data-dialog="crowd"><i data-icon="users"></i>混雑情報</button>
-<button data-dialog="post" class="primary"><i data-icon="plus"></i>情報を投稿</button>
-</nav>
+  <button data-home class="wordmark"><img src="assets/mark.svg" alt="" width="36" height="36">京都のりかえ帖</button>
+  <span class="tagline">松ヶ崎からの学生生活ガイド</span>
+  <nav aria-label="ツール">
+    <button data-dialog="cost"><i data-icon="wallet"></i>費用比較</button>
+    <button data-dialog="crowd"><i data-icon="users"></i>混雑情報</button>
+    <button data-dialog="post"><i data-icon="plus"></i>投稿</button>
+  </nav>
 </header>
 <main>
-<section id="sheet" aria-label="松ヶ崎駅からの案内">
-<button id="handle" aria-expanded="false" aria-label="詳細を広げる"></button>
-<div id="panel" tabindex="-1"></div>
-</section>
-<section id="canvas" aria-label="京都市内の駅マップ">
-<div id="map"></div><div id="overlay"></div>
-<div class="switch"><button id="street">地図</button><button id="diagram">概略図</button></div>
-<button id="reset" data-home><i data-icon="expand"></i>全体表示</button>
-<div id="zoom"><button data-zoom="1" aria-label="拡大"><i data-icon="plus"></i></button><button data-zoom="-1" aria-label="縮小"><i data-icon="minus"></i></button></div>
-<div id="legend"></div><small id="mapnote"></small>
-</section>
+  <section id="canvas" aria-label="京都市街の交通地図">
+    <div id="paper" tabindex="0" aria-label="路線図。駅名で選択できます"><div id="atlas"></div></div>
+    <div id="map"></div><div id="overlay"></div>
+    <div class="layers"><button id="diagram">路線図</button><button id="street">周辺地図</button></div>
+    <div class="scale">
+      <button id="reset" aria-label="全体表示" title="全体表示"><i data-icon="expand"></i></button>
+      <button data-zoom="1" aria-label="拡大"><i data-icon="plus"></i></button>
+      <button data-zoom="-1" aria-label="縮小"><i data-icon="minus"></i></button>
+    </div>
+    <div id="legend"></div><small id="mapnote"></small>
+  </section>
+  <section id="guide" aria-label="経路と駅情報">
+    <div class="journey">
+      <div class="origin">松ヶ崎<small>発</small></div>
+      <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 10H24L17 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <button id="choose" aria-haspopup="dialog"><span id="destination"></span><i data-icon="search"></i></button>
+      <button id="handle" aria-label="案内を広げる" aria-expanded="false"><i data-icon="right"></i></button>
+    </div>
+    <div id="tabs"></div>
+    <div id="panel" tabindex="-1"></div>
+  </section>
 </main>
-<dialog id="modal" aria-labelledby="heading"><div class="dialoghead"><h2 id="heading"></h2><button aria-label="閉じる" id="close"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
-<noscript>駅検索と比較にはJavaScriptが必要です。</noscript>
-</body>
-</html>
+<dialog id="picker" aria-labelledby="searchTitle">
+  <div class="dialoghead"><h2 id="searchTitle">目的駅を選ぶ</h2><button data-dismiss aria-label="閉じる"><i data-icon="close"></i></button></div>
+  <label class="finder"><i data-icon="search"></i><input id="query" type="search" placeholder="駅名・よみ・駅番号" aria-label="駅名を検索"></label>
+  <div id="list"></div>
+</dialog>
+<dialog id="modal" aria-labelledby="heading">
+  <div class="dialoghead"><h2 id="heading"></h2><button aria-label="閉じる" id="close"><i data-icon="close"></i></button></div>
+  <div id="body"></div>
+</dialog>
+<noscript>路線図と経路比較にはJavaScriptが必要です。</noscript>
+</body></html>

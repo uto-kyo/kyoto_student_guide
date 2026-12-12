@@ -1,4 +1,6 @@
-# KYOTO Campus Navi
+# 京都のりかえ帖
+
+前身は KYOTO Campus Navi。新しい表示名は開発用の仮称。公開先とリポジトリ名は維持する。初回は松ヶ崎から京都河原町を例に、全駅の路線図と片道の差額を表示。地図の駅名または行き先欄から切り替え、周辺地図、学割・施設、出口と近隣駅を確認する。路線図は独自作図で、方位・位置関係の目安に限る。
 
 [公開サイト](https://uto-kyo.github.io/kyoto_student_guide/) ／ 学生の街・京都 再興計画
 
@@ -33,7 +35,7 @@ $env:NODE_PATH = (Resolve-Path ../kyoto-qa/node_modules).Path
 node tests/browser.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens
 ```
 
-360、390、768、1280、1920pxで地図・駅・経路・店舗・投稿の画像を出力。投稿は新規IssueのURLだけを検証する。地図障害試験はCDNとタイルを別に遮断する。
+360、390、768、1280、1920pxで全体図・駅周辺・経路内訳・徒歩区間・施設一覧・施設詳細・投稿の画像を出力。投稿は新規IssueのURLだけを検証する。地図障害試験はCDNとタイルを別に遮断する。
 
 ## 公開と運用
 
