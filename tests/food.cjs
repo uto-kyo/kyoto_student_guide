@@ -21,7 +21,7 @@ const [url,out]=process.argv.slice(2);
    const count=async n=>assert.equal(await p.locator('#spots button').count(),n);
    const shot=async name=>p.screenshot({path:path.join(out,width+'-food-'+name+'.png')});
    await click('[data-tab=places]');
-   await p.selectOption('#scope','all');await count(56);
+   await p.selectOption('#scope','all');await count(66);
    await click('#meals');await p.selectOption('#budget','yen500to800');await count(9);
    await p.selectOption('#genre','丼');await count(2);
    await click('.shopfilters summary');
@@ -46,8 +46,8 @@ const [url,out]=process.argv.slice(2);
    await shot('reference-cost');
    await click('#close');await click('.back');await count(8);
    await click('.shopfilters summary');assert.ok(await p.isChecked('#includeReference'));
-   await p.selectOption('#budget','yen800');await count(18);
-   await p.selectOption('#budget','yen1000');await count(20);
+   await p.selectOption('#budget','yen800');await count(19);
+   await p.selectOption('#budget','yen1000');await count(27);
    await p.uncheck('#includeReference');
    await p.selectOption('#budget','yen800');await count(9);
    await p.selectOption('#genre','弁当');await count(3);
@@ -87,7 +87,7 @@ const [url,out]=process.argv.slice(2);
    await click('#close');await click('.back');await count(3);
    await click('.shopfilters summary');await click('#resetShops');
    await p.selectOption('#scope','all');await click('#meals');
-   for(const [key,n] of [['student',10],['大盛無料',3],['おかわり',3],['大学限定',1],['',56]]){
+   for(const [key,n] of [['student',10],['大盛無料',9],['おかわり',4],['大学限定',1],['',66]]){
     await p.selectOption('#perk',key);await count(n);
    }
    await click('.shopfilters summary');
