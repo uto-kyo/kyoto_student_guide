@@ -13,6 +13,10 @@ import {landmarks} from '../data/landmarks.js';
 import {exits} from '../data/exits.js';
 import {footpaths} from '../data/footpaths.js';
 import {schedule} from '../data/schedule.js';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+execFileSync(process.execPath,[fileURLToPath(new URL('../tools/publish.mjs',import.meta.url)),'--check'],{stdio:'inherit'});
 
 const check=(ok,msg)=>assert.ok(ok,msg);
 function unique(items){

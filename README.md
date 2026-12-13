@@ -29,9 +29,11 @@
 
 ## 開発と検証
 
-ビルド不要。ESモジュールのため HTTP で開く。リポジトリ名を kyoto_student_guide とし、ルートで実行する。Node.js 24、Python 3、Chromeで確認。
+GitHub Pages はリポジトリの静的ファイルをそのまま配信する。HTML は tools/index.template.html、コードは assets、原データは data を編集する。変更後はルートで次を実行し、index.html と published の新規ファイルを一緒にコミットする。Node.js 24、Python 3、Chromeで確認。
 
 ```powershell
+node tools/publish.mjs
+node tools/publish.mjs --check
 python -m http.server 8937 --bind 127.0.0.1 --directory ..
 ```
 
@@ -43,6 +45,7 @@ node tools/compact.mjs --check
 node --test tests/model.test.mjs tests/walking.test.mjs tests/beta.test.mjs tests/food.test.mjs
 npm.cmd install --prefix ../kyoto-qa --ignore-scripts --no-audit --no-fund playwright@1.56.1
 $env:NODE_PATH = (Resolve-Path ../kyoto-qa/node_modules).Path
+node tests/cache.cjs
 node tests/browser.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens
 node tests/areas.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens
 node tests/beta.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens

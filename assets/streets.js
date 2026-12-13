@@ -1,6 +1,13 @@
 import {compact} from '../data/compact.js';
 // Cells overlap at way boundaries. Deduplicate before painting in screen units.
 const cells=new Map();
+// The publisher injects the immutable URL for each compressed and fallback cell.
+const files=null;
+function cellUrl(name){
+  const path=files?files[name]:'../data/'+name;
+  if(!path)throw Error('Unknown cell');
+  return new URL(path,import.meta.url);
+}
 const layers=[
   ['park','#d4e7ce'],['water','#b0d9e8'],['river','#9ecfe3',34],['stream','#a3d6e5',5],
   ['building','#e1ddd4'],['rail','#adaaa3',2],
@@ -10,7 +17,7 @@ const layers=[
 async function readCell(key){
   if(typeof DecompressionStream==='function'&&compact.includes(key)){
     try{
-      const res=await fetch(new URL('../data/compact/'+key+'.gz',import.meta.url));
+      const res=await fetch(cellUrl('compact/'+key+'.gz'));
       if(res.ok){
         const bytes=new Uint8Array(await res.arrayBuffer());
         // Some web servers decode gzip before delivering the response.
@@ -20,7 +27,7 @@ async function readCell(key){
       }
     }catch{/* The ordinary JSON below is the fallback. */}
   }
-  const r=await fetch(new URL('../data/geo/'+key+'.json',import.meta.url));
+  const r=await fetch(cellUrl('geo/'+key+'.json'));
   if(!r.ok)throw Error('Map file');
   return r.json();
 }
