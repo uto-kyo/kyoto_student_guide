@@ -1,3 +1,4 @@
+import {shops06} from './food-06.js';
 import {shops05} from './food-05.js';
 import {additions} from './food-04.js';
 import {newShops} from './food-03.js';
@@ -766,5 +767,5 @@ export const places = [
       "うどん"
     ]
   },
-  ...newShops,...additions,...shops05
+  ...newShops,...additions,...shops05,...shops06
 ];

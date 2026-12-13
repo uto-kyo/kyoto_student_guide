@@ -1,3 +1,4 @@
+import {prices06} from './food-06.js';
 import {prices05,kairiki} from './food-05.js';
 import {offers,toast} from './food-04.js';
 import {newPrices,mallUdon} from './food-03.js';
@@ -325,10 +326,11 @@ export const prices = {
     "regular": null,
     "surcharge": null,
     "checked": "2026-12-13",
-    "basis": "店舗公式案内",
+    "basis": "KYOTO SIDE 取材時・税込",
     "perks": [],
-    "unit": "チキンカツ・唐揚げ定食",
-    "conditions": "百万遍の本店。配達料金と区別し、店内の定食価格を調査中。"
+    "unit": "カラフルジャンボチキンカツ定食",
+    "historical": {"amount":1210,"asOf":"2026-05-20","source":"https://www.kyotoside.jp/entry/kyoto-retro-restaurant/"},
+    "conditions": "百万遍本店の取材時。鶏むねカツに3種類の味付け、ご飯と赤だし付き。現在の店内価格は未確認。"
   },
   "food-haikara": {
     "price": null,
@@ -454,7 +456,7 @@ export const prices = {
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   },
-  ...newPrices,...offers,...prices05
+  ...newPrices,...offers,...prices05,...prices06
 };
 export const terms = {
   kairiki:{product:'魁力屋・京都背脂醤油ラーメン',day:'通常営業の平日',slot:'12時',duration:'店内1食',party:'1人',period:'通常価格、カード割引なし',kinds:{price:'通常・非会員'}},
