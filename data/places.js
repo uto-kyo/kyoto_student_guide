@@ -1,3 +1,4 @@
+import {shops05} from './food-05.js';
 import {additions} from './food-04.js';
 import {newShops} from './food-03.js';
 export const places = [
@@ -406,6 +407,7 @@ export const places = [
   },
   {
     "id": "food-kairiki-kita",
+    "chain": "kairiki",
     "area": "kita",
     "name": "魁力屋 北山店",
     "address": "京都市北区紫竹下芝本町61",
@@ -426,6 +428,7 @@ export const places = [
   },
   {
     "id": "food-kairiki-muromachi",
+    "chain": "kairiki",
     "area": "shijo",
     "name": "魁力屋 四条室町店",
     "address": "京都市下京区月鉾町47-4",
@@ -446,6 +449,7 @@ export const places = [
   },
   {
     "id": "food-kairiki-sanjo",
+    "chain": "kairiki",
     "area": "city",
     "name": "魁力屋 河原町三条店",
     "address": "京都市中京区恵比須町435-2 ヒジカタビル1F",
@@ -466,6 +470,7 @@ export const places = [
   },
   {
     "id": "food-kairiki-kyoto",
+    "chain": "kairiki",
     "area": "kyoto",
     "name": "魁力屋 烏丸七条店",
     "address": "京都市下京区東境町190",
@@ -486,6 +491,7 @@ export const places = [
   },
   {
     "id": "food-kairiki-nijo",
+    "chain": "kairiki",
     "area": "nijo",
     "name": "魁力屋 二条駅前店",
     "address": "京都市中京区西ノ京北聖町15-1",
@@ -760,5 +766,5 @@ export const places = [
       "うどん"
     ]
   },
-  ...newShops,...additions
+  ...newShops,...additions,...shops05
 ];

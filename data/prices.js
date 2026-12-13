@@ -1,3 +1,4 @@
+import {prices05,kairiki} from './food-05.js';
 import {offers,toast} from './food-04.js';
 import {newPrices,mallUdon} from './food-03.js';
 // 同一支店で出典・確認日・提供条件を共有する一食例。先頭の通常商品を既存の比較用に展開する。
@@ -273,91 +274,7 @@ export const prices = {
       "source": "https://www.nakau.co.jp/jp/menu/category/1.html"
     }
   },
-  "food-kairiki-kita": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [
-      "学割"
-    ],
-    "unit": "ラーメンと定食",
-    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
-    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
-    "distribution": [
-      "2026-10-01",
-      "2027-03-31"
-    ]
-  },
-  "food-kairiki-muromachi": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [
-      "学割"
-    ],
-    "unit": "ラーメンと定食",
-    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
-    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
-    "distribution": [
-      "2026-10-01",
-      "2027-03-31"
-    ]
-  },
-  "food-kairiki-sanjo": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [
-      "学割"
-    ],
-    "unit": "ラーメンと定食",
-    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
-    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
-    "distribution": [
-      "2026-10-01",
-      "2027-03-31"
-    ]
-  },
-  "food-kairiki-kyoto": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [
-      "学割"
-    ],
-    "unit": "ラーメンと定食",
-    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
-    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
-    "distribution": [
-      "2026-10-01",
-      "2027-03-31"
-    ]
-  },
-  "food-kairiki-nijo": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [
-      "学割"
-    ],
-    "unit": "ラーメンと定食",
-    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
-    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
-    "distribution": [
-      "2026-10-01",
-      "2027-03-31"
-    ]
-  },
+  ...kairiki,
   "food-ryoshin": {
     "price": null,
     "regular": null,
@@ -537,9 +454,10 @@ export const prices = {
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   },
-  ...newPrices,...offers
+  ...newPrices,...offers,...prices05
 };
 export const terms = {
+  kairiki:{product:'魁力屋・京都背脂醤油ラーメン',day:'通常営業の平日',slot:'12時',duration:'店内1食',party:'1人',period:'通常価格、カード割引なし',kinds:{price:'通常・非会員'}},
   marugame:{product:'丸亀製麺・同じ並サイズを比較',day:'通常営業の平日',slot:'12時',duration:'店内1杯',party:'1人',period:'通常料金・増量なし',kinds:{price:'通常・非会員'}},
   hotto:{product:'ほっともっと・同じ弁当を比較',day:'通常営業の平日',slot:'12時',duration:'店舗受取1個',party:'1人',period:'通常量・配達なし',kinds:{price:'通常・非会員'}},
   asahi: {product:'本家第一旭・同じ商品を店内で比較',day:'通常営業の平日（木曜除く）',slot:'12時',duration:'1杯',party:'1人',period:'通常料金・学割商品は別',kinds:{price:'通常・非会員'}},
