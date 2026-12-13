@@ -1,3 +1,4 @@
+import {shops07} from './food-07.js';
 import {shops06} from './food-06.js';
 import {shops05} from './food-05.js';
 import {additions} from './food-04.js';
@@ -85,7 +86,7 @@ export const places = [
     "lng": 135.7794,
     "address": "京都市左京区田中門前町28-10 京大上日光ビル2F",
     "access": "百万遍交差点付近",
-    "source": "https://shop.saizeriya.co.jp/sz_restaurant/station/spot/list?node=00001061&radius=3",
+    "source": "https://shop.saizeriya.co.jp/sz_restaurant/spot/detail?code=1350",
     "walk": null,
     "chain": "saiz",
     "hours": null
@@ -368,6 +369,7 @@ export const places = [
   },
   {
     "id": "food-nakau-kita",
+    "chain": "nakau",
     "area": "kita",
     "name": "なか卯 烏丸北大路店",
     "address": "京都市北区小山上総町14 大垣書店ビル1・2F",
@@ -388,6 +390,7 @@ export const places = [
   },
   {
     "id": "food-nakau-kyoto",
+    "chain": "nakau",
     "area": "kyoto",
     "name": "なか卯 京都八条口店",
     "address": "京都市南区東九条上殿田町53-1 第一土木ビル",
@@ -767,5 +770,5 @@ export const places = [
       "うどん"
     ]
   },
-  ...newShops,...additions,...shops05,...shops06
+  ...newShops,...additions,...shops05,...shops06,...shops07
 ];
