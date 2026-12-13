@@ -21,9 +21,9 @@ const [url,out]=process.argv.slice(2);
    const count=async n=>assert.equal(await p.locator('#spots button').count(),n);
    const shot=async name=>p.screenshot({path:path.join(out,width+'-food-'+name+'.png')});
    await click('[data-tab=places]');
-   await p.selectOption('#scope','all');await count(68);
-   await click('#meals');await p.selectOption('#budget','yen500to800');await count(12);
-   await p.selectOption('#genre','丼');await count(3);
+   await p.selectOption('#scope','all');await count(80);
+   await click('#meals');await p.selectOption('#budget','yen500to800');await count(20);
+   await p.selectOption('#genre','丼');await count(5);
    await click('.shopfilters summary');
    await click('#spots [data-place=food-hotto-sai]');
    await click('#panel [data-dialog=cost]');
@@ -34,8 +34,8 @@ const [url,out]=process.argv.slice(2);
    await p.locator('#result-food-hotto-sai').scrollIntoViewIfNeeded();
    await shot('takeout');await click('#close');await click('.back');
    await click('.shopfilters summary');await p.selectOption('#genre','');
-   await p.selectOption('#budget','yen500');await count(4);
-   await p.check('#includeReference');await count(8);
+   await p.selectOption('#budget','yen500');await count(6);
+   await p.check('#includeReference');await count(9);
    await shot('filters');
    await click('.shopfilters summary');
    await shot('reference-list');
@@ -44,12 +44,12 @@ const [url,out]=process.argv.slice(2);
    await click('#panel [data-dialog=cost]');
    assert.match(await p.innerText('#budgets'),/合計　未確認/);
    await shot('reference-cost');
-   await click('#close');await click('.back');await count(8);
+   await click('#close');await click('.back');await count(9);
    await click('.shopfilters summary');assert.ok(await p.isChecked('#includeReference'));
-   await p.selectOption('#budget','yen800');await count(22);
-   await p.selectOption('#budget','yen1000');await count(30);
+   await p.selectOption('#budget','yen800');await count(26);
+   await p.selectOption('#budget','yen1000');await count(34);
    await p.uncheck('#includeReference');
-   await p.selectOption('#budget','yen800');await count(12);
+   await p.selectOption('#budget','yen800');await count(20);
    await p.selectOption('#genre','弁当');await count(4);
    await click('.shopfilters summary');
    await shot('meal');await click('#spots [data-place=food-yushoku-kita]');
@@ -87,7 +87,7 @@ const [url,out]=process.argv.slice(2);
    await click('#close');await click('.back');await count(4);
    await click('.shopfilters summary');await click('#resetShops');
    await p.selectOption('#scope','all');await click('#meals');
-   for(const [key,n] of [['student',11],['大盛無料',9],['おかわり',4],['大学限定',1],['',68]]){
+   for(const [key,n] of [['student',11],['大盛無料',9],['おかわり',4],['大学限定',1],['',80]]){
     await p.selectOption('#perk',key);await count(n);
    }
    await click('.shopfilters summary');
@@ -159,7 +159,17 @@ const [url,out]=process.argv.slice(2);
     }
     assert.ok(sources.some(u=>u.endsWith('/'+shop.osmId.slice(1))),shop.id);
     assert.ok(await p.evaluate(()=>['body','#panel'].every(s=>{const el=document.querySelector(s);return el.scrollWidth<=el.clientWidth+1})),shop.id);
-    if(['food-sendai','food-maru-city','food-ku-650113','food-hotto-sai','food-halina','food-haikara','food-akky','food-miyabi','food-ogiso'].includes(shop.id))await shot(shop.id);
+    if(shop.id==='food-ohsho-hyaku'||shop.id==='food-nakau-kita'){
+     const rice=shop.id==='food-ohsho-hyaku';
+     await click('#panel [data-dialog=cost]');
+     assert.equal(await p.locator('#budgets article').count(),rice?3:2);
+     await p.selectOption('#mealItem',rice?'large':'egg');
+     for(const id of rice?['ohsho-hyaku','ohsho-sanjo','ohsho-sai']:['nakau-kita','nakau-kyoto']){
+      assert.match(await p.innerText('#result-food-'+id),rice?/利用 809円/:/利用 570円/);
+     }
+     await shot(shop.id);await click('#close');
+    }
+    if(['food-kura-kitayama','food-motokame','food-gonbe','food-sendai','food-maru-city','food-ku-650113','food-hotto-sai','food-halina','food-haikara','food-akky','food-miyabi','food-ogiso'].includes(shop.id))await shot(shop.id);
     await click('.back');await count(1);
    }
    assert.deepEqual(errors,[]);

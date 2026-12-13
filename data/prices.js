@@ -1,3 +1,4 @@
+import {prices07} from './food-07.js';
 import {prices06} from './food-06.js';
 import {prices05,kairiki} from './food-05.js';
 import {offers,toast} from './food-04.js';
@@ -245,36 +246,8 @@ export const prices = {
     "conditions": "学外者の利用条件と休講期間の営業は大学へ確認。"
   },
   "food-shin-kita": toast('01m260626',750,'1階レストラン'),
-  "food-nakau-kita": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [],
-    "unit": "親子丼 並盛",
-    "conditions": "通常メニューの参考額。支店の販売価格と深夜の加算は注文前に確認。",
-    "reference": {
-      "genre": "丼",
-      "amount": 480,
-      "source": "https://www.nakau.co.jp/jp/menu/category/1.html"
-    }
-  },
-  "food-nakau-kyoto": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [],
-    "unit": "親子丼 並盛",
-    "conditions": "通常メニューの参考額。支店の販売価格と深夜の加算は注文前に確認。",
-    "reference": {
-      "genre": "丼",
-      "amount": 480,
-      "source": "https://www.nakau.co.jp/jp/menu/category/1.html"
-    }
-  },
+
+
   ...kairiki,
   "food-ryoshin": {
     "price": null,
@@ -303,24 +276,7 @@ export const prices = {
       "2026-12-24"
     ]
   },
-  "food-yayoi-ima": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [
-      "おかわり"
-    ],
-    "unit": "しょうが焼定食",
-    "conditions": "定食は白米おかわり自由。もち麦ごはんの追加料金は別。おかわりは白米。支店での提供条件は要確認。",
-    "benefitSource": "https://www.yayoiken.com/menu_list/view/8/672",
-    "reference": {
-      "genre": "定食",
-      "amount": 890,
-      "source": "https://www.yayoiken.com/menu_list/view/8/672"
-    }
-  },
+
   "food-hilite": {
     "price": null,
     "regular": null,
@@ -456,9 +412,11 @@ export const prices = {
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   },
-  ...newPrices,...offers,...prices05,...prices06
+  ...newPrices,...offers,...prices05,...prices06,...prices07
 };
 export const terms = {
+  ohsho:{product:'餃子の王将・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'容器1個込み・割引なし',kinds:{price:'通常・非会員'}},
+  nakau:{product:'なか卯・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'深夜加算なし',kinds:{price:'通常・非会員'}},
   kairiki:{product:'魁力屋・京都背脂醤油ラーメン',day:'通常営業の平日',slot:'12時',duration:'店内1食',party:'1人',period:'通常価格、カード割引なし',kinds:{price:'通常・非会員'}},
   marugame:{product:'丸亀製麺・同じ並サイズを比較',day:'通常営業の平日',slot:'12時',duration:'店内1杯',party:'1人',period:'通常料金・増量なし',kinds:{price:'通常・非会員'}},
   hotto:{product:'ほっともっと・同じ弁当を比較',day:'通常営業の平日',slot:'12時',duration:'店舗受取1個',party:'1人',period:'通常量・配達なし',kinds:{price:'通常・非会員'}},
