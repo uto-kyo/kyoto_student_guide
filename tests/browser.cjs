@@ -133,7 +133,7 @@ async function run(){
   for(const failure of ['leaflet','geo','external']){
     const off=await ctx.newPage();
     off.setDefaultTimeout(5000);
-    await off.route(failure==='geo'?'**/data/{geo,compact}/*':failure==='leaflet'?'**/leaflet/leaflet.js':'https://**',r=>r.abort());
+    await off.route(failure==='geo'?'**/data/{geo,compact}/*':failure==='leaflet'?'**/leaflet/leaflet.js':target=>target.origin!==new URL(url).origin,r=>r.abort());
     await off.goto(url);
     await off.waitForFunction(()=>document.querySelector('#diagram[aria-pressed=true]'));
     await off.click('.stop[data-station=ima] span');await off.click('[data-route=ima-kura]');

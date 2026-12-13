@@ -1,6 +1,9 @@
 # 変更履歴
 
-## 2026-12-13　v0.7.0-beta 第1回（公開前）
+## 2026-12-13　v0.7.0-beta 公開・開発区切り
+
+- [PR #7](https://github.com/uto-kyo/kyoto_student_guide/pull/7) を承認済み先頭 8b674345e7675c60958c44f3299b7ac7501b5ed5 で統合。[公開タグ](https://github.com/uto-kyo/kyoto_student_guide/releases/tag/v0.7.0-beta) は 7c5d4f509870a5bb2f22cf0c32ce491747b49dfd。
+- [検証と引き継ぎ](HANDOFF.md)を保存。公開後の文書整理と外部通信遮断テストの対象修正は配信ファイルに影響しない。
 
 - 飲食店を68店から80店へ。既存6店で通常額を確認し、新規3店と合わせて確認済み29店。500〜800円で食べられる店は20店。[調査台帳](FOOD.md)に支店別の受取条件と保留理由を記録。UIと交通案内に変更なし。
 

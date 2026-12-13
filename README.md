@@ -1,8 +1,10 @@
 # 京都のりかえ帖
 
-[初回β版の公開判定・実機チェックリスト・訂正と切り戻し](BETA.md) ／ [地理データのライセンスと再生成](GEO.md)
+**v0.7.0-beta 公開済み（2026-12-13）**　飲食店80店で調査・開発を一区切りとした。[公開記録・再開時の引き継ぎ](HANDOFF.md)に確定SHA、検証結果と出典リンクの注意点をまとめた。
 
-前身は KYOTO Campus Navi。新しい表示名は開発用の仮称。公開先とリポジトリ名は維持する。初回は松ヶ崎から京都河原町を例に、全駅の路線図と片道の差額を表示。地図の駅名または行き先欄から切り替え、周辺地図、学割・施設、出口と近隣駅を確認する。路線図は独自作図で、方位・位置関係の目安に限る。
+[β版の公開判定・実機チェックリスト・訂正と切り戻し](BETA.md) ／ [地理データのライセンスと再生成](GEO.md)
+
+旧称は KYOTO Campus Navi。初期画面では松ヶ崎から京都河原町を例に、全駅の路線図と片道の差額を表示。地図の駅名または行き先欄から切り替え、周辺地図、学割・施設、出口と近隣駅を確認する。路線図は独自作図で、方位・位置関係の目安に限る。
 
 [公開サイト](https://uto-kyo.github.io/kyoto_student_guide/) ／ 学生の街・京都 再興計画
 
@@ -49,7 +51,7 @@ node tools/compact.mjs --check
 node --test tests/model.test.mjs tests/walking.test.mjs tests/beta.test.mjs tests/food.test.mjs tests/publish.test.mjs
 npm.cmd install --prefix ../kyoto-qa --ignore-scripts --no-audit --no-fund playwright@1.56.1
 $env:NODE_PATH = (Resolve-Path ../kyoto-qa/node_modules).Path
-node tests/cache.cjs v0.3.0-beta 47
+node tests/cache.cjs v0.6.0-beta 68
 node tests/browser.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens
 node tests/areas.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens
 node tests/beta.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens
@@ -67,7 +69,7 @@ node tests/mobile.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/mob
 
 ## 公開と運用
 
-開発ブランチで検証し、レビュー済み差分だけを main に反映する。既存のPages設定は変更しない。配置は index.html、assets/、data/ の相対パス。Leaflet 1.9.4 をライセンスと同梱し、SRI付きで読み込む。OSM由来の地理データを[ODbLで提供](GEO.md)し、画面周辺のファイルを自サイトから読む。公開タイルサーバーへの依存はない。背景取得失敗時も駅検索、出口リスト、徒歩の手順と出典を使える。初回はサイト自体への通信が必要。
+開発ブランチで検証し、レビュー済み差分だけを main に反映する。既存のPages設定は変更しない。公開HTMLから published/ の版付きファイルを相対パスで参照する。Leaflet 1.9.4 をライセンスと同梱し、SRI付きで読み込む。OSM由来の地理データを[ODbLで提供](GEO.md)し、画面周辺のファイルを自サイトから読む。公開タイルサーバーへの依存はない。背景取得失敗時も駅検索、出口リスト、徒歩の手順と出典を使える。初回はサイト自体への通信が必要。
 
 投稿はGitHub Issuesで公開される。ログインと最終送信が必要。管理者は根拠・条件・個人情報を確認し、手動で承認した情報のみデータと履歴に反映する。投稿者はJSONの保存や下書きのコピーも可能。将来のフォーム接続先は data/submission.js に分離。外部フォームやバックエンドは未接続。
 
