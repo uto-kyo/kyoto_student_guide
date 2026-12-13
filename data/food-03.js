@@ -72,12 +72,22 @@ add('food-hana-nishiki','shijo','はなまるうどん 京都錦店',['n13859917
   '京都市中京区西魚屋町599 エムカーザ1F','錦小路通、東洞院通の東側','10:00〜22:30',hana+'344',['うどん'],fox);
 
 // 条件・時期の異なる記録を通常価格と混ぜない。第三者記事の掲載日は訪問日と区別する。
+const weekdays=[1,2,3,4,5];
+// 食堂の営業時間。個別のおすすめ商品の在庫・提供を保証しない。
+const diningHours={
+  650111:[{days:weekdays,opens:480,closes:915}],
+  650113:[{days:weekdays,opens:660,closes:1200},{days:[6],opens:660,closes:840}],
+  650112:[{days:weekdays,opens:660,closes:840}],
+  650118:[{days:weekdays,opens:660,closes:1275}] // 土曜は資料不一致につき試算保留
+};
 function cafeteria(code,examples,hours,name,building,point,foodType){
   const [unit,amount]=examples[0];
   const source='https://west2-univ.jp/sp/index.php?t='+code;
   add('food-ku-'+code,'demachi','京大生協 '+name,point,'京都大学 吉田キャンパス '+building,
     '出町柳駅からキャンパスへ。構内の経路・所要時間は未確認',hours,coop,['学食',...foodType],{
-      unit,conditions:'組合員のおすすめ掲載例。組合員証の提示が必要。非提示価格と当日の提供は要確認。休講期は時間変更あり。',
+      unit,conditions:'京大生協の組合員証提示時の掲載例。非提示価格と当日の提供は要確認。京大関係者以外は11:30〜13:00の利用を控えてください。他大学の学生証のみでの適用は未確認。',
+      accessPolicy:'https://www.s-coop.net/service/food/news/view.php?id=1855',audience:'kyotoCoop',
+      facility:{hours:diningHours[code],affiliation:'kyoto',from:690,until:780,uncertain:code==='650118'?[6]:[]},
       basis:'京大生協・食堂別おすすめ欄の確認日',benefitSource:members,
       evidence:{kind:'cooperative',asOf:checked,source,amount,genre:foodType[0],more:examples.slice(1)},
     });

@@ -6,12 +6,65 @@ import {benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal,matchingMeal
 import {total,options,fareChoices} from '../assets/model.js';
 const all=places.map(p=>({...p,...prices[p.id]}));
 const find=f=>all.filter(p=>matches(p,{scope:'all',...f},'kawara'));
+const shop=id=>all.find(p=>p.id==='food-'+id);
+test('注文時間は開始を含み終了を含まない。時刻なしは限定表示、時間外は総額なし',()=>{
+  for(const [id,before,start,last,end] of [
+    ['shin-kita','07:29','07:30','10:59','11:00'],['shin-oike','07:29','07:30','10:59','11:00'],
+    ['tanaka','11:29','11:30','13:59','14:00']]){
+    const p=shop(id);
+    assert.match(priceInfo(matchingMeal(p,{})).label,/時間限定/);
+    for(const i of p.items)for(const mealTime of [before,start,last,end,'','25:00']){
+      const f={mealTime,find:i.unit,budget:'2000',scope:'all',mealDay:'0'};
+      const ok=[start,last,''].includes(mealTime);
+      assert.equal(matches(p,f),ok);
+      assert.equal(total(matchingMeal(p,f),{round:420}),ok?i.regular+420:null);
+    }
+  }
+  const p=shop('shin-kita');
+  const mixed={...p,items:[{...p.items[0],service:[{days:[1],opens:450,closes:660}]},
+    {key:'all',unit:'通常',regular:800,surcharge:0}]};
+  for(const [mealDay,mealTime,expected] of [['1','09:00',750],['0','09:00',800],['1','11:00',800]])
+    assert.equal(mealPrice(matchingMeal(mixed,{mealDay,mealTime,budget:'800'})),expected);
+  assert.equal(find({find:'得弁',mealTime:'18:00',budget:'800'}).length,2);
+});
+test('京大の所属と組合員価格を独立して判定',()=>{
+  const p=shop('ku-650113');
+  for(const affiliation of ['','visitor','kyoto'])for(const audience of ['','student','kyotoCoop']){
+    for(const mealTime of ['10:59','11:00','11:29','11:30','12:59','13:00','13:59','14:00']){
+      const f={mealDay:'6',mealTime,affiliation,audience,budget:'800',scope:'all'};
+      const ok=audience==='kyotoCoop'&&mealTime>='11:00'&&mealTime<'14:00'&&
+        (affiliation==='kyoto'||mealTime<'11:30'||mealTime>='13:00');
+      assert.equal(matches(p,f),ok);
+      assert.equal(total(matchingMeal(p,f),{round:0}),ok?616:null);
+    }
+  }
+  assert.equal(find({mealDay:'0',audience:'kyotoCoop',genre:'学食',budget:'800'}).length,0);
+  const q=shop('asahi-shijo');
+  assert.match(priceInfo(matchingMeal(q,{audience:'student'})).label,/条件付き試算/);
+  assert.equal(mealPrice(matchingMeal(q,{})),780);
+});
+test('食事の資格の相互排他、予算境界、組合員の別商品と往復額',()=>{
+  for(const audience of [undefined,'student','kyotoCoop','other']){
+    const member=audience==='kyotoCoop',student=audience==='student';
+    const f={audience,budget:'550',find:'油そば'};
+    assert.equal(find(f).length,member?1:0);
+    assert.equal(find({...f,budget:'549'}).length,0);
+    assert.equal(find({audience,genre:'学食',budget:'800'}).length,member?4:0);
+    const ramen={audience,find:'学割ラーメン',budget:'830'};
+    assert.equal(find(ramen).length,student?2:0);
+    assert.equal(find({...ramen,budget:'829'}).length,0);
+    const shop=id=>all.find(p=>p.id==='food-'+id);
+    assert.equal(total(matchingMeal(shop('ku-650113'),f),{round:520}),member?1070:null);
+    assert.equal(total(matchingMeal(shop('asahi-shijo'),ramen),{round:520}),student?1350:null);
+    assert.equal(total(matchingMeal(shop('halina'),f),{round:0}),null);
+  }
+});
 test('店舗の一食価格だけで上限を判定し、参考・条件付き価格を除外',()=>{
-  assert.equal(find({}).length,47);
+  assert.equal(find({}).length,56);
   assert.deepEqual(find({budget:'500'}).map(p=>p.id),['food-marugame-kyoto','food-maru-city','food-hotto-sai','food-hotto-nana']);
-  assert.equal(find({budget:'800'}).length,7);
-  assert.equal(find({budget:'1000'}).length,7);
-  assert.equal(find({budget:'unknown'}).length,40);
+  assert.equal(find({budget:'800'}).length,9);
+  assert.equal(find({budget:'1000'}).length,10);
+  assert.equal(find({budget:'unknown'}).length,45);
   assert.equal(find({budget:'800',genre:'弁当'}).length,3);
   assert.equal(find({budget:'500',genre:'丼'}).length,0);
   assert.equal(find({genre:'食べ放題',budget:'1000'}).length,0);
@@ -46,7 +99,7 @@ test('同一条件の通常ラーメンを比較し、別商品の学割を差�
 });
 test('参考額は希望時の予算検索に限定し、最低額・旧価格は除く',()=>{
   const meals=find({});
-  for(const [budget,count] of [['500',8],['800',16],['1000',17],['unknown',40]]){
+  for(const [budget,count] of [['500',8],['800',18],['1000',20],['unknown',45]]){
     assert.equal(find({budget,includeReference:true}).length,count);
   }
   assert.equal(find({find:'松屋',budget:'500',includeReference:true}).length,2);
@@ -55,7 +108,7 @@ test('参考額は希望時の予算検索に限定し、最低額・旧価格�
   assert.equal(find({budget:'500',genre:'丼',includeReference:true}).length,4);
   assert.equal(find({find:'サイゼリヤ',budget:'500',includeReference:true}).length,0);
   assert.equal(find({find:'ハイカラ',budget:'800',includeReference:true}).length,0);
-  assert.deepEqual(['verified','reference','past','conditional','unknown'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[7,14,5,5,16]);
+  assert.deepEqual(['verified','reference','past','conditional','unknown'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[11,14,8,5,18]);
   for(const p of meals.filter(p=>p.reference||p.historical)){
     assert.equal(budgetPrice(p),null);
     const mock={...p,price:480,regular:480,surcharge:0,meal:true};
@@ -82,8 +135,8 @@ test('同じ店舗でも注文商品・学割条件を分ける',()=>{
 });
 test('範囲・料理・商品名を同じ一食に適用する',()=>{
   const range={budget:'500to800'};
-  assert.equal(find(range).length,7);
-  assert.equal(find({...range,includeReference:true}).length,12);
+  assert.equal(find(range).length,9);
+  assert.equal(find({...range,includeReference:true}).length,14);
   assert.equal(find({...range,find:'のり弁当'}).length,2); // しゃけのり弁当は範囲内
   assert.equal(find({...range,find:'釜玉うどん'}).length,2); // 明太釜玉うどん
   assert.equal(find({...range,find:'ぶっかけ'}).length,0);

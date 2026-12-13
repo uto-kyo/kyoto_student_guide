@@ -61,8 +61,27 @@ export function expired(p,date=today()) {return !!p.validUntil && date>p.validUn
 const jst=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',
   hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 export const useTime=(now=new Date())=>jst.format(now).replace(' ','T');
+// Meal times are local order times, independent of the duration of a booking.
+export function mealRestriction(p){
+  const {mealDay,mealTime,affiliation}=p.plan||{};
+  const facility=p.facility;
+  const item=p.items?.find(i=>i.key===p.selected)??p.items?.[0];
+  if(!facility&&!item?.service)return '';
+  const day=mealDay==null||mealDay===''?null:Number(mealDay);
+  if(mealTime&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(mealTime))return '利用時刻を確認';
+  const at=mealTime?Number(mealTime.slice(0,2))*60+Number(mealTime.slice(3)):null;
+  const fits=w=>at===null||w.opens<=at&&at<w.closes;
+  const days=day===null?[0,1,2,3,4,5,6]:[day];
+  if(facility?.uncertain.includes(day))return '営業時間未確認';
+  if(!days.some(d=>[facility?.hours,item?.service].every(slots=>!slots||slots.some(w=>w.days.includes(d)&&fits(w)))))
+    return '提供曜日・時間外';
+  if(facility&&affiliation!==facility.affiliation&&at!==null&&at>=facility.from&&at<facility.until)
+    return '京大関係者以外は利用を控える時間帯（所属未指定も試算対象外）';
+  return '';
+}
 // A dated example is valid only if the whole booking fits its verified window.
 export function unavailable(p,at=useTime()){
+  if(p.category==='食事')return mealRestriction(p);
   if(!p.validUntil&&!p.validFrom&&!p.window)return '';
   if(!p.validUntil||!p.validFrom||!p.window)return '条件未確認';
   if(!/^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$/.test(at))return '利用日時を指定';
