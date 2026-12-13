@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
-import {benefits,matches,mealPrice} from '../assets/food.js';
-import {total,options} from '../assets/model.js';
+import {benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal} from '../assets/food.js';
+import {total,options,fareChoices} from '../assets/model.js';
 const all=places.map(p=>({...p,...prices[p.id]}));
 const find=f=>all.filter(p=>matches(p,{scope:'all',...f},'kawara'));
 test('店舗の一食価格だけで上限を判定し、参考・条件付き価格を除外',()=>{
@@ -43,4 +43,40 @@ test('同一条件の通常ラーメンを比較し、別商品の学割を差�
     assert.equal(total(p,r),r.round+780);
     assert.equal(p.discount,undefined);
   }
+});
+test('参考額は希望時の予算検索に限定し、最低額・旧価格は除く',()=>{
+  const meals=find({});
+  for(const [budget,count] of [['500',5],['800',8],['1000',9],['unknown',26]]){
+    assert.equal(find({budget,includeReference:true}).length,count);
+  }
+  assert.equal(find({find:'松屋',budget:'500',includeReference:true}).length,2);
+  assert.equal(find({budget:'500',genre:'うどん',includeReference:true}).length,1);
+  assert.equal(find({budget:'500',genre:'定食',includeReference:true}).length,0);
+  assert.equal(find({budget:'500',genre:'丼',includeReference:true}).length,4);
+  assert.equal(find({find:'サイゼリヤ',budget:'500',includeReference:true}).length,0);
+  assert.equal(find({find:'ハイカラ',budget:'800',includeReference:true}).length,0);
+  assert.deepEqual(['verified','reference','past','unknown'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[4,9,1,16]);
+  for(const p of meals.filter(p=>p.reference||p.historical)){
+    assert.equal(budgetPrice(p),null);
+    const mock={...p,price:480,regular:480,surcharge:0,meal:true};
+    for(const k of ['price','regular','reference','historical'])assert.equal(total(mock,{round:520},k),null);
+  }
+});
+test('松ヶ崎発の徒歩を往復0円とし、未知の店代や経路を0円にしない',()=>{
+  const [walk]=fareChoices('matsu');
+  assert.equal(walk.round,0);
+  assert.equal(total(prices['food-yushoku-kita'],walk,'price',40),796);
+  assert.equal(total(prices['food-ars'],walk),null);
+  assert.deepEqual(fareChoices('unknown'),[]);
+  assert.equal(total(prices['food-yushoku-kita'],{}),null);
+});
+test('同じ店舗でも注文商品・学割条件を分ける',()=>{
+  const p=all.find(x=>x.id==='food-marugame-kyoto');
+  assert.equal(mealPrice(p),390);
+  assert.equal(mealPrice(selectMeal(p,'bukkake')),440);
+  const shijo=all.find(x=>x.id==='food-asahi-shijo');
+  assert.equal(mealPrice(selectMeal(shijo,'standard')),980);
+  assert.equal(total(selectMeal(shijo,'student'),{round:520}),null);
+  assert.equal(find({find:'学割ラーメン',budget:'800'}).length,0);
+  assert.equal(find({find:'洋風腹八分目弁当',budget:'800'}).length,1);
 });

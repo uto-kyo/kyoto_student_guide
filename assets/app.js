@@ -7,7 +7,7 @@ import {$,icon,link,select,esc} from './ui.js';
 import {setup,display} from './map.js';
 import {explore,toDoor} from './explore.js';
 import {options,money,today,unavailable,score,crowdNote,total} from './model.js';
-import {matches,foodFilters,foodNotes,benefits,types,mealPrice} from './food.js';
+import {matches,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice} from './food.js';
 import {dialogs} from './dialogs.js';
 
 const all=places.map(p=>({...p,...prices[p.id]}));
@@ -156,7 +156,7 @@ function areaView(s){
       return `<button class="row" data-station="${near.id}"><span class="main">${near.name}</span><small>推定 ${m}m ・ ${t}分</small>${icon('right')}</button>`;
     }).join('');
 }
-const placePrice=p=>unavailable(p)||(p.foodType&&!p.meal?'一食未確認':p.discount?'最大'+p.discount+'%引':money(p.price));
+const placePrice=p=>unavailable(p)||(p.discount?'最大'+p.discount+'%引':money(p.price));
 const shopKeys=['find','scope','budget','genre','perk','category','sort','discount'];
 let shops={};
 function placesView(){
@@ -170,38 +170,52 @@ function placesView(){
     ${select('discount','割引条件',{'':'すべて',eligible:'学割・U25・組合員',cheap:'格安候補・一食1,000円以下'},shops.discount)}
     <button class="quiet" id="resetShops">条件をクリア</button></details><small id="found" role="status"></small><div id="spots"></div><small id="scoreNote">割引評価は一般料金からの割引率×50点、徒歩30点（1分ごとに3点減、直結は満点、不明は0）、料金出典20点。未確認・適用外は保留。期間料金は現在の日本時間で判定します。価格の単位に注意。</small>`;
 }
+function shopHint(p,current){
+  if(p.benefitPeriod||p.distribution)return '対象期間・利用条件は詳細へ';
+  if(p.reference?.minimum)return '最低価格・予算の対象外';
+  if(p.historical)return p.historical.asOf+' 掲載・現価格未確認';
+  if(current?.upgrade)return current.upgrade.split('。')[0];
+  if(current?.student!=null)return current.eligibility;
+  if(p.reference?.genre==='丼'&&p.perks?.includes('おかわり'))return 'おかわり・増量は定食のみ';
+  if(p.reference)return p.perks?.includes('おかわり')?'白米おかわり自由（共通案内）':'支店価格未確認・合計の対象外';
+  if(p.perks?.includes('学割')&&p.items)return '学割は別商品・条件は詳細へ';
+  if(p.perks?.length&&!p.items)return p.conditions.split('。')[0];
+  return p.access;
+}
 function filterShops(updateMap=true){
   const f=Object.fromEntries(shopKeys.map(k=>[k,$(k).value]));
+  f.includeReference=$('includeReference').checked;
   f.budget=f.budget.replace(/^yen/,'');
   f.expanded=panel.querySelector('.shopfilters').open;
   shops=f;
-  const amount=p=>p.foodType?mealPrice(p)??Infinity:unavailable(p)?Infinity:p.price??Infinity;
+  const amount=p=>p.category==='食事'?budgetPrice(p,f.includeReference)??Infinity:unavailable(p)?Infinity:p.price??Infinity;
   const food=f.category==='食事'||f.scope==='all'||f.genre||f.perk||f.budget;
   $('scoreNote').hidden=!!food||f.sort!=='score';
-  const list=all.filter(p=>matches(p,f,state.station)).sort((a,b)=>
+  const list=all.filter(p=>matches(p,f,state.station)).map(p=>matchingMeal(p,f)).sort((a,b)=>
     f.sort==='name'?a.name.localeCompare(b.name,'ja'):f.sort==='price'?amount(a)-amount(b):(score(b)??-1)-(score(a)??-1));
   state.spots=list.filter(p=>p.area===state.station);
-  $('found').textContent=list.length+'件'+(f.scope==='all'?' ・ 店を選ぶと周辺地図へ移動':'')+
-    (food?' ・ 価格未確認 '+list.filter(p=>mealPrice(p)==null).length+'件':'');
+  $('found').textContent=list.length+'件'+(f.scope==='all'?' ・ 全駅':'')+
+    (food?' ・ 支店確認済み '+list.filter(p=>mealPrice(p)!=null).length+'件 ・ 共通参考 '+list.filter(p=>p.reference).length+'件':'');
   $('spots').innerHTML=list.map(p=>{
-    const badge=benefits(p).join('・')||types(p).join('・')||p.type;
-    const hint=p.benefitPeriod||p.distribution?'対象期間・利用条件は詳細へ':p.reference?'共通参考 '+money(p.reference.amount)+'（支店未確認）':p.perks?.length?p.conditions.split('。')[0]:p.access;
-    return `<button class="row" data-place="${p.id}"><span class="main">${p.name}<small>${f.scope==='all'?byId[p.area].name+' ・ ':''}${badge} ・ ${p.unit}</small><small>${p.foodType?hint:p.conditions.match(/学生証[^。]*|要証明書|身分証提示/)?.[0]||p.access}</small></span><span class="money">${placePrice(p)}</span>${icon('right')}</button>`;
+    const badge=types(p).join('・')||p.type;
+    const current=p.items?.find(i=>i.key===p.selected);
+    const hint=shopHint(p,current);
+    return `<button class="row" data-place="${p.id}"><span class="main">${p.name}<small>${f.scope==='all'?byId[p.area].name+' ・ ':''}${badge} ・ ${p.unit}</small><small>${p.category==='食事'?hint:p.conditions.match(/学生証[^。]*|要証明書|身分証提示/)?.[0]||p.access}</small></span>${p.category==='食事'?priceLabel(p):`<span class="money">${placePrice(p)}</span>`}${icon('right')}</button>`;
   }).join('')||'<p>該当する施設がありません。条件を変えるか、近くの情報を投稿してください。</p>';
   if(updateMap)display(state,true);
 }
 function placeView(p){
-  return `<button class="back" data-tab="places">${icon('back')}施設一覧に戻る</button><h2>${p.name}</h2><p class="money">${p.type}　${placePrice(p)}　${p.unit}</p>
+  return `<button class="back" data-tab="places">${icon('back')}施設一覧に戻る</button><h2>${p.name}</h2>${p.category==='食事'?mealDetail(p):`<p class="money">${p.type}　${placePrice(p)}　${p.unit}</p>`}
    ${p.id==='jankara-kawa'?'<small>地図は阪急京都河原町駅'+getExit(state.trail.start).number+'番から。店舗案内は2番から徒歩2分ですが、2番の地上位置は未照合です。</small>':''}
    ${state.trail?walkGuide(state.trail,+filter.speed||75):p.id==='cinema'?'<p>地下鉄四条2番からCOCON烏丸へ直結。館内で3階へ。阪急側は23・25番。館内の線形・距離は未確認です。</p>'+link('https://coconkarasuma.com/access/','建物のアクセス'):'<p>出口からの徒歩経路は未確認です。</p>'}
    ${trailsFor(p.id).length>1?'<p>登録した地上経路の短い順（改札からの距離は別）</p>'+trailsFor(p.id).map(f=>'<button class="outline" data-path="'+f.id+'">'+getExit(f.start).number+'番 約'+f.meters+'m</button>').join(''):''}
-   ${p.foodType?foodNotes(p):`<p>一般 ${unavailable(p)||money(p.regular)}${p.member&&!unavailable(p)?' ・ 学生会員 '+money(p.member):''}</p>`}
+   ${p.category==='食事'?foodNotes(p):`<p>一般 ${unavailable(p)||money(p.regular)}${p.member&&!unavailable(p)?' ・ 学生会員 '+money(p.member):''}</p>`}
    <p>${p.conditions}</p><small>${p.notes||''} ${p.validUntil?'日本時間の現在の判定です。費用比較で利用開始日時を指定できます。':''}</small>
    <p>営業時間　${p.hours||'未確認'}</p><p>${p.address}<br>${p.access}</p>
    <p>${routeLink(byId[p.area],p)}</p><small>施設は代表点です。徒歩分数は入口・出口により変わります。</small>
    ${doorTimes(p)}
-   ${p.foodType?'':`<p>割引評価　${score(p)==null?'保留':score(p)+' / 100'}</p>`}
-   <small>${p.basis} ・ ${p.checked}</small><div class="refs">${link(p.source,p.foodType?'店舗・施設情報':'施設・料金出典')}${p.accessSource?link(p.accessSource,'アクセス出典'):''}</div>
+   ${p.category==='食事'?'':`<p>割引評価　${score(p)==null?'保留':score(p)+' / 100'}</p>`}
+   <small>${p.basis} ・ ${p.checked}</small><div class="refs">${link(p.source,p.category==='食事'?'店舗・施設情報':'施設・料金出典')}${p.accessSource?link(p.accessSource,'アクセス出典'):''}</div>
    <button data-dialog="cost" class="outline wide">交通費を含めて比較</button>`;
 }
 
@@ -265,7 +279,8 @@ document.addEventListener('click',e=>{
     open(getExit(f.start).station,'area',null,null,true,null,f);
   }
   if(d.place){
-    const p=all.find(p=>p.id===d.place);
+    const place=all.find(p=>p.id===d.place);
+    const p=b.closest('#spots')?matchingMeal(place,shops):place;
     if(b.closest('#modal'))shops={};
     else if($('spots'))shops.expanded=panel.querySelector('.shopfilters').open;
     open(p.area,'places',null,p);
@@ -289,11 +304,12 @@ document.addEventListener('click',e=>{
 });
 panel.addEventListener('input',e=>{
   const el=e.target;
-  if(shopKeys.includes(el.id)){
+  if(shopKeys.includes(el.id)||el.id==='includeReference'){
+    if(el.id==='includeReference'&&el.checked)$('category').value='食事';
     if(el.id==='scope'&&el.value==='all')expand(true);
     if(['budget','genre','perk','scope'].includes(el.id)&&el.value&&el.value!=='near')$('category').value='食事';
     if(el.id==='category'&&el.value!=='食事'){
-      $('scope').value='near';
+      $('scope').value='near';$('includeReference').checked=false;
       for(const k of ['budget','genre','perk'])$(k).value='';
     }
     if(el.id!=='sort'&&$('category').value==='食事'&&$('sort').value==='score')$('sort').value='price';

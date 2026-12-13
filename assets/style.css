@@ -77,6 +77,13 @@ p{margin:12px 0}
 .row .main{flex:1}
 .row small{margin-top:3px}
 .money{font-size:18px}
+.mealPrice{display:block;flex:none;text-align:right;font-weight:600;font-size:16px;color:var(--grey)}
+.mealPrice.verified,.mealPrice.verified small{color:var(--seal)}
+.mealPrice.past{font-weight:400}
+.mealPrice small{font-size:13px;line-height:1.5}
+#spots .main{min-width:0;overflow-wrap:anywhere}
+.shopfilters .check{margin-bottom:0}
+.shopfilters .check+small{margin-bottom:12px}
 .metrics{justify-content:space-between;margin:20px 0;padding:16px;background:#f4f3ed}
 .metrics strong{font-size:26px}
 .metrics div:first-child strong{color:var(--seal)}

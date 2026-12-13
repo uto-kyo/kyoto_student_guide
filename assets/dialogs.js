@@ -4,7 +4,8 @@ import {guidance,observations} from '../data/observations.js';
 import {terms} from '../data/prices.js';
 import {kinds,prompts,issue} from '../data/submission.js';
 import {$,select,esc} from './ui.js';
-import {today,options,total,unavailable,useTime,money} from './model.js';
+import {priceInfo,selectMeal} from './food.js';
+import {today,fareChoices,total,unavailable,useTime,money} from './model.js';
 
 function budget(all,state,passes){
   const eligible=all.filter(p=>p.category!=='駐輪場');
@@ -15,6 +16,7 @@ function budget(all,state,passes){
     <div id="terms"></div><label>自分で追加する料金（1人・円）<input id="extraFee" type="number" min="0" step="1" value="0"></label>
     <div id="budgets"></div><small>店舗価格・必須料金・交通費がそろわない場合や期限切れの記録は合計しません。期間限定の掲載例は対象日だけ有効です。</small>`;
   let ps;
+  const fares=new Map();
   function updateChoices(initial){
     const area=$('costArea').value;
     const choices=eligible.filter(p=>!area||p.area===area);
@@ -27,12 +29,22 @@ function budget(all,state,passes){
     const key=$('target').value,t=terms[key];
     ps=eligible.filter(p=>p.group===key||p.id===key);
     $('terms').innerHTML=t?`<p class="tip">${[t.product,t.day,t.slot,t.duration,t.party,t.period].join(' ・ ')}</p>${select('kind','料金区分',t.kinds)}`:
-      '<p class="tip">'+ps[0].unit+' ・ '+ps[0].conditions+'</p>';
+      '<p class="tip">'+(ps[0].items?'':ps[0].unit+' ・ ')+ps[0].conditions+'</p>';
+    const first=ps[0];
+    if(first.items){
+      const available=first.items.filter(item=>item.regular!=null&&ps.every(p=>p.items?.some(i=>i.key===item.key&&i.regular!=null)));
+      const previous=ps.some(p=>p.id===state.place?.id)?state.place.selected:null;
+      const selected=available.some(i=>i.key===previous)?previous:'';
+      const products=Object.fromEntries(available.map(i=>[i.key,i.unit]));
+      $('terms').insertAdjacentHTML('beforeend',select('mealItem','比較する通常商品',products,selected)+
+        (first.items.some(i=>i.student!=null)?'<small>条件未確認の学割商品は計算対象外です。</small>':''));
+    }
     if(ps.some(p=>p.window)){
       $('terms').insertAdjacentHTML('beforeend','<label>利用開始日時（日本時間）<input type="datetime-local" id="booking" value="'+useTime()+'"></label><small>30分すべてが対象時間に入る場合に計算。最終開始は18:30。過去の日時は当時の試算です。</small>');
     }
     $('budgets').innerHTML=ps.map(p=>{
-      const choices=p.area==='matsu'?[{id:'local',title:'松ヶ崎から徒歩',round:0}]:options(p.area,passes,{order:'cheap'});
+      const choices=fareChoices(p.area,passes);
+      fares.set(p.id,choices);
       return `<article class="rule"><h3>${p.name}</h3>
         ${select('via-'+p.id,'往復交通費',Object.fromEntries(choices.map(r=>[r.id,r.title+' ｜ '+money(r.round)])),choices.find(r=>r.base)?.id)}
         <div id="result-${p.id}"></div>
@@ -42,13 +54,21 @@ function budget(all,state,passes){
   }
   function calculate(){
     const kind=$('kind')?.value||'price';
-    for(const p of ps){
-      const r=p.area==='matsu'?{round:0}:options(p.area,passes).find(r=>r.id===$('via-'+p.id).value);
+    for(const shop of ps){
+      const p=selectMeal(shop,$('mealItem')?.value);
+      const r=fares.get(p.id).find(r=>r.id===$('via-'+p.id).value);
       const extra=$('extraFee').valueAsNumber;
       const at=$('booking')?.value;
       const reason=unavailable(p,at);
       const sum=total(p,r,kind,extra,at);
-      $('result-'+p.id).innerHTML=`<small>${reason?reason+' ・ 料金を適用できません':'利用 '+money(p[kind])+' ＋ 往復 '+money(r?.round)+' ＋ 必須 '+money(p.surcharge)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null)}</small>
+      const {kind:origin,label,value}=priceInfo(p);
+      const note=p.category!=='食事'?'':origin==='verified'?'<small>'+label+' ・ '+esc(p.unit)+'</small>':
+        '<small>'+label+' '+value+'　支店の一食価格が未確認のため合計しません。</small>';
+      if(p.category==='食事'&&origin!=='verified'){
+        $('result-'+p.id).innerHTML=note+'<small>往復 '+money(r?.round)+'</small><b class="money">合計　未確認</b>';
+        continue;
+      }
+      $('result-'+p.id).innerHTML=note+`<small>${reason?reason+' ・ 料金を適用できません':'利用 '+money(p[kind])+' ＋ 往復 '+money(r?.round)+' ＋ 必須 '+money(p.surcharge)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null)}</small>
         <b class="money">合計　${reason?'対象外':money(sum)}</b>`;
     }
   }

@@ -1,3 +1,10 @@
+// 同一支店で出典・確認日・提供条件を共有する一食例。先頭の通常商品を既存の比較用に展開する。
+function menu(items){
+  const {unit,regular,surcharge}=items[0];
+  return {items,unit,regular,price:regular,surcharge,meal:true};
+}
+const doria={genre:'洋食',amount:320,minimum:true,source:'https://www.saizeriya.co.jp/menu-popular/2101/'};
+
 export const prices = {
   "ortus": {
     "price": null,
@@ -24,7 +31,8 @@ export const prices = {
     "price": null,
     "regular": null,
     "unit": "ミラノ風ドリア",
-    "conditions": "公式共通メニュー税込320円〜。当店舗の価格は未確認。",
+    "reference": doria,
+    "conditions": "店舗によって異なる最低価格のため予算検索の対象外。",
     "notes": "学割ではない。店舗実価格の調査対象。",
     "surcharge": null,
     "checked": "2026-12-13",
@@ -45,7 +53,8 @@ export const prices = {
     "price": null,
     "regular": null,
     "unit": "ミラノ風ドリア",
-    "conditions": "公式共通メニュー税込320円〜。当店舗の価格は未確認。",
+    "reference": doria,
+    "conditions": "店舗によって異なる最低価格のため予算検索の対象外。",
     "notes": "学割ではない。店舗実価格の調査対象。",
     "surcharge": null,
     "checked": "2026-12-13",
@@ -66,7 +75,8 @@ export const prices = {
     "price": null,
     "regular": null,
     "unit": "ミラノ風ドリア",
-    "conditions": "公式共通メニュー税込320円〜。当店舗の価格は未確認。",
+    "reference": doria,
+    "conditions": "店舗によって異なる最低価格のため予算検索の対象外。",
     "notes": "学割ではない。店舗実価格の調査対象。",
     "surcharge": null,
     "checked": "2026-12-13",
@@ -92,7 +102,8 @@ export const prices = {
     "price": null,
     "regular": null,
     "unit": "ミラノ風ドリア",
-    "conditions": "公式共通メニュー税込320円〜。当店舗の価格は未確認。",
+    "reference": doria,
+    "conditions": "店舗によって異なる最低価格のため予算検索の対象外。",
     "notes": "学割ではない。店舗実価格の調査対象。",
     "surcharge": null,
     "checked": "2026-12-13",
@@ -208,15 +219,14 @@ export const prices = {
     "conditions": "学外者の利用条件と休講期間の営業は大学へ確認。"
   },
   "food-yushoku-kita": {
-    "price": 756,
-    "regular": 756,
-    "surcharge": 0,
+    ...menu([
+      {"key":"japanese","unit":"和風腹八分目弁当","regular":756,"student":null,"surcharge":0},
+      {"key":"western","unit":"洋風腹八分目弁当","regular":756,"student":null,"surcharge":0}
+    ]),
     "checked": "2026-12-13",
     "basis": "支店公式メニュー・税込",
     "perks": [],
-    "unit": "和風腹八分目弁当",
-    "conditions": "北山店の持ち帰り弁当1個。洋風も同額。丼は別料金。",
-    "meal": true,
+    "conditions": "北山店の持ち帰り弁当1個。丼は別料金。",
     "priceSource": "https://yushokutei.jp/kitayama/"
   },
   "food-capcap": {
@@ -249,6 +259,7 @@ export const prices = {
     "unit": "親子丼 並盛",
     "conditions": "通常メニューの参考額。支店の販売価格と深夜の加算は注文前に確認。",
     "reference": {
+      "genre": "丼",
       "amount": 480,
       "source": "https://www.nakau.co.jp/jp/menu/category/1.html"
     }
@@ -263,6 +274,7 @@ export const prices = {
     "unit": "親子丼 並盛",
     "conditions": "通常メニューの参考額。支店の販売価格と深夜の加算は注文前に確認。",
     "reference": {
+      "genre": "丼",
       "amount": 480,
       "source": "https://www.nakau.co.jp/jp/menu/category/1.html"
     }
@@ -392,6 +404,7 @@ export const prices = {
     "conditions": "定食は白米おかわり自由。もち麦ごはんの追加料金は別。おかわりは白米。支店での提供条件は要確認。",
     "benefitSource": "https://www.yayoiken.com/menu_list/view/8/672",
     "reference": {
+      "genre": "定食",
       "amount": 890,
       "source": "https://www.yayoiken.com/menu_list/view/8/672"
     }
@@ -435,6 +448,7 @@ export const prices = {
     "conditions": "店内の定食・朝定食はご飯おかわり無料。持ち帰りの定食はライス大盛または特盛無料。牛めしは対象外。22時〜翌5時は深夜料金約7%を加算。",
     "benefitSource": "https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000000469",
     "reference": {
+      "genre": "丼",
       "amount": 480,
       "source": "https://www.matsuyafoods.co.jp/matsuya/menu/gyumeshi/gyumeshi_hp_261013.html"
     }
@@ -453,38 +467,39 @@ export const prices = {
     "conditions": "店内の定食・朝定食はご飯おかわり無料。持ち帰りの定食はライス大盛または特盛無料。牛めしは対象外。22時〜翌5時は深夜料金約7%を加算。",
     "benefitSource": "https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000001925",
     "reference": {
+      "genre": "丼",
       "amount": 480,
       "source": "https://www.matsuyafoods.co.jp/matsuya/menu/gyumeshi/gyumeshi_hp_261013.html"
     }
   },
   "food-asahi-shijo": {
-    "price": 780,
-    "regular": 780,
-    "surcharge": 0,
+    ...menu([
+      {"key":"vegetable-small","unit":"肉なし（野菜入）ラーメン 小","regular":780,"student":null,"surcharge":0},
+      {"key":"standard","unit":"ラーメン","regular":980,"student":null,"surcharge":0},
+      {"key":"student","unit":"学割ラーメン","regular":null,"student":830,"surcharge":0,"eligibility":"学生限定。対象学年・学生証・量の差は未確認。"}
+    ]),
     "checked": "2026-12-13",
     "basis": "支店公式メニュー・税込",
     "perks": [
       "学割"
     ],
-    "unit": "肉なし（野菜入）ラーメン 小",
-    "conditions": "店内1杯。別商品に学割ラーメン830円、通常ラーメン980円。学割の資格・学生証・量の差は要確認。",
-    "meal": true,
+    "conditions": "店内1杯。学割ラーメンは別商品で、通常ラーメンとの差額は割引として扱いません。",
     "priceSource": "https://www.honke-daiichiasahi.com/shop.html",
     "benefitSource": "https://www.honke-daiichiasahi.com/shop.html",
     "group": "asahi"
   },
   "food-asahi-kyoto": {
-    "price": 780,
-    "regular": 780,
-    "surcharge": 0,
+    ...menu([
+      {"key":"vegetable-small","unit":"肉なし（野菜入）ラーメン 小","regular":780,"student":null,"surcharge":0},
+      {"key":"standard","unit":"ラーメン","regular":980,"student":null,"surcharge":0},
+      {"key":"student","unit":"学割ラーメン","regular":null,"student":830,"surcharge":0,"eligibility":"学生限定。対象学年・学生証・量の差は未確認。"}
+    ]),
     "checked": "2026-12-13",
     "basis": "支店公式メニュー・税込",
     "perks": [
       "学割"
     ],
-    "unit": "肉なし（野菜入）ラーメン 小",
-    "conditions": "店内1杯。別商品に学割ラーメン830円、通常ラーメン980円。学割の資格・学生証・量の差は要確認。",
-    "meal": true,
+    "conditions": "店内1杯。学割ラーメンは別商品で、通常ラーメンとの差額は割引として扱いません。",
     "priceSource": "https://www.honke-daiichiasahi.com/shop.html",
     "benefitSource": "https://www.honke-daiichiasahi.com/shop.html",
     "group": "asahi"
@@ -526,24 +541,23 @@ export const prices = {
     "benefitSource": "https://tajimaya-shijokawaramachi.manzo.club/student-discount-course/"
   },
   "food-marugame-kyoto": {
-    "price": 440,
-    "regular": 440,
-    "surcharge": 0,
+    ...menu([
+      {"key":"kake","unit":"かけうどん 並","regular":390,"student":null,"surcharge":0},
+      {"key":"bukkake","unit":"ぶっかけうどん 並","regular":440,"student":null,"surcharge":0,"upgrade":"映画館・VS PARKなどの対象優待で並から大へ無料変更。学生証だけでは対象外。証明と対象日はモールで確認。"}
+    ]),
     "checked": "2026-12-13",
     "basis": "支店公式メニュー・税込",
     "perks": [
       "大盛無料",
       "施設優待"
     ],
-    "unit": "ぶっかけうどん 並",
-    "conditions": "店内1杯。別商品のかけうどん並は390円。映画館・VS PARKなどの対象優待でぶっかけうどんを並から大へ無料変更。一般の学割ではありません。必要な証明と対象日をモールで確認。",
-    "meal": true,
+    "conditions": "店内1杯。持ち帰りの容器代は含みません。",
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   }
 };
 export const terms = {
-  asahi: {product:'肉なし（野菜入）ラーメン 小・店内',day:'通常営業の平日（木曜除く）',slot:'12時',duration:'1杯',party:'1人',period:'通常料金・学割商品は別',kinds:{price:'通常・非会員'}},
+  asahi: {product:'本家第一旭・同じ商品を店内で比較',day:'通常営業の平日（木曜除く）',slot:'12時',duration:'1杯',party:'1人',period:'通常料金・学割商品は別',kinds:{price:'通常・非会員'}},
   jankara: {product:'カラオケ・室料1人分',day:'通常平日（月〜木）',slot:'11〜19時',duration:'30分',party:'2人で利用',period:'2026/12/14〜17の掲載例',kinds:{price:'学生・非会員',member:'学生・会員',regular:'一般・非会員'}},
   saiz: {product:'ミラノ風ドリア',day:'平日',slot:'12時',duration:'1食',party:'1人',period:'通常料金を調査中',kinds:{price:'通常・非会員'}}
 };

@@ -81,6 +81,28 @@ for(const p of places){
     check(duration>0&&opens+duration<=closes&&closes<=1440,p.id);
     check(days.length&&days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&new Set(days).size===days.length,p.id);
   }
+  if(q.reference||q.historical){
+    check(!(q.reference&&q.historical)&&!q.meal&&!q.items,p.id);
+    const other=q.reference||q.historical;
+    amount(other.amount);url(other.source);
+    if(q.reference)check(genres.includes(other.genre),p.id);
+    if(other.minimum!=null)assert.equal(other.minimum,true,p.id);
+    if(q.historical)date(q.historical.asOf);
+    for(const key of ['price','regular','surcharge'])assert.equal(q[key],null,p.id);
+  }
+  if(q.meal){
+    check(q.items?.length&&p.category==='食事',p.id);
+    assert.equal(new Set(q.items.map(i=>i.key)).size,q.items.length,p.id);
+    for(const item of q.items){
+      text(item,['key','unit']);check(/^[a-z][a-z-]*$/.test(item.key),p.id);
+      amount(item.regular,true);amount(item.student,true);amount(item.surcharge);
+      check(item.regular!=null||item.student!=null,p.id);
+      if(item.student!=null)text(item,['eligibility']);
+      if(item.upgrade)text(item,['upgrade']);
+    }
+    const first=q.items[0];
+    check(first.regular!=null&&q.price===first.regular&&q.unit===first.unit&&q.surcharge===first.surcharge,p.id);
+  }
   if(p.foodType||p.id.startsWith('food-')){
     assert.equal(p.category,'食事');
     check(p.foodType?.length&&p.foodType.every(g=>genres.includes(g)),p.id);
@@ -93,10 +115,6 @@ for(const p of places){
     if(q.meal){
       amount(q.price);amount(q.surcharge);url(q.priceSource);check(q.basis.includes('税込'),p.id);
     }else for(const key of ['price','regular','surcharge'])assert.equal(q[key],null,p.id);
-    for(const other of [q.reference,q.historical].filter(Boolean)){
-      amount(other.amount);url(other.source);check(!q.meal&&!q.group,p.id);
-    }
-    if(q.historical)date(q.historical.asOf);
   }
   assert.equal(p.chain,q.group);
   if(q.group){
@@ -105,6 +123,8 @@ for(const p of places){
     for(const k of Object.keys(t.kinds))amount(q[k],true);
     const match=Object.values(prices).find(row=>row.group===q.group);
     assert.deepEqual(q.window,match.window,p.id);
+    const products=row=>row.items?.filter(i=>i.regular!=null).map(i=>[i.key,i.unit]);
+    assert.deepEqual(products(q),products(match),p.id);
     for(const k of ['unit','checked','validFrom','validUntil'])assert.equal(q[k],match[k],p.id);
   }
 }
