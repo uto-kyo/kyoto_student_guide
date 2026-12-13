@@ -77,7 +77,8 @@ function cafeteria(code,examples,hours,name,building,point,foodType){
   const source='https://west2-univ.jp/sp/index.php?t='+code;
   add('food-ku-'+code,'demachi','京大生協 '+name,point,'京都大学 吉田キャンパス '+building,
     '出町柳駅からキャンパスへ。構内の経路・所要時間は未確認',hours,coop,['学食',...foodType],{
-      unit,conditions:'組合員のおすすめ掲載例。組合員証の提示が必要。非提示価格と当日の提供は要確認。休講期は時間変更あり。',
+      unit,conditions:'京大生協の組合員証提示時の掲載例。非提示価格と当日の提供は要確認。京大関係者以外は11:30〜13:00の利用を控えてください。他大学の学生証のみでの適用は未確認。',
+      accessPolicy:'https://www.s-coop.net/service/food/news/view.php?id=1855',audience:'kyotoCoop',
       basis:'京大生協・食堂別おすすめ欄の確認日',benefitSource:members,
       evidence:{kind:'cooperative',asOf:checked,source,amount,genre:foodType[0],more:examples.slice(1)},
     });

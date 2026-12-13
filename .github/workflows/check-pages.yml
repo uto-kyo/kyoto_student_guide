@@ -1,0 +1,27 @@
+name: Pages integrity
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Keep already distributed URLs immutable
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE" =~ ^[0-9a-f]{40}$ && ! "$BASE" =~ ^0+$ ]]; then
+            git diff --exit-code --no-renames --diff-filter=MDT "$BASE" HEAD -- published/
+          fi
+      - run: node tools/publish.mjs --check
+      - run: node tools/compact.mjs --check
+      - run: node tests/validate.mjs
+      - run: node --test tests/*.test.mjs

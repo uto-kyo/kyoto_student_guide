@@ -157,7 +157,7 @@ function areaView(s){
     }).join('');
 }
 const placePrice=p=>unavailable(p)||(p.discount?'最大'+p.discount+'%引':money(p.price));
-const shopKeys=['find','scope','budget','genre','perk','category','sort','discount'];
+const shopKeys=['find','scope','budget','genre','perk','category','sort','discount','audience'];
 let shops={};
 function placesView(){
   return `<label class="search">${icon('search')}<input id="find" type="search" value="${esc(shops.find)}" placeholder="駅名・店名・料理で検索" aria-label="店名や条件で検索"></label>
@@ -171,6 +171,8 @@ function placesView(){
     <button class="quiet" id="resetShops">条件をクリア</button></details><small id="found" role="status"></small><div id="spots"></div><small id="scoreNote">割引評価は一般料金からの割引率×50点、徒歩30点（1分ごとに3点減、直結は満点、不明は0）、料金出典20点。未確認・適用外は保留。期間料金は現在の日本時間で判定します。価格の単位に注意。</small>`;
 }
 function shopHint(p,current){
+  if(p.applied)return p.conditions;
+  if(p.meal&&/朝食|昼限定/.test(p.conditions))return p.conditions.split('。')[0];
   if(p.benefitPeriod||p.distribution)return '対象期間・利用条件は詳細へ';
   if(p.reference?.minimum)return '最低価格・予算の対象外';
   if(p.historical)return p.historical.asOf+' 当時・現価格未確認';
@@ -196,7 +198,7 @@ function filterShops(updateMap=true){
     f.sort==='name'?a.name.localeCompare(b.name,'ja'):f.sort==='price'?amount(a)-amount(b):(score(b)??-1)-(score(a)??-1));
   state.spots=list.filter(p=>p.area===state.station);
   $('found').textContent=list.length+'件'+(f.scope==='all'?' ・ 全駅':'')+
-    (food?' ・ 支店確認済み '+list.filter(p=>mealPrice(p)!=null).length+'件 ・ 共通参考 '+list.filter(p=>p.reference).length+'件':'');
+    (food?' ・ 通常価格 '+list.filter(p=>!p.applied&&mealPrice(p)!=null).length+'件 ・ 資格適用 '+list.filter(p=>p.applied).length+'件 ・ 共通参考 '+list.filter(p=>p.reference).length+'件':'');
   $('spots').innerHTML=list.map(p=>{
     const badge=types(p).join('・')||p.type;
     const current=p.items?.find(i=>i.key===p.selected);
@@ -281,7 +283,7 @@ document.addEventListener('click',e=>{
   }
   if(d.place){
     const place=all.find(p=>p.id===d.place);
-    const p=b.closest('#spots')?matchingMeal(place,shops):place;
+    const p=$('spots')&&!b.closest('#modal')?matchingMeal(place,shops):place;
     if(b.closest('#modal'))shops={};
     else if($('spots'))shops.expanded=panel.querySelector('.shopfilters').open;
     open(p.area,'places',null,p);
@@ -308,10 +310,10 @@ panel.addEventListener('input',e=>{
   if(shopKeys.includes(el.id)||el.id==='includeReference'){
     if(el.id==='includeReference'&&el.checked)$('category').value='食事';
     if(el.id==='scope'&&el.value==='all')expand(true);
-    if(['budget','genre','perk','scope'].includes(el.id)&&el.value&&el.value!=='near')$('category').value='食事';
+    if(['budget','genre','perk','scope','audience'].includes(el.id)&&el.value&&el.value!=='near')$('category').value='食事';
     if(el.id==='category'&&el.value!=='食事'){
       $('scope').value='near';$('includeReference').checked=false;
-      for(const k of ['budget','genre','perk'])$(k).value='';
+      for(const k of ['budget','genre','perk','audience'])$(k).value='';
     }
     if(el.id!=='sort'&&$('category').value==='食事'&&$('sort').value==='score')$('sort').value='price';
     filterShops();

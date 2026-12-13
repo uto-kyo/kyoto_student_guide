@@ -75,6 +75,10 @@ for(const p of places){
   if(p.accessSource)url(p.accessSource);
   check(p.hours===null||p.hours?.trim(),p.id);amount(p.walk,true);
   const q=prices[p.id];date(q.checked);text(q,['unit','conditions','basis']);
+  if(q.audience||q.evidence?.kind==='cooperative'){
+    assert.equal(q.audience,'kyotoCoop');assert.equal(q.evidence.kind,'cooperative');
+    url(q.benefitSource);url(q.accessPolicy);check(Array.isArray(q.evidence.more),p.id);
+  }
   for(const k of ['price','regular','surcharge'])amount(q[k],true);
   if(q.member!=null)amount(q.member);
   if(q.discount!=null){amount(q.discount);check(q.discount<=100,p.id)}

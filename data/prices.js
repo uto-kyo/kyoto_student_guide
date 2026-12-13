@@ -1,3 +1,4 @@
+import {offers,toast} from './food-04.js';
 import {newPrices,mallUdon} from './food-03.js';
 // 同一支店で出典・確認日・提供条件を共有する一食例。先頭の通常商品を既存の比較用に展開する。
 function menu(items){
@@ -11,11 +12,12 @@ export const prices = {
     "price": null,
     "regular": null,
     "unit": "食事",
-    "conditions": "通常期 月〜金 10:45〜20:00。利用条件・メニュー価格は現地確認。",
+    "conditions": "工繊大の学部生・院生に配布済みの食堂利用券は2026年12月25日まで1枚500円、釣銭なし・譲渡不可。配布終了。2階購買では昼限定でオルタス調理の持ち帰り弁当も販売。弁当への券適用・学外利用は未確認。",
+    "benefitSource":"https://kit.u-coop.net/2026/12/123.html",
     "notes": "学生の日常利用向け。価格調査を募集。",
     "surcharge": null,
     "checked": "2026-12-13",
-    "basis": "初期版の掲載記録"
+    "basis": "工繊大生協・利用券と店舗案内"
   },
   "kitshop": {
     "price": null,
@@ -240,16 +242,7 @@ export const prices = {
     "unit": "主菜・小鉢",
     "conditions": "学外者の利用条件と休講期間の営業は大学へ確認。"
   },
-  "food-shin-kita": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [],
-    "unit": "パン・モーニング",
-    "conditions": "パン単品とセット、店内と持ち帰りの価格差は未確認。"
-  },
+  "food-shin-kita": toast('01m260626',750,'1階レストラン'),
   "food-nakau-kita": {
     "price": null,
     "regular": null,
@@ -385,7 +378,7 @@ export const prices = {
       "大学限定"
     ],
     "unit": "週替わりの昼食支援",
-    "conditions": "同志社女子大学の在学生のみ。学生証必須。期間内の営業日に対象商品が週替わり。対象日・献立は学内掲示を確認。",
+    "conditions": "同志社女子大学の在学生のみ。学生証必須。期間内の営業日に週替わりでカレー・かけうどん各100円等。心和館キャンパスストアのほっと弁当は有人レジで200円引き。提供日・弁当総額不明のため計算対象外。",
     "benefitSource": "https://www.dwc.doshisha.ac.jp/current/news/3-1",
     "benefitPeriod": [
       "2026-12-07",
@@ -505,16 +498,7 @@ export const prices = {
     "benefitSource": "https://www.honke-daiichiasahi.com/shop.html",
     "group": "asahi"
   },
-  "food-shin-oike": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [],
-    "unit": "パン・モーニング",
-    "conditions": "パン単品とセット、店内と持ち帰りの価格差は未確認。"
-  },
+  "food-shin-oike": toast('03m_260626',650,'カフェ'),
   "food-tajima-donki": {
     "price": null,
     "regular": null,
@@ -553,7 +537,7 @@ export const prices = {
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   },
-  ...newPrices
+  ...newPrices,...offers
 };
 export const terms = {
   marugame:{product:'丸亀製麺・同じ並サイズを比較',day:'通常営業の平日',slot:'12時',duration:'店内1杯',party:'1人',period:'通常料金・増量なし',kinds:{price:'通常・非会員'}},
