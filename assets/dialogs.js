@@ -39,11 +39,11 @@ function budget(all,state,passes){
     $('mealSettings').hidden=first.category!=='食事';
     if(first.items){
       const available=first.items.filter(item=>ps.every(p=>p.items?.some(i=>i.key===item.key&&
-        (i.regular!=null||audience==='student'&&i.student!=null&&i.eligibility))));
+        (i.unconfirmed||i.regular!=null||audience==='student'&&i.student!=null&&i.eligibility))));
       const previous=audience!=='student'&&regularChoices.get(key)||
         (ps.some(p=>p.id===state.place?.id)?state.place.selected:null);
       const selected=available.some(i=>i.key===previous)?previous:available.find(i=>i.student!=null)?.key;
-      const products=Object.fromEntries(available.map(i=>[i.key,i.unit]));
+      const products=Object.fromEntries(available.map(i=>[i.key,i.unit+(i.unconfirmed?'（価格未確認）':'')]));
       $('terms').insertAdjacentHTML('beforeend',select('mealItem','比較する商品',products,selected)+
         (first.items.some(i=>i.student!=null)?'<small>対象学生のみ学割を選択可能。対象学年・学生証の要否は店に確認してください。</small>':''));
     }
@@ -64,7 +64,7 @@ function budget(all,state,passes){
   function calculate(){
     const kind=$('kind')?.value||'price';
     const selected=ps[0].items?.find(i=>i.key===$('mealItem')?.value);
-    if(selected?.regular!=null&&!ps[0].applied)regularChoices.set($('target').value,selected.key);
+    if((selected?.regular!=null||selected?.unconfirmed)&&!ps[0].applied)regularChoices.set($('target').value,selected.key);
     for(const shop of ps){
       const p=selectMeal({...shop,plan:readPlan('costMeal')},$('mealItem')?.value,$('costAudience').value);
       const r=fares.get(p.id).find(r=>r.id===$('via-'+p.id).value);

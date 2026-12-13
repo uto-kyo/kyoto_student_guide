@@ -21,11 +21,16 @@ for(const [key,regular,large] of [['kita',869,1023],['muromachi',869,1023],['san
     benefitSource:'https://www.kairikiya.co.jp/news/7070'};
 }
 
+const sobaHours=[{days:[0,1,2,3,4,5,6],opens:600,closes:1215}];
+const soba=confirmed('https://www.ogiso-seifunjo.com/menu/',
+  '店内の普通盛り。かけ・ぶっかけは施設の特典除外額と本部の表示が一致。中盛＋100円、大盛＋200円は本部案内。ざるの価格は施設内で640円と680円の記載があり保留。',
+  [['kake','かけそば（並）',680,'軽食',sobaHours],['cold','ぶっかけそば（並）',680,'軽食',sobaHours]]);
+soba.items.push({key:'zaru',unit:'ざるそば',regular:null,student:null,surcharge:null,genre:'軽食',
+  service:sobaHours,unconfirmed:true,upgrade:'ざるだけ並・中・大が同額。特ざるは別。'});
 add('ogiso','kita','小木曽製粉所 イオンモール北大路店',['n10693145908',35.0448658,135.7580129],
   '北区小山北上総町49-1','北大路駅直結、イオンモール北大路1階フードコート','10:00〜21:00（注文20:15まで）',
-  'https://kitaoji.aeonmall.jp/shop/bfb9272f-24e8-413c-bc9b-c5260dc6cf47',['軽食'],'ざるそば',
-  '並・中・大は同額。特ざる・温そばは対象外。施設案内に640円と680円の両方があり、店頭価格は未確認。',
-  {perks:['大盛無料'],benefitSource:'https://www.ogiso-seifunjo.com/menu/'});
+  'https://kitaoji.aeonmall.jp/shop/bfb9272f-24e8-413c-bc9b-c5260dc6cf47',['軽食'],soba.unit,
+  soba.conditions,{...soba,basis:'施設の支店案内と本部メニューを照合・税込',perks:['大盛無料'],benefitSource:soba.priceSource});
 add('umami','kitayama','京都下がも 旨味ひとつ',['n10693112596',35.0484255,135.7675407],
   '左京区下鴨萩ヶ垣内町40-4','北山駅の南、下鴨中通沿い','11:30〜14:30、17:00〜20:00（注文19:30まで）。月・第1第3火休、祝日要確認',
   'https://tabelog.com/kyoto/A2601/A260503/26028009/',['うどん'],'うどん','現行の税込額と増量条件は未確認。');
@@ -50,7 +55,7 @@ add('marushin','east','マルシン飯店',['w288137956',35.008975,135.777952],
 const shinpuku='https://shinpukusaikan.net/menu.html';
 add('shinpuku','kyoto','新福菜館 本店',['n274017002',34.9867552,135.762489],
   '下京区東塩小路向畑町569','京都駅の東、たかばし','9:00〜20:00。水休（要確認）',
-  shinpuku,['中華','ラーメン'],'焼き飯','税区分と焼き飯単品の注文可否は未確認。',
+  shinpuku,['中華','ラーメン'],'焼き飯','中華そば（小）と焼き飯は2026年3月の訪問記と同額。店による税込明示と焼き飯の単品可否は未確認。',
   {basis:'公式メニュー・税区分未確認',accessSource:'https://tabelog.com/kyoto/A2601/A260101/26000791/',
    evidence:{kind:'shop',source:shinpuku,asOf:checked,amount:600,genre:'中華',more:[['中華そば（肉なし）',750,'ラーメン'],['中華そば（小）',800,'ラーメン'],['中華そば（並）',950,'ラーメン']]}});
 add('genkiya','shijo','弁当 元気や 四条大宮店',['n5004840621',35.0035483,135.7512548],

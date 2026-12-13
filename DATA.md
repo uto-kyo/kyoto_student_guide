@@ -27,6 +27,7 @@
 - 公式SNS・掲示から税込額を確定する場合は、商品名・量・注文方法・提供時間・追加料金・対象支店を確認し、basis に掲示日と場所または発信主体と投稿日、checked に照合日、priceSource に根拠のURLを記録。公開URLのない掲示は照合情報を記したリポジトリ内の調査記録へリンクする。
 - 変更後は `node tools/publish.mjs` → `node tests/validate.mjs`。追加した食事件数と予算別件数を更新し、READMEの試験を実行する。
 
+- 一部の商品の価格だけが未確認の店では、先頭に通常商品を置く。個別の未確認商品は単独店の items に unconfirmed: true を付け、regular、student、surcharge はすべて null とする。条件欄には保留の理由を明記。distribution は学割カードの配布のみ、benefitPeriod は店舗の支援期間。一般の増量特典にカード期間を流用しない。
 - 追加店は [FOOD.md](FOOD.md) で重複と位置を確認し、places に category「食事」、foodType 配列、osmId（nは店舗点、wは建物）、located を登録。OSM・公式案内を照合し、建物内の代表点を入口として扱わない。座標未確認は保留。未登録歩道に線を描かない。
 - prices の meal は店別・税込・注文方法・対象人数・適用条件・必須額が確認できた一食例だけ true。単位とサイズは unit に、適用条件は conditions に書き、priceSource と checked を添える。価格差のある別商品を同一商品とみなさない。チェーン共通は reference、過去掲載は historical（asOf 付き）に amount、source を持たせ、price、regular、surcharge は null のままにする。割引額だけで総額を作らない。
 - 支店で複数の商品を扱う場合は data/prices.js の menu に items を渡す。店舗IDと key で商品を特定し、unit に商品名とサイズ、regular と student に通常・学生の税込額、surcharge に必須額を記録。未知は null。学生価格は eligibility に条件、増量は upgrade に対象と証明方法を記し、学割商品は店舗別税込額・必須額と資格を確認できたものを登録する。対象が特定できない場合は evidence に保留する。別商品を同じ行にまとめない。店内と持ち帰りなど、提供条件や出典・確認日が違う商品は一括登録しない。

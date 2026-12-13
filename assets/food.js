@@ -81,7 +81,7 @@ export function mealDetail(p){
       (sum==null?'（一食価格を確認後に計算）':'（追加料金なし）')+'</p>':'')+
     (p.evidence?'<p>一般の一食価格は未確認。予算・合計の対象外です。</p>':'')+
     (p.items?(p.applied==='kyotoCoop'?'<h3>組合員向け掲載例</h3>':'<h3>支店のメニュー（税込）</h3>')+p.items.map(i=>
-      '<p>'+esc(i.unit)+'　'+(i.regular==null?'':money(i.regular))+
+      '<p>'+esc(i.unit)+'　'+(i.unconfirmed?'価格未確認':i.regular==null?'':money(i.regular))+
       (i.service?'<small>時間限定 '+serviceLabel(i)+'</small>':'')+
       (i.student!=null?' 学生 '+money(i.student)+'<small>'+esc(i.eligibility)+' 条件付き試算のみ</small>':'')+
       (i.upgrade?'<small>'+esc(i.upgrade)+'</small>':'')+'</p>').join(''):'');
@@ -90,7 +90,9 @@ export function benefits(p,date=today()){
   const [start,end]=p.benefitPeriod||[];
   // Only the distribution window is known. Don't infer an expiry for existing cards.
   const [from,until]=p.distribution||[];
-  return start&&(date<start||date>end)||from&&(date<from||date>until)?[]:p.perks||[];
+  const active=p.perks||[];
+  if(start&&(date<start||date>end))return [];
+  return from&&(date<from||date>until)?active.filter(k=>k!=='学割'):active;
 }
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
 function inBudget(price,budget){
@@ -122,10 +124,13 @@ export function matches(place,f,station){
   if(f.genre&&!types(p).includes(f.genre))return false;
   const extra=p.items?.find(i=>i.key===p.selected);
   if(f.perk==='大盛無料'&&extra&&!extra.upgrade)return false;
+  // 商品名の一致は matchingMeal で解決済み。未確認品に別商品の価格を使わない。
   if(f.genre&&f.genre!=='学食'&&extra?.genre&&extra.genre!==f.genre)return false;
   if(f.genre&&f.genre!=='学食'&&p.evidence?.genre&&p.evidence.genre!==f.genre)return false;
   if(f.budget&&f.budget!=='unknown'&&p.reference&&f.genre&&p.reference.genre!==f.genre)return false;
-  if(f.budget&&(!food||(f.budget==='unknown'?mealPrice(place)!=null||mealPrice(p)!=null:!inBudget(price,f.budget))))return false;
+  if(f.budget==='unknown'&&!food)return false;
+  if(f.budget==='unknown'&&!extra?.unconfirmed&&(mealPrice(place)!=null||mealPrice(p)!=null))return false;
+  if(f.budget&&f.budget!=='unknown'&&(!food||!inBudget(price,f.budget)))return false;
   if(f.perk==='student'?!b.some(x=>['学割','大学限定'].includes(x)):f.perk&&!b.includes(f.perk))return false;
   if(f.discount==='eligible'&&!(p.perks?b.some(x=>['学割','大学限定'].includes(x)):/学割|U25|組合員/.test(p.type)))return false;
   if(f.discount==='cheap'&&p.type!=='格安候補'&&!(mealPrice(p)!=null&&mealPrice(p)<=1000))return false;

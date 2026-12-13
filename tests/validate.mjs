@@ -126,8 +126,10 @@ for(const p of places){
     assert.equal(new Set(q.items.map(i=>i.key)).size,q.items.length,p.id);
     for(const item of q.items){
       text(item,['key','unit']);check(/^[a-z][a-z-]*$/.test(item.key),p.id);
-      amount(item.regular,true);amount(item.student,true);amount(item.surcharge);
-      check(item.regular!=null||item.student!=null,p.id);
+      amount(item.regular,true);amount(item.student,true);amount(item.surcharge,item.unconfirmed===true);
+      if(item.unconfirmed===true){
+        check(item.regular===null&&item.student===null&&item.surcharge===null&&!q.group,p.id);
+      }else check(item.regular!=null||item.student!=null,p.id);
       if(item.student!=null)text(item,['eligibility']);
       if(item.service!==undefined)service(item.service,p.id);
       if(item.upgrade)text(item,['upgrade']);
