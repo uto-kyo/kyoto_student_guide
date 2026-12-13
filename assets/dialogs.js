@@ -10,10 +10,19 @@ function budget(all,state,passes){
   const eligible=all.filter(p=>p.category!=='駐輪場');
   const start=eligible.find(p=>p.id===state.place?.id)||eligible.find(p=>p.group==='jankara');
   $('body').innerHTML=`<p>1人分の利用料金と松ヶ崎からの往復費用を足します。定期券の入力額を適用します。</p>
-    ${select('target','チェーン・施設',{jankara:'ジャンカラ 2店舗',saiz:'サイゼリヤ 4店舗',...Object.fromEntries(eligible.filter(p=>!p.group).map(p=>[p.id,p.name]))},start.group||start.id)}
+    ${select('costArea','駅で絞り込む',{'':'全駅',...Object.fromEntries(stations.filter(s=>eligible.some(p=>p.area===s.id)).map(s=>[s.id,s.name]))})}
+    <div id="costChoices"></div>
     <div id="terms"></div><label>自分で追加する料金（1人・円）<input id="extraFee" type="number" min="0" step="1" value="0"></label>
     <div id="budgets"></div><small>店舗価格・必須料金・交通費がそろわない場合や期限切れの記録は合計しません。期間限定の掲載例は対象日だけ有効です。</small>`;
   let ps;
+  function updateChoices(initial){
+    const area=$('costArea').value;
+    const choices=eligible.filter(p=>!area||p.area===area);
+    const groups=Object.fromEntries(Object.keys(terms).filter(g=>choices.some(p=>p.group===g))
+      .map(g=>{const rows=eligible.filter(p=>p.group===g);return [g,rows[0].name.split(' ')[0]+' '+rows.length+'店舗']}));
+    $('costChoices').innerHTML=select('target','チェーン・施設',{...groups,...Object.fromEntries(choices.filter(p=>!p.group).map(p=>[p.id,p.name]))},initial);
+    populate();
+  }
   function populate(){
     const key=$('target').value,t=terms[key];
     ps=eligible.filter(p=>p.group===key||p.id===key);
@@ -23,7 +32,7 @@ function budget(all,state,passes){
       $('terms').insertAdjacentHTML('beforeend','<label>利用開始日時（日本時間）<input type="datetime-local" id="booking" value="'+useTime()+'"></label><small>30分すべてが対象時間に入る場合に計算。最終開始は18:30。過去の日時は当時の試算です。</small>');
     }
     $('budgets').innerHTML=ps.map(p=>{
-      const choices=options(p.area,passes,{order:'cheap'});
+      const choices=p.area==='matsu'?[{id:'local',title:'松ヶ崎から徒歩',round:0}]:options(p.area,passes,{order:'cheap'});
       return `<article class="rule"><h3>${p.name}</h3>
         ${select('via-'+p.id,'往復交通費',Object.fromEntries(choices.map(r=>[r.id,r.title+' ｜ '+money(r.round)])),choices.find(r=>r.base)?.id)}
         <div id="result-${p.id}"></div>
@@ -34,7 +43,7 @@ function budget(all,state,passes){
   function calculate(){
     const kind=$('kind')?.value||'price';
     for(const p of ps){
-      const r=options(p.area,passes).find(r=>r.id===$('via-'+p.id).value);
+      const r=p.area==='matsu'?{round:0}:options(p.area,passes).find(r=>r.id===$('via-'+p.id).value);
       const extra=$('extraFee').valueAsNumber;
       const at=$('booking')?.value;
       const reason=unavailable(p,at);
@@ -43,8 +52,8 @@ function budget(all,state,passes){
         <b class="money">合計　${reason?'対象外':money(sum)}</b>`;
     }
   }
-  $('body').oninput=e=>e.target.id==='target'?populate():calculate();
-  populate();
+  $('body').oninput=e=>e.target.id==='costArea'?updateChoices():e.target.id==='target'?populate():calculate();
+  updateChoices(start.group||start.id);
 }
 function submission(state){
   const station=byId[state.station]||byId.matsu;

@@ -37,6 +37,8 @@ main{height:calc(100% - var(--head));display:grid;grid-template-columns:minmax(0
 .leadrow{display:flex;align-items:center;gap:6px}
 .fullcost{margin:2px 0 12px;font-size:13px;color:var(--grey)}
 .fullcost strong{font-size:16px;color:var(--ink)}
+#meals{align-self:end;margin-bottom:12px;min-height:45px;font-size:14px}
+#found{display:block;margin:0 0 4px}
 .shopfilters{margin:0 0 12px;border-bottom:1px solid var(--rule)}
 .shopfilters summary{font-size:14px}
 .search{margin-bottom:4px}

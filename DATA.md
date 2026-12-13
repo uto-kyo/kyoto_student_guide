@@ -13,7 +13,14 @@
 
 - places.js の id、area（駅ID）、name、category、type、address、lat、lng、access、walk（分）、hours、source を登録。アクセス根拠は accessSource。未確認の徒歩分・営業時間は null。
 - prices.js は同じ施設IDをキーに price（対象者料金）、regular、surcharge（必須料金）、unit、conditions、basis（根拠の種別）、checked（年月日）を登録。必要に応じて member、discount、notes、validUntil を追加。金額は税込円の整数。未確認は null、無料と確認できたときのみ0。期間料金は validFrom・validUntil に検証できた日付範囲の両端を含め、window.days（日曜0〜土曜6）、opens・closes（0時からの分）、duration（利用分）を必須にする。祝日や別料金日がある期間を通常料金扱いで一括登録しない。判定は日本時間。利用終了が枠を超える場合は合算・評価を止める。過去の日時を指定した比較は当時の例として扱う。
-- チェーンでは places の chain と prices の group を合わせる。terms に商品・曜日・時間帯・利用時間・人数・対象期間・学生／一般と会員区分を定義。同じ確認日、単位、期間と同じ条件の支店のみを1組にする。新グループは assets/dialogs.js の対象選択肢にも追加。期間の異なる料金は履歴としてGitに残し、現在の表を差し替える。
+- チェーンでは places の chain と prices の group を合わせる。terms に商品・曜日・時間帯・利用時間・人数・対象期間・学生／一般と会員区分を定義。同じ確認日、単位、期間と同じ条件の支店のみを1組にする。対象選択肢は terms と支店データから生成する。期間の異なる料金は履歴としてGitに残し、現在の表を差し替える。
+
+### 食事のデータ
+
+- 追加店は [FOOD.md](FOOD.md) で重複と位置を確認し、places に category「食事」、foodType 配列、osmId（nは店舗点、wは建物）、located を登録。OSM・公式案内を照合し、建物内の代表点を入口として扱わない。座標未確認は保留。未登録歩道に線を描かない。
+- prices の meal は店別・税込・注文方法・対象人数・適用条件・必須額が確認できた一食例だけ true。単位とサイズは unit に、適用条件は conditions に書き、priceSource と checked を添える。価格差のある別商品を同一商品とみなさない。チェーン共通は reference、過去掲載は historical（asOf 付き）に amount、source を持たせ、price、regular、surcharge は null のままにする。割引額だけで総額を作らない。
+- perks は assets/food.js の語彙から選ぶ。学生限定と施設優待を区別。benefitSource に根拠、benefitPeriod に対象期間、distribution にカード配布期間を設定。期間は日本時間の日付で両端を含む。配布期間外は特典検索から外し、既存カードの失効とは判定しない。週替わり、人数制限、対象商品が異なる特典は詳細で条件を確認する。
+- 同一メニューの比較はチェーン内で商品・サイズ・人数・曜日・時刻・注文方法・利用者区分を揃える。税込通常価格を学割額として比較しない。既存の地図、全駅検索、支店別出典、日時境界と総額を README の試験で確認する。
 
 ## 混雑と投稿
 

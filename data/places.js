@@ -259,5 +259,502 @@ export const places = [
     "walk": null,
     "hours": "平日 8:00〜17:30、休日 9:00〜17:30",
     "source": "https://www.city.kyoto.lg.jp/gyozai/page/0000340406.html"
+  },
+  {
+    "id": "food-ars",
+    "area": "matsu",
+    "name": "食堂 アルス",
+    "address": "京都工芸繊維大学 松ヶ崎キャンパス 大学会館1F",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "平日11:30〜13:30（通常）",
+    "walk": null,
+    "source": "https://www.kit.ac.jp/campus_index/life_fee/store/",
+    "category": "食事",
+    "lat": 35.04854,
+    "lng": 135.77987,
+    "osmId": "w119918380",
+    "located": "2026-12-13",
+    "accessSource": "https://www.kit.ac.jp/uni_index/campus-map/",
+    "type": "大学食堂",
+    "foodType": [
+      "学食",
+      "丼"
+    ]
+  },
+  {
+    "id": "food-veritas",
+    "area": "matsu",
+    "name": "ラーメン専門店 ベリタス",
+    "address": "京都工芸繊維大学 松ヶ崎キャンパス 大学会館2F",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "平日11:30〜13:30（通常）",
+    "walk": null,
+    "source": "https://www.kit.ac.jp/campus_index/life_fee/store/",
+    "category": "食事",
+    "lat": 35.04854,
+    "lng": 135.77987,
+    "osmId": "w119918380",
+    "located": "2026-12-13",
+    "accessSource": "https://www.kit.ac.jp/uni_index/campus-map/",
+    "type": "大学食堂",
+    "foodType": [
+      "学食",
+      "ラーメン"
+    ]
+  },
+  {
+    "id": "food-yushoku-kita",
+    "area": "matsu",
+    "name": "遊食邸 北山店",
+    "address": "京都市左京区松ヶ崎木ノ本町8-2",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "11:00〜20:30、不定休",
+    "walk": null,
+    "source": "https://yushokutei.jp/kitayama/",
+    "category": "食事",
+    "lat": 35.051567,
+    "lng": 135.7808514,
+    "osmId": "n13969648905",
+    "located": "2026-12-13",
+    "type": "持ち帰り",
+    "foodType": [
+      "弁当"
+    ]
+  },
+  {
+    "id": "food-capcap",
+    "area": "kitayama",
+    "name": "下鴨食堂カプカプ",
+    "address": "京都市左京区下鴨半木町1-5 京都府立大学下鴨キャンパス",
+    "access": "本館地階の生協食堂。主菜11〜14時、麺・丼11〜14時半。",
+    "hours": null,
+    "walk": null,
+    "source": "https://kpumucoop.prime.univ-go.net/shops/42",
+    "category": "食事",
+    "lat": 35.04724,
+    "lng": 135.76692,
+    "osmId": "w116697353",
+    "located": "2026-12-13",
+    "accessSource": "https://www.kpu.ac.jp/guidance/campus/shimogamo/",
+    "type": "大学食堂",
+    "foodType": [
+      "学食",
+      "定食",
+      "丼"
+    ]
+  },
+  {
+    "id": "food-shin-kita",
+    "area": "kitayama",
+    "name": "進々堂 北山店",
+    "address": "京都市北区上賀茂岩ヶ垣内町93",
+    "access": "北山駅2番出口すぐ（公式）",
+    "hours": "ショップ7:30〜20:00／2Fイートイン7:30〜19:00",
+    "walk": null,
+    "source": "https://www.shinshindo.jp/branches/kitayama.html",
+    "category": "食事",
+    "lat": 35.0515132,
+    "lng": 135.7662478,
+    "osmId": "n1716956438",
+    "located": "2026-12-13",
+    "type": "ベーカリー",
+    "foodType": [
+      "軽食"
+    ]
+  },
+  {
+    "id": "food-nakau-kita",
+    "area": "kita",
+    "name": "なか卯 烏丸北大路店",
+    "address": "京都市北区小山上総町14 大垣書店ビル1・2F",
+    "access": "北大路駅すぐ（公式）",
+    "hours": "4:00〜翌3:00",
+    "walk": null,
+    "source": "https://maps.nakau.co.jp/jp/detail/2458.html",
+    "category": "食事",
+    "lat": 35.0434922,
+    "lng": 135.7588828,
+    "osmId": "n13961960561",
+    "located": "2026-12-13",
+    "type": "丼・うどん",
+    "foodType": [
+      "丼",
+      "うどん"
+    ]
+  },
+  {
+    "id": "food-nakau-kyoto",
+    "area": "kyoto",
+    "name": "なか卯 京都八条口店",
+    "address": "京都市南区東九条上殿田町53-1 第一土木ビル",
+    "access": "京都駅徒歩3分（公式）",
+    "hours": "4:00〜翌3:00",
+    "walk": 3,
+    "source": "https://maps.nakau.co.jp/jp/detail/2240.html",
+    "category": "食事",
+    "lat": 34.9838315,
+    "lng": 135.7595464,
+    "osmId": "n603148426",
+    "located": "2026-12-13",
+    "type": "丼・うどん",
+    "foodType": [
+      "丼",
+      "うどん"
+    ]
+  },
+  {
+    "id": "food-kairiki-kita",
+    "area": "kita",
+    "name": "魁力屋 北山店",
+    "address": "京都市北区紫竹下芝本町61",
+    "access": "北大路駅から北山通方面。駅前の店舗ではありません。",
+    "hours": "10:30〜24:00",
+    "walk": null,
+    "source": "https://shop.kairikiya.co.jp/stores/66",
+    "category": "食事",
+    "lat": 35.049657,
+    "lng": 135.75034,
+    "osmId": "w1204585501",
+    "located": "2026-12-13",
+    "type": "学割カード",
+    "foodType": [
+      "ラーメン",
+      "定食"
+    ]
+  },
+  {
+    "id": "food-kairiki-muromachi",
+    "area": "shijo",
+    "name": "魁力屋 四条室町店",
+    "address": "京都市下京区月鉾町47-4",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "10:30〜24:00",
+    "walk": null,
+    "source": "https://shop.kairikiya.co.jp/stores/212",
+    "category": "食事",
+    "lat": 35.0039088,
+    "lng": 135.7572537,
+    "osmId": "w581240854",
+    "located": "2026-12-13",
+    "type": "学割カード",
+    "foodType": [
+      "ラーメン",
+      "定食"
+    ]
+  },
+  {
+    "id": "food-kairiki-sanjo",
+    "area": "city",
+    "name": "魁力屋 河原町三条店",
+    "address": "京都市中京区恵比須町435-2 ヒジカタビル1F",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "11:00〜翌1:00",
+    "walk": null,
+    "source": "https://shop.kairikiya.co.jp/stores/1",
+    "category": "食事",
+    "lat": 35.0092602,
+    "lng": 135.7691171,
+    "osmId": "n4766063896",
+    "located": "2026-12-13",
+    "type": "学割カード",
+    "foodType": [
+      "ラーメン",
+      "定食"
+    ]
+  },
+  {
+    "id": "food-kairiki-kyoto",
+    "area": "kyoto",
+    "name": "魁力屋 烏丸七条店",
+    "address": "京都市下京区東境町190",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "10:30〜24:00",
+    "walk": null,
+    "source": "https://shop.kairikiya.co.jp/stores/206",
+    "category": "食事",
+    "lat": 34.989082,
+    "lng": 135.7593516,
+    "osmId": "w278829679",
+    "located": "2026-12-13",
+    "type": "学割カード",
+    "foodType": [
+      "ラーメン",
+      "定食"
+    ]
+  },
+  {
+    "id": "food-kairiki-nijo",
+    "area": "nijo",
+    "name": "魁力屋 二条駅前店",
+    "address": "京都市中京区西ノ京北聖町15-1",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "10:30〜24:00",
+    "walk": null,
+    "source": "https://shop.kairikiya.co.jp/stores/187",
+    "category": "食事",
+    "lat": 35.0117753,
+    "lng": 135.7430024,
+    "osmId": "n12551109587",
+    "located": "2026-12-13",
+    "type": "学割カード",
+    "foodType": [
+      "ラーメン",
+      "定食"
+    ]
+  },
+  {
+    "id": "food-ryoshin",
+    "area": "ima",
+    "name": "同志社大学 良心館食堂",
+    "address": "同志社大学 今出川キャンパス 良心館地下1F",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "平日10:30〜19:30、土10:30〜15:00（大学掲載、時期による）",
+    "walk": null,
+    "source": "https://www.doshisha.ac.jp/information/restaurant/index.html",
+    "category": "食事",
+    "lat": 35.0312,
+    "lng": 135.7597203,
+    "osmId": "n11364685888",
+    "located": "2026-12-13",
+    "type": "大学食堂",
+    "foodType": [
+      "学食",
+      "定食",
+      "丼"
+    ]
+  },
+  {
+    "id": "food-vera",
+    "area": "ima",
+    "name": "同志社女子大学 VERA（心和館食堂）",
+    "address": "京都市上京区烏丸今出川寺町西入 同志社女子大学 心和館地階",
+    "access": "駅からの経路・出口は未照合",
+    "hours": null,
+    "walk": null,
+    "source": "https://www.dwc.doshisha.ac.jp/current/support_system/imadegawa",
+    "category": "食事",
+    "lat": 35.030412,
+    "lng": 135.765529,
+    "osmId": "w219955272",
+    "located": "2026-12-13",
+    "type": "大学限定支援",
+    "foodType": [
+      "学食"
+    ]
+  },
+  {
+    "id": "food-yayoi-ima",
+    "area": "ima",
+    "name": "やよい軒 烏丸今出川店",
+    "address": "京都市上京区今出川町313",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "5:00〜翌3:00",
+    "walk": null,
+    "source": "https://store.yayoiken.com/b/yayoiken/info/1882/",
+    "category": "食事",
+    "lat": 35.0292224,
+    "lng": 135.7583836,
+    "osmId": "w544713476",
+    "located": "2026-12-13",
+    "type": "定食店",
+    "foodType": [
+      "定食"
+    ]
+  },
+  {
+    "id": "food-hilite",
+    "area": "demachi",
+    "name": "ハイライト食堂 百万遍店（本店）",
+    "address": "京都市左京区田中門前町94",
+    "access": "駅からの経路・出口は未照合",
+    "hours": "月〜土11:00〜22:30、日祝休",
+    "walk": null,
+    "source": "https://hilite-kyoto.com/group",
+    "category": "食事",
+    "lat": 35.0287487,
+    "lng": 135.7808681,
+    "osmId": "n1774463471",
+    "located": "2026-12-13",
+    "type": "地元の食堂",
+    "foodType": [
+      "定食"
+    ]
+  },
+  {
+    "id": "food-haikara",
+    "area": "demachi",
+    "name": "隈本ハイカラ万遍飯店",
+    "address": "京都市左京区吉田泉殿町1-70",
+    "access": "出町柳駅徒歩9分（店舗掲載）",
+    "hours": "店舗掲載 11:00〜21:00（L.O.20:30）、不定休",
+    "walk": 9,
+    "source": "https://tabelog.com/kyoto/A2601/A260302/26039932/",
+    "category": "食事",
+    "lat": 35.0287013,
+    "lng": 135.7783297,
+    "osmId": "n538377413",
+    "located": "2026-12-13",
+    "type": "個人食堂",
+    "foodType": [
+      "定食",
+      "食べ放題"
+    ]
+  },
+  {
+    "id": "food-matsuya-hyaku",
+    "area": "demachi",
+    "name": "松屋 百万遍店",
+    "address": "京都市左京区吉田泉殿町1-87",
+    "access": "百万遍付近、駅出口・経路未照合",
+    "hours": "24時間",
+    "walk": null,
+    "source": "https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000000469",
+    "category": "食事",
+    "lat": 35.0286876,
+    "lng": 135.7785823,
+    "osmId": "n1774463544",
+    "located": "2026-12-13",
+    "type": "牛めし・定食",
+    "foodType": [
+      "丼",
+      "定食"
+    ]
+  },
+  {
+    "id": "food-matsuya-shijo",
+    "area": "shijo",
+    "name": "松屋 四条烏丸店",
+    "address": "京都市下京区烏丸通仏光寺下る大政所町677",
+    "access": "烏丸通、仏光寺通より南。駅出口からの経路未照合",
+    "hours": "4:00〜翌2:00",
+    "walk": null,
+    "source": "https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000001925",
+    "category": "食事",
+    "lat": 35.0012009,
+    "lng": 135.7595135,
+    "osmId": "n12194379664",
+    "located": "2026-12-13",
+    "type": "牛めし・定食",
+    "foodType": [
+      "丼",
+      "定食"
+    ]
+  },
+  {
+    "id": "food-asahi-shijo",
+    "area": "shijo",
+    "name": "本家第一旭 烏丸店",
+    "address": "京都市中京区蛸薬師通室町西入姥柳町190-1",
+    "access": "地下鉄四条駅徒歩7分（公式）",
+    "hours": "8:00〜22:30、木休",
+    "walk": 7,
+    "source": "https://www.honke-daiichiasahi.com/shop.html",
+    "category": "食事",
+    "lat": 35.0062277,
+    "lng": 135.7569962,
+    "osmId": "n13859584701",
+    "located": "2026-12-13",
+    "type": "ラーメン店",
+    "foodType": [
+      "ラーメン"
+    ],
+    "chain": "asahi"
+  },
+  {
+    "id": "food-asahi-kyoto",
+    "area": "kyoto",
+    "name": "本家第一旭 本店",
+    "address": "京都市下京区東塩小路向畑町845",
+    "access": "JR京都駅徒歩4分（公式）",
+    "hours": "6:00〜翌1:00、木休",
+    "walk": 4,
+    "source": "https://www.honke-daiichiasahi.com/shop.html",
+    "category": "食事",
+    "lat": 34.986687,
+    "lng": 135.7624885,
+    "osmId": "n615624388",
+    "located": "2026-12-13",
+    "type": "ラーメン店",
+    "foodType": [
+      "ラーメン"
+    ],
+    "chain": "asahi"
+  },
+  {
+    "id": "food-shin-oike",
+    "area": "city",
+    "name": "進々堂 御池店",
+    "address": "京都市中京区御池通柳馬場東入 京都御池創生館1F",
+    "access": "市役所から御池通北側を約300m西（公式）",
+    "hours": "7:30〜19:00",
+    "walk": null,
+    "source": "https://www.shinshindo.jp/branches/oike.html",
+    "category": "食事",
+    "lat": 35.0111123,
+    "lng": 135.7645395,
+    "osmId": "n11371117343",
+    "located": "2026-12-13",
+    "type": "ベーカリー",
+    "foodType": [
+      "軽食"
+    ]
+  },
+  {
+    "id": "food-tajima-donki",
+    "area": "kawara",
+    "name": "但馬屋 ドン・キホーテ河原町店",
+    "address": "京都市中京区塩屋町321 ドン・キホーテ四条河原町店7F",
+    "access": "京都河原町駅徒歩3分（公式）",
+    "hours": "11:00〜16:00、16:00〜22:00（L.O.21:00）",
+    "walk": 3,
+    "source": "https://tajimaya-donkikawaramachi.manzo.club/student-discount-course/",
+    "category": "食事",
+    "lat": 35.0057504,
+    "lng": 135.7690182,
+    "osmId": "n12625841018",
+    "located": "2026-12-13",
+    "type": "学生コース",
+    "foodType": [
+      "食べ放題"
+    ]
+  },
+  {
+    "id": "food-tajima-shijo",
+    "area": "kawara",
+    "name": "但馬屋 四条河原町店",
+    "address": "京都市下京区四条通河原町東入真町68 京都住友ビルディング7F",
+    "access": "京都河原町駅2番出口徒歩3分（公式）",
+    "hours": "11:00〜16:00、16:00〜22:30（最終入店21:00）",
+    "walk": 3,
+    "source": "https://tajimaya-shijokawaramachi.manzo.club/student-discount-course/",
+    "category": "食事",
+    "lat": 35.003409,
+    "lng": 135.7697859,
+    "osmId": "w273065518",
+    "located": "2026-12-13",
+    "accessSource": "https://www.kyoto-kawaramachigarden.com/access/",
+    "type": "学生コース",
+    "foodType": [
+      "食べ放題"
+    ]
+  },
+  {
+    "id": "food-marugame-kyoto",
+    "area": "kyoto",
+    "name": "丸亀製麺 イオンモールKYOTO店",
+    "address": "京都市南区西九条鳥居口町1 イオンモールKYOTO4F",
+    "access": "Sakura館4階 フードコート 427",
+    "hours": "10:00〜22:00（L.O.21:30）",
+    "walk": null,
+    "source": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849",
+    "category": "食事",
+    "lat": 34.982788,
+    "lng": 135.75488,
+    "osmId": "w202088298",
+    "located": "2026-12-13",
+    "type": "うどん店",
+    "foodType": [
+      "うどん"
+    ]
   }
 ];

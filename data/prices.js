@@ -186,9 +186,364 @@ export const prices = {
     "checked": "2026-12-13",
     "surcharge": null,
     "basis": "公式施設案内"
+  },
+  "food-ars": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "大学・生協案内",
+    "perks": [],
+    "unit": "とんかつ・丼",
+    "conditions": "学外者の利用条件と休講期間の営業は大学へ確認。"
+  },
+  "food-veritas": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "大学・生協案内",
+    "perks": [],
+    "unit": "ラーメン",
+    "conditions": "学外者の利用条件と休講期間の営業は大学へ確認。"
+  },
+  "food-yushoku-kita": {
+    "price": 756,
+    "regular": 756,
+    "surcharge": 0,
+    "checked": "2026-12-13",
+    "basis": "支店公式メニュー・税込",
+    "perks": [],
+    "unit": "和風腹八分目弁当",
+    "conditions": "北山店の持ち帰り弁当1個。洋風も同額。丼は別料金。",
+    "meal": true,
+    "priceSource": "https://yushokutei.jp/kitayama/"
+  },
+  "food-capcap": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "大学・生協案内",
+    "perks": [],
+    "unit": "主菜・小鉢",
+    "conditions": "学外者の利用条件と休講期間の営業は大学へ確認。"
+  },
+  "food-shin-kita": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [],
+    "unit": "パン・モーニング",
+    "conditions": "パン単品とセット、店内と持ち帰りの価格差は未確認。"
+  },
+  "food-nakau-kita": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [],
+    "unit": "親子丼 並盛",
+    "conditions": "通常メニューの参考額。支店の販売価格と深夜の加算は注文前に確認。",
+    "reference": {
+      "amount": 480,
+      "source": "https://www.nakau.co.jp/jp/menu/category/1.html"
+    }
+  },
+  "food-nakau-kyoto": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [],
+    "unit": "親子丼 並盛",
+    "conditions": "通常メニューの参考額。支店の販売価格と深夜の加算は注文前に確認。",
+    "reference": {
+      "amount": 480,
+      "source": "https://www.nakau.co.jp/jp/menu/category/1.html"
+    }
+  },
+  "food-kairiki-kita": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "学割"
+    ],
+    "unit": "ラーメンと定食",
+    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
+    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
+    "distribution": [
+      "2026-10-01",
+      "2027-03-31"
+    ]
+  },
+  "food-kairiki-muromachi": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "学割"
+    ],
+    "unit": "ラーメンと定食",
+    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
+    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
+    "distribution": [
+      "2026-10-01",
+      "2027-03-31"
+    ]
+  },
+  "food-kairiki-sanjo": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "学割"
+    ],
+    "unit": "ラーメンと定食",
+    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
+    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
+    "distribution": [
+      "2026-10-01",
+      "2027-03-31"
+    ]
+  },
+  "food-kairiki-kyoto": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "学割"
+    ],
+    "unit": "ラーメンと定食",
+    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
+    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
+    "distribution": [
+      "2026-10-01",
+      "2027-03-31"
+    ]
+  },
+  "food-kairiki-nijo": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "学割"
+    ],
+    "unit": "ラーメンと定食",
+    "conditions": "中学生以上の学生本人が学生証でカードを取得。店内で提示すると定食150円引き。ラーメン10杯分のスタンプで次回京都背脂醤油ラーメン1杯無料。京都市内店舗向け告知。定食の総額は未確認。",
+    "benefitSource": "https://www.kairikiya.co.jp/news/7070",
+    "distribution": [
+      "2026-10-01",
+      "2027-03-31"
+    ]
+  },
+  "food-ryoshin": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "大学・生協案内",
+    "perks": [],
+    "unit": "定食・丼",
+    "conditions": "学外者の利用条件と休講期間の営業は大学へ確認。"
+  },
+  "food-vera": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "大学公式案内",
+    "perks": [
+      "大学限定"
+    ],
+    "unit": "週替わりの昼食支援",
+    "conditions": "同志社女子大学の在学生のみ。学生証必須。期間内の営業日に対象商品が週替わり。対象日・献立は学内掲示を確認。",
+    "benefitSource": "https://www.dwc.doshisha.ac.jp/current/news/3-1",
+    "benefitPeriod": [
+      "2026-12-07",
+      "2026-12-24"
+    ]
+  },
+  "food-yayoi-ima": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "おかわり"
+    ],
+    "unit": "しょうが焼定食",
+    "conditions": "定食は白米おかわり自由。もち麦ごはんの追加料金は別。おかわりは白米。支店での提供条件は要確認。",
+    "benefitSource": "https://www.yayoiken.com/menu_list/view/8/672",
+    "reference": {
+      "amount": 890,
+      "source": "https://www.yayoiken.com/menu_list/view/8/672"
+    }
+  },
+  "food-hilite": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [],
+    "unit": "チキンカツ・唐揚げ定食",
+    "conditions": "百万遍の本店。配達料金と区別し、店内の定食価格を調査中。"
+  },
+  "food-haikara": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "食べログ・店舗掲載",
+    "perks": [],
+    "unit": "ハイカラカレー定食",
+    "conditions": "店内の最新価格と提供条件は要確認。過去の掲載額は比較に使いません。",
+    "historical": {
+      "amount": 800,
+      "source": "https://tabelog.com/kyoto/A2601/A260302/26039932/dtlmenu/",
+      "asOf": "2026-02-21"
+    }
+  },
+  "food-matsuya-hyaku": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "おかわり",
+      "大盛無料"
+    ],
+    "unit": "牛めし 並盛",
+    "conditions": "店内の定食・朝定食はご飯おかわり無料。持ち帰りの定食はライス大盛または特盛無料。牛めしは対象外。22時〜翌5時は深夜料金約7%を加算。",
+    "benefitSource": "https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000000469",
+    "reference": {
+      "amount": 480,
+      "source": "https://www.matsuyafoods.co.jp/matsuya/menu/gyumeshi/gyumeshi_hp_261013.html"
+    }
+  },
+  "food-matsuya-shijo": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "おかわり",
+      "大盛無料"
+    ],
+    "unit": "牛めし 並盛",
+    "conditions": "店内の定食・朝定食はご飯おかわり無料。持ち帰りの定食はライス大盛または特盛無料。牛めしは対象外。22時〜翌5時は深夜料金約7%を加算。",
+    "benefitSource": "https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000001925",
+    "reference": {
+      "amount": 480,
+      "source": "https://www.matsuyafoods.co.jp/matsuya/menu/gyumeshi/gyumeshi_hp_261013.html"
+    }
+  },
+  "food-asahi-shijo": {
+    "price": 780,
+    "regular": 780,
+    "surcharge": 0,
+    "checked": "2026-12-13",
+    "basis": "支店公式メニュー・税込",
+    "perks": [
+      "学割"
+    ],
+    "unit": "肉なし（野菜入）ラーメン 小",
+    "conditions": "店内1杯。別商品に学割ラーメン830円、通常ラーメン980円。学割の資格・学生証・量の差は要確認。",
+    "meal": true,
+    "priceSource": "https://www.honke-daiichiasahi.com/shop.html",
+    "benefitSource": "https://www.honke-daiichiasahi.com/shop.html",
+    "group": "asahi"
+  },
+  "food-asahi-kyoto": {
+    "price": 780,
+    "regular": 780,
+    "surcharge": 0,
+    "checked": "2026-12-13",
+    "basis": "支店公式メニュー・税込",
+    "perks": [
+      "学割"
+    ],
+    "unit": "肉なし（野菜入）ラーメン 小",
+    "conditions": "店内1杯。別商品に学割ラーメン830円、通常ラーメン980円。学割の資格・学生証・量の差は要確認。",
+    "meal": true,
+    "priceSource": "https://www.honke-daiichiasahi.com/shop.html",
+    "benefitSource": "https://www.honke-daiichiasahi.com/shop.html",
+    "group": "asahi"
+  },
+  "food-shin-oike": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [],
+    "unit": "パン・モーニング",
+    "conditions": "パン単品とセット、店内と持ち帰りの価格差は未確認。"
+  },
+  "food-tajima-donki": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "学割"
+    ],
+    "unit": "豚しゃぶ・豚すき焼き",
+    "conditions": "学割コースは税込1人3,168円。学生2名以上、グループ同一プラン、90分、ソフトドリンクバー込み。予約期限は当日17時。学生証を持参し、提供枠を予約時に確認。1人利用の試算は対象外。",
+    "benefitSource": "https://tajimaya-donkikawaramachi.manzo.club/student-discount-course/"
+  },
+  "food-tajima-shijo": {
+    "price": null,
+    "regular": null,
+    "surcharge": null,
+    "checked": "2026-12-13",
+    "basis": "店舗公式案内",
+    "perks": [
+      "学割"
+    ],
+    "unit": "豚しゃぶ・豚すき焼き",
+    "conditions": "学割コースは税込1人3,168円。学生2名以上、グループ同一プラン、90分、ソフトドリンクバー込み。予約期限は当日17時。学生証を持参し、提供枠を予約時に確認。1人利用の試算は対象外。",
+    "benefitSource": "https://tajimaya-shijokawaramachi.manzo.club/student-discount-course/"
+  },
+  "food-marugame-kyoto": {
+    "price": 440,
+    "regular": 440,
+    "surcharge": 0,
+    "checked": "2026-12-13",
+    "basis": "支店公式メニュー・税込",
+    "perks": [
+      "大盛無料",
+      "施設優待"
+    ],
+    "unit": "ぶっかけうどん 並",
+    "conditions": "店内1杯。別商品のかけうどん並は390円。映画館・VS PARKなどの対象優待でぶっかけうどんを並から大へ無料変更。一般の学割ではありません。必要な証明と対象日をモールで確認。",
+    "meal": true,
+    "priceSource": "https://stores.marugame.com/110452",
+    "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   }
 };
 export const terms = {
+  asahi: {product:'肉なし（野菜入）ラーメン 小・店内',day:'通常営業の平日（木曜除く）',slot:'12時',duration:'1杯',party:'1人',period:'通常料金・学割商品は別',kinds:{price:'通常・非会員'}},
   jankara: {product:'カラオケ・室料1人分',day:'通常平日（月〜木）',slot:'11〜19時',duration:'30分',party:'2人で利用',period:'2026/12/14〜17の掲載例',kinds:{price:'学生・非会員',member:'学生・会員',regular:'一般・非会員'}},
   saiz: {product:'ミラノ風ドリア',day:'平日',slot:'12時',duration:'1食',party:'1人',period:'通常料金を調査中',kinds:{price:'通常・非会員'}}
 };

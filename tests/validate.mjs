@@ -1,3 +1,4 @@
+import {genres,perks} from '../assets/food.js';
 import assert from 'node:assert/strict';
 import {xy} from '../assets/city.js';
 import {stations,byId,sources,lines,around} from '../data/stations.js';
@@ -79,6 +80,23 @@ for(const p of places){
     [opens,closes,duration].forEach(n=>amount(n));
     check(duration>0&&opens+duration<=closes&&closes<=1440,p.id);
     check(days.length&&days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&new Set(days).size===days.length,p.id);
+  }
+  if(p.foodType||p.id.startsWith('food-')){
+    assert.equal(p.category,'食事');
+    check(p.foodType?.length&&p.foodType.every(g=>genres.includes(g)),p.id);
+    check(/^[nw][1-9]\d*$/.test(p.osmId),p.id);date(p.located);
+    check(Array.isArray(q.perks)&&q.perks.every(k=>perks.includes(k)),p.id);
+    if(q.perks.length)url(q.benefitSource);
+    for(const range of [q.benefitPeriod,q.distribution].filter(Boolean)){
+      assert.equal(range.length,2);range.forEach(date);check(range[0]<=range[1],p.id);
+    }
+    if(q.meal){
+      amount(q.price);amount(q.surcharge);url(q.priceSource);check(q.basis.includes('税込'),p.id);
+    }else for(const key of ['price','regular','surcharge'])assert.equal(q[key],null,p.id);
+    for(const other of [q.reference,q.historical].filter(Boolean)){
+      amount(other.amount);url(other.source);check(!q.meal&&!q.group,p.id);
+    }
+    if(q.historical)date(q.historical.asOf);
   }
   assert.equal(p.chain,q.group);
   if(q.group){
