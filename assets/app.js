@@ -173,7 +173,8 @@ function placesView(){
 function shopHint(p,current){
   if(p.benefitPeriod||p.distribution)return '対象期間・利用条件は詳細へ';
   if(p.reference?.minimum)return '最低価格・予算の対象外';
-  if(p.historical)return p.historical.asOf+' 掲載・現価格未確認';
+  if(p.historical)return p.historical.asOf+' 当時・現価格未確認';
+  if(p.evidence)return p.evidence.asOf+' ・ 予算と合計の対象外';
   if(current?.upgrade)return current.upgrade.split('。')[0];
   if(current?.student!=null)return current.eligibility;
   if(p.reference?.genre==='丼'&&p.perks?.includes('おかわり'))return 'おかわり・増量は定食のみ';

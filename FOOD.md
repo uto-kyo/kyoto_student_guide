@@ -1,4 +1,42 @@
-# 飲食店拡充 第1弾　2026-12-13
+# 飲食店の調査台帳
+
+## v0.3.0-beta 第1回　2026-12-13
+
+既存30店に17店を加え、食事47店、全施設60件。1支店・1商品を1件とし、同じ商品を2店で確認した場合は2件と数える。通常の支店別価格は7店48件。うち500〜800円は7店34件。個人店の過去価格を含めて検索件数を増やすことはしない。
+
+| 一食の予算 | 支店で確認した通常商品 | 該当店舗 | 共通の定額を含めた場合の店舗 |
+|---|---:|---:|---:|
+| 500円以下 | 12 | 4 | 8 |
+| 500〜800円（両端を含む） | 34 | 7 | 12 |
+| 800円以下 | 46 | 7 | 16 |
+| 1,000円以下 | 48 | 7 | 17 |
+
+### 価格を支店ごとに照合
+
+- [丸亀製麺 京都市役所前](https://stores.marugame.com/110843)を追加し、[イオンモールKYOTO](https://stores.marugame.com/110452)も再調査。店舗ページの「うどんメニュー」を開いて並サイズの定番10品を店ごとに確認した。例はきつねうどん590円、とろ玉うどん640円、カレーうどん660円。両店で差は0円。店内価格で、映画などの優待はモール側のみ。期間商品の扱いと持ち帰り容器代を切り分けた。
+- ほっともっとの[西院店](https://store.hottomotto.com/b/hottomotto/info/64612/)・[西大路七条店](https://store.hottomotto.com/b/hottomotto/info/63036/)を追加。各店の公式ネット注文から店舗受取の税込額を11品ずつ確認。4コ入りから揚弁当640円、ロースかつ丼690円、肉野菜炒め弁当730円など、対応11品の価格差は0円。注文・予約は行っていない。[得弁ランチの販売時間](https://www.hottomotto.com/contents/news/20261026_new.html)は全時間帯。受取日時・売り切れ・臨時休業は注文先で確認する。西大路七条店は西院駅から南へ直線約1.3km。比較は駅から歩く想定で、別途バスを利用する場合は追加料金欄に往復分を入力する。
+- 既存の本家第一旭2店と遊食邸北山店は第1弾の根拠を継続使用。学生専用2件は通常商品の件数に含めない。
+
+### 通常の支店価格に数えない店
+
+| 追加先 | 照合内容と掲載判断 |
+|---|---|
+| 餃子の王将 [百万遍](https://map.ohsho.co.jp/b/ohsho/info/1441/)・[三条](https://map.ohsho.co.jp/b/ohsho/info/1006/)・[西院](https://map.ohsho.co.jp/b/ohsho/info/1019/) | [関西の店内炒飯638円](https://www.ohsho.co.jp/menu/west/)は共通参考。持ち帰り額・容器代とは別。 |
+| はなまるうどん [BiVi二条](https://stores.hanamaruudon.com/hanamaru/spot/detail?code=387)・[京都錦](https://stores.hanamaruudon.com/hanamaru/spot/detail?code=344) | [きつね中770円](https://www.hanamaruudon.com/menu/02_2.html)を共通参考とした。 |
+| 京大生協 [中央](https://west2-univ.jp/sp/index.php?t=650111)・[北部](https://west2-univ.jp/sp/index.php?t=650113)・[吉田](https://west2-univ.jp/sp/index.php?t=650112)・[ルネ](https://west2-univ.jp/sp/index.php?t=650118) | 食堂別のおすすめ5件。例は唐揚げ明太マヨ丼（中）528円、油そば550円。提供固定ではなく[組合員価格](https://www.s-coop.net/service/food/news/view.php?id=1781)。営業時間は[吉田キャンパスの案内](https://www.s-coop.net/shop_guide/yoshida_shop/)。[学生向けライス半額](https://www.kyoto-up.org/archives/13738)は11月28日終了のため除外。 |
+| [キッチン・ハリーナ](https://kitchen-halina.jimdofree.com/メニュー/) | ツーコインごはん少600円。店の表示額で税区分・当日提供は要確認。 |
+| [千代飯店](https://kyoto-taketo.com/2025/07/23/cuisine-330/) | 2025年7月23日掲載の天津ラーメン700円。現在の額は未確認。 |
+| [ジェイムスキッチン](https://kyoto-kanko.net/2026/01/15/post-29022/) | 2026年1月15日の取材時はご飯大盛・特盛無料。現在も利用できるかが不明のため無料特典のフィルターから除外。 |
+| [三高餅老舗](https://yasumesi.com/archives/restaurant/restaurant-32149/) | 2023年1月18日更新のかけうどん450円。現行価格として扱わない。 |
+| [お食事処まつもと](https://tabelog.com/kyoto/A2601/A260201/26019199/dtlrvwlst/B533069198/) | 訪問記録のとんかつ日替わり850円。[以前の750円](https://gcjapan-kyoto.com/matsumoto/)を800円以下の根拠にしない。 |
+
+[地図の出典・ODbL](GEO.md)の関西抽出データを使用。© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。掲載17店の登録点は16ノードと1建物。店舗名、地域、支店の位置を確認し、各OSM IDを data/food-03.js に収録。西院店の建物内の点は入口ではない。駅は検索上の起点。大学構内を含む未実測の徒歩時間は null。新しい歩道線・現地計測は0件。
+
+### 次回調査
+
+目標まで53店。まず[京都コロッケの弁当](https://kyotopi.jp/articles/evHcx)は2026年6月の500円の記録と現在の店頭・OSM建物を照合する。清華園の[旧所在地の焼飯600円](https://gourpass.com/188ske/)は[本店の現行掲載額850円と所在地](https://kyoto-seikaen.com/honten/)が違うため保留。京都大学周辺の個人食堂、学生証での増量、昼だけの価格を優先し、営業状況・分量・曜日を確認してから掲載する。
+
+## 飲食店拡充 第1弾　2026-12-13（v0.2.0-beta時点）
 
 提供資料 kyoto-food-expansion-20261213.zip の掲載候補順。基準 4e10cc1。IDと店名・住所・階を既存18施設と照合。イオンモールKYOTOの映画館、京都駅ビルのカフェ、工繊大のKIT HOUSEは別施設。大学会館の2店は階が異なる。25件を追加、10件を保留。既存の食事5店を含む食事30件、全施設43件。表の保留リンクは調査先で、掲載の確証を示すものではない。
 

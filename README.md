@@ -10,7 +10,7 @@
 
 ## 収録範囲と読み方
 
-2026-12-13 時点で20駅、基準19経路と代替25経路、店舗・施設43件（食事30件）、出口48件（座標あり44件）、目印71件、地上徒歩10区間、承認済み現地観測0件。駅・店舗には代表点を含む。出口からの線はOSM歩道網の参考案。途中の信号、閉鎖、構内、最後の店入口は現地未確認。[照合台帳と地図の出典](GEO.md)を参照。
+2026-12-13 時点で20駅、基準19経路と代替25経路、店舗・施設60件（食事47件）、出口48件（座標あり44件）、目印71件、地上徒歩10区間、承認済み現地観測0件。駅・店舗には代表点を含む。出口からの線はOSM歩道網の参考案。途中の信号、閉鎖、構内、最後の店入口は現地未確認。[照合台帳と地図の出典](GEO.md)を参照。
 
 駅を選び「出口・周辺」から地上の歩き方または事業者ごとの出口を開く。「学割・施設」では複数の地上経路がある場合に歩道上の距離順で選べる。四条→京都河原町の運賃比較は地下道を使い、地図の地上経路とは分ける。未登録の場合は駅と施設を直線で結ばない。
 
@@ -23,15 +23,17 @@
 
 ### 食事を探す
 
-「学割・施設」→「全駅の食事」または「この駅の周辺」→「食事を絞り込む」。予算は支店で確認した税込の通常商品が初期対象。「チェーン共通参考価格も含める」を選ぶと固定の参考額も検索に使用する。金額は「支店確認済み」「チェーン共通参考」「過去の掲載」「価格未確認」で区別。最低価格、過去価格、条件未確認の学割やコースは上限判定に使用しない。2026-12-13時点で支店確認済み4店、固定の共通参考5店。松ヶ崎周辺の徒歩往復は0円。店舗の一食価格が確認できなければ合計は未確認のままとする。価格不明・学割なしの店も、ジャンル、店名、学生特典、増量・おかわりで検索できる。交通費込みの比較では確認済みの通常商品を選べる。同一条件のチェーンは駅を絞り込んでも対象店を並べて表示する。参考額は合計に使わない。
+「学割・施設」→「全駅の食事」または「この駅の周辺」→「食事を絞り込む」。予算は支店で確認した税込の通常商品が初期対象。「チェーン共通参考価格も含める」を選ぶと固定の参考額も検索に使用する。500〜800円の範囲指定では条件に入る商品を表示。店頭や店舗SNSの記録、組合員限定の例、支店の通常価格と過去の掲載額を区別する。最低価格、過去価格、条件未確認の学割やコースは上限判定に使用しない。2026-12-13時点で支店確認済み7店、固定の共通参考10店。松ヶ崎周辺の徒歩往復は0円。店舗の一食価格が確認できなければ合計は未確認のままとする。価格不明・学割なしの店も、ジャンル、店名、学生特典、増量・おかわりで検索できる。交通費込みの比較では確認済みの通常商品を選べる。同一条件のチェーンは駅を絞り込んでも対象店を並べて表示する。参考額は合計に使わない。
 
-[35候補の掲載判断と保留理由](FOOD.md) ・ [登録手順](DATA.md)
+[飲食店調査台帳・保留理由](FOOD.md) ・ [登録手順](DATA.md)
 
 ## 開発と検証
 
-ビルド不要。ESモジュールのため HTTP で開く。リポジトリ名を kyoto_student_guide とし、ルートで実行する。Node.js 24、Python 3、Chromeで確認。
+GitHub Pages はリポジトリの静的ファイルをそのまま配信する。HTML は tools/index.template.html、コードは assets、原データは data を編集する。変更後はルートで次を実行し、index.html と published の新規ファイルを一緒にコミットする。Node.js 24、Python 3、Chromeで確認。
 
 ```powershell
+node tools/publish.mjs
+node tools/publish.mjs --check
 python -m http.server 8937 --bind 127.0.0.1 --directory ..
 ```
 
@@ -40,9 +42,10 @@ python -m http.server 8937 --bind 127.0.0.1 --directory ..
 ```powershell
 node tests/validate.mjs
 node tools/compact.mjs --check
-node --test tests/model.test.mjs tests/walking.test.mjs tests/beta.test.mjs tests/food.test.mjs
+node --test tests/model.test.mjs tests/walking.test.mjs tests/beta.test.mjs tests/food.test.mjs tests/publish.test.mjs
 npm.cmd install --prefix ../kyoto-qa --ignore-scripts --no-audit --no-fund playwright@1.56.1
 $env:NODE_PATH = (Resolve-Path ../kyoto-qa/node_modules).Path
+node tests/cache.cjs
 node tests/browser.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens
 node tests/areas.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens
 node tests/beta.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/screens

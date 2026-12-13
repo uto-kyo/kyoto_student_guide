@@ -17,6 +17,12 @@
 
 ### 食事のデータ
 
+- 第2弾は data/food-03.js の add で店舗と料金を一緒に登録し、places.js と prices.js に合流する。支店比較は branch の商品順と税込価格の対応を両店で確認する。genre は一食の分類。複数ジャンルでは全商品を分類し、食事の予算と同じ商品に対して判定する。
+- 公式サイトがない場合は店舗自身のSNS、日付のある掲載記事、担当者の店頭記録を利用できる。店名・住所・外観などで店舗の同一性を照合し、source には施設を確認できるHTTPSの資料（公式ページがなければ商店街やOSMの店舗ページなど）を入れる。店舗SNSの発信者が不明なら公式と断定しない。
+- 一般の一食として条件が揃わない記録は evidence に kind（shop 店舗掲載、sns 店舗投稿、board 店頭観察、article 取材記事、cooperative 生協）、asOf（掲載・観察日、日付のない店舗ページは閲覧日）、amount、source（記事や投稿への直接リンク）を保存する。board のみURL省略可。代わりに note へ掲示場所と確認状況を記す。checked は管理者の照合日。例は `{kind:'board',asOf:'2026-12-13',amount:700,note:'入口の日替わり黒板、税込か未確認'}`。これは書式例で、店舗登録や観測件数には使わない。
+- 古い記録は historical に残し、reference、evidence、meal と併用しない。写真の無断転載・氏名・連絡先は避ける。現在の価格、提供日時、量、注文単位、必須額を確認してから通常商品へ昇格する。昼限定や学生向けの条件は確認できるまで注記のみ。割引額の推測は禁止。
+- 変更後は `node tools/publish.mjs` → `node tests/validate.mjs`。追加した食事件数と予算別件数を更新し、READMEの試験を実行する。
+
 - 追加店は [FOOD.md](FOOD.md) で重複と位置を確認し、places に category「食事」、foodType 配列、osmId（nは店舗点、wは建物）、located を登録。OSM・公式案内を照合し、建物内の代表点を入口として扱わない。座標未確認は保留。未登録歩道に線を描かない。
 - prices の meal は店別・税込・注文方法・対象人数・適用条件・必須額が確認できた一食例だけ true。単位とサイズは unit に、適用条件は conditions に書き、priceSource と checked を添える。価格差のある別商品を同一商品とみなさない。チェーン共通は reference、過去掲載は historical（asOf 付き）に amount、source を持たせ、price、regular、surcharge は null のままにする。割引額だけで総額を作らない。
 - 支店で複数の商品を扱う場合は data/prices.js の menu に items を渡す。店舗IDと key で商品を特定し、unit に商品名とサイズ、regular と student に通常・学生の税込額、surcharge に必須額を記録。未知は null。学生価格は eligibility に条件、増量は upgrade に対象と証明方法を記し、現段階では注記扱い。別商品を同じ行にまとめない。店内と持ち帰りなど、提供条件や出典・確認日が違う商品は一括登録しない。

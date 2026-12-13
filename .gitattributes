@@ -2,3 +2,8 @@
 assets/leaflet/** -text whitespace=cr-at-eol
 data/geo/*.json text eol=lf
 data/compact/*.gz binary
+published/** -text linguist-generated=true whitespace=cr-at-eol
+assets/*.js text eol=lf
+data/*.js text eol=lf
+tools/index.template.html text eol=lf
+index.html text eol=lf

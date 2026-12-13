@@ -82,7 +82,7 @@ export function fareChoices(area,passes={}){
   return options(area,passes,{order:'cheap'});
 }
 export function total(p,route,kind='price',extra=0,at=useTime()){
-  if(!['price','regular','member'].includes(kind)||p.reference||p.historical||
+  if(!['price','regular','member'].includes(kind)||p.reference||p.historical||p.evidence||
     (p.category==='食事'&&!p.meal)||unavailable(p,at))return null;
   if(![route?.round,p[kind],p.surcharge,extra].every(n=>Number.isSafeInteger(n)&&n>=0))return null;
   return route.round+p[kind]+p.surcharge+extra;
