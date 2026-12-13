@@ -1,10 +1,12 @@
+import {area,pointDetail,getTrail,getExit,getMark,trailsFor,forPlace,walkGuide,trailDetail} from './guide.js';
 import {stations,byId,lines,around,checked,sources} from '../data/stations.js';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
 import {walks} from '../data/tips.js';
 import {$,icon,link,select,esc} from './ui.js';
 import {setup,display} from './map.js';
-import {options,money,expired,score} from './model.js';
+import {explore,toDoor} from './explore.js';
+import {options,money,expired,score,crowdNote,total} from './model.js';
 import {dialogs} from './dialogs.js';
 
 const all=places.map(p=>({...p,...prices[p.id]}));
@@ -28,13 +30,39 @@ function search(){
   $('list').innerHTML=results.map(point).join('')||'<p>該当する駅がありません。駅名の一部やひらがなでも探せます。</p>';
 }
 const limits={'':'指定なし',5:'5分以内',10:'10分以内',20:'20分以内'};
+const slots={'':'時刻指定なし'};
+for(let m=420;m<1200;m+=15)slots['t'+m]=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const timing=()=>({...filter,order:'balance',pareto:false,walk:'',extra:''});
+function conditions(){
+  return `<h3>松ヶ崎駅に着く時刻</h3>
+  <div class="grid">${select('day','曜日',{'0':'平日','1':'土曜','2':'日曜・祝日'},filter.day)}
+  ${select('time','出発時刻',slots,filter.time?'t'+filter.time:'')}</div>
+  <div class="grid">${select('speed','徒歩速度',{'':'掲載の目安','60':'ゆっくり 60m/分','75':'標準 75m/分','90':'速め 90m/分'},filter.speed)}
+  ${select('signal','地上徒歩の信号待ち',{'0':'加算なし','2':'合計2分','5':'合計5分'},filter.signal)}</div>
+  <div class="grid">${select('connection','乗換先の待ち',{'4':'4分','2':'2分','8':'8分'},filter.connection??'4')}
+  ${select('season','時期',{normal:'通常期',busy:'桜・紅葉の時期',festival:'祇園祭'},filter.season)}</div>
+  <p class="small">指定時刻から地下鉄ホームまで2分、バス停まで徒歩4分を見込み、初乗りのみ時刻表を使用。信号待ちは距離のある地上徒歩案に加算。年末年始・臨時便は対象外。</p>`;
+}
+function suggestions(){
+  const more=explore(state.station,passes,filter);
+  $('moreRoutes').innerHTML='<summary>途中下車・徒歩を自動探索（'+more.length+'件）</summary>'+
+    '<p class="small">登録済みの乗車と徒歩を最大3区間つないだ試算。既存と重複する案を除外。乗車区間の定期負担を引き継ぎます。歩道の形・通行可否は未確認です。</p>'+
+    (more.map(r=>'<p><b>'+r.title+'</b><br>片道'+money(r.cost)+' ・ 約'+r.minutes+'分（徒歩'+r.outside+'分）<br>'+saving(r)+' ・ '+delta(r)+'</p>').join('')||'<p>追加の候補はありません。</p>');
+}
+function doorTimes(p){
+  const f=state.trail;
+  if(!f||p.area==='matsu')return '';
+  const rows=toDoor(p.area,f,passes,filter);
+  return '<h3>松ヶ崎から店舗付近まで</h3>'+rows.map(r=>'<p><b>'+r.title+'</b><br>片道 '+money(r.cost)+' ・ 計約'+r.minutes+'分（地上'+r.meters+'m、設定した待ち時間込みで'+r.walk+'分）<br>往復＋掲載料金 '+money(total(p,r))+'</p>').join('')+
+    '<small>選択中の歩速・信号待ちを使用。駅構内は出口まで2分の仮定。店舗内の移動は含みません。公式案内の起点と異なる場合があります。</small>';
+}
 function filters(){
   return `<details id="filters"><summary>${icon('filter')} 絞り込み・定期券</summary>
    ${select('order','並び順',{balance:'バランス重視',cheap:'安さ優先',fast:'時間優先',crowd:'混雑回避'},filter.order)}
    <div class="grid">${select('walk','徒歩（構内を除く）',limits,filter.walk)}${select('extra','追加所要時間',limits,filter.extra)}</div>
-   <label class="check"><input id="pareto" type="checkbox" ${filter.pareto?'checked':''}>運賃・時間で劣らない候補だけ</label>
+   ${conditions()}<label class="check"><input id="pareto" type="checkbox" ${filter.pareto?'checked':''}>運賃・時間で劣らない候補だけ</label>
    <small>全候補の往復費用と片道時間を比較。両方で同等以上かつ一方で優れる別案がある場合は除外します。</small>
-   <p class="small">バランスは往復費用の半額＋1分10円換算。混雑回避は徒歩・自転車、鉄道（乗換少）、バスの順。混雑率は未計測です。</p>
+   <p class="small">バランスは往復費用の半額＋1分10円換算。混雑回避は選んだ時期・時刻に注意情報のある案を後にし、同条件なら乗換・時間の少ない順。混雑率は未計測です。</p>
    <h3>定期券を使う場合</h3><p class="small">区間外に支払う片道額を経路別に入力。空欄で普通運賃に戻ります。費用比較にも反映します。</p>
    ${options(state.station).filter(r=>r.fare).map(r=>`<label>${r.title}<input type="number" min="0" max="${r.fare}" data-pass="${r.id}" placeholder="通常 ${money(r.fare)}" value="${passes[r.id]??''}"></label>`).join('')}
    <button id="clear" class="quiet">絞り込みを解除</button></details>`;
@@ -62,7 +90,7 @@ function headline(r,base,count){
     </div>`;
 }
 function comparisons(){
-  const base=options(state.station,passes).find(r=>r.base);
+  const base=options(state.station,passes,timing()).find(r=>r.base);
   const list=options(state.station,passes,filter);
   const noSort=!filter.order||filter.order==='balance';
   const first=(noSort?list.find(r=>r.via&&r.save>0&&r.extra<=15):null)||list[0];
@@ -73,19 +101,23 @@ function comparisons(){
     <span class="numbers">${money(r.cost)}<small>往復 ${money(r.round)}</small></span>
     <span class="numbers">${r.minutes}分<small>${r.base?'基準':delta(r)}</small></span>
     ${icon('right')}</button>`).join('')||'<p>条件に合う経路がありません。徒歩や追加時間の上限を広げてください。</p>';
-  $('count').textContent=list.length;
+  $('count').textContent=list.length;suggestions();
 }
 function routesView(s){
   if(s.id==='matsu')return '<h2>松ヶ崎駅から出発</h2><p>路線図から目的駅を選ぶと運賃と時間を比べられます。</p>'+areaView(s);
   return `<section id="lead" aria-live="polite"></section>
     <div class="compare"><h3>経路を比較 <span id="count"></span></h3>
       ${filters()}</div>
-    <div id="rows"></div>
+    <div id="rows"></div><details id="moreRoutes"></details>
     <p class="sub">時間は待ち・乗換込みの試算。徒歩は駅構内を除きます。金額は1人分です。</p>
     <div class="refs">${routeLink(byId.matsu,s,'transit')} ${link(sources.fare[1],'地下鉄運賃表')}</div>`;
 }
 function detail(r){
-  const base=options(r.end,passes).find(a=>a.base);
+  const base=options(r.end,passes,timing()).find(a=>a.base);
+  const sensitivity=[['ゆっくり',60,8],['標準',75,4],['速め',90,2]].map(([label,speed,connection])=>{
+    const sample=options(r.end,passes,{...timing(),speed,connection}).find(x=>x.id===r.id);
+    return '<p>'+label+'　'+speed+'m/分 ・ 乗換待ち'+connection+'分<br>計'+sample.minutes+'分（通常経路比 '+delta(sample)+'）</p>';
+  }).join('');
   const weather=r.via==='shijo'&&r.end==='kawara'?'地下道利用なら雨や信号を避けやすい。':
     r.mode==='bike'?'雨の日や駐輪場が満車のときはバスを検討。':r.outside?'雨の日や荷物が多い日は徒歩に余裕を。':'雨の日や荷物の多い日にも使いやすい。';
   const guide=r.mode==='bus'?'春・秋や通勤通学時は混雑に注意。発車に合わせて出られる日に。':
@@ -99,20 +131,22 @@ function detail(r){
   ${!r.base?'　往復'+(r.savedRound<0?money(-r.savedRound)+'増':money(r.savedRound)+'節約'):''}</p>
   ${r.cost!==r.fare?'<p>普通運賃 '+money(r.fare)+'／片道。定期利用額を適用中。</p>':''}
   <h3>約${r.minutes}分　徒歩${r.outside}分 ・ 乗換${r.transfer}回</h3>
-  <p class="muted">${r.mode==='bike'?'走行':'乗車'}${r.ride}分 ＋ 待ち${r.wait}分 ＋ ${r.mode==='bike'?'駐輪':'構内・乗換'}${r.inside}分 ＋ 徒歩${r.outside}分</p>
+  <p class="muted">${r.mode==='bike'?'走行':'乗車'}${r.ride}分 ＋ 初乗り待ち${r.initialWait}分 ＋ ${r.mode==='bike'?'駐輪':'構内'}${r.inside-r.change}分 ＋ 乗換移動${r.change}分 ＋ 乗換待ち${r.connection}分 ＋ 徒歩${r.outside}分 ＋ 信号${r.signal}分</p>
+  <p class="small">${r.depart!=null?'初乗り '+Math.floor(r.depart/60)+':'+String(r.depart%60).padStart(2,'0')+' 発（時刻表）。':''}${crowdNote(r,filter).note}</p>
   <p class="muted">${r.path.filter((id,i)=>!i||id===r.end||id===r.via||
       (id==='oike'&&r.path[i+1]!=='shijo')||(id==='shijo'&&['sai','kawara'].includes(r.path[i+1])))
       .map(id=>byId[id].name).join(' → ')}</p>
   <p>${r.note||''}</p>
-  ${r.via?`<p>徒歩区間は約${r.meters.toLocaleString()}m（推定）</p><button id="walkOnly" class="outline wide">${icon('walk')}${state.walk?'経路全体を表示':'徒歩区間を拡大'}</button>
+  ${r.via?`<p>徒歩区間は約${r.meters.toLocaleString()}m（推定）</p><button id="walkOnly" class="outline wide">${icon('walk')}${state.walk?'経路全体を表示':'徒歩案内を見る'}</button>
     ${routeLink(byId[r.via],byId[r.end])}`:r.outside?'<p class="small">徒歩距離は未確認</p>':''}
-  <div class="tip">${!r.base&&r.savedRound===0?'この経路でも交通費は変わりません。':''}${guide}${weather}</div>
-  <p class="small">現地未実測 ・ ${r.checked} 確認。地下鉄は公式概算、市バスと阪急は検索例。鉄道の待ちと構内移動は各4分＋乗換ごとに各4分、バス待ちは15分と仮定。徒歩距離は通りに沿った概算。地図は区間の模式表示です。</p>
-  ${refs(r.refs)}<button class="quiet" data-dialog="crowd">混雑傾向と出典</button>`;
+  <div id="walkInfo"></div>
+  <details><summary>歩く速さと乗換待ちを変えると</summary>${sensitivity}<small>指定した出発時刻と信号条件を固定。乗換なしでは乗換待ちを加算しません。</small></details><div class="tip">${!r.base&&r.savedRound===0?'この経路でも交通費は変わりません。':''}${guide}${weather}</div>
+  <p class="small">現地未実測 ・ ${r.checked} 確認。地下鉄は公式概算、市バスと阪急は検索例。時刻指定なしでは初乗り待ちは鉄道4分、バス15分と仮定。構内4分、乗換移動は1回4分。徒歩距離は通りに沿った概算。地図は区間の模式表示です。</p>
+  ${refs(r.refs)} ${r.mode==='rail'?link('https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/021200.htm','松ヶ崎駅の時刻表'):''}<button class="quiet" data-dialog="crowd">混雑傾向と出典</button>`;
 }
 function areaView(s){
   const [note,...links]=around[s.id]||['出口・駐輪場の情報は調査中です。'];
-  return `<p>${note}</p>${refs(links)}<h3>歩ける近隣駅</h3>`+
+  return area(s)+`<p>${note}</p>${refs(links)}<h3>歩ける近隣駅</h3>`+
     walks.filter(([a,b])=>[a,b].includes(s.id)).map(([a,b,m,t])=>{
       const near=byId[a===s.id?b:a];
       return `<button class="row" data-station="${near.id}"><span class="main">${near.name}</span><small>推定 ${m}m ・ ${t}分</small>${icon('right')}</button>`;
@@ -138,11 +172,15 @@ function filterShops(){
   display(state,true);
 }
 function placeView(p){
-  return `<button class="back" data-tab="places">${icon('back')}施設一覧に戻る</button><h2>${p.name}</h2><p class="money">${p.type}　${placePrice(p)}</p>
-   <p>${p.unit} ・ 一般 ${expired(p)?'期限切れ':money(p.regular)}${p.member&&!expired(p)?' ・ 学生会員 '+money(p.member):''}</p>
+  return `<button class="back" data-tab="places">${icon('back')}施設一覧に戻る</button><h2>${p.name}</h2><p class="money">${p.type}　${placePrice(p)}　${p.unit}</p>
+   ${p.id==='jankara-kawa'?'<small>地図は阪急京都河原町駅'+getExit(state.trail.start).number+'番から。店舗案内は2番から徒歩2分ですが、2番の地上位置は未照合です。</small>':''}
+   ${state.trail?walkGuide(state.trail,+filter.speed||75):p.id==='cinema'?'<p>地下鉄四条2番からCOCON烏丸へ直結。館内で3階へ。阪急側は23・25番。館内の線形・距離は未確認です。</p>'+link('https://coconkarasuma.com/access/','建物のアクセス'):'<p>出口からの徒歩経路は未確認です。</p>'}
+   ${trailsFor(p.id).length>1?'<p>登録した地上経路の短い順（改札からの距離は別）</p>'+trailsFor(p.id).map(f=>'<button class="outline" data-path="'+f.id+'">'+getExit(f.start).number+'番 約'+f.meters+'m</button>').join(''):''}
+   <p>一般 ${expired(p)?'期限切れ':money(p.regular)}${p.member&&!expired(p)?' ・ 学生会員 '+money(p.member):''}</p>
    <p>${p.conditions}</p><small>${p.notes||''} ${p.validUntil?'掲載期限 '+p.validUntil:''}</small>
    <p>営業時間　${p.hours||'未確認'}</p><p>${p.address}<br>${p.access}</p>
-   <p>${routeLink(byId[p.area],p)}</p><small>地図は概略位置。徒歩分数は入口・出口により変わります。</small>
+   <p>${routeLink(byId[p.area],p)}</p><small>施設は代表点です。徒歩分数は入口・出口により変わります。</small>
+   ${doorTimes(p)}
    <p>割引評価　${score(p)==null?'保留':score(p)+' / 100'}</p>
    <small>${p.basis} ・ ${p.checked}</small><div class="refs">${link(p.source,'施設・料金出典')}${p.accessSource?link(p.accessSource,'アクセス出典'):''}</div>
    <button data-dialog="cost" class="outline wide">交通費を含めて比較</button>`;
@@ -153,9 +191,10 @@ function render(street){
   state.spots=all.filter(p=>p.area===s.id);
   state.preview=null;
   $('destination').textContent=s.name;
+  document.querySelector('.journey').classList.toggle('originOnly',s.id==='matsu');
   $('tabs').innerHTML=Object.entries({route:'経路・運賃',places:'学割・施設',area:'出口・周辺'}).map(([v,n])=>
     `<button data-tab="${v}" aria-pressed="${v===state.tab}">${n}</button>`).join('');
-  panel.innerHTML=(state.route?detail(state.route):state.place?placeView(state.place):
+  panel.innerHTML=(state.focus?pointDetail(state.focus):state.tab==='area'&&state.trail?trailDetail(state.trail,+filter.speed||75):state.route?detail(state.route):state.place?placeView(state.place):
     state.tab==='route'?routesView(s):state.tab==='places'?placesView():areaView(s))+
     '<button class="quiet" data-dialog="post">'+icon('plus')+s.name+'の情報を投稿</button>';
   if($('rows'))comparisons();
@@ -167,10 +206,10 @@ function expand(on){
   $('handle').setAttribute('aria-expanded',on);
   $('handle').setAttribute('aria-label',on?'地図を広げる':'案内を広げる');
 }
-function open(station,tab='route',route=null,place=null,street=true){
+function open(station,tab='route',route=null,place=null,street=true,focus=null,trail=null){
   $('picker').close();
-  Object.assign(state,{station,tab,route,place,walk:false});
-  expand(!!(place||route||tab==='places'));
+  Object.assign(state,{station,tab,route,place,walk:false,focus,trail:place?forPlace(place.id):trail});
+  expand(!!route);
   render(street);
   panel.focus({preventScroll:true});
 }
@@ -183,13 +222,31 @@ document.addEventListener('click',e=>{
   if('dismiss'in d)$('picker').close();
   if('home'in d)open('kawara','route',null,null,false);
   if(d.station)open(d.station);
-  if(d.tab)open(state.station,d.tab,null,null,d.tab!=='route');
+  if(d.tab)open(state.station,d.tab,null,null,d.tab!=='route'||!!state.focus);
   if(d.route){
-    const r=options(state.station,passes).find(r=>r.id===d.route);
+    const r=options(state.station,passes,timing()).find(r=>r.id===d.route);
     open(state.station,'route',r,null,false);
   }
+  if(d.exit||d.landmark){
+    const f=d.exit?getExit(d.exit):getMark(d.landmark);
+    open(f.station,'area',null,null,true,f);
+  }
+  if(d.path){
+    state.trail=getTrail(d.path);render(true);
+  }
+  if(d.trail){
+    const f=getTrail(d.trail);
+    open(getExit(f.start).station,'area',null,null,true,null,f);
+  }
   if(d.place){const p=all.find(p=>p.id===d.place);open(p.area,'places',null,p)}
-  if(b.id==='walkOnly'){state.walk=!state.walk;display(state,state.walk);b.textContent=state.walk?'経路全体を表示':'徒歩区間を拡大'}
+  if(b.id==='walkOnly'){
+    state.walk=!state.walk;
+    state.trail=state.walk&&state.route.id==='kawara-shijo'?getTrail('east'):null;
+    $('walkInfo').innerHTML=!state.walk?'':state.trail?'<p>比較は地下道（目安13分）。地図は地上約'+Math.ceil(state.trail.meters/(+filter.speed||75))+'分＋信号待ち。</p>'+walkGuide(state.trail,+filter.speed||75):'<p>徒歩経路の形状は未確認です。目的駅周辺を表示しています。</p>';
+    expand(!state.walk);display(state,state.walk);
+    b.textContent=state.walk?'経路全体を表示':'徒歩区間を拡大';
+    panel.scrollTop+=b.getBoundingClientRect().top-panel.getBoundingClientRect().top;
+  }
   if(b.id==='handle')expand(b.getAttribute('aria-expanded')==='false');
   if(b.id==='compareAll'){
     expand(true);
@@ -202,11 +259,12 @@ document.addEventListener('click',e=>{
 panel.addEventListener('input',e=>{
   const el=e.target;
   if(['find','category','discount','sort'].includes(el.id))filterShops();
-  if(el.dataset.pass||['order','walk','extra','pareto'].includes(el.id)){
+  if(el.dataset.pass||['order','walk','extra','pareto','time','day','connection','speed','signal','season'].includes(el.id)){
     if(el.dataset.pass){
       if(!el.validity.valid){el.reportValidity();return}
       if(el.value==='')delete passes[el.dataset.pass];else passes[el.dataset.pass]=+el.value;
-    }else filter[el.id]=el.type==='checkbox'?el.checked:el.value;
+    }else if(el.id==='time')filter.time=el.value.slice(1);
+    else filter[el.id]=el.type==='checkbox'?el.checked:el.value;
     comparisons();display(state);
   }
 });

@@ -7,7 +7,11 @@ import {walks} from '../data/tips.js';
 import {routes} from '../data/routes.js';
 import {guidance,observations} from '../data/observations.js';
 import {prompts,kinds} from '../data/submission.js';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync} from 'node:fs';
+import {landmarks} from '../data/landmarks.js';
+import {exits} from '../data/exits.js';
+import {footpaths} from '../data/footpaths.js';
+import {schedule} from '../data/schedule.js';
 
 const check=(ok,msg)=>assert.ok(ok,msg);
 function unique(items){
@@ -88,3 +92,80 @@ for(const id of Object.keys(kinds)){
   check(prompts[id]&&existsSync(new URL('../.github/ISSUE_TEMPLATE/'+id+'.md',import.meta.url)),id);
 }
 console.log('Validated',stations.length,'stations,',places.length,'places,',routes.length,'routes,',walks.length,'walks,',observations.length,'observations');
+unique([...landmarks,...exits,...stations,...places]);
+unique(footpaths);
+for(const m of landmarks){
+  station(m.station);date(m.checked);point(m);text(m,['name','kind']);
+  check(/^[nwr]\d+$/.test(m.id),m.id);
+}
+const pins=new Set();
+for(const e of exits){
+  station(e.station);date(e.checked);url(e.source);
+  text(e,['operator','code','name','number','position','underground']);
+  assert.equal(e.id,e.code.toLowerCase()+'-'+e.number);
+  assert.equal(e.operator,e.code.startsWith('HK')?'阪急':'地下鉄');
+  check(byId[e.station].code.split(' / ').includes(e.code),e.id);
+  for(const k of ['elevator','stairs'])check([true,false,null].includes(e[k]),e.id);
+  for(const k of ['side','building','road','hours','nearby'])if(e[k]!==null)text(e,[k]);
+  if(e.osmId){
+    point(e);
+    check(!pins.has(e.osmId),e.id);pins.add(e.osmId);
+    check(e.osmLabel.normalize('NFKC').match(/\d+(?:-\d+)?/g)?.includes(e.number),e.id);
+  }else assert.deepEqual([e.lat,e.lng,e.osmLabel,e.position],[null,null,null,'座標未確認']);
+}
+for(const f of footpaths){
+  const start=exits.find(e=>e.id===f.start);
+  check(start?.osmId,f.id);
+  assert.deepEqual(f.points[0],[start.lat,start.lng]);
+  for(const id of f.places)assert.equal(places.find(p=>p.id===id)?.area,start.station);
+  date(f.checked);text(f,['title']);check(f.steps.length&&f.ways.length&&f.ways.every(Number.isSafeInteger),f.id);
+  let m=0;
+  f.points.forEach(([lat,lng],i)=>{
+    point({lat,lng,id:f.id});
+    if(i)m+=Math.hypot((lat-f.points[i-1][0])*111000,(lng-f.points[i-1][1])*91200);
+  });
+  assert.equal(Math.round(m),f.meters);
+}
+for(const [mode,sets] of Object.entries(schedule)){
+  assert.equal(sets.length,mode==='rail'?2:3);
+  for(const table of sets)for(let h=6;h<=21;h++){
+    const mins=table[h];
+    check(mins.every((m,i)=>Number.isInteger(m)&&m>=0&&m<60&&(!i||m>mins[i-1])),mode+h);
+  }
+}
+const dir=new URL('../data/geo/',import.meta.url);
+const cells=readdirSync(dir);
+const segments=new Map(footpaths.flatMap(f=>f.ways).map(id=>[id,[]]));
+for(const s of stations)check(cells.includes(Math.floor(100*s.lat)+'-'+Math.floor(100*s.lng)+'.json'),s.id);
+for(const file of cells){
+  const [a,b]=file.replace('.json','').split('-').map(Number);
+  const ids=new Set();
+  for(const [id,kind,name,pts] of JSON.parse(readFileSync(new URL(file,dir)))){
+    check(!ids.has(id)&&Number.isInteger(id)&&typeof name==='string',file);ids.add(id);
+    check(['main','street','path','building','rail','park','river','stream','water'].includes(kind),file);
+    check(pts.length>=4&&pts.length%2===0&&pts.every(Number.isSafeInteger),file);
+    if(kind==='path'&&segments.has(id)&&!segments.get(id).length){
+      for(let i=2;i<pts.length;i+=2){
+        const coord=j=>[a/100+pts[j]/1e7,b/100+pts[j+1]/1e7];
+        segments.get(id).push([coord(i-2),coord(i)]);
+      }
+    }
+    for(let i=0;i<pts.length;i+=2)point({lat:a/100+pts[i]/1e7,lng:b/100+pts[i+1]/1e7,id});
+  }
+}
+console.log('Validated',exits.length,'exits,',pins.size,'positioned,',landmarks.length,'landmarks,',footpaths.length,'footpaths,',cells.length,'cells');
+// Guard against replacing a path with a chord between distant road vertices.
+function onSegment(p,a,b){
+  const x=b[0]-a[0],y=b[1]-a[1],u=p[0]-a[0],v=p[1]-a[1];
+  const t=Math.min(1,Math.max(0,(x*u+y*v)/(x*x+y*y||1)));
+  return Math.hypot(u-t*x,v-t*y)<0.00000025;
+}
+let edges=0;
+for(const f of footpaths){
+  const parts=f.ways.flatMap(id=>segments.get(id));
+  for(let i=1;i<f.points.length;i++){
+    check(parts.some(([a,b])=>onSegment(f.points[i-1],a,b)&&onSegment(f.points[i],a,b)),f.id+' outside OSM path at '+i);
+    edges++;
+  }
+}
+console.log('Verified',edges,'edges against the distributed OSM paths.');

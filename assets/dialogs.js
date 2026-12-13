@@ -44,10 +44,10 @@ function submission(state){
   const station=byId[state.station]||byId.matsu;
   $('body').innerHTML=`<p class="small">GitHubで公開されます。氏名・連絡先や個人が写る画像は入れないでください。管理者が確認してからサイトに掲載します。</p>
     <form id="submit">
-    ${select('type','情報の種類',kinds,state.place?'shop':'route')}
+    ${select('type','情報の種類',kinds,state.focus?(state.focus.number?'exit':'landmark'):state.trail?'walk':state.place?'shop':'route')}
     <div class="grid">${select('area','駅',Object.fromEntries(stations.map(s=>[s.name,s.name])),station.name)}
     <label>確認日<input required type="date" id="date" max="${today()}" value="${today()}"></label></div>
-    <label>件名<input id="title" required maxlength="70" value="${esc(state.place?.name||state.route?.title)}"></label>
+    <label>件名<input id="title" required maxlength="70" value="${esc(state.focus?.name||state.place?.name||state.route?.title||state.trail?.title)}"></label>
     <label>内容<small id="hint"></small><textarea id="report" required maxlength="450" rows="4"></textarea></label>
     <label>根拠（公式URL、検索条件、現地観察など）<input id="source" required maxlength="200"></label>
     <button class="primary wide">GitHubで投稿内容を確認</button>

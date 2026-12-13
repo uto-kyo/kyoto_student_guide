@@ -54,6 +54,10 @@ async function run(){
     }
     await click('.stop[data-station=kawara] span');
     await shot('02-station',width);
+    await click('.pin[data-exit=hk86-4]');
+    await shot('02-exit',width);
+    await click('[data-tab=route]');
+    await click('#street');
     await click('#rows [data-route=kawara-shijo]');
     await shot('03-route',width);
     const text=await p.locator('#panel').innerText();
@@ -65,6 +69,10 @@ async function run(){
     await shot('04-list',width);
     await click('.pin[data-place=jankara-kawa]');
     await shot('04-place',width);
+    assert.equal(await p.locator('.walk-path').count(),2);
+    await click('[data-path=kawa-alt]');
+    assert.match(await p.locator('.steps').innerText(),/209m/);
+    await click('[data-path=kawa]');
     await click('nav [data-dialog=post]');
     await shot('05-post',width);
     await p.keyboard.press('Escape');
@@ -95,7 +103,7 @@ async function run(){
   await click('#submit .primary');
   assert.equal(await p.evaluate(()=>window.testIssue),undefined);
   await p.fill('#title','経路の調査');await p.fill('#report','烏丸通 & 徒歩');await p.fill('#source','現地観察');
-  for(const id of ['route','shop','crowd','fix']){
+  for(const id of ['route','shop','crowd','fix','exit','walk','landmark']){
     await p.selectOption('#type',id);await click('#submit .primary');
     const u=new URL(await p.evaluate(()=>window.testIssue));
     assert.equal(u.origin+u.pathname,'https://github.com/uto-kyo/kyoto_student_guide/issues/new');
@@ -122,10 +130,10 @@ async function run(){
   await p.fill('#find','該当なし');
   assert.match(await p.locator('#spots').innerText(),/該当する施設/);
   assert.deepEqual(errors,[]);
-  for(const failure of ['leaflet','tile']){
+  for(const failure of ['leaflet','geo','external']){
     const off=await ctx.newPage();
     off.setDefaultTimeout(5000);
-    await off.route(failure==='tile'?'https://tile.openstreetmap.org/**':'https://unpkg.com/**',r=>r.abort());
+    await off.route(failure==='geo'?'**/data/geo/*.json':failure==='leaflet'?'**/leaflet/leaflet.js':'https://**',r=>r.abort());
     await off.goto(url);
     await off.waitForFunction(()=>document.querySelector('#diagram[aria-pressed=true]'));
     await off.click('.stop[data-station=ima] span');await off.click('[data-route=ima-kura]');
@@ -133,11 +141,14 @@ async function run(){
     await off.click('#reset');await off.click('.stop[data-station=kyoto] span');
     await off.click('[data-tab=places]');await off.click('#spots [data-place=tjoy]');
     assert.match(await off.locator('#panel').innerText(),/T・ジョイ/);
-    await off.waitForFunction(()=>document.querySelector('#mapnote').textContent.includes('概略'));
+    await off.waitForFunction(label=>document.querySelector('#mapnote').textContent.includes(label),failure==='geo'?'背景取得失敗':failure==='leaflet'?'取得できません':'OSM');
+    await off.click('[data-tab=area]');
+    await off.click('#panel [data-exit=k11-3]');
+    assert.match(await off.locator('#panel').innerText(),/烏丸塩小路南東/);
     await off.screenshot({path:path.join(output,failure+'-fallback.png')});
     await off.close();
   }
-  console.log('Passed navigation, prices, keyboard, filters, forms, no-data, CDN/tile failures. Browser errors:',errors.length);
+  console.log('Passed navigation, prices, keyboard, filters, forms, no-data, Leaflet/local data/external failures. Browser errors:',errors.length);
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

@@ -147,6 +147,15 @@ export const prices = {
     "surcharge": null,
     "basis": "公式施設案内"
   },
+  "life-matsu": {
+    "price": null,
+    "regular": null,
+    "unit": "食品",
+    "conditions": "日別の特売は店舗チラシで確認。年末年始は休業・時間変更あり。",
+    "checked": "2026-12-13",
+    "surcharge": null,
+    "basis": "公式施設案内"
+  },
   "life": {
     "price": null,
     "regular": null,

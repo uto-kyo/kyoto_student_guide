@@ -151,16 +151,32 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
 #legend b{width:19px;height:4px}
 #legend .dots{background:none;border-top:4px dotted var(--seal)}
 #mapnote{position:absolute;bottom:0;left:0;max-width:calc(100% - 170px);background:#fdfbf5ef;font-size:11px;padding:0 4px}
-#map .leaflet-tile-pane{filter:saturate(.56);opacity:.8}
 #map .leaflet-control-attribution{font-size:11px;background:#fff}
 #overlay{pointer-events:none;z-index:1;clip-path:inset(0 0 20px 0)}
-.pin,.point{position:absolute;pointer-events:auto;padding:0;height:44px;min-height:44px}
-.pin{font-size:14px;white-space:nowrap;z-index:2}
-.pin span{background:white;line-height:1.45;padding:4px 7px;border:1px solid #778b92;border-radius:3px}
-.pin.chosen span,.pin:hover span{background:var(--navy);color:white;border-color:var(--navy)}
-.point{width:28px;min-height:28px;height:28px;transform:translate(-50%,-50%)}
-.point b{display:block;width:14px;height:14px;background:white;border:3px solid var(--line);border-radius:50%;box-shadow:0 0 0 2px white}
-.point .large{width:20px;height:20px;background:white;border:6px solid var(--seal)}
+.pin{position:absolute;pointer-events:auto;padding:0;height:44px;white-space:nowrap;color:var(--tone)}
+.pin span{background:#fff;line-height:1.4;padding:3px 5px;border:1px solid var(--tone);border-radius:2px}
+.pin.landmark span{background:transparent;border:0;text-shadow:1px 1px 2px white,-1px -1px 2px white,0 0 4px white}
+.pin.exit span,.pin.station span,.pin.chosen span,.pin:hover span{background:var(--tone);color:white;outline:2px solid white}
+.pin.exit small{display:inline;font-size:11px;color:inherit}
+.pin.exit span{display:flex;align-items:center;gap:4px;min-width:54px;justify-content:center}
+.pin.landmark:is(.chosen,:hover) span{text-shadow:none}
+.walk-end{position:absolute;font-size:12px;padding:3px;color:#932e10;background:white;font-weight:700;border-bottom:2px solid #ac3b15}
+.compact .districts{font-size:22px}
+.compact .street-tag{display:none}
+#moreRoutes{padding:8px 0}
+#moreRoutes summary{min-height:44px;line-height:44px}
+#mapnote{font-size:11px}
+
+.pin.exit b{font-size:16px}
+.pin.chosen span{box-shadow:0 0 0 4px var(--tone)}
+#streets{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map .leaflet-control-scale{margin:0 0 26px 9px}
+#map .leaflet-control-scale-line{background:#fff;color:#213e4b;border-color:#213e4b;font-size:12px}
+.road{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:650;white-space:nowrap;color:#60593f;text-shadow:0 0 2px white,1px 1px white,-1px -1px white}
+.vertical{writing-mode:vertical-rl}
+#north{position:absolute;right:18px;top:164px;background:white;padding:2px 8px;font-size:13px;font-weight:700;z-index:2}
+#mapnote{max-width:calc(100% - 188px);line-height:1.25;pointer-events:none}
+@media(max-width:880px){#north{right:9px;top:149px}.expanded #north{display:none}}
 @media(max-width:1080px){
  main{grid-template-columns:minmax(0,1fr) 392px}
  #panel{padding:16px}
@@ -220,3 +236,14 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
  .metrics strong{font-size:21px}
 }
 @media(max-height:550px) and (max-width:880px){main,main.expanded{grid-template-rows:45% 55%}#legend{display:none}}
+.steps{border-top:2px solid var(--seal);margin:16px 0}
+.steps ol{padding-left:1.5em;margin:8px 0}
+.steps li{margin-bottom:6px}
+.steps li::marker{font-weight:bold;color:var(--seal)}
+.steps .row{padding:6px 0}
+#panel h2{font-size:21px}
+#panel details:not(#filters) summary{min-height:44px;display:flex;align-items:center}
+#panel details:not(#filters) summary:after{content:"＋";margin-left:auto}
+#panel details:not(#filters)[open] summary:after{content:"−"}
+.journey.originOnly .origin,.journey.originOnly>svg{display:none}
+.journey.originOnly:before{content:"出発駅周辺";color:white;font-weight:650;font-size:14px}
