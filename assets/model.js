@@ -76,8 +76,15 @@ export function unavailable(p,at=useTime()){
   const [h,m]=time.split(':').map(Number),start=60*h+m;
   return start>=opens&&start+duration<=closes?'':'時間帯対象外';
 }
+// 松ヶ崎エリアを徒歩だけで往復する場合の試算。未登録の他駅は無料扱いしない。
+export function fareChoices(area,passes={}){
+  if(area==='matsu')return [{id:'local',title:'松ヶ崎から徒歩',round:0,base:true}];
+  return options(area,passes,{order:'cheap'});
+}
 export function total(p,route,kind='price',extra=0,at=useTime()){
-  if(!route||unavailable(p,at)||p[kind]==null||p.surcharge==null||!Number.isInteger(extra)||extra<0) return null;
+  if(!['price','regular','member'].includes(kind)||p.reference||p.historical||
+    (p.category==='食事'&&!p.meal)||unavailable(p,at))return null;
+  if(![route?.round,p[kind],p.surcharge,extra].every(n=>Number.isSafeInteger(n)&&n>=0))return null;
   return route.round+p[kind]+p.surcharge+extra;
 }
 export function score(p,at=useTime()) {

@@ -16,6 +16,7 @@ export const coverage=stations.map(s=>{
     marks:landmarks.filter(m=>m.station===s.id).length,
     paths:footpaths.filter(f=>stops.some(e=>e.id===f.start)).length,
     routes:routes.filter(r=>r.end===s.id).length,places:spots.length,
+    food:spots.filter(p=>p.category==='食事').length,meals:spots.filter(p=>prices[p.id].meal).length,
     prices:spots.filter(p=>prices[p.id].price==null).map(p=>p.name),
     hours:spots.filter(p=>!p.hours).length,
     observations:observations.filter(o=>o.station===s.id&&o.approved).length};
@@ -28,6 +29,7 @@ export function coverageView(){
     coverage.map(c=>'<button class="row" data-station="'+c.id+'"><span class="main">'+c.name+
       '<small>出口 '+(c.exits?c.located+'／'+c.exits:'未登録')+' ・ 目印 '+c.marks+' ・ 徒歩線 '+c.paths+' ・ '+(c.id==='matsu'?'出発駅':'経路 '+c.routes)+'</small>'+
       (c.missing.length?'<small>座標未確認　'+c.missing.join('、')+'</small>':'')+
+      '<small>食事 '+c.food+'件 ・ 一食価格確認 '+c.meals+'件</small>'+
       '<small>施設 '+c.places+' ・ 営業時間未確認 '+c.hours+' ・ 混雑観測 '+c.observations+'</small>'+
       (c.prices.length?'<small>価格未確認　'+c.prices.join('、')+'</small>':'')+'</span></button>').join('');
 }
