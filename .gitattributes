@@ -1,0 +1,4 @@
+# Keep published Leaflet bytes identical to SRI hashes on Windows.
+assets/leaflet/** -text whitespace=cr-at-eol
+data/geo/*.json text eol=lf
+data/compact/*.gz binary
