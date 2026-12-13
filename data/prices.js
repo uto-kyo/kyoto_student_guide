@@ -1,3 +1,4 @@
+import {newPrices,mallUdon} from './food-03.js';
 // 同一支店で出典・確認日・提供条件を共有する一食例。先頭の通常商品を既存の比較用に展開する。
 function menu(items){
   const {unit,regular,surcharge}=items[0];
@@ -541,10 +542,7 @@ export const prices = {
     "benefitSource": "https://tajimaya-shijokawaramachi.manzo.club/student-discount-course/"
   },
   "food-marugame-kyoto": {
-    ...menu([
-      {"key":"kake","unit":"かけうどん 並","regular":390,"student":null,"surcharge":0},
-      {"key":"bukkake","unit":"ぶっかけうどん 並","regular":440,"student":null,"surcharge":0,"upgrade":"映画館・VS PARKなどの対象優待で並から大へ無料変更。学生証だけでは対象外。証明と対象日はモールで確認。"}
-    ]),
+    ...mallUdon,
     "checked": "2026-12-13",
     "basis": "支店公式メニュー・税込",
     "perks": [
@@ -554,9 +552,12 @@ export const prices = {
     "conditions": "店内1杯。持ち帰りの容器代は含みません。",
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
-  }
+  },
+  ...newPrices
 };
 export const terms = {
+  marugame:{product:'丸亀製麺・同じ並サイズを比較',day:'通常営業の平日',slot:'12時',duration:'店内1杯',party:'1人',period:'通常料金・増量なし',kinds:{price:'通常・非会員'}},
+  hotto:{product:'ほっともっと・同じ弁当を比較',day:'通常営業の平日',slot:'12時',duration:'店舗受取1個',party:'1人',period:'通常量・配達なし',kinds:{price:'通常・非会員'}},
   asahi: {product:'本家第一旭・同じ商品を店内で比較',day:'通常営業の平日（木曜除く）',slot:'12時',duration:'1杯',party:'1人',period:'通常料金・学割商品は別',kinds:{price:'通常・非会員'}},
   jankara: {product:'カラオケ・室料1人分',day:'通常平日（月〜木）',slot:'11〜19時',duration:'30分',party:'2人で利用',period:'2026/12/14〜17の掲載例',kinds:{price:'学生・非会員',member:'学生・会員',regular:'一般・非会員'}},
   saiz: {product:'ミラノ風ドリア',day:'平日',slot:'12時',duration:'1食',party:'1人',period:'通常料金を調査中',kinds:{price:'通常・非会員'}}

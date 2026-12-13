@@ -8,6 +8,7 @@ const {execFileSync}=require('node:child_process');
 const root='/kyoto_student_guide/';
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.gz':'application/gzip','.png':'image/png'};
 const previous=process.argv[2]||'v0.2.0-beta';
+const previousCount=Number(process.argv[3]||30);
 let old=true;
 const server=http.createServer((req,res)=>{
   const file=req.url.split('?')[0].slice(root.length)||'index.html';
@@ -42,7 +43,7 @@ const server=http.createServer((req,res)=>{
       await page.waitForFunction(()=>document.querySelector('#mapnote').innerText.includes('OSM'),null,{timeout:10000});
       await page.click('[data-tab=places]');
       await page.selectOption('#scope','all');
-      if(old)assert.equal(await page.locator('#spots button').count(),30);
+      if(old)assert.equal(await page.locator('#spots button').count(),previousCount);
       else{
         assert.equal(await page.locator('#spots button').count(),count);
         assert.ok(urls.some(u=>u.endsWith('/data/prices.js')));
@@ -62,6 +63,17 @@ const server=http.createServer((req,res)=>{
     await prior.click('#reset');
     await prior.click('.stop[data-station=shijo] span');
     await prior.waitForFunction(()=>document.querySelector('#mapnote').innerText.includes('OSM'));
+    // Let stale HTML load after the switch even if its entire module graph has been evicted.
+    const frozen=execFileSync('git',['show',previous+':index.html']);
+    const cold=await browser.newPage();
+    cold.on('pageerror',e=>errors.push(e.message));
+    await cold.route(url,route=>route.fulfill({contentType:'text/html',body:frozen}));
+    await cold.goto(url);
+    await cold.click('.stop[data-station=kyoto] span');
+    await cold.waitForFunction(()=>document.querySelector('#mapnote').innerText.includes('OSM'));
+    await cold.click('[data-tab=places]');
+    await cold.selectOption('#scope','all');
+    if(frozen.includes('published/'))assert.equal(await cold.locator('#spots button').count(),previousCount);
     assert.deepEqual(errors,[]);
     console.log(previous+' → new HTML with warm cache, reload, old tab map: OK;',count,'restaurants.');
   }finally{server.close();await browser.close()}

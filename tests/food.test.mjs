@@ -2,17 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
-import {benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal} from '../assets/food.js';
+import {benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal,matchingMeal} from '../assets/food.js';
 import {total,options,fareChoices} from '../assets/model.js';
 const all=places.map(p=>({...p,...prices[p.id]}));
 const find=f=>all.filter(p=>matches(p,{scope:'all',...f},'kawara'));
 test('店舗の一食価格だけで上限を判定し、参考・条件付き価格を除外',()=>{
-  assert.equal(find({}).length,30);
-  assert.deepEqual(find({budget:'500'}).map(p=>p.id),['food-marugame-kyoto']);
-  assert.equal(find({budget:'800'}).length,4);
-  assert.equal(find({budget:'1000'}).length,4);
-  assert.equal(find({budget:'unknown'}).length,26);
-  assert.equal(find({budget:'800',genre:'弁当'}).length,1);
+  assert.equal(find({}).length,47);
+  assert.deepEqual(find({budget:'500'}).map(p=>p.id),['food-marugame-kyoto','food-maru-city','food-hotto-sai','food-hotto-nana']);
+  assert.equal(find({budget:'800'}).length,7);
+  assert.equal(find({budget:'1000'}).length,7);
+  assert.equal(find({budget:'unknown'}).length,40);
+  assert.equal(find({budget:'800',genre:'弁当'}).length,3);
   assert.equal(find({budget:'500',genre:'丼'}).length,0);
   assert.equal(find({genre:'食べ放題',budget:'1000'}).length,0);
   for(const p of find({}).filter(p=>p.reference||p.historical)){
@@ -25,7 +25,7 @@ test('特典・配布期間・利用期間と駅別の検索',()=>{
   assert.equal(find({perk:'大盛無料'}).length,3);
   assert.equal(find({perk:'student',genre:'うどん'}).length,0);
   assert.equal(find({find:'松 屋'}).length,2);
-  assert.equal(find({genre:'学食'}).length,6);
+  assert.equal(find({genre:'学食'}).length,10);
   assert.equal(find({find:'百万遍',perk:'おかわり'}).length,1);
   assert.equal(all.filter(p=>matches(p,{genre:'弁当'},'kawara')).length,0);
   const card=prices['food-kairiki-nijo'],vera=prices['food-vera'];
@@ -46,16 +46,16 @@ test('同一条件の通常ラーメンを比較し、別商品の学割を差�
 });
 test('参考額は希望時の予算検索に限定し、最低額・旧価格は除く',()=>{
   const meals=find({});
-  for(const [budget,count] of [['500',5],['800',8],['1000',9],['unknown',26]]){
+  for(const [budget,count] of [['500',8],['800',16],['1000',17],['unknown',40]]){
     assert.equal(find({budget,includeReference:true}).length,count);
   }
   assert.equal(find({find:'松屋',budget:'500',includeReference:true}).length,2);
-  assert.equal(find({budget:'500',genre:'うどん',includeReference:true}).length,1);
+  assert.equal(find({budget:'500',genre:'うどん',includeReference:true}).length,2);
   assert.equal(find({budget:'500',genre:'定食',includeReference:true}).length,0);
   assert.equal(find({budget:'500',genre:'丼',includeReference:true}).length,4);
   assert.equal(find({find:'サイゼリヤ',budget:'500',includeReference:true}).length,0);
   assert.equal(find({find:'ハイカラ',budget:'800',includeReference:true}).length,0);
-  assert.deepEqual(['verified','reference','past','unknown'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[4,9,1,16]);
+  assert.deepEqual(['verified','reference','past','conditional','unknown'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[7,14,5,5,16]);
   for(const p of meals.filter(p=>p.reference||p.historical)){
     assert.equal(budgetPrice(p),null);
     const mock={...p,price:480,regular:480,surcharge:0,meal:true};
@@ -79,4 +79,35 @@ test('同じ店舗でも注文商品・学割条件を分ける',()=>{
   assert.equal(total(selectMeal(shijo,'student'),{round:520}),null);
   assert.equal(find({find:'学割ラーメン',budget:'800'}).length,0);
   assert.equal(find({find:'洋風腹八分目弁当',budget:'800'}).length,1);
+});
+test('範囲・料理・商品名を同じ一食に適用する',()=>{
+  const range={budget:'500to800'};
+  assert.equal(find(range).length,7);
+  assert.equal(find({...range,includeReference:true}).length,12);
+  assert.equal(find({...range,find:'のり弁当'}).length,2); // しゃけのり弁当は範囲内
+  assert.equal(find({...range,find:'釜玉うどん'}).length,2); // 明太釜玉うどん
+  assert.equal(find({...range,find:'ぶっかけ'}).length,0);
+  assert.equal(find({budget:'500',find:'ロースかつ丼'}).length,0);
+  assert.equal(find({genre:'弁当',find:'ロースかつ丼'}).length,0);
+  assert.equal(find({genre:'中華',budget:'800'}).length,0);
+  assert.equal(find({genre:'中華',budget:'800',includeReference:true}).length,3);
+  const p=find({find:'ほっともっと'})[0];
+  assert.equal(mealPrice(matchingMeal(p,range)),550);
+  assert.equal(mealPrice(matchingMeal(p,{...range,genre:'丼'})),690);
+  assert.equal(mealPrice(matchingMeal(p,{...range,find:'から揚弁当'})),640);
+  assert.equal(find({...range,perk:'大盛無料',find:'丸亀'}).length,0);
+  for(const n of [499,500,800,801]){
+    const item={...p.items[0],regular:n};
+    assert.equal(matches({...p,items:[item]},{...range,scope:'all'}),n===500||n===800);
+  }
+});
+test('店舗SNS・店頭・取材・生協の記録は通常価格や総費用に使わない',()=>{
+  for(const kind of ['sns','board','article','cooperative','shop']){
+    const p={...prices['food-hotto-sai'],evidence:{kind,amount:550}};
+    assert.equal(total(p,{round:0}),null);
+    assert.equal(budgetPrice(p,true),null);
+    assert.equal(priceInfo(p).kind,'conditional');
+  }
+  assert.equal(priceInfo(matchingMeal(find({find:'油そば'})[0],{find:'油そば'})).value,'550円');
+  assert.equal(find({find:'油そば',budget:'800',includeReference:true}).length,0);
 });

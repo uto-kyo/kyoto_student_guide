@@ -1,3 +1,4 @@
+import {newShops} from './food-03.js';
 export const places = [
   {
     "id": "life-matsu",
@@ -742,6 +743,7 @@ export const places = [
     "id": "food-marugame-kyoto",
     "area": "kyoto",
     "name": "丸亀製麺 イオンモールKYOTO店",
+    "chain": "marugame",
     "address": "京都市南区西九条鳥居口町1 イオンモールKYOTO4F",
     "access": "Sakura館4階 フードコート 427",
     "hours": "10:00〜22:00（L.O.21:30）",
@@ -756,5 +758,6 @@ export const places = [
     "foodType": [
       "うどん"
     ]
-  }
+  },
+  ...newShops
 ];

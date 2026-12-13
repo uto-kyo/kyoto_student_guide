@@ -39,7 +39,7 @@
 ### v0.3 以降の更新
 
 1. 原本を変更したら `node tools/publish.mjs` で生成する。CSS・画像・ESモジュール・地図区画は内容のSHA-256先頭20桁をURLに使う。モジュールは参照先を置換した後にハッシュ化し、変更をHTMLまで伝える。Leafletは内部の相対参照ごと一組で固定する。地図は圧縮版と通常版を別々に固定する。既存の published は上書き・削除しない。原本と同内容の地図はGitで同じオブジェクトを共有するが、作業ツリーとPagesの配信領域では別ファイルになる。
-2. `node tests/validate.mjs` で生成忘れ・破損を検出する。依存追加は tools/publish.mjs の静的import規則、画像・遅延取得の処理も確認する。公開前に `node tests/cache.cjs v0.2.0-beta` を実行する。次回以降は直前の公開タグを指定する。Gitの当該タグが必要。実際に古いHTMLだけが残る間は旧表示が続き得る。HTML更新後は全依存が新しいHTMLの指定版になる。
+2. `node tests/validate.mjs` で生成忘れ・破損を検出する。依存追加は tools/publish.mjs の静的import規則、画像・遅延取得の処理も確認する。公開前に `node tests/cache.cjs v0.2.0-beta 30` を実行する。次回以降は直前の公開タグと旧版の食事掲載数を指定する。Gitの当該タグが必要。古いHTMLだけが残る間は旧表示が続き得る。HTML更新後は全依存が新しいHTMLの指定版になる。版付きURLの導入前に保存されたHTMLの依存関係は遡って固定できない。
 3. デプロイ後は公開HTMLとリポジトリの index.html を照合し、通信先は published 以下の実際のURLを使って照合する。旧来の assets や data のURLだけの確認では不十分。Pagesの設定は変更しない。切り戻し時も配信済み published は残す。revert で削除される場合は取り消しPRで復元し、旧タブの地図取得を確認する。
 
 ### 初回の記録と共通手順

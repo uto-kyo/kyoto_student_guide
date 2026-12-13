@@ -46,6 +46,7 @@ function budget(all,state,passes){
       const choices=fareChoices(p.area,passes);
       fares.set(p.id,choices);
       return `<article class="rule"><h3>${p.name}</h3>
+        ${p.category==='食事'?'<small>'+esc(p.access)+'</small>':''}
         ${select('via-'+p.id,'往復交通費',Object.fromEntries(choices.map(r=>[r.id,r.title+' ｜ '+money(r.round)])),choices.find(r=>r.base)?.id)}
         <div id="result-${p.id}"></div>
         <button class="quiet" data-place="${p.id}">施設の条件・出典を見る</button></article>`;

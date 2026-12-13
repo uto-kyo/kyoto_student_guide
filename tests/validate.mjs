@@ -1,4 +1,4 @@
-import {genres,perks} from '../assets/food.js';
+import {genres,perks,evidenceKinds} from '../assets/food.js';
 import assert from 'node:assert/strict';
 import {xy} from '../assets/city.js';
 import {stations,byId,sources,lines,around} from '../data/stations.js';
@@ -85,13 +85,25 @@ for(const p of places){
     check(duration>0&&opens+duration<=closes&&closes<=1440,p.id);
     check(days.length&&days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&new Set(days).size===days.length,p.id);
   }
-  if(q.reference||q.historical){
-    check(!(q.reference&&q.historical)&&!q.meal&&!q.items,p.id);
-    const other=q.reference||q.historical;
-    amount(other.amount);url(other.source);
+  if(q.reference||q.historical||q.evidence){
+    check([q.reference,q.historical,q.evidence].filter(Boolean).length===1&&!q.meal&&!q.items,p.id);
+    const other=q.reference||q.historical||q.evidence;
+    amount(other.amount);
+    if(q.evidence?.kind==='board')text(other,['note']);
+    if(q.evidence?.kind!=='board'||other.source)url(other.source);
+    if(q.evidence){
+      check(Object.hasOwn(evidenceKinds,other.kind),p.id);
+      date(other.asOf);check(other.asOf<=q.checked,p.id);
+      if(other.note!=null)text(other,['note']);
+      if(other.genre)check(p.foodType.includes(other.genre),p.id);
+      for(const [unit,yen,genre] of other.more||[]){
+        text({unit},['unit']);amount(yen);
+        if(genre)check(p.foodType.includes(genre),p.id);
+      }
+    }
     if(q.reference)check(genres.includes(other.genre),p.id);
     if(other.minimum!=null)assert.equal(other.minimum,true,p.id);
-    if(q.historical)date(q.historical.asOf);
+    if(q.historical){date(q.historical.asOf);check(q.historical.asOf<=q.checked,p.id)}
     for(const key of ['price','regular','surcharge'])assert.equal(q[key],null,p.id);
   }
   if(q.meal){
@@ -103,6 +115,7 @@ for(const p of places){
       check(item.regular!=null||item.student!=null,p.id);
       if(item.student!=null)text(item,['eligibility']);
       if(item.upgrade)text(item,['upgrade']);
+      if(item.genre)check(p.foodType.includes(item.genre),p.id);
     }
     const first=q.items[0];
     check(first.regular!=null&&q.price===first.regular&&q.unit===first.unit&&q.surcharge===first.surcharge,p.id);
