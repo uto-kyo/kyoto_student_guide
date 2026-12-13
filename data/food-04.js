@@ -8,8 +8,10 @@ function add(key,area,name,point,address,access,hours,source,foodType,unit,condi
     address,access,hours,walk:null,source,foodType});
   offers[id]={price:null,regular:null,surcharge:null,perks:[],unit,conditions,checked,basis:'店舗案内・価格未確認',...other};
 }
+const breakfast=[{days:[0,1,2,3,4,5,6],opens:450,closes:660}];
+const lunch=[{days:[0,1,2,3,4,5,6],opens:690,closes:840}];
 export function confirmed(priceSource,conditions,rows){
-  const items=rows.map(([key,unit,regular,genre])=>({key,unit,regular,genre,surcharge:0,student:null}));
+  const items=rows.map(([key,unit,regular,genre,service])=>({key,unit,regular,genre,service,surcharge:0,student:null}));
   const {regular,unit}=items[0];
   return {checked,meal:true,priceSource,conditions,basis:'店舗別公式メニュー・税込',perks:[],items,
     price:regular,regular,unit,surcharge:0};
@@ -17,7 +19,7 @@ export function confirmed(priceSource,conditions,rows){
 export function toast(pdf,yen,room){
   return confirmed('https://www.shinshindo.jp/menu/up/docs/'+pdf+'.pdf',
     '朝食 7:30〜11:00。'+room+'で店内利用。標準ドリンク付き。追加注文・変更料金は別。現在の提供状況は要確認。',
-    [['toast','トーストセット（朝食）',yen,'軽食']]);
+    [['toast','トーストセット（朝食）',yen,'軽食',breakfast]]);
 }
 add('friend','kitayama','フレンドフーズ 下鴨店',['n1717929100',35.0483056,135.7704815],
   '左京区下鴨北園町10-6','北山駅から南東','10:00〜21:00','https://www.friendfood.jp/',
@@ -49,8 +51,8 @@ add('ryu','demachi','ベーカリー柳月堂',['n3259459464',35.03025,135.77400
 add('tanaka','demachi','旬菜 田中でたなか',['n12556016501',35.0287175,135.7731772],
   '左京区田中下柳町13-6','出町柳駅徒歩1分（店舗案内）','11:30〜14:00、17:00〜23:00',
   'https://www.tanakadetanaka.com/',['定食'],null,null,
-  confirmed('https://www.tanakadetanaka.com/menu.html','昼限定 11:30〜14:00。小鉢5品とみそ汁付き。旬の日替わり定食は1,000円からのため予算・合計には使いません。',
-    [['sea','海鮮丼定食（昼）',1200,'定食'],['fish','刺身定食（昼）',1500,'定食']]));
+  confirmed('https://www.tanakadetanaka.com/menu.html','昼限定 11:30〜14:00（不定休・営業日要確認）。小鉢5品とみそ汁付き。旬の日替わり定食は1,000円からのため予算・合計には使いません。',
+    [['sea','海鮮丼定食（昼）',1200,'定食',lunch],['fish','刺身定食（昼）',1500,'定食',lunch]]));
 const okuda='https://kyotopi.jp/articles/OCpAC';
 add('okuda','demachi','とんかつ処 おくだ',['n5012434023',35.0334589,135.7807622],
   '左京区田中里ノ前町55','百万遍の北、田中里ノ前交差点近く。最寄りは元田中駅',null,okuda,['定食'],'ロースかつ定食',

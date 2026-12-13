@@ -7,7 +7,7 @@ import {$,icon,link,select,esc} from './ui.js';
 import {setup,display} from './map.js';
 import {explore,toDoor} from './explore.js';
 import {options,money,today,unavailable,score,crowdNote,total} from './model.js';
-import {matches,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice} from './food.js';
+import {matches,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice,readPlan} from './food.js';
 import {dialogs} from './dialogs.js';
 
 const all=places.map(p=>({...p,...prices[p.id]}));
@@ -172,7 +172,7 @@ function placesView(){
 }
 function shopHint(p,current){
   if(p.applied)return p.conditions;
-  if(p.meal&&/朝食|昼限定/.test(p.conditions))return p.conditions.split('。')[0];
+  if(current?.service)return p.conditions.split('。')[0];
   if(p.benefitPeriod||p.distribution)return '対象期間・利用条件は詳細へ';
   if(p.reference?.minimum)return '最低価格・予算の対象外';
   if(p.historical)return p.historical.asOf+' 当時・現価格未確認';
@@ -187,6 +187,7 @@ function shopHint(p,current){
 }
 function filterShops(updateMap=true){
   const f=Object.fromEntries(shopKeys.map(k=>[k,$(k).value]));
+  Object.assign(f,readPlan('meal'));
   f.includeReference=$('includeReference').checked;
   f.budget=f.budget.replace(/^yen/,'');
   f.expanded=panel.querySelector('.shopfilters').open;
@@ -307,13 +308,14 @@ document.addEventListener('click',e=>{
 });
 panel.addEventListener('input',e=>{
   const el=e.target;
-  if(shopKeys.includes(el.id)||el.id==='includeReference'){
+  if(shopKeys.includes(el.id)||['includeReference','mealDay','mealTime','mealAffiliation'].includes(el.id)){
     if(el.id==='includeReference'&&el.checked)$('category').value='食事';
     if(el.id==='scope'&&el.value==='all')expand(true);
     if(['budget','genre','perk','scope','audience'].includes(el.id)&&el.value&&el.value!=='near')$('category').value='食事';
     if(el.id==='category'&&el.value!=='食事'){
       $('scope').value='near';$('includeReference').checked=false;
       for(const k of ['budget','genre','perk','audience'])$(k).value='';
+      for(const k of ['mealDay','mealTime','mealAffiliation'])$(k).value='';
     }
     if(el.id!=='sort'&&$('category').value==='食事'&&$('sort').value==='score')$('sort').value='price';
     filterShops();

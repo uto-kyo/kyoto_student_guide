@@ -6,6 +6,43 @@ import {benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal,matchingMeal
 import {total,options,fareChoices} from '../assets/model.js';
 const all=places.map(p=>({...p,...prices[p.id]}));
 const find=f=>all.filter(p=>matches(p,{scope:'all',...f},'kawara'));
+const shop=id=>all.find(p=>p.id==='food-'+id);
+test('注文時間は開始を含み終了を含まない。時刻なしは限定表示、時間外は総額なし',()=>{
+  for(const [id,before,start,last,end] of [
+    ['shin-kita','07:29','07:30','10:59','11:00'],['shin-oike','07:29','07:30','10:59','11:00'],
+    ['tanaka','11:29','11:30','13:59','14:00']]){
+    const p=shop(id);
+    assert.match(priceInfo(matchingMeal(p,{})).label,/時間限定/);
+    for(const i of p.items)for(const mealTime of [before,start,last,end,'','25:00']){
+      const f={mealTime,find:i.unit,budget:'2000',scope:'all',mealDay:'0'};
+      const ok=[start,last,''].includes(mealTime);
+      assert.equal(matches(p,f),ok);
+      assert.equal(total(matchingMeal(p,f),{round:420}),ok?i.regular+420:null);
+    }
+  }
+  const p=shop('shin-kita');
+  const mixed={...p,items:[{...p.items[0],service:[{days:[1],opens:450,closes:660}]},
+    {key:'all',unit:'通常',regular:800,surcharge:0}]};
+  for(const [mealDay,mealTime,expected] of [['1','09:00',750],['0','09:00',800],['1','11:00',800]])
+    assert.equal(mealPrice(matchingMeal(mixed,{mealDay,mealTime,budget:'800'})),expected);
+  assert.equal(find({find:'得弁',mealTime:'18:00',budget:'800'}).length,2);
+});
+test('京大の所属と組合員価格を独立して判定',()=>{
+  const p=shop('ku-650113');
+  for(const affiliation of ['','visitor','kyoto'])for(const audience of ['','student','kyotoCoop']){
+    for(const mealTime of ['10:59','11:00','11:29','11:30','12:59','13:00','13:59','14:00']){
+      const f={mealDay:'6',mealTime,affiliation,audience,budget:'800',scope:'all'};
+      const ok=audience==='kyotoCoop'&&mealTime>='11:00'&&mealTime<'14:00'&&
+        (affiliation==='kyoto'||mealTime<'11:30'||mealTime>='13:00');
+      assert.equal(matches(p,f),ok);
+      assert.equal(total(matchingMeal(p,f),{round:0}),ok?616:null);
+    }
+  }
+  assert.equal(find({mealDay:'0',audience:'kyotoCoop',genre:'学食',budget:'800'}).length,0);
+  const q=shop('asahi-shijo');
+  assert.match(priceInfo(matchingMeal(q,{audience:'student'})).label,/条件付き試算/);
+  assert.equal(mealPrice(matchingMeal(q,{})),780);
+});
 test('食事の資格の相互排他、予算境界、組合員の別商品と往復額',()=>{
   for(const audience of [undefined,'student','kyotoCoop','other']){
     const member=audience==='kyotoCoop',student=audience==='student';

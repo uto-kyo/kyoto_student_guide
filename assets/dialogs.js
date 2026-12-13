@@ -4,20 +4,23 @@ import {guidance,observations} from '../data/observations.js';
 import {terms} from '../data/prices.js';
 import {kinds,prompts,issue} from '../data/submission.js';
 import {$,select,esc} from './ui.js';
-import {priceInfo,selectMeal,qualify,qualifications} from './food.js';
+import {priceInfo,selectMeal,qualify,qualifications,mealControls,readPlan} from './food.js';
 import {today,fareChoices,total,unavailable,useTime,money} from './model.js';
 
 function budget(all,state,passes){
+  const plan=state.place?.plan||($('spots')?{...readPlan('meal'),audience:$('audience').value}:{});
   const eligible=all.filter(p=>p.category!=='駐輪場');
   const start=eligible.find(p=>p.id===state.place?.id)||eligible.find(p=>p.group==='jankara');
   $('body').innerHTML=`<p>1人分の利用料金と松ヶ崎からの往復費用を足します。定期券の入力額を適用します。</p>
     ${select('costArea','駅で絞り込む',{'':'全駅',...Object.fromEntries(stations.filter(s=>eligible.some(p=>p.area===s.id)).map(s=>[s.id,s.name]))})}
     <div id="costChoices"></div>
-    ${select('costAudience','食事の利用資格',qualifications,state.place?.applied)}
+    <div id="mealSettings">${select('costAudience','食事の利用資格',qualifications,plan.audience||state.place?.applied)}
+    ${mealControls('costMeal',plan)}</div>
     <div id="terms"></div><label>自分で追加する料金（1人・円）<input id="extraFee" type="number" min="0" step="1" value="0"></label>
     <div id="budgets"></div><small>店舗価格・必須料金・交通費がそろわない場合や期限切れの記録は合計しません。期間限定の掲載例は対象日だけ有効です。</small>`;
   let ps;
   const fares=new Map();
+  const regularChoices=new Map();
   function updateChoices(initial){
     const area=$('costArea').value;
     const choices=eligible.filter(p=>!area||p.area===area);
@@ -33,10 +36,12 @@ function budget(all,state,passes){
     $('terms').innerHTML=t?`<p class="tip">${[t.product,t.day,t.slot,t.duration,t.party,t.period].join(' ・ ')}</p>${select('kind','料金区分',t.kinds)}`:
       '<p class="tip">'+(ps[0].items?'':ps[0].unit+' ・ ')+ps[0].conditions+'</p>';
     const first=ps[0];
+    $('mealSettings').hidden=first.category!=='食事';
     if(first.items){
       const available=first.items.filter(item=>ps.every(p=>p.items?.some(i=>i.key===item.key&&
         (i.regular!=null||audience==='student'&&i.student!=null&&i.eligibility))));
-      const previous=ps.some(p=>p.id===state.place?.id)?state.place.selected:null;
+      const previous=audience!=='student'&&regularChoices.get(key)||
+        (ps.some(p=>p.id===state.place?.id)?state.place.selected:null);
       const selected=available.some(i=>i.key===previous)?previous:available.find(i=>i.student!=null)?.key;
       const products=Object.fromEntries(available.map(i=>[i.key,i.unit]));
       $('terms').insertAdjacentHTML('beforeend',select('mealItem','比較する商品',products,selected)+
@@ -58,14 +63,20 @@ function budget(all,state,passes){
   }
   function calculate(){
     const kind=$('kind')?.value||'price';
+    const selected=ps[0].items?.find(i=>i.key===$('mealItem')?.value);
+    if(selected?.regular!=null&&!ps[0].applied)regularChoices.set($('target').value,selected.key);
     for(const shop of ps){
-      const p=selectMeal(shop,$('mealItem')?.value,$('costAudience').value);
+      const p=selectMeal({...shop,plan:readPlan('costMeal')},$('mealItem')?.value,$('costAudience').value);
       const r=fares.get(p.id).find(r=>r.id===$('via-'+p.id).value);
       const extra=$('extraFee').valueAsNumber;
       const at=$('booking')?.value;
       const reason=unavailable(p,at);
       const sum=total(p,r,kind,extra,at);
       const {kind:origin,label,value}=priceInfo(p);
+      if(origin==='outside'){
+        $('result-'+p.id).innerHTML='<small>'+esc(label)+'</small><b class="money">合計　対象外</b>';
+        continue;
+      }
       const priced=origin==='verified'||origin==='qualified';
       const note=p.category!=='食事'?'':priced?'<small>'+label+' ・ '+esc(p.unit)+'</small>':
         '<small>'+label+' '+value+'　支店の一食価格が未確認のため合計しません。</small>';

@@ -19,6 +19,13 @@ import {fileURLToPath} from 'node:url';
 execFileSync(process.execPath,[fileURLToPath(new URL('../tools/publish.mjs',import.meta.url)),'--check'],{stdio:'inherit'});
 
 const check=(ok,msg)=>assert.ok(ok,msg);
+function service(slots,id){
+  check(Array.isArray(slots)&&slots.length,id);
+  for(const {days,opens,closes} of slots){
+    check(Array.isArray(days)&&days.length&&new Set(days).size===days.length&&days.every(d=>Number.isInteger(d)&&d>=0&&d<=6),id);
+    check(Number.isInteger(opens)&&Number.isInteger(closes)&&0<=opens&&opens<closes&&closes<=1440,id);
+  }
+}
 function unique(items){
   const ids=new Set();
   for(const {id} of items){
@@ -78,6 +85,10 @@ for(const p of places){
   if(q.audience||q.evidence?.kind==='cooperative'){
     assert.equal(q.audience,'kyotoCoop');assert.equal(q.evidence.kind,'cooperative');
     url(q.benefitSource);url(q.accessPolicy);check(Array.isArray(q.evidence.more),p.id);
+    const {hours,from,until,affiliation,uncertain}=q.facility;
+    service(hours,p.id);assert.equal(affiliation,'kyoto');
+    check(uncertain.every(d=>Number.isInteger(d)&&d>=0&&d<=6),p.id);
+    check(Number.isInteger(from)&&Number.isInteger(until)&&0<=from&&from<until&&until<=1440,p.id);
   }
   for(const k of ['price','regular','surcharge'])amount(q[k],true);
   if(q.member!=null)amount(q.member);
@@ -118,6 +129,7 @@ for(const p of places){
       amount(item.regular,true);amount(item.student,true);amount(item.surcharge);
       check(item.regular!=null||item.student!=null,p.id);
       if(item.student!=null)text(item,['eligibility']);
+      if(item.service!==undefined)service(item.service,p.id);
       if(item.upgrade)text(item,['upgrade']);
       if(item.genre)check(p.foodType.includes(item.genre),p.id);
     }
