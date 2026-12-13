@@ -12,7 +12,7 @@
 ## 施設と料金
 
 - places.js の id、area（駅ID）、name、category、type、address、lat、lng、access、walk（分）、hours、source を登録。アクセス根拠は accessSource。未確認の徒歩分・営業時間は null。
-- prices.js は同じ施設IDをキーに price（対象者料金）、regular、surcharge（必須料金）、unit、conditions、basis（根拠の種別）、checked（年月日）を登録。必要に応じて member、discount、notes、validUntil を追加。金額は税込円の整数。未確認は null、無料と確認できたときのみ0。期限は日本時間で最終日を含み、以降は合算・評価を止める。
+- prices.js は同じ施設IDをキーに price（対象者料金）、regular、surcharge（必須料金）、unit、conditions、basis（根拠の種別）、checked（年月日）を登録。必要に応じて member、discount、notes、validUntil を追加。金額は税込円の整数。未確認は null、無料と確認できたときのみ0。期間料金は validFrom・validUntil に検証できた日付範囲の両端を含め、window.days（日曜0〜土曜6）、opens・closes（0時からの分）、duration（利用分）を必須にする。祝日や別料金日がある期間を通常料金扱いで一括登録しない。判定は日本時間。利用終了が枠を超える場合は合算・評価を止める。過去の日時を指定した比較は当時の例として扱う。
 - チェーンでは places の chain と prices の group を合わせる。terms に商品・曜日・時間帯・利用時間・人数・対象期間・学生／一般と会員区分を定義。同じ確認日、単位、期間と同じ条件の支店のみを1組にする。新グループは assets/dialogs.js の対象選択肢にも追加。期間の異なる料金は履歴としてGitに残し、現在の表を差し替える。
 
 ## 混雑と投稿

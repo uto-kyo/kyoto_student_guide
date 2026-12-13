@@ -73,14 +73,21 @@ for(const p of places){
   for(const k of ['price','regular','surcharge'])amount(q[k],true);
   if(q.member!=null)amount(q.member);
   if(q.discount!=null){amount(q.discount);check(q.discount<=100,p.id)}
-  if(q.validUntil){date(q.validUntil);check(q.validUntil>=q.checked,p.id)}
+  if(q.validUntil||q.validFrom||q.window){
+    date(q.validUntil);date(q.validFrom);check(q.validUntil>=q.validFrom,p.id);
+    const {days,opens,closes,duration}=q.window;
+    [opens,closes,duration].forEach(n=>amount(n));
+    check(duration>0&&opens+duration<=closes&&closes<=1440,p.id);
+    check(days.length&&days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&new Set(days).size===days.length,p.id);
+  }
   assert.equal(p.chain,q.group);
   if(q.group){
     const t=terms[q.group];check(t,q.group);text(t,['product','day','slot','duration','party','period']);
     check(Object.keys(t.kinds).length,p.id);
     for(const k of Object.keys(t.kinds))amount(q[k],true);
     const match=Object.values(prices).find(row=>row.group===q.group);
-    for(const k of ['unit','checked','validUntil'])assert.equal(q[k],match[k],p.id);
+    assert.deepEqual(q.window,match.window,p.id);
+    for(const k of ['unit','checked','validFrom','validUntil'])assert.equal(q[k],match[k],p.id);
   }
 }
 for(const [name,note,ref] of guidance){check(name&&note,ref);source(ref)}

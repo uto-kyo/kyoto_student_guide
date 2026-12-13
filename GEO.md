@@ -44,3 +44,23 @@ footpaths.js の start を地上出口の OSM node に固定し、ways の番号
 [工繊大公式](https://www.kit.ac.jp/uni_index/access/)は松ヶ崎1番から約8分。[ジャンカラ四条河原町店](https://jankara.ne.jp/shop/053/)の2番からの案内は上表の別出口と区別する。[京都市観光Navi](https://ja.kyoto.travel/feature/traffic/access.php?id=10)の地下道と地上893mも別経路。地理院地図は位置の確認用リンクに限定した。
 
 [Leaflet](https://github.com/Leaflet/Leaflet)で小規模な区画を描けるため、[MapLibre](https://github.com/maplibre/maplibre-gl-js)の追加や[Valhalla](https://github.com/valhalla/valhalla)の常設は見送った。ライブ経路検索・現在地追跡はない。
+## β版の再生成・配信検査
+
+背景の入力は [kansai-261212.osm.pbf](https://download.geofabrik.de/asia/japan/kansai/kansai-261212.osm.pbf)（357329757 bytes）。Geofabrikの日別ファイルは公開期限があるため、同じ入力を保管した環境で検証する。SHA-256 は `D6AB6A48B59ADBC7188F5B96FB840E0BC7AAFB9EA57F18966B8E2BC5F7DAAAFD`。別の日のデータに替えた場合は新しい版として日付と調査記録を更新する。
+
+開発ブランチか検証用コピーで作業する。次は Windows PowerShell の例。Python 3.13.14、osmium 4.4.0、Node 24.15.0 で検証した。
+
+```powershell
+python -m venv ../kyoto-geo
+../kyoto-geo/Scripts/python.exe -m pip install osmium==4.4.0
+Get-FileHash -Algorithm SHA256 ../kansai-261212.osm.pbf
+../kyoto-geo/Scripts/python.exe tools/streets.py ../kansai-261212.osm.pbf
+git diff --stat -- data/geo
+node tools/compact.mjs
+node tools/compact.mjs --check
+node tests/validate.mjs
+```
+
+PBFから直接再生成した80区画が、基準版配布JSONとバイト単位で一致した。上記の生成対象は背景のみ。出入口・目印・徒歩線は手動照合を含む別台帳で、更新時は[登録手順](DATA.md)に従う。OSM原データとの突合に加えて徒歩線の全線分が配布地物の対応way上にあるかも検査する。
+
+重点地域11区画は data/compact.js に指定。data/compact/*.gz は元JSONのgzip複製で、同じODbL条件を適用する。DecompressionStream が使えない場合と圧縮版の取得失敗時はJSONに戻す。未圧縮JSON・台帳・生成コードを同一リポジトリで配布し、利用者は右下の帰属リンクと全駅の調査状況からライセンスを確認できる。[OSMFの表示ガイドライン](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)を参照。外部に画像を載せる場合もクレジットを残す。

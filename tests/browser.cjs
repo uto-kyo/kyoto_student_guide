@@ -80,7 +80,7 @@ async function run(){
   await click('#reset');
   await click('#choose');
   await p.fill('#query','かわらまち');
-  await p.keyboard.press('Tab');await p.keyboard.press('Enter');
+  await p.keyboard.press('Tab');await p.keyboard.press('Tab');await p.keyboard.press('Enter');
   assert.equal(await p.locator('#destination').innerText(),'京都河原町');
   await click('#filters summary');
   await p.selectOption('#walk','10');
@@ -133,7 +133,7 @@ async function run(){
   for(const failure of ['leaflet','geo','external']){
     const off=await ctx.newPage();
     off.setDefaultTimeout(5000);
-    await off.route(failure==='geo'?'**/data/geo/*.json':failure==='leaflet'?'**/leaflet/leaflet.js':'https://**',r=>r.abort());
+    await off.route(failure==='geo'?'**/data/{geo,compact}/*':failure==='leaflet'?'**/leaflet/leaflet.js':'https://**',r=>r.abort());
     await off.goto(url);
     await off.waitForFunction(()=>document.querySelector('#diagram[aria-pressed=true]'));
     await off.click('.stop[data-station=ima] span');await off.click('[data-route=ima-kura]');

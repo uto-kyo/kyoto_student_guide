@@ -1,3 +1,4 @@
+import {compact} from '../data/compact.js';
 // Cells overlap at way boundaries. Deduplicate before painting in screen units.
 const cells=new Map();
 const layers=[
@@ -6,20 +7,34 @@ const layers=[
   ['main','#bfb59c',22],['street','#ccc8bd',8],
   ['main','#fff2c8',20],['street','#fff',6],['path','#fff',2]
 ];
+async function readCell(key){
+  if(typeof DecompressionStream==='function'&&compact.includes(key)){
+    try{
+      const res=await fetch(new URL('../data/compact/'+key+'.gz',import.meta.url));
+      if(res.ok){
+        const bytes=new Uint8Array(await res.arrayBuffer());
+        // Some web servers decode gzip before delivering the response.
+        const blob=new Blob([bytes]);
+        return await new Response(bytes[0]===31&&bytes[1]===139?
+          blob.stream().pipeThrough(new DecompressionStream('gzip')):blob).json();
+      }
+    }catch{/* The ordinary JSON below is the fallback. */}
+  }
+  const r=await fetch(new URL('../data/geo/'+key+'.json',import.meta.url));
+  if(!r.ok)throw Error('Map file');
+  return r.json();
+}
 function load(key,a,b,redraw){
   cells.set(key,'loading');
-  fetch(new URL('../data/geo/'+key+'.json',import.meta.url))
-    .then(r=>{if(!r.ok)throw Error('Map file');return r.json()})
+  readCell(key)
     .then(rows=>cells.set(key,rows.map(([id,kind,name,data])=>{
-      const points=[];
       let top=-Infinity,bottom=Infinity,left=Infinity,right=-Infinity;
       for(let j=0;j<data.length;j+=2){
         const lat=(data[j]+a*1e5)/1e7,lng=(data[j+1]+b*1e5)/1e7;
-        points.push([lat,lng]);
         top=Math.max(top,lat);bottom=Math.min(bottom,lat);
         left=Math.min(left,lng);right=Math.max(right,lng);
       }
-      return {id,kind,name,points,top,bottom,left,right};
+      return {id,kind,name,data,top,bottom,left,right};
     }))).catch(()=>cells.set(key,'failed')).finally(redraw);
 }
 export function retry(){for(const [key,value] of cells)if(value==='failed')cells.delete(key)}
@@ -35,9 +50,11 @@ export function background(map,el,redraw){
   const bounds=map.getBounds(),south=bounds.getSouth(),north=bounds.getNorth(),east=bounds.getEast(),west=bounds.getWest();
   const groups={},seen=new Set(),roads=[];
   let loading=false,failed=false;
+  const visible=new Set();
   for(let a=Math.floor(south*100);a<=Math.floor(north*100);a++){
     for(let b=Math.floor(west*100);b<=Math.floor(east*100);b++){
       const key=a+'-'+b;
+      visible.add(key);
       if(!cells.has(key))load(key,a,b,redraw);
       const cell=cells.get(key);
       if(cell==='failed'){failed=true;continue}
@@ -48,8 +65,8 @@ export function background(map,el,redraw){
         if(z<16&&g.kind==='path')continue;
         const path=new Path2D();
         let prev;
-        for(const p of g.points){
-          const {x,y}=map.latLngToContainerPoint(p);
+        for(let j=0;j<g.data.length;j+=2){
+          const {x,y}=map.latLngToContainerPoint([(a*1e5+g.data[j])/1e7,(b*1e5+g.data[j+1])/1e7]);
           if(!prev)path.moveTo(x,y);
           else{
             path.lineTo(x,y);
@@ -68,6 +85,11 @@ export function background(map,el,redraw){
         (groups[g.kind]??=[]).push(path);
       }
     }
+  }
+  // Always keep the current viewport, evict older off-screen data first.
+  for(const [key,value] of cells){
+    if(cells.size<=6)break;
+    if(!visible.has(key)&&value!=='loading')cells.delete(key);
   }
   ctx.lineJoin=ctx.lineCap='round';
   for(const [kind,color,width] of layers){

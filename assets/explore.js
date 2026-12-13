@@ -10,12 +10,13 @@ export function explore(end,passes={},filter={}){
   const known=routes.filter(r=>r.end===end);
   const base=measure(known.find(r=>r.base),passes,filter);
   const found=new Map();
-  function visit(chain,meters,minutes){
+  function visit(chain,meters,minutes,hasSurface=false){
     if(chain.length===4)return;
     const stop=chain[0];
-    for(const [from,to,m,t,,ref] of walks){
+    for(const [from,to,m,t] of walks){
       if(to!==stop||chain.includes(from))continue;
       const next=[from,...chain],dist=meters+m,time=minutes+t;
+      const signal=hasSurface||from!=='shijo'||to!=='kawara';
       const starts=from==='matsu'?[{mode:'foot',ride:0,fare:0,transfer:0,refs:[],outside:0,path:['matsu']}]:
         routes.filter(r=>r.end===from&&!r.via&&['rail','bus'].includes(r.mode));
       for(const r of starts){
@@ -24,7 +25,7 @@ export function explore(end,passes={},filter={}){
         const key=from+r.mode;
         const train=measure(r,passes,filter);
         const walking=filter.speed?Math.ceil(dist/+filter.speed):time;
-        const total=train.minutes+walking+(ref?0:+filter.signal||0);
+        const total=train.minutes+walking+(signal?+filter.signal||0:0);
         const outside=walking+train.outside;
         if((filter.walk&&outside>+filter.walk)||(filter.extra&&total-base.minutes>+filter.extra))continue;
         if(!found.has(key)||found.get(key).minutes>total)found.set(key,{
@@ -33,7 +34,7 @@ export function explore(end,passes={},filter={}){
           minutes:total,outside,save:base.cost-train.cost,extra:total-base.minutes,round:train.round
         });
       }
-      visit(next,dist,time);
+      visit(next,dist,time,signal);
     }
   }
   visit([end],0,0);

@@ -14,6 +14,11 @@ function redraw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=null;if(street&&map)local()});
 }
 function initialize(){
+  const lib=$('leaf-js');
+  if(!window.L&&lib.dataset.src&&!lib.hasAttribute('src')){
+    lib.src=lib.dataset.src;
+    lib.onerror=()=>{lib.dataset.failed='true';fit()};
+  }
   if(map||!window.L||!$('leaf-css').sheet)return;
   map=L.map('map',{zoomControl:false,zoomSnap:.1,attributionControl:false,
     zoomAnimation:false,fadeAnimation:false,minZoom:15.5,maxZoom:19,
@@ -221,7 +226,7 @@ function fit(){
   if(!street){atlas();return}
   initialize();
   if(!map){
-    $('mapnote').textContent='背景地図を取得できません。出口・周辺の一覧へ';
+    $('mapnote').textContent=!window.L&&!$('leaf-js').dataset.failed?'地図読込中':'背景地図を取得できません。出口・周辺の一覧へ';
     $('overlay').replaceChildren();return;
   }
   const {station,trail,focus,place}=state;

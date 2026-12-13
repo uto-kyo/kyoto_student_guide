@@ -57,7 +57,7 @@ export function walkGuide(f,speed=75){
     (f.id==='kit'?link('https://www.kit.ac.jp/uni_index/access/','大学の案内図・1番から約8分'):'')+
     '<p>徒歩 約'+Math.ceil(f.meters/speed)+'分（分速'+speed+'m、信号待ち別）</p>'+
     '<ol>'+f.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+
-    '<small>OSM歩道網の参考線 ・ '+f.checked+'。現地通行・工事・段差・建物入口までの接続は未確認。構内・地下道は描いていません。</small>'+
-    '<div class="refs">'+link(start.source,'出口構内図')+osm('n'+start.osmId)+gsi(start)+'</div></section>';
+    '<small>© OpenStreetMap contributors ・ OSM歩道網の参考線 ・ '+f.checked+'。現地通行・工事・段差・建物入口までの接続は未確認。構内・地下道は描いていません。</small>'+
+    '<div class="refs">'+link(start.source,'出口構内図')+osm('n'+start.osmId)+gsi(start)+link('https://www.openstreetmap.org/copyright','OSM利用条件')+'</div></section>';
 }
 export function trailDetail(f,speed){return back+walkGuide(f,speed)}

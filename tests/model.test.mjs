@@ -37,12 +37,12 @@ test('自転車の駐輪は当日1回',()=>{
   assert.equal(total(prices.demachiza,r),1150);
 });
 test('同条件料金・追加額・不明・期限',()=>{
-  const p=prices['jankara-kawa'],h=find('kawara-base'),d='2026-12-17';
+  const p=prices['jankara-kawa'],h=find('kawara-base'),d='2026-12-17T12:00';
   assert.equal(total(p,h,'price',0,d),1020);
   assert.equal(total(p,find('kawara-shijo'),'member',50,d),700);
   assert.equal(total(prices['jankara-kyoto'],find('kyoto-base'),'regular',0,d),950);
-  assert.equal(expired(p,d),false);
-  assert.equal(total(p,h,'price',0,'2026-12-18'),null);
+  assert.equal(expired(p,d.slice(0,10)),false);
+  assert.equal(total(p,h,'price',0,'2026-12-18T12:00'),null);
   assert.equal(total({...p,surcharge:null},h,'price',0,d),null);
   assert.equal(total(prices['saiz-kawa'],h),null);
 });

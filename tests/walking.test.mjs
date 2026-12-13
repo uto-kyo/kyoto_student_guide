@@ -24,9 +24,9 @@ test('地下道の信号は加えず、地上の歩速・待ち・乗車差を�
 });
 test('注意情報は条件に依存し、方向の異なる混雑を転用しない',()=>{
   const bus=one('kawara-bus',{}),rail=one('kawara-base',{});
-  assert.equal(crowdNote(bus,{time:'480'}).weight,1);
-  assert.equal(crowdNote(bus,{time:'720'}).weight,0);
-  assert.equal(crowdNote(rail,{time:'480'}).weight,0);
+  assert.equal(crowdNote(bus,{time:'480'}).status,'注意情報あり');
+  assert.equal(crowdNote(bus,{time:'720'}).status,'混雑未確認');
+  assert.equal(crowdNote(rail,{time:'480'}).status,'混雑未確認');
 });
 test('44経路を保ち、既存と重ならない手前駅案に絞る',()=>{
   assert.equal(routes.length,44);

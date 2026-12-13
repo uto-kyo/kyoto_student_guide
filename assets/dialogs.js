@@ -1,9 +1,10 @@
+import {coverageView} from './coverage.js';
 import {stations,byId,checked} from '../data/stations.js';
 import {guidance,observations} from '../data/observations.js';
 import {terms} from '../data/prices.js';
 import {kinds,prompts,issue} from '../data/submission.js';
 import {$,select,esc} from './ui.js';
-import {today,options,total,expired,money} from './model.js';
+import {today,options,total,unavailable,useTime,money} from './model.js';
 
 function budget(all,state,passes){
   const eligible=all.filter(p=>p.category!=='駐輪場');
@@ -18,6 +19,9 @@ function budget(all,state,passes){
     ps=eligible.filter(p=>p.group===key||p.id===key);
     $('terms').innerHTML=t?`<p class="tip">${[t.product,t.day,t.slot,t.duration,t.party,t.period].join(' ・ ')}</p>${select('kind','料金区分',t.kinds)}`:
       '<p class="tip">'+ps[0].unit+' ・ '+ps[0].conditions+'</p>';
+    if(ps.some(p=>p.window)){
+      $('terms').insertAdjacentHTML('beforeend','<label>利用開始日時（日本時間）<input type="datetime-local" id="booking" value="'+useTime()+'"></label><small>30分すべてが対象時間に入る場合に計算。最終開始は18:30。過去の日時は当時の試算です。</small>');
+    }
     $('budgets').innerHTML=ps.map(p=>{
       const choices=options(p.area,passes,{order:'cheap'});
       return `<article class="rule"><h3>${p.name}</h3>
@@ -32,9 +36,11 @@ function budget(all,state,passes){
     for(const p of ps){
       const r=options(p.area,passes).find(r=>r.id===$('via-'+p.id).value);
       const extra=$('extraFee').valueAsNumber;
-      const sum=total(p,r,kind,extra);
-      $('result-'+p.id).innerHTML=`<small>${expired(p)?'期限切れの記録':'利用 '+money(p[kind])+' ＋ 往復 '+money(r?.round)+' ＋ 必須 '+money(p.surcharge)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null)}</small>
-        <b class="money">合計　${money(sum)}</b>`;
+      const at=$('booking')?.value;
+      const reason=unavailable(p,at);
+      const sum=total(p,r,kind,extra,at);
+      $('result-'+p.id).innerHTML=`<small>${reason?reason+' ・ 料金を適用できません':'利用 '+money(p[kind])+' ＋ 往復 '+money(r?.round)+' ＋ 必須 '+money(p.surcharge)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null)}</small>
+        <b class="money">合計　${reason?'対象外':money(sum)}</b>`;
     }
   }
   $('body').oninput=e=>e.target.id==='target'?populate():calculate();
@@ -43,6 +49,7 @@ function budget(all,state,passes){
 function submission(state){
   const station=byId[state.station]||byId.matsu;
   $('body').innerHTML=`<p class="small">GitHubで公開されます。氏名・連絡先や個人が写る画像は入れないでください。管理者が確認してからサイトに掲載します。</p>
+    <details><summary>GitHubアカウントがない場合</summary><p>下書きをコピーするかJSONで保存し、運営メンバーに直接渡せます。保存だけでは送信されません。専用の匿名受付窓口は準備中です。</p></details>
     <form id="submit">
     ${select('type','情報の種類',kinds,state.focus?(state.focus.number?'exit':'landmark'):state.trail?'walk':state.place?'shop':'route')}
     <div class="grid">${select('area','駅',Object.fromEntries(stations.map(s=>[s.name,s.name])),station.name)}
@@ -90,11 +97,15 @@ export function dialogs(all,state,passes,refs){
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
-    if(b.dataset.place)modal.close();
+    if(b.dataset.place||b.dataset.station)modal.close();
     const id=b.dataset.dialog;
     if(!id)return;
-    $('heading').textContent={cost:'交通費込みの費用比較',post:'情報を投稿',crowd:'混雑を避けるには'}[id];
+    $('heading').textContent={coverage:'全駅の調査状況',cost:'交通費込みの費用比較',post:'情報を投稿',crowd:'混雑を避けるには'}[id];
     $('body').oninput=null;
+    if(id==='coverage'){
+      $('picker').close();
+      $('body').innerHTML=coverageView();
+    }
     if(id==='cost')budget(all,state,passes);
     if(id==='post')submission(state);
     if(id==='crowd')$('body').innerHTML=`<p class="small">${checked} 確認 ・ 公開情報に基づく傾向。現在の混雑状況は未計測です。</p>
