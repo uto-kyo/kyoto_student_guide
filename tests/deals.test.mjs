@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import test from 'node:test';
+
+const get = name => readFileSync(new URL('../'+name,import.meta.url),'utf8');
+const page=get('deals.html');
+const records=[...page.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)].map(([,attrs,body])=>{
+ const data=Object.fromEntries([...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map(([,k,v])=>[k,v]));
+ return {data,body,dataset:{area:data['data-area'],kind:data['data-kind'],review:data['data-review']},hidden:false};
+});
+
+test('Pages navigation, original headings and self-contained deal cards',()=>{
+ for(const file of ['index.html','tools/index.template.html']) assert.match(get(file),/href="\.\/deals\.html"/);
+ assert.match(page,/href="\.\/index\.html"/);
+ assert.match(page,/<html lang="ja">/);
+ assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
+ assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
+ assert.ok(records.length>=15);
+ const areas=new Set(['matsugasaki','ichijoji','takano','hyakumanben','kyoto']);
+ for(const {data,body,dataset} of records){
+  assert.equal(data.class,'deal-card');
+  assert.ok(areas.has(dataset.area));
+  assert.ok(['student','coupon'].includes(dataset.kind));
+  for(const css of ['deal-benefit','deal-conditions','deal-checked','deal-links']) assert.ok(body.includes(css));
+  assert.match(body,/<a href="https:\/\//);
+  if(dataset.review==='true') assert.match(body,/撮影日不明/);
+  else assert.match(body,/20\d\d-\d\d-\d\d/);
+ }
+ assert.equal(records.filter(x=>x.dataset.review==='true').length,2);
+ assert.match(page,/id="filter-form" hidden/);
+});
+
+test('area, offer type, and unverified filters combine, reset, and show empty state',()=>{
+ const ids=['deal-list','filter-form','filter-area','filter-kind','filter-review','deal-count','no-results','filter-clear','empty-clear'];
+ const el=Object.fromEntries(ids.map(id=>[id,{value:'',hidden:true,checked:false,events:{},
+   addEventListener(k,f){this.events[k]=f;}}]));
+ el['deal-list'].querySelectorAll=()=>records;
+ runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>el[id]}});
+ const visible=()=>records.filter(r=>!r.hidden);
+ const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
+ assert.equal(el['filter-form'].hidden,false);
+ assert.equal(visible().length,records.length);
+ set('filter-area','matsugasaki');
+ assert.ok(visible().some(r=>r.data.id==='life-matsugasaki'));
+ assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'));
+ set('filter-kind','student');
+ assert.ok(visible().some(r=>r.data.id==='kairikiya-kitayama'));
+ assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'&&r.dataset.kind==='student'));
+ set('filter-review',true);
+ assert.equal(visible().length,0);
+ assert.equal(el['no-results'].hidden,false);
+ el['empty-clear'].events.click();
+ assert.equal(visible().length,records.length);
+ assert.equal(el['no-results'].hidden,true);
+ set('filter-review',true);
+ assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
+ el['filter-clear'].events.click();
+ assert.equal(visible().length,records.length);
+});
