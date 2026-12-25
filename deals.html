@@ -29,6 +29,9 @@ a:hover{color:var(--persimmon);}
 .note{margin:0 0 18px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--persimmon);border-radius:8px;font-size:.82rem;color:var(--muted);}
 .note strong{color:var(--ink);}
 .filters{margin:0 0 14px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;}
+.query-field{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.85rem;font-weight:650;color:var(--forest)}
+.query-field input{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 10px;font:inherit;color:var(--ink)}
+.query-field span{white-space:nowrap}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;}
 .filter-field{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;font-size:.82rem;font-weight:600;color:var(--forest);}
 .filter-field select,.pill-toggle,.pill-clear{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;}
@@ -65,6 +68,7 @@ article.deal-card[data-review="true"] .deal-badge{background:var(--persimmon-sof
 <section class="intro"><h1>学割・クーポン</h1><p>食費や移動費を少しでも抑えたい学生向けに、周辺エリアの学割とアプリクーポンをまとめています。</p></section>
 <aside class="note" aria-label="掲載条件の注意">アプリクーポンは<strong>アカウント・店舗・時期</strong>によって内容や配布有無が変わります。<strong>店頭記録・要確認</strong>の項目は利用や割引額を保証しないため、来店前に店頭表示や公式条件をご確認ください。</aside>
 <form class="filters" id="filter-form" hidden aria-label="絞り込み">
+<label class="query-field" for="filter-query"><span>キーワード</span><input id="filter-query" type="search" name="q" placeholder="店名・駅名・特典（例：松ヶ崎）" maxlength="100"></label>
 <div class="filter-row">
 <label class="filter-field" for="filter-area"><span>エリア</span><select id="filter-area" name="area"><option value="">すべて</option><option value="matsugasaki">松ヶ崎・北山・京都北部</option><option value="ichijoji">一乗寺・修学院</option><option value="takano">高野</option><option value="hyakumanben">百万遍</option><option value="kyoto">京都駅</option><option value="center">四条・三条・御池</option><option value="west">二条・西院・大宮</option><option value="campus">今出川・西陣</option><option value="south">山科・伏見・桂ほか</option></select></label>
 <label class="filter-field" for="filter-kind"><span>種別</span><select id="filter-kind" name="kind"><option value="">すべて</option><option value="student">学割</option><option value="coupon">アプリクーポン</option></select></label>
@@ -864,17 +868,40 @@ article.deal-card[data-review="true"] .deal-badge{background:var(--persimmon-sof
 const list=document.getElementById('deal-list'),form=document.getElementById('filter-form');
 const areaEl=document.getElementById('filter-area'),kindEl=document.getElementById('filter-kind'),revEl=document.getElementById('filter-review');
 const countEl=document.getElementById('deal-count'),emptyEl=document.getElementById('no-results');
+  function normalizeText(value) {
+    var text = String(value == null ? '' : value);
+    if (typeof text.normalize === 'function') {
+      text = text.normalize('NFKC');
+    }
+    text = text.toLowerCase();
+    text = text.replace(/[\u30a1-\u30f6\u30fd\u30fe]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+    });
+    return text.replace(/\s+/g, ' ').trim();
+  }
+const queryEl=document.getElementById('filter-query');
+const areas=new Map(Array.from(areaEl.options,o=>[o.value,o.textContent]));
 const cards=Array.from(list.querySelectorAll('article.deal-card'));
+const searchText=cards.map(c=>normalizeText([
+  ...Array.from(c.querySelectorAll('h2,.deal-area,.deal-badge,.deal-benefit'),e=>e.textContent),
+  areas.get(c.dataset.area)
+].join(' ')));
 const apply=()=>{
-const area=areaEl.value,kind=kindEl.value,rev=revEl.checked;let shown=0;
-for(const c of cards){const ok=(!area||c.dataset.area===area)&&(!kind||c.dataset.kind===kind)&&(!rev||c.dataset.review==='true');c.hidden=!ok;if(ok)shown++;}
-const total=cards.length,filtered=Boolean(area||kind||rev);
+const area=areaEl.value,kind=kindEl.value,rev=revEl.checked;
+const terms=normalizeText(queryEl.value).split(' ').filter(Boolean);let shown=0;
+for(const [i,c] of cards.entries()){
+ const ok=(!area||c.dataset.area===area)&&(!kind||c.dataset.kind===kind)&&
+  (!rev||c.dataset.review==='true')&&terms.every(term=>searchText[i].includes(term));
+ c.hidden=!ok;if(ok)shown++;
+}
+const total=cards.length,filtered=Boolean(area||kind||rev||terms.length);
 if(!total){countEl.textContent='掲載中の情報はありません（0件）';emptyEl.hidden=true;return;}
 countEl.textContent=shown?(filtered?shown+'件を表示（全'+total+'件中）':'全'+total+'件を表示'):'0件（全'+total+'件中）条件に一致しません';
 emptyEl.hidden=shown>0;
 };
-const reset=()=>{areaEl.value='';kindEl.value='';revEl.checked=false;apply();};
+const reset=()=>{areaEl.value='';kindEl.value='';revEl.checked=false;queryEl.value='';apply();};
 form.addEventListener('submit',e=>e.preventDefault());
+queryEl.addEventListener('input',apply);
 areaEl.addEventListener('change',apply);kindEl.addEventListener('change',apply);revEl.addEventListener('change',apply);
 document.getElementById('filter-clear').addEventListener('click',reset);document.getElementById('empty-clear').addEventListener('click',reset);
 form.hidden=false;apply();})();</script></body></html>
