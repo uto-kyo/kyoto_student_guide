@@ -17,7 +17,7 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  assert.ok(records.length>=15);
- const areas=new Set(['matsugasaki','ichijoji','takano','hyakumanben','kyoto']);
+ const areas=new Set(['matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
   assert.ok(areas.has(dataset.area));

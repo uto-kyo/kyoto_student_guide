@@ -23,5 +23,6 @@ jobs:
           fi
       - run: node tools/publish.mjs --check
       - run: node tools/compact.mjs --check
+      - run: node tools/deals.mjs --check
       - run: node tests/validate.mjs
       - run: node --test tests/*.test.mjs

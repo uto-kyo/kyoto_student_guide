@@ -1,0 +1,157 @@
+{
+  "checked": "2026-12-25",
+  "brands": {
+    "kai": {
+      "label": "魁力屋",
+      "kind": "student",
+      "benefit": "学割カード提示で定食150円引き",
+      "conditions": "中学生以上の学生本人が学生証を提示してカードを受け取ります。店内飲食のみ。ラーメン10杯分のスタンプで次回対象ラーメン1杯無料。配布は2027年3月31日まで（カード利用期限とは別）。",
+      "url": "https://www.kairikiya.co.jp/news/7070"
+    },
+    "kara": {
+      "label": "ジャンカラ",
+      "kind": "student",
+      "benefit": "学生証提示で学割料金",
+      "conditions": "中学・高校・大学・大学院・専門学校の学生が対象。入室時に学生証を提示。曜日・時間・繁忙期の料金は、店舗ページの料金表をご確認ください。",
+      "url": "https://jankara.ne.jp/mm/fee.html"
+    }
+  },
+  "stores": [
+    {
+      "id": "deal-kai-1",
+      "brand": "kai",
+      "name": "魁力屋 河原町三条店",
+      "area": "center",
+      "place": "河原町三条",
+      "url": "https://shop.kairikiya.co.jp/stores/1"
+    },
+    {
+      "id": "deal-kai-2",
+      "brand": "kai",
+      "name": "魁力屋 堀川五条店",
+      "area": "center",
+      "place": "堀川五条",
+      "url": "https://shop.kairikiya.co.jp/stores/2"
+    },
+    {
+      "id": "deal-kai-129",
+      "brand": "kai",
+      "name": "魁力屋 四条烏丸店",
+      "area": "center",
+      "place": "四条烏丸",
+      "url": "https://shop.kairikiya.co.jp/stores/129"
+    },
+    {
+      "id": "deal-kai-187",
+      "brand": "kai",
+      "name": "魁力屋 二条駅前店",
+      "area": "west",
+      "place": "二条駅前",
+      "url": "https://shop.kairikiya.co.jp/stores/187"
+    },
+    {
+      "id": "deal-kai-58",
+      "brand": "kai",
+      "name": "魁力屋 西大路西ノ京店",
+      "area": "west",
+      "place": "西大路・西ノ京",
+      "url": "https://shop.kairikiya.co.jp/stores/58"
+    },
+    {
+      "id": "deal-kai-212",
+      "brand": "kai",
+      "name": "魁力屋 四条室町店",
+      "area": "center",
+      "place": "四条室町",
+      "url": "https://shop.kairikiya.co.jp/stores/212"
+    },
+    {
+      "id": "deal-kai-51",
+      "brand": "kai",
+      "name": "魁力屋 吉祥院店",
+      "area": "south",
+      "place": "吉祥院",
+      "url": "https://shop.kairikiya.co.jp/stores/51"
+    },
+    {
+      "id": "deal-kai-21",
+      "brand": "kai",
+      "name": "魁力屋 山科小野店",
+      "area": "south",
+      "place": "山科・小野",
+      "url": "https://shop.kairikiya.co.jp/stores/21"
+    },
+    {
+      "id": "deal-kai-199",
+      "brand": "kai",
+      "name": "魁力屋 京都東インター店",
+      "area": "south",
+      "place": "山科・京都東IC",
+      "url": "https://shop.kairikiya.co.jp/stores/199"
+    },
+    {
+      "id": "deal-kara-146",
+      "brand": "kara",
+      "name": "ジャンカラ 京都駅前店",
+      "area": "kyoto",
+      "place": "京都駅前",
+      "url": "https://jankara.ne.jp/shop/146/"
+    },
+    {
+      "id": "deal-kara-255",
+      "brand": "kara",
+      "name": "ジャンカラ 京都駅前2号店",
+      "area": "kyoto",
+      "place": "京都駅前・ENTERTAINMENT HUB KYOTO",
+      "url": "https://jankara.ne.jp/shop/255/"
+    },
+    {
+      "id": "deal-kara-053",
+      "brand": "kara",
+      "name": "ジャンカラ 四条河原町店",
+      "area": "center",
+      "place": "四条河原町",
+      "url": "https://jankara.ne.jp/shop/053/"
+    },
+    {
+      "id": "deal-kara-104",
+      "brand": "kara",
+      "name": "ジャンカラ 河原町本店",
+      "area": "center",
+      "place": "河原町",
+      "url": "https://jankara.ne.jp/shop/104/"
+    },
+    {
+      "id": "deal-kara-248",
+      "brand": "kara",
+      "name": "ジャンカラ 京都河原町近江屋店",
+      "area": "center",
+      "place": "河原町",
+      "url": "https://jankara.ne.jp/shop/248/"
+    },
+    {
+      "id": "deal-kara-132",
+      "brand": "kara",
+      "name": "ジャンカラ 西院駅前店",
+      "area": "west",
+      "place": "西院駅前",
+      "url": "https://jankara.ne.jp/shop/132/"
+    },
+    {
+      "id": "deal-kara-148",
+      "brand": "kara",
+      "name": "ジャンカラ 同志社前店",
+      "area": "campus",
+      "place": "今出川・同志社前",
+      "url": "https://jankara.ne.jp/shop/148/"
+    },
+    {
+      "id": "deal-kara-187",
+      "brand": "kara",
+      "name": "ジャンカラ 四条大宮駅前店",
+      "area": "west",
+      "place": "四条大宮",
+      "url": "https://jankara.ne.jp/shop/187/"
+    }
+  ]
+}
