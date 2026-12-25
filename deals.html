@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学割・クーポン | 京都のりかえ帖</title>
+<meta name="description" content="松ヶ崎・一乗寺・高野・百万遍・京都駅周辺の学生向け学割・アプリクーポン情報。">
+<style>
+:root{--forest:#203c32;--paper:#f6f2e7;--surface:#fffdf8;--line:#dbd6c8;--ink:#1b2a24;--muted:#4b5b55;--persimmon:#a53e1e;--persimmon-soft:#f9ebe4;--forest-soft:#e6ece9;}
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none!important;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","BIZ UDPGothic",sans-serif;line-height:1.6;overflow-wrap:break-word;}
+a{color:var(--forest);text-underline-offset:3px;}
+a:hover{color:var(--persimmon);}
+:focus-visible{outline:2px solid var(--persimmon);outline-offset:2px;}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--forest);color:var(--paper);padding:8px 14px;border-radius:0 0 8px 0;z-index:10;}
+.skip-link:focus{left:0;}
+.site-bar{background:var(--forest);color:var(--paper);border-bottom:3px solid var(--persimmon);}
+.site-bar-inner,.wrap,.site-footer-inner{max-width:960px;margin:0 auto;padding-left:14px;padding-right:14px;}
+.site-bar-inner{min-height:52px;padding-top:10px;padding-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;}
+.site-brand{color:var(--paper);text-decoration:none;font-weight:700;font-size:1rem;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px;}
+.site-brand:hover{color:#f6d0bc;}
+.site-bar :focus-visible{outline-color:#f6d0bc;}
+.site-sub{font-size:.82rem;color:#dce5e0;letter-spacing:.04em;}
+.wrap{padding-top:22px;padding-bottom:44px;}
+.intro{margin-bottom:14px;}
+.intro h1{margin:0 0 6px;font-size:clamp(1.38rem,4.5vw,1.75rem);line-height:1.3;color:var(--forest);letter-spacing:.01em;}
+.intro p{margin:0;font-size:.94rem;color:var(--muted);max-width:65ch;}
+.note{margin:0 0 18px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--persimmon);border-radius:8px;font-size:.82rem;color:var(--muted);}
+.note strong{color:var(--ink);}
+.filters{margin:0 0 14px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;}
+.filter-field{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;font-size:.82rem;font-weight:600;color:var(--forest);}
+.filter-field select,.pill-toggle,.pill-clear{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;}
+.filter-field select{padding:4px 12px;max-width:100%;min-width:0;cursor:pointer;}
+.pill-toggle{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;cursor:pointer;user-select:none;}
+.pill-toggle input{margin:0;width:16px;height:16px;accent-color:var(--persimmon);}
+.pill-clear{padding:4px 14px;background:transparent;color:var(--forest);cursor:pointer;}
+.pill-clear:hover{border-color:var(--persimmon);color:var(--persimmon);}
+.status-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;}
+.deal-count{margin:0;font-size:.85rem;font-weight:600;color:var(--forest);}
+.deal-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;}
+article.deal-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:7px;min-width:0;overflow-wrap:anywhere;}
+article.deal-card[data-review="true"]{border-left:4px solid var(--persimmon);}
+article.deal-card h2{margin:0;font-size:1.05rem;line-height:1.38;color:var(--forest);}
+.deal-area{margin:0;font-size:.8rem;font-weight:600;color:var(--muted);}
+.deal-badge{display:inline-block;align-self:flex-start;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--forest-soft);color:var(--forest);border:1px solid var(--line);}
+article.deal-card[data-review="true"] .deal-badge{background:var(--persimmon-soft);color:var(--persimmon);border-color:#e9c7ba;}
+.deal-benefit{margin:2px 0 0;font-size:.94rem;font-weight:700;color:var(--ink);}
+.deal-conditions{margin:0;font-size:.86rem;color:var(--ink);}
+.deal-checked{margin:0;font-size:.78rem;color:var(--muted);}
+.deal-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:.84rem;font-weight:600;}
+.deal-links a{max-width:100%;overflow-wrap:anywhere;}
+.empty{padding:24px 16px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.9rem;}
+.empty p{margin:0 0 12px;}
+.site-footer{border-top:1px solid var(--line);padding:16px 0 24px;font-size:.8rem;color:var(--muted);}
+.site-footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;}
+@media(min-width:640px){.site-bar-inner,.wrap,.site-footer-inner{padding-left:20px;padding-right:20px;}.filters{padding:14px 16px;}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-bar"><div class="site-bar-inner"><a class="site-brand" href="./index.html">&larr; 京都のりかえ帖</a><span class="site-sub">学割・クーポン</span></div></header>
+<main id="main" class="wrap">
+<section class="intro"><h1>学割・クーポン</h1><p>食費や移動費を少しでも抑えたい学生向けに、周辺エリアの学割とアプリクーポンをまとめています。</p></section>
+<aside class="note" aria-label="掲載条件の注意">アプリクーポンは<strong>アカウント・店舗・時期</strong>によって内容や配布有無が変わります。<strong>店頭記録・要確認</strong>の項目は利用や割引額を保証しないため、来店前に店頭表示や公式条件をご確認ください。</aside>
+<form class="filters" id="filter-form" hidden aria-label="絞り込み">
+<div class="filter-row">
+<label class="filter-field" for="filter-area"><span>エリア</span><select id="filter-area" name="area"><option value="">すべて</option><option value="matsugasaki">松ヶ崎・北山周辺</option><option value="ichijoji">一乗寺・修学院</option><option value="takano">高野</option><option value="hyakumanben">百万遍</option><option value="kyoto">京都駅</option></select></label>
+<label class="filter-field" for="filter-kind"><span>種別</span><select id="filter-kind" name="kind"><option value="">すべて</option><option value="student">学割</option><option value="coupon">アプリクーポン</option></select></label>
+<label class="pill-toggle" for="filter-review"><input type="checkbox" id="filter-review" name="review"><span>要確認のみ</span></label>
+<button type="button" id="filter-clear" class="pill-clear">絞り込みを解除</button>
+</div>
+</form>
+<div class="status-row"><p id="deal-count" class="deal-count" role="status" aria-live="polite" aria-atomic="true">全件を表示中</p></div>
+<section id="deal-list" class="deal-list" aria-label="学割・クーポン一覧">
+<article class="deal-card" id="mcd-kita" data-area="ichijoji" data-kind="coupon">
+<h2>マクドナルド 北白川店</h2>
+<p class="deal-area">一乗寺・北白川</p>
+<span class="deal-badge">アプリクーポン</span>
+<p class="deal-benefit">公式アプリにクーポンを配信</p>
+<p class="deal-conditions">受取店舗を選び、アプリに表示された対象商品・期限・注文方法を確認してください。割引内容は店舗や配信時期で変わります。</p>
+<p class="deal-checked">公式情報確認：2026-12-25</p>
+<div class="deal-links"><a href="https://map.mcdonalds.co.jp/map/26017">店舗情報</a><a href="https://www.mcdonalds.co.jp/shop/mobile/">公式アプリ</a><a href="https://www.mcdonalds.co.jp/cservice/list.mobileorder/">利用条件</a></div>
+</article>
+<article class="deal-card" id="mcd-raku" data-area="takano" data-kind="coupon">
+<h2>マクドナルド 洛北阪急スクエア店</h2>
+<p class="deal-area">高野・洛北阪急スクエア</p>
+<span class="deal-badge">アプリクーポン</span>
+<p class="deal-benefit">公式アプリにクーポンを配信</p>
+<p class="deal-conditions">受取店舗を選び、アプリに表示された対象商品・期限・注文方法を確認してください。割引内容は店舗や配信時期で変わります。</p>
+<p class="deal-checked">公式情報確認：2026-12-25</p>
+<div class="deal-links"><a href="https://map.mcdonalds.co.jp/map/26595">店舗情報</a><a href="https://www.mcdonalds.co.jp/shop/mobile/">公式アプリ</a><a href="https://www.mcdonalds.co.jp/cservice/list.mobileorder/">利用条件</a></div>
+</article>
+<!-- DEAL_CARDS -->
+</section>
+<div id="no-results" class="empty" hidden><p>条件に一致する学割・クーポンがありません。</p><button type="button" id="empty-clear" class="pill-clear">すべての表示に戻す</button></div>
+</main>
+<footer class="site-footer"><div class="site-footer-inner"><a href="./index.html">京都のりかえ帖 トップへ戻る</a><span>表示条件・価格は変更される場合があります</span></div></footer>
+<script>
+(()=>{
+const list=document.getElementById('deal-list'),form=document.getElementById('filter-form');
+const areaEl=document.getElementById('filter-area'),kindEl=document.getElementById('filter-kind'),revEl=document.getElementById('filter-review');
+const countEl=document.getElementById('deal-count'),emptyEl=document.getElementById('no-results');
+const cards=Array.from(list.querySelectorAll('article.deal-card'));
+const apply=()=>{
+const area=areaEl.value,kind=kindEl.value,rev=revEl.checked;let shown=0;
+for(const c of cards){const ok=(!area||c.dataset.area===area)&&(!kind||c.dataset.kind===kind)&&(!rev||c.dataset.review==='true');c.hidden=!ok;if(ok)shown++;}
+const total=cards.length,filtered=Boolean(area||kind||rev);
+if(!total){countEl.textContent='掲載中の情報はありません（0件）';emptyEl.hidden=true;return;}
+countEl.textContent=shown?(filtered?shown+'件を表示（全'+total+'件中）':'全'+total+'件を表示'):'0件（全'+total+'件中）条件に一致しません';
+emptyEl.hidden=shown>0;
+};
+const reset=()=>{areaEl.value='';kindEl.value='';revEl.checked=false;apply();};
+form.addEventListener('submit',e=>e.preventDefault());
+areaEl.addEventListener('change',apply);kindEl.addEventListener('change',apply);revEl.addEventListener('change',apply);
+document.getElementById('filter-clear').addEventListener('click',reset);document.getElementById('empty-clear').addEventListener('click',reset);
+form.hidden=false;apply();})();</script></body></html>
