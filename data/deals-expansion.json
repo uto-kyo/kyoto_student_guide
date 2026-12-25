@@ -14,6 +14,48 @@
       "benefit": "学生証提示で学割料金",
       "conditions": "中学・高校・大学・大学院・専門学校の学生が対象。入室時に学生証を提示。曜日・時間・繁忙期の料金は、店舗ページの料金表をご確認ください。",
       "url": "https://jankara.ne.jp/mm/fee.html"
+    },
+    "ohsho": {
+      "label": "餃子の王将",
+      "kind": "coupon",
+      "benefit": "配信されている公式アプリのクーポンを利用",
+      "conditions": "対象券をアプリで開き、店頭会計でバーコードを提示。店舗・商品・期限などは券面で確認してください。",
+      "url": "https://www.ohsho.co.jp/info/2018/post_21.html"
+    },
+    "mcd": {
+      "label": "マクドナルド",
+      "kind": "coupon",
+      "benefit": "公式アプリで選択店舗のクーポンを確認",
+      "conditions": "受取店舗を選び、対象の商品・期限・注文方法をご確認ください。使える券は店舗や配信時期で異なります。",
+      "url": "https://www.mcdonalds.co.jp/cservice/list.mobileorder/"
+    },
+    "misdo": {
+      "label": "ミスタードーナツ",
+      "kind": "coupon",
+      "benefit": "公式アプリに表示されるクーポンや来店特典",
+      "conditions": "会員登録や対象商品の購入が必要な特典があります。ショップや販売形態による対象外の場合もあるため、アプリで確認してください。",
+      "url": "https://www.misterdonut.jp/app/"
+    },
+    "maru": {
+      "label": "丸亀製麺",
+      "kind": "coupon",
+      "benefit": "公式アプリの配信券・来店スタンプ交換券",
+      "conditions": "対象商品・店舗・利用期限をアプリの券面で確認してください。配信内容は時期により変わります。",
+      "url": "https://jp.marugame.com/shop/app/"
+    },
+    "life": {
+      "label": "ライフ",
+      "kind": "coupon",
+      "benefit": "ライフアプリで対象商品クーポンをセット",
+      "conditions": "店舗と対象商品を確認し、該当クーポンを事前にセット。期限や使える会計方法はアプリでご確認ください。",
+      "url": "https://www.lifecorp.jp/lp_app/howto-detail/use-coupon.html"
+    },
+    "kfc": {
+      "label": "ケンタッキーフライドチキン",
+      "kind": "coupon",
+      "benefit": "会員向け公式アプリ・WEBクーポン",
+      "conditions": "無料会員登録が必要です。配信の有無・対象店舗・利用条件を券面で確認してください。",
+      "url": "https://www.kfc.co.jp/coupon"
     }
   },
   "stores": [
@@ -152,6 +194,270 @@
       "area": "west",
       "place": "四条大宮",
       "url": "https://jankara.ne.jp/shop/187/"
+    },
+    {
+      "id": "deal-ohsho-1404",
+      "brand": "ohsho",
+      "name": "餃子の王将 烏丸北大路店",
+      "area": "matsugasaki",
+      "place": "烏丸北大路",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1404/"
+    },
+    {
+      "id": "deal-ohsho-1457",
+      "brand": "ohsho",
+      "name": "餃子の王将 白梅町店",
+      "area": "campus",
+      "place": "北野白梅町",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1457/"
+    },
+    {
+      "id": "deal-ohsho-1091",
+      "brand": "ohsho",
+      "name": "餃子の王将 宝ヶ池店",
+      "area": "matsugasaki",
+      "place": "宝ヶ池・国際会館",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1091/"
+    },
+    {
+      "id": "deal-ohsho-1441",
+      "brand": "ohsho",
+      "name": "餃子の王将 百万遍店",
+      "area": "hyakumanben",
+      "place": "百万遍",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1441/"
+    },
+    {
+      "id": "deal-ohsho-1458",
+      "brand": "ohsho",
+      "name": "GYOZA OHSHO 烏丸御池店",
+      "area": "center",
+      "place": "烏丸御池",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1458/"
+    },
+    {
+      "id": "deal-ohsho-1001",
+      "brand": "ohsho",
+      "name": "餃子の王将 四条大宮店",
+      "area": "west",
+      "place": "四条大宮",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1001/"
+    },
+    {
+      "id": "deal-ohsho-1005",
+      "brand": "ohsho",
+      "name": "餃子の王将 七条烏丸店",
+      "area": "kyoto",
+      "place": "七条烏丸",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1005/"
+    },
+    {
+      "id": "deal-ohsho-1019",
+      "brand": "ohsho",
+      "name": "餃子の王将 西院店",
+      "area": "west",
+      "place": "西院",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1019/"
+    },
+    {
+      "id": "deal-mcd-26537",
+      "brand": "mcd",
+      "name": "マクドナルド 百万遍店",
+      "area": "hyakumanben",
+      "place": "百万遍",
+      "url": "https://map.mcdonalds.co.jp/map/26537"
+    },
+    {
+      "id": "deal-mcd-26597",
+      "brand": "mcd",
+      "name": "マクドナルド イオンモール北大路店",
+      "area": "matsugasaki",
+      "place": "北大路",
+      "url": "https://map.mcdonalds.co.jp/map/26597"
+    },
+    {
+      "id": "deal-mcd-26033",
+      "brand": "mcd",
+      "name": "マクドナルド 宝ヶ池店",
+      "area": "matsugasaki",
+      "place": "宝ヶ池",
+      "url": "https://map.mcdonalds.co.jp/map/26033"
+    },
+    {
+      "id": "deal-mcd-26605",
+      "brand": "mcd",
+      "name": "マクドナルド 四条烏丸店",
+      "area": "center",
+      "place": "四条烏丸",
+      "url": "https://map.mcdonalds.co.jp/map/26605"
+    },
+    {
+      "id": "deal-mcd-26550",
+      "brand": "mcd",
+      "name": "マクドナルド 京都駅烏丸口店",
+      "area": "kyoto",
+      "place": "京都駅烏丸口",
+      "url": "https://map.mcdonalds.co.jp/map/26550"
+    },
+    {
+      "id": "deal-mcd-26559",
+      "brand": "mcd",
+      "name": "マクドナルド 四条河原町店",
+      "area": "center",
+      "place": "四条河原町",
+      "url": "https://map.mcdonalds.co.jp/map/26559"
+    },
+    {
+      "id": "deal-mcd-26038",
+      "brand": "mcd",
+      "name": "マクドナルド 烏丸丸太町店",
+      "area": "center",
+      "place": "烏丸丸太町",
+      "url": "https://map.mcdonalds.co.jp/map/26038"
+    },
+    {
+      "id": "deal-mcd-26034",
+      "brand": "mcd",
+      "name": "マクドナルド 西院駅前店",
+      "area": "west",
+      "place": "西院駅前",
+      "url": "https://map.mcdonalds.co.jp/mcdonalds/map/26034"
+    },
+    {
+      "id": "deal-misdo-1339",
+      "brand": "misdo",
+      "name": "ミスタードーナツ イオンモール北大路ショップ",
+      "area": "matsugasaki",
+      "place": "北大路",
+      "url": "https://md.mapion.co.jp/b/misterdonut/info/1339/"
+    },
+    {
+      "id": "deal-misdo-0172",
+      "brand": "misdo",
+      "name": "ミスタードーナツ 出町ショップ",
+      "area": "hyakumanben",
+      "place": "出町",
+      "url": "https://md.mapion.co.jp/b/misterdonut/info/0172/"
+    },
+    {
+      "id": "deal-misdo-1947",
+      "brand": "misdo",
+      "name": "ミスタードーナツ JR京都駅ビルショップ",
+      "area": "kyoto",
+      "place": "JR京都駅ビル",
+      "url": "https://md.mapion.co.jp/b/misterdonut/info/1947/"
+    },
+    {
+      "id": "deal-misdo-1417",
+      "brand": "misdo",
+      "name": "ミスタードーナツ 近鉄京都ショップ",
+      "area": "kyoto",
+      "place": "近鉄京都駅",
+      "url": "https://md.mapion.co.jp/b/misterdonut/info/1417/"
+    },
+    {
+      "id": "deal-misdo-0252",
+      "brand": "misdo",
+      "name": "ミスタードーナツ 京都ファミリーショップ",
+      "area": "west",
+      "place": "京都ファミリー",
+      "url": "https://md.mapion.co.jp/b/misterdonut/info/0252/"
+    },
+    {
+      "id": "deal-maru-110948",
+      "brand": "maru",
+      "name": "丸亀製麺 イオンモール北大路",
+      "area": "matsugasaki",
+      "place": "北大路",
+      "url": "https://stores.marugame.com/110948"
+    },
+    {
+      "id": "deal-maru-110843",
+      "brand": "maru",
+      "name": "丸亀製麺 京都市役所前",
+      "area": "center",
+      "place": "京都市役所前",
+      "url": "https://stores.marugame.com/110843"
+    },
+    {
+      "id": "deal-maru-110038",
+      "brand": "maru",
+      "name": "丸亀製麺 京都ファミリー",
+      "area": "west",
+      "place": "京都ファミリー",
+      "url": "https://stores.marugame.com/110038"
+    },
+    {
+      "id": "deal-maru-110452",
+      "brand": "maru",
+      "name": "丸亀製麺 イオンモールKYOTO",
+      "area": "kyoto",
+      "place": "京都駅八条口",
+      "url": "https://stores.marugame.com/110452"
+    },
+    {
+      "id": "deal-maru-110966",
+      "brand": "maru",
+      "name": "丸亀製麺 イオンモール京都五条",
+      "area": "west",
+      "place": "西院・西大路五条",
+      "url": "https://stores.marugame.com/110966"
+    },
+    {
+      "id": "deal-life-239",
+      "brand": "life",
+      "name": "ライフ北白川店",
+      "area": "ichijoji",
+      "place": "北白川",
+      "url": "https://store.lifecorp.jp/detail/west239/"
+    },
+    {
+      "id": "deal-life-407",
+      "brand": "life",
+      "name": "ライフ川端東一条店",
+      "area": "hyakumanben",
+      "place": "川端東一条",
+      "url": "https://store.lifecorp.jp/detail/west407/"
+    },
+    {
+      "id": "deal-life-234",
+      "brand": "life",
+      "name": "ライフ二条駅前店",
+      "area": "west",
+      "place": "二条駅前",
+      "url": "https://store.lifecorp.jp/detail/west234/"
+    },
+    {
+      "id": "deal-life-431",
+      "brand": "life",
+      "name": "ライフ四条烏丸店",
+      "area": "center",
+      "place": "四条烏丸",
+      "url": "https://store.lifecorp.jp/detail/west431/"
+    },
+    {
+      "id": "deal-life-227",
+      "brand": "life",
+      "name": "ライフ西陣店",
+      "area": "campus",
+      "place": "西陣",
+      "url": "https://store.lifecorp.jp/detail/west227/"
+    },
+    {
+      "id": "deal-kfc-3518",
+      "brand": "kfc",
+      "name": "ケンタッキーフライドチキン 京都西院店",
+      "area": "west",
+      "place": "西院",
+      "url": "https://search.kfc.co.jp/map/3518"
+    },
+    {
+      "id": "deal-kfc-3166",
+      "brand": "kfc",
+      "name": "ケンタッキーフライドチキン 河原町三条店",
+      "area": "center",
+      "place": "河原町三条",
+      "url": "https://search.kfc.co.jp/map/3166"
     }
   ]
 }
