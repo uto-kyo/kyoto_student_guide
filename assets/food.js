@@ -134,7 +134,7 @@ export function matches(place,f,station){
   if(f.perk==='student'?!b.some(x=>['学割','大学限定'].includes(x)):f.perk&&!b.includes(f.perk))return false;
   if(f.discount==='eligible'&&!(p.perks?b.some(x=>['学割','大学限定'].includes(x)):/学割|U25|組合員/.test(p.type)))return false;
   if(f.discount==='cheap'&&p.type!=='格安候補'&&!(mealPrice(p)!=null&&mealPrice(p)<=1000))return false;
-  return normalize([p.name,byId[p.area].name,p.type,p.conditions,p.unit,extra?.upgrade,...types(p),...b].join(' ')).includes(normalize(f.find||''));
+  return normalize([p.name,byId[p.area].name,p.address,p.access,p.type,p.conditions,p.unit,extra?.upgrade,...types(p),...b].join(' ')).includes(normalize(f.find||''));
 }
 const options=names=>Object.fromEntries(names.map(x=>[x,x]));
 export const foodFilters=f=>`<div class="grid">
