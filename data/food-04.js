@@ -10,10 +10,10 @@ function add(key,area,name,point,address,access,hours,source,foodType,unit,condi
 }
 const breakfast=[{days:[0,1,2,3,4,5,6],opens:450,closes:660}];
 const lunch=[{days:[0,1,2,3,4,5,6],opens:690,closes:840}];
-export function confirmed(priceSource,conditions,rows){
+export function confirmed(priceSource,conditions,rows,menuChecked=checked){
   const items=rows.map(([key,unit,regular,genre,service])=>({key,unit,regular,genre,service,surcharge:0,student:null}));
   const {regular,unit}=items[0];
-  return {checked,meal:true,priceSource,conditions,basis:'店舗別公式メニュー・税込',perks:[],items,
+  return {checked:menuChecked,meal:true,priceSource,conditions,basis:'店舗別公式メニュー・税込',perks:[],items,
     price:regular,regular,unit,surcharge:0};
 }
 export function toast(pdf,yen,room){

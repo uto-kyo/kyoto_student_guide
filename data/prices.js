@@ -1,3 +1,13 @@
+import {prices17} from './food-17.js';
+import {prices16} from './food-16.js';
+import {prices15} from './food-15.js';
+import {prices14} from './food-14.js';
+import {prices13} from './food-13.js';
+import {prices12} from './food-12.js';
+import {prices11} from './food-11.js';
+import {prices10} from './food-10.js';
+import {prices09} from './food-09.js';
+import {prices08} from './food-08.js';
 import {prices07} from './food-07.js';
 import {prices06} from './food-06.js';
 import {prices05,kairiki} from './food-05.js';
@@ -412,7 +422,7 @@ export const prices = {
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   },
-  ...newPrices,...offers,...prices05,...prices06,...prices07
+  ...newPrices,...offers,...prices05,...prices06,...prices07,...prices08,...prices09,...prices10,...prices11,...prices12,...prices13,...prices14,...prices15,...prices16,...prices17
 };
 export const terms = {
   ohsho:{product:'餃子の王将・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'容器1個込み・割引なし',kinds:{price:'通常・非会員'}},

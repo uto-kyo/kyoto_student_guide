@@ -3,10 +3,67 @@ import assert from 'node:assert/strict';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
 import {benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal,matchingMeal} from '../assets/food.js';
-import {total,options,fareChoices} from '../assets/model.js';
+import {total,options,fareChoices,today} from '../assets/model.js';
+const openFucho=Number(today()<'2026-12-29'||today()>'2027-01-03');
+const openHamac=Number(today()<'2026-12-25'||today()>'2027-01-06');
 const all=places.map(p=>({...p,...prices[p.id]}));
 const find=f=>all.filter(p=>matches(p,{scope:'all',...f},'kawara'));
 const shop=id=>all.find(p=>p.id==='food-'+id);
+test('食事台帳で重複する代表点は大学会館の別店舗だけ',()=>{
+  const meals=all.filter(p=>p.category==='食事');
+  const duplicates=key=>Object.values(Object.groupBy(meals,key))
+    .filter(group=>group.length>1).map(group=>group.map(p=>p.id).sort());
+  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+  assert.deepEqual(duplicates(p=>p.id),[]);
+  assert.deepEqual(duplicates(p=>norm(p.name)),[]);
+  assert.deepEqual(duplicates(p=>norm(p.address)),[['food-ogiso','food-otoya']]);
+  const shared=[['food-ars','food-veritas']];
+  assert.deepEqual(duplicates(p=>[p.lat,p.lng].join(',')),shared);
+  assert.deepEqual(duplicates(p=>p.osmId||p.id),shared);
+  assert.deepEqual(meals.filter(p=>!p.osmId).map(p=>p.id).sort(),
+    ['food-coco-ichijoji','food-coco-kita','food-coco-shimogamo','food-dorf','food-earth-kita','food-fucho','food-gonzo','food-kanbaikan','food-karky','food-kutsurogi','food-kyoya','food-meien','food-purukogi','food-roku','food-seikatei','ortus','saiz-hyaku','saiz-kawa','saiz-kita','saiz-shijo']);
+});
+test('全食事の価格根拠と予算・合計への算入を照合',()=>{
+  for(const p of all.filter(p=>p.category==='食事')){
+    const sources=[p.reference,p.historical,p.evidence].filter(Boolean);
+    assert.ok(sources.length+Number(!!p.meal)<=1,p.id);
+    if(p.meal){
+      assert.equal(new URL(p.priceSource).protocol,'https:',p.id);
+      assert.ok(p.items.length>0,p.id);
+      for(const i of p.items.filter(i=>i.regular!=null)){
+        assert.ok(Number.isSafeInteger(i.regular)&&i.regular>0,p.id);
+        assert.ok(Number.isSafeInteger(i.surcharge)&&i.surcharge>=0,p.id);
+      }
+      continue;
+    }
+    for(const source of sources){
+      assert.ok(Number.isSafeInteger(source.amount)&&source.amount>0,p.id);
+      if(source.kind!=='board'||source.source)assert.equal(new URL(source.source).protocol,'https:',p.id);
+    }
+    assert.deepEqual([p.price,p.regular,p.surcharge],[null,null,null],p.id);
+    assert.equal(mealPrice(p),null,p.id);
+    assert.equal(total(p,{round:520}),null,p.id);
+    assert.equal(budgetPrice(p),null,p.id);
+    assert.equal(budgetPrice(p,true),p.reference&&!p.reference.minimum?p.reference.amount:null,p.id);
+  }
+});
+test('岡崎・下鴨の店名、住所、アクセス、商品と過去額の扱い',()=>{
+  for(const [id,area,osm,amount,date,terms] of [
+    ['yamamoto-menzou','east','n5010320834',1100,'2024-03-28',['山元 麺蔵','岡崎南御所町','東山駅１番出口','京カレーうどん']],
+    ['kamo-mitarashi','kura','w525380787',750,'2026-02-13',['加茂みたらし茶屋','下鴨松ノ木町','下鴨神社前','みそ雑煮']]
+  ]){
+    const p=shop(id);
+    assert.deepEqual([p.area,p.osmId,p.walk,p.historical.amount,p.historical.asOf],[area,osm,null,amount,date]);
+    for(const term of terms){
+      const expected=term==='東山駅１番出口'?[p.id,'food-momak-505']:[p.id];
+      assert.deepEqual(find({find:term,budget:'unknown'}).map(s=>s.id),expected,term);
+      for(const budget of ['500to800','800','1000','1500']){
+        const ids=find({find:term,budget,includeReference:true}).map(s=>s.id);
+        assert.deepEqual(ids,term==='岡崎南御所町'&&Number(budget)>=1000?['food-gontaro-okazaki']:[],term);
+      }
+    }
+  }
+});
 test('持ち帰りの容器代・深夜加算・曜日別受取枠と松ヶ崎の徒歩予算',()=>{
   const cost=(id,mealDay,mealTime)=>mealPrice(matchingMeal(shop(id),{mealDay,mealTime}));
   for(const id of ['nakau-kita','nakau-kyoto']){
@@ -75,11 +132,11 @@ test('食事の資格の相互排他、予算境界、組合員の別商品と�
   }
 });
 test('店舗の一食価格だけで上限を判定し、参考・条件付き価格を除外',()=>{
-  assert.equal(find({}).length,80);
+  assert.equal(find({}).length,125);
   assert.deepEqual(find({budget:'500'}).map(p=>p.id),['food-nakau-kita','food-nakau-kyoto','food-marugame-kyoto','food-maru-city','food-hotto-sai','food-hotto-nana']);
-  assert.equal(find({budget:'800'}).length,20);
-  assert.equal(find({budget:'1000'}).length,28);
-  assert.equal(find({budget:'unknown'}).length,51);
+  assert.equal(find({budget:'800'}).length,27+openHamac+openFucho);
+  assert.equal(find({budget:'1000'}).length,40+openHamac+openFucho);
+  assert.equal(find({budget:'unknown'}).length,80);
   assert.equal(find({budget:'800',genre:'弁当'}).length,4);
   assert.equal(find({budget:'500',genre:'丼'}).length,2);
   assert.equal(find({genre:'食べ放題',budget:'1000'}).length,0);
@@ -92,7 +149,7 @@ test('特典・配布期間・利用期間と駅別の検索',()=>{
   assert.equal(find({perk:'おかわり'}).length,4);
   assert.equal(find({perk:'大盛無料'}).length,9);
   assert.equal(find({perk:'student',genre:'うどん'}).length,0);
-  assert.equal(find({find:'松 屋'}).length,2);
+  assert.equal(find({find:'松 屋'}).length,3);
   assert.equal(find({genre:'学食'}).length,10);
   assert.equal(find({find:'百万遍',perk:'おかわり'}).length,1);
   assert.equal(all.filter(p=>matches(p,{genre:'弁当'},'kawara')).length,0);
@@ -117,8 +174,8 @@ test('期間外でも白飯の増量は有効。ざるの価格はかけ・ぶ�
 });
 test('500〜800円の実額と注文締切。店数、商品数、800円以下の店舗数を別に確認',()=>{
   const items=find({}).flatMap(p=>p.items||[]).filter(i=>i.regular!=null);
-  assert.equal(items.length,118);
-  assert.equal(items.filter(i=>i.regular>=500&&i.regular<=800).length,72);
+  assert.equal(items.length,149);
+  assert.equal(items.filter(i=>i.regular>=500&&i.regular<=800).length,87);
   const cost=(id,day,time)=>total(matchingMeal(shop(id),{mealDay:day,mealTime:time}),{round:0});
   assert.equal(cost('akky',3,'14:29'),700);
   assert.equal(cost('akky',3,'14:30'),null);
@@ -153,16 +210,16 @@ test('同一条件の通常ラーメンを比較し、別商品の学割を差�
 });
 test('参考額は希望時の予算検索に限定し、最低額・旧価格は除く',()=>{
   const meals=find({});
-  for(const [budget,count] of [['500',9],['800',26],['1000',34],['unknown',51]]){
+  for(const [budget,count] of [['500',16],['800',47+openHamac+openFucho],['1000',61+openHamac+openFucho],['unknown',80]]){
     assert.equal(find({budget,includeReference:true}).length,count);
   }
-  assert.equal(find({find:'松屋',budget:'500',includeReference:true}).length,2);
+  assert.equal(find({find:'松屋',budget:'500',includeReference:true}).length,3);
   assert.equal(find({budget:'500',genre:'うどん',includeReference:true}).length,2);
   assert.equal(find({budget:'500',genre:'定食',includeReference:true}).length,0);
-  assert.equal(find({budget:'500',genre:'丼',includeReference:true}).length,5);
+  assert.equal(find({budget:'500',genre:'丼',includeReference:true}).length,12);
   assert.equal(find({find:'サイゼリヤ',budget:'500',includeReference:true}).length,0);
   assert.equal(find({find:'ハイカラ',budget:'800',includeReference:true}).length,0);
-  assert.deepEqual(['verified','reference','past','conditional','unknown'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[29,10,12,10,19]);
+  assert.deepEqual(['verified','reference','past','conditional','unknown','outside'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[43+openHamac+openFucho,25,18,16,21,2-openHamac-openFucho]);
   for(const p of meals.filter(p=>p.reference||p.historical)){
     assert.equal(budgetPrice(p),null);
     const mock={...p,price:480,regular:480,surcharge:0,meal:true};
@@ -189,15 +246,15 @@ test('同じ店舗でも注文商品・学割条件を分ける',()=>{
 });
 test('範囲・料理・商品名を同じ一食に適用する',()=>{
   const range={budget:'500to800'};
-  assert.equal(find(range).length,20);
-  assert.equal(find({...range,includeReference:true}).length,23);
+  assert.equal(find(range).length,27+openHamac+openFucho);
+  assert.equal(find({...range,includeReference:true}).length,37+openHamac+openFucho);
   assert.equal(find({...range,find:'のり弁当'}).length,3); // しゃけのり弁当は範囲内
   assert.equal(find({...range,find:'釜玉うどん'}).length,2); // 明太釜玉うどん
   assert.equal(find({...range,find:'ぶっかけ'}).length,1);
   assert.equal(find({budget:'500',find:'ロースかつ丼'}).length,0);
   assert.equal(find({genre:'弁当',find:'ロースかつ丼'}).length,0);
-  assert.equal(find({genre:'中華',budget:'800'}).length,3);
-  assert.equal(find({genre:'中華',budget:'800',includeReference:true}).length,3);
+  assert.equal(find({genre:'中華',budget:'800'}).length,5);
+  assert.equal(find({genre:'中華',budget:'800',includeReference:true}).length,10);
   const p=find({find:'ほっともっと'})[0];
   assert.equal(mealPrice(matchingMeal(p,range)),550);
   assert.equal(mealPrice(matchingMeal(p,{...range,genre:'丼'})),690);
@@ -217,4 +274,30 @@ test('店舗SNS・店頭・取材・生協の記録は通常価格や総費用�
   }
   assert.equal(priceInfo(matchingMeal(find({find:'油そば'})[0],{find:'油そば'})).value,'550円');
   assert.equal(find({find:'油そば',budget:'800',includeReference:true}).length,0);
+});
+test('叡山電鉄の路線名・各駅名で沿線店舗を検索できる',()=>{
+  assert.ok(find({find:'叡山電鉄'}).length>=6);
+  assert.ok(find({find:'元田中'}).some(p=>p.id==='food-hiraganakan'));
+  assert.ok(find({find:'茶山'}).some(p=>p.id==='food-tonryu-kitashirakawa'));
+  assert.ok(find({find:'修学院'}).some(p=>p.id==='food-wanpu'));
+  assert.ok(find({find:'一乗寺'}).some(p=>p.id==='food-ohsho-kitashirakawa'));
+});
+test('神宮丸太町周辺の2店の検索と価格の区別',()=>{
+  assert.ok(find({find:'神宮丸太町'}).some(p=>p.id==='food-hiryu'));
+  assert.ok(find({find:'熊野神社前'}).some(p=>p.id==='food-spicy-kumano'));
+  assert.ok(find({find:'206系統'}).some(p=>p.id==='food-spicy-kumano'));
+  const ramen=shop('hiryu'),curry=shop('spicy-kumano');
+  assert.deepEqual([ramen.checked,ramen.evidence.asOf],['2026-12-26','2025-02-17']);
+  assert.equal(ramen.evidence.kind,'archive');
+  assert.deepEqual([ramen.evidence.amount,...ramen.evidence.more.map(row=>row[1])],[980,980,980]);
+  for(const mealTime of ['11:29','11:30','14:29','14:30','17:59','18:00','23:59','00:00']){
+    const item=matchingMeal(ramen,{mealDay:1,mealTime});
+    assert.equal(mealPrice(item),null,mealTime);
+    assert.equal(budgetPrice(item,true),null);
+    assert.equal(total(item,{round:520}),null);
+  }
+  assert.equal(curry.evidence.amount,980);
+  assert.equal(curry.evidence.kind,'article');
+  assert.equal(budgetPrice(curry,true),null);
+  assert.equal(total(curry,{round:520}),null);
 });

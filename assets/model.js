@@ -66,12 +66,15 @@ export function mealRestriction(p){
   const {mealDay,mealTime,affiliation}=p.plan||{};
   const facility=p.facility;
   const item=p.items?.find(i=>i.key===p.selected)??p.items?.[0];
-  if(!facility&&!item?.service)return '';
+  if(item?.serviceUnknown&&(mealTime||(mealDay!=null&&mealDay!=='')))return '提供曜日・時間未確認';
+  if(!facility&&!item?.service&&!p.opening)return '';
   const day=mealDay==null||mealDay===''?null:Number(mealDay);
   if(mealTime&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(mealTime))return '利用時刻を確認';
   const at=mealTime?Number(mealTime.slice(0,2))*60+Number(mealTime.slice(3)):null;
   const fits=w=>at===null||w.opens<=at&&at<w.closes;
   const days=day===null?[0,1,2,3,4,5,6]:[day];
+  if(p.opening&&!days.some(d=>p.opening.some(w=>w.days.includes(d)&&fits(w))))return '通常営業時間外';
+  if(p.uncertainDays?.includes(day))return '週により休業・営業日要確認';
   if(facility?.uncertain.includes(day))return '営業時間未確認';
   if(!days.some(d=>[facility?.hours,item?.service].every(slots=>!slots||slots.some(w=>w.days.includes(d)&&fits(w)))))
     return '提供曜日・時間外';
@@ -81,7 +84,12 @@ export function mealRestriction(p){
 }
 // A dated example is valid only if the whole booking fits its verified window.
 export function unavailable(p,at=useTime()){
-  if(p.category==='食事')return mealRestriction(p);
+  if(p.category==='食事'||p.meal){
+    // 曜日だけの検索では具体的な訪問日は未指定。照合済みの休業期間中は通常週の額を使わない。
+    const c=p.closure,date=at?.slice(0,10);
+    if(c&&c.from<=date&&date<=c.through)return c.through+'まで休業';
+    return mealRestriction(p);
+  }
   if(!p.validUntil&&!p.validFrom&&!p.window)return '';
   if(!p.validUntil||!p.validFrom||!p.window)return '条件未確認';
   if(!/^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d$/.test(at))return '利用日時を指定';

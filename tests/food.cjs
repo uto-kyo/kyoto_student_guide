@@ -21,9 +21,9 @@ const [url,out]=process.argv.slice(2);
    const count=async n=>assert.equal(await p.locator('#spots button').count(),n);
    const shot=async name=>p.screenshot({path:path.join(out,width+'-food-'+name+'.png')});
    await click('[data-tab=places]');
-   await p.selectOption('#scope','all');await count(80);
-   await click('#meals');await p.selectOption('#budget','yen500to800');await count(20);
-   await p.selectOption('#genre','丼');await count(5);
+   await p.selectOption('#scope','all');await count(125);
+   await click('#meals');await p.selectOption('#budget','yen500to800');await count(29);
+   await p.selectOption('#genre','丼');await count(6);
    await click('.shopfilters summary');
    await click('#spots [data-place=food-hotto-sai]');
    await click('#panel [data-dialog=cost]');
@@ -35,7 +35,7 @@ const [url,out]=process.argv.slice(2);
    await shot('takeout');await click('#close');await click('.back');
    await click('.shopfilters summary');await p.selectOption('#genre','');
    await p.selectOption('#budget','yen500');await count(6);
-   await p.check('#includeReference');await count(9);
+   await p.check('#includeReference');await count(16);
    await shot('filters');
    await click('.shopfilters summary');
    await shot('reference-list');
@@ -44,12 +44,12 @@ const [url,out]=process.argv.slice(2);
    await click('#panel [data-dialog=cost]');
    assert.match(await p.innerText('#budgets'),/合計　未確認/);
    await shot('reference-cost');
-   await click('#close');await click('.back');await count(9);
+   await click('#close');await click('.back');await count(16);
    await click('.shopfilters summary');assert.ok(await p.isChecked('#includeReference'));
-   await p.selectOption('#budget','yen800');await count(26);
-   await p.selectOption('#budget','yen1000');await count(34);
+   await p.selectOption('#budget','yen800');await count(49);
+   await p.selectOption('#budget','yen1000');await count(63);
    await p.uncheck('#includeReference');
-   await p.selectOption('#budget','yen800');await count(20);
+   await p.selectOption('#budget','yen800');await count(29);
    await p.selectOption('#genre','弁当');await count(4);
    await click('.shopfilters summary');
    await shot('meal');await click('#spots [data-place=food-yushoku-kita]');
@@ -87,7 +87,7 @@ const [url,out]=process.argv.slice(2);
    await click('#close');await click('.back');await count(4);
    await click('.shopfilters summary');await click('#resetShops');
    await p.selectOption('#scope','all');await click('#meals');
-   for(const [key,n] of [['student',11],['大盛無料',9],['おかわり',4],['大学限定',1],['',80]]){
+   for(const [key,n] of [['student',12],['大盛無料',9],['おかわり',4],['大学限定',1],['',125]]){
     await p.selectOption('#perk',key);await count(n);
    }
    await click('.shopfilters summary');
@@ -142,22 +142,45 @@ const [url,out]=process.argv.slice(2);
    await p.selectOption('#mealItem','kake');
    assert.match(await p.innerText('#budgets'),/利用 680円/);
    await click('#close');await click('.back');
+   await p.fill('#find','岡崎南御所町');await count(2);
+   for(const [term,id] of [['岡崎南御所町34','food-yamamoto-menzou'],['岡崎南御所町19','food-gontaro-okazaki'],['下鴨神社前','food-kamo-mitarashi']]){
+    await p.fill('#find',term);await count(1);
+    assert.equal(await p.locator('#spots button').getAttribute('data-place'),id);
+   }
    for(const shop of added){
     await p.fill('#find',shop.name);await count(1);
     await click('#spots [data-place='+shop.id+']');
     const pin=p.locator('.pin.chosen[data-place='+shop.id+']');
     await pin.waitFor({state:'visible'});
     assert.ok((await pin.getAttribute('aria-label')).includes(shop.name),shop.id);
+    if(shop.lat>35.062){
+     await p.waitForFunction(()=>document.querySelector('#mapnote').textContent.includes('一部未収録'));
+     await shot(shop.id);
+    }
     assert.equal(await p.locator('.walk-path').count(),0);
     assert.match(await p.innerText('#panel'),/徒歩経路は未確認/);
-    const label=prices[shop.id].meal?'支店確認済み':prices[shop.id].reference?'チェーン共通参考':prices[shop.id].historical?'過去の掲載':prices[shop.id].evidence?'予算・合計の対象外':'価格未確認';
+    const label=prices[shop.id].meal?(prices[shop.id].priceCaption||'支店確認済み'):prices[shop.id].reference?'チェーン共通参考':prices[shop.id].historical?'過去の掲載':prices[shop.id].evidence?'予算・合計の対象外':'価格未確認';
     assert.ok((await p.innerText('#panel')).includes(label),shop.id);
     const sources=await p.locator('#panel a').evaluateAll(a=>a.map(e=>e.href));
     const q=prices[shop.id];
-    for(const u of [shop.source,shop.accessSource,q.reference?.source,q.priceSource,q.benefitSource,q.historical?.source,q.evidence?.source].filter(Boolean)){
+    for(const u of [shop.source,shop.accessSource,q.reference?.source,q.priceSource,q.facilitySource,q.closure?.source,q.benefitSource,q.historical?.source,q.evidence?.source].filter(Boolean)){
      assert.ok(sources.includes(new URL(u).href),shop.id+' '+u);
     }
-    assert.ok(sources.some(u=>u.endsWith('/'+shop.osmId.slice(1))),shop.id);
+    if(shop.positionSource){
+      assert.ok(sources.includes(shop.positionSource),shop.id);
+      assert.match(await p.innerText('#panel'),/概略位置/);
+      assert.equal(shop.osmId,undefined);
+    }else assert.ok(sources.some(u=>u.endsWith('/'+shop.osmId.slice(1))),shop.id);
+    if(['food-yamamoto-menzou','food-kamo-mitarashi'].includes(shop.id)){
+     const panel=await p.innerText('#panel');
+     for(const value of [q.unit,q.historical.asOf,q.historical.amount.toLocaleString('ja-JP')+'円','予算・合計の対象外']){
+      assert.ok(panel.includes(value),shop.id+' '+value);
+     }
+     await shot(shop.id);
+     await click('#panel [data-dialog=cost]');
+     assert.match(await p.innerText('#budgets'),/合計　未確認/);
+     await click('#close');
+    }
     assert.ok(await p.evaluate(()=>['body','#panel'].every(s=>{const el=document.querySelector(s);return el.scrollWidth<=el.clientWidth+1})),shop.id);
     if(shop.id==='food-ohsho-hyaku'||shop.id==='food-nakau-kita'){
      const rice=shop.id==='food-ohsho-hyaku';

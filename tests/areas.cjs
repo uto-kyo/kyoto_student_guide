@@ -46,6 +46,9 @@ const [url,out]=process.argv.slice(2);
       if(!exit.exits||exit.collisions)issues++;
       await click('[data-tab=places]');await click('#spots [data-place='+shop+']');
       const walk=await snap(prefix+'-shop');
+      const chosen=await p.locator('.pin.chosen[data-place='+shop+'] span').boundingBox();
+      const canvas=await p.locator('#canvas').boundingBox();
+      assert.ok(chosen&&chosen.x>=canvas.x&&chosen.x+chosen.width<=canvas.x+canvas.width,prefix);
       if(!walk.exits||walk.collisions)issues++;
       assert.equal(await p.locator('.walk-path').count(),2);
       if(s==='matsu'){

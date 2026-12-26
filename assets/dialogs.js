@@ -1,4 +1,5 @@
 import {coverageView} from './coverage.js';
+import {accessSummary,comparisonNote} from './food-transit.js';
 import {stations,byId,checked} from '../data/stations.js';
 import {guidance,observations} from '../data/observations.js';
 import {terms} from '../data/prices.js';
@@ -7,7 +8,14 @@ import {$,select,esc} from './ui.js';
 import {priceInfo,selectMeal,qualify,qualifications,mealControls,readPlan} from './food.js';
 import {today,fareChoices,total,unavailable,useTime,money} from './model.js';
 
-function budget(all,state,passes){
+// 試算から店舗に戻るときも、選択した商品・資格・日時を同時に渡す。
+export function costSelection(place){
+  if(place.category!=='食事'||!$('mealSettings')||$('mealSettings').hidden)return place;
+  const audience=$('costAudience').value;
+  const plan={...readPlan('costMeal'),audience};
+  return selectMeal({...qualify(place,audience),plan},$('mealItem')?.value,audience);
+}
+function budget(all,state,passes,routes){
   const plan=state.place?.plan||($('spots')?{...readPlan('meal'),audience:$('audience').value}:{});
   const eligible=all.filter(p=>p.category!=='駐輪場');
   const start=eligible.find(p=>p.id===state.place?.id)||eligible.find(p=>p.group==='jankara');
@@ -36,14 +44,21 @@ function budget(all,state,passes){
     $('terms').innerHTML=t?`<p class="tip">${[t.product,t.day,t.slot,t.duration,t.party,t.period].join(' ・ ')}</p>${select('kind','料金区分',t.kinds)}`:
       '<p class="tip">'+(ps[0].items?'':ps[0].unit+' ・ ')+ps[0].conditions+'</p>';
     const first=ps[0];
+    if(first.closure){
+      const {from,through}=first.closure;
+      $('terms').insertAdjacentHTML('beforeend','<small>'+esc(from)+'〜'+esc(through)+' 休業。休業中は通常の昼食代を合計しません。</small>');
+    }
     $('mealSettings').hidden=first.category!=='食事';
     if(first.items){
       const available=first.items.filter(item=>ps.every(p=>p.items?.some(i=>i.key===item.key&&
         (i.unconfirmed||i.regular!=null||audience==='student'&&i.student!=null&&i.eligibility))));
-      const previous=audience!=='student'&&regularChoices.get(key)||
+      const previous=(audience!=='student'||!first.items.some(i=>i.student!=null))&&regularChoices.get(key)||
         (ps.some(p=>p.id===state.place?.id)?state.place.selected:null);
+      // 学生専用の商品を検索して開いた時、一般メニューの先頭にすり替えない。
+      const pending=audience!=='student'&&first.items.find(i=>i.key===previous&&i.regular==null&&i.student!=null);
+      if(pending&&ps.every(p=>p.items?.some(i=>i.key===pending.key&&i.regular==null&&i.student!=null)))available.push(pending);
       const selected=available.some(i=>i.key===previous)?previous:available.find(i=>i.student!=null)?.key;
-      const products=Object.fromEntries(available.map(i=>[i.key,i.unit+(i.unconfirmed?'（価格未確認）':'')]));
+      const products=Object.fromEntries(available.map(i=>[i.key,i.unit+(i===pending?'（学生限定）':i.unconfirmed?'（価格未確認）':'')]));
       $('terms').insertAdjacentHTML('beforeend',select('mealItem','比較する商品',products,selected)+
         (first.items.some(i=>i.student!=null)?'<small>対象学生のみ学割を選択可能。対象学年・学生証の要否は店に確認してください。</small>':''));
     }
@@ -53,9 +68,10 @@ function budget(all,state,passes){
     $('budgets').innerHTML=ps.map(p=>{
       const choices=fareChoices(p.area,passes);
       fares.set(p.id,choices);
+      const saved=p.category==='食事'&&choices.find(r=>r.id===routes.get(p.id));
       return `<article class="rule"><h3>${p.name}</h3>
-        ${p.category==='食事'?'<small>'+esc(p.access)+'</small>':''}
-        ${select('via-'+p.id,'往復交通費',Object.fromEntries(choices.map(r=>[r.id,r.title+' ｜ '+money(r.round)])),choices.find(r=>r.base)?.id)}
+        ${p.category==='食事'?'<small>'+esc(accessSummary(p)||p.access)+'</small><small>'+esc(comparisonNote(p))+'</small>':''}
+        ${select('via-'+p.id,'往復交通費',Object.fromEntries(choices.map(r=>[r.id,r.title+' ｜ '+money(r.round)])),(saved||choices.find(r=>r.base))?.id)}
         <div id="result-${p.id}"></div>
         <button class="quiet" data-place="${p.id}">施設の条件・出典を見る</button></article>`;
     }).join('');
@@ -68,6 +84,7 @@ function budget(all,state,passes){
     for(const shop of ps){
       const p=selectMeal({...shop,plan:readPlan('costMeal')},$('mealItem')?.value,$('costAudience').value);
       const r=fares.get(p.id).find(r=>r.id===$('via-'+p.id).value);
+      if(r&&p.category==='食事')routes.set(p.id,r.id);
       const extra=$('extraFee').valueAsNumber;
       const at=$('booking')?.value;
       const reason=unavailable(p,at);
@@ -79,6 +96,7 @@ function budget(all,state,passes){
       }
       const priced=origin==='verified'||origin==='qualified';
       const note=p.category!=='食事'?'':priced?'<small>'+label+' ・ '+esc(p.unit)+'</small>':
+        selected?.regular===null&&selected.student!=null?'<small>学生限定です。対象の場合のみ「学割を試算」を選択してください。</small>':
         '<small>'+label+' '+value+'　支店の一食価格が未確認のため合計しません。</small>';
       if(p.category==='食事'&&!priced){
         $('result-'+p.id).innerHTML=note+'<small>往復 '+money(r?.round)+'</small><b class="money">合計　未確認</b>';
@@ -90,6 +108,7 @@ function budget(all,state,passes){
   }
   $('body').oninput=e=>e.target.id==='costArea'?updateChoices():['target','costAudience'].includes(e.target.id)?populate():calculate();
   updateChoices(start.group||start.id);
+  return calculate;
 }
 function submission(state){
   const station=byId[state.station]||byId.matsu;
@@ -138,6 +157,9 @@ function submission(state){
 }
 export function dialogs(all,state,passes,refs){
   const modal=$('modal');
+  // 金額は保存せず、現在の定期券条件で経路IDから再計算する。
+  const routes=new Map();
+  let recalculate;
   $('close').onclick=()=>modal.close();
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
@@ -151,7 +173,7 @@ export function dialogs(all,state,passes,refs){
       $('picker').close();
       $('body').innerHTML=coverageView();
     }
-    if(id==='cost')budget(all,state,passes);
+    if(id==='cost')recalculate=budget(all,state,passes,routes);
     if(id==='post')submission(state);
     if(id==='crowd')$('body').innerHTML=`<p class="small">${checked} 確認 ・ 公開情報に基づく傾向。現在の混雑状況は未計測です。</p>
       ${guidance.map(([name,note,k])=>'<article class="rule"><h3>'+name+'</h3>'+note+refs([k])+'</article>').join('')}
@@ -159,4 +181,5 @@ export function dialogs(all,state,passes,refs){
         '<p>承認済みの観測はまだありません。阪急・京阪や個別店舗の情報も募集中です。</p>'}`;
     modal.showModal();modal.scrollTop=0;
   });
+  return ()=>{if(modal.open&&$('budgets'))recalculate?.()};
 }

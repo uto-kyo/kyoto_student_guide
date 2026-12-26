@@ -1,4 +1,5 @@
 import {genres,perks,evidenceKinds} from '../assets/food.js';
+import {checkFoodTransit} from './check-food-transit.mjs';
 import assert from 'node:assert/strict';
 import {xy} from '../assets/city.js';
 import {stations,byId,sources,lines,around} from '../data/stations.js';
@@ -77,6 +78,7 @@ for(const r of routes){
   amount(r.meters,true);
 }
 assert.deepEqual(new Set(Object.keys(prices)),new Set(places.map(p=>p.id)));
+checkFoodTransit(places);
 for(const p of places){
   text(p,['name','category','type','address','access']);point(p);station(p.area);url(p.source);
   if(p.accessSource)url(p.accessSource);
@@ -109,6 +111,10 @@ for(const p of places){
     if(q.evidence){
       check(Object.hasOwn(evidenceKinds,other.kind),p.id);
       date(other.asOf);check(other.asOf<=q.checked,p.id);
+      if(other.kind==='conflict'){
+        url(other.alternate);
+        check(other.alternate!==other.source,p.id);
+      }else check(other.alternate===undefined,p.id);
       if(other.note!=null)text(other,['note']);
       if(other.genre)check(p.foodType.includes(other.genre),p.id);
       for(const [unit,yen,genre] of other.more||[]){
@@ -122,6 +128,18 @@ for(const p of places){
     for(const key of ['price','regular','surcharge'])assert.equal(q[key],null,p.id);
   }
   if(q.meal){
+    if(p.opening){service(p.opening,p.id);text(q,['priceCaption']);}
+    if(q.pricingPolicy){url(q.pricingPolicy);url(q.exceptions);}
+    if(q.eatInSource)url(q.eatInSource);
+    if(q.facilitySource)url(q.facilitySource);
+    if(q.closure){
+      const {from,through,source}=q.closure;
+      date(from);date(through);url(source);check(from<=through,p.id);
+    }
+    if(q.menuRecord){
+      url(q.menuRecord.source);date(q.menuRecord.asOf);
+      check(q.menuRecord.asOf<=q.checked,p.id);
+    }
     check(q.items?.length&&p.category==='食事',p.id);
     assert.equal(new Set(q.items.map(i=>i.key)).size,q.items.length,p.id);
     for(const item of q.items){
@@ -132,6 +150,7 @@ for(const p of places){
       }else check(item.regular!=null||item.student!=null,p.id);
       if(item.student!=null)text(item,['eligibility']);
       if(item.service!==undefined)service(item.service,p.id);
+      if(item.serviceUnknown!==undefined)check(item.serviceUnknown===true&&!item.service&&item.regular>0,p.id);
       if(item.upgrade)text(item,['upgrade']);
       if(item.genre)check(p.foodType.includes(item.genre),p.id);
     }
@@ -141,7 +160,17 @@ for(const p of places){
   if(p.foodType||p.id.startsWith('food-')){
     assert.equal(p.category,'食事');
     check(p.foodType?.length&&p.foodType.every(g=>genres.includes(g)),p.id);
-    check(/^[nw][1-9]\d*$/.test(p.osmId),p.id);date(p.located);
+    if(p.positionSource){
+      url(p.positionSource);text(p,['position']);
+      check(!p.osmId&&(p.areaOnly?['food-meien','food-kyoya','food-kanbaikan','food-gonzo','food-earth-kita','food-fucho','food-coco-shimogamo','food-coco-ichijoji','food-coco-kita','food-karky','food-purukogi','food-roku','food-dorf']:['food-kutsurogi','food-seikatei']).includes(p.id),p.id);
+    }else check(/^[nw][1-9]\d*$/.test(p.osmId),p.id);
+    date(p.located);
+    if(q.uncertainDays){
+      check(q.meal&&Array.isArray(q.uncertainDays)&&q.uncertainDays.length>0,p.id);
+      for(const day of q.uncertainDays){
+        check(Number.isInteger(day)&&day>=0&&day<7&&q.items.every(i=>i.service?.every(s=>!s.days.includes(day))),p.id);
+      }
+    }
     check(Array.isArray(q.perks)&&q.perks.every(k=>perks.includes(k)),p.id);
     if(q.perks.length)url(q.benefitSource);
     for(const range of [q.benefitPeriod,q.distribution].filter(Boolean)){

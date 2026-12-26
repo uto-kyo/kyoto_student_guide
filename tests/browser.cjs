@@ -97,6 +97,9 @@ async function run(){
   await click('#close');
   await click('#reset');await click('#choose');await click('#list [data-station=kura]');
   await click('[data-tab=places]');
+  assert.match(await p.locator('#spots').innerText(),/加茂みたらし茶屋/);
+  await click('#choose');await click('#list [data-station=castle]');
+  await click('[data-tab=places]');
   assert.match(await p.locator('#spots').innerText(),/該当する施設/);
   await click('nav [data-dialog=post]');
   await p.evaluate(()=>{window.open=url=>window.testIssue=url});

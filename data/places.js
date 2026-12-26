@@ -1,3 +1,13 @@
+import {shops17} from './food-17.js';
+import {shops16} from './food-16.js';
+import {shops15} from './food-15.js';
+import {shops14} from './food-14.js';
+import {shops13} from './food-13.js';
+import {shops12} from './food-12.js';
+import {shops11} from './food-11.js';
+import {shops10} from './food-10.js';
+import {shops09} from './food-09.js';
+import {shops08} from './food-08.js';
 import {shops07} from './food-07.js';
 import {shops06} from './food-06.js';
 import {shops05} from './food-05.js';
@@ -770,5 +780,5 @@ export const places = [
       "うどん"
     ]
   },
-  ...newShops,...additions,...shops05,...shops06,...shops07
+  ...newShops,...additions,...shops05,...shops06,...shops07,...shops08,...shops09,...shops10,...shops11,...shops12,...shops13,...shops14,...shops15,...shops16,...shops17
 ];
