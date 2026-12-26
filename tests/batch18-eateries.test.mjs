@@ -30,10 +30,10 @@ test('叡電沿線の新店を選択すると松ヶ崎からの叡電・北8号�
   const dhaulagiri=shop('food-dhaulagiri-ichijoji');
   assert.equal(dhaulagiri.area,'ichijoji');
   const ichijojiRoutes=options(dhaulagiri.area);
-  assert.ok(ichijojiRoutes.some(r=>r.id==='ichijoji-base'&&r.cost===510&&r.round===1020));
+  assert.ok(ichijojiRoutes.some(r=>r.id==='ichijoji-base'&&r.cost===450&&r.round===900));
   const lunch=matchingMeal(dhaulagiri,{mealDay:'1',mealTime:'12:00',budget:'800'});
   assert.equal(mealPrice(lunch),700);
-  assert.equal(total(lunch,ichijojiRoutes.find(r=>r.id==='ichijoji-base')),1720);
+  assert.equal(total(lunch,ichijojiRoutes.find(r=>r.id==='ichijoji-base')),1600);
 
   const golira=shop('food-golira');
   assert.equal(golira.area,'mototanaka');
@@ -45,7 +45,7 @@ test('叡電沿線の新店を選択すると松ヶ崎からの叡電・北8号�
   assert.equal(kobayashiya.area,'shugakuin');
   const shugakuinRoutes=options(kobayashiya.area);
   assert.ok(shugakuinRoutes.some(r=>r.id==='shugakuin-base'&&r.cost===230&&r.round===460));
-  assert.ok(shugakuinRoutes.some(r=>r.id==='shugakuin-eiden'&&r.cost===510&&r.round===1020));
+  assert.ok(shugakuinRoutes.some(r=>r.id==='shugakuin-eiden'&&r.cost===450&&r.round===900));
   assert.equal(total(kobayashiya,shugakuinRoutes[0]),null);
 });
 

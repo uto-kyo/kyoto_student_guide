@@ -1,4 +1,6 @@
 export const checked = '2026-12-13';
+// 出町柳発の普通大人片道。この4駅は公式表の同一区間。
+export const eidenFromDemachiFare = Object.freeze({mototanaka:220,chayama:220,ichijoji:220,shugakuin:220});
 export const sources = {
   fare: ['地下鉄運賃（松ヶ崎を選択）','https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html'],
   time: ['地下鉄所要時分（乗換を除く）','https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/tika/travel_time.html'],
@@ -17,7 +19,7 @@ export const sources = {
   season: ['京都市観光Navi・バスの混雑','https://ja.kyoto.travel/feature/traffic/bus.php'],
   festival: ['京都市交通局・祇園祭の交通規制','https://www.city.kyoto.lg.jp/kotsu/page/0000355768.html'],
   comfort: ['京都観光快適度マップ','https://ja.kyoto.travel/comfort/'],
-  eidenFare: ['叡山電鉄・普通旅客運賃表（2023-04-01改定）','https://eizandensha.co.jp/wp-content/uploads/2023/02/01-fare_2023.04.01-a.pdf'],
+  eidenFare: ['叡山電鉄・普通旅客運賃表（2023-04-01改定）','https://eizandensha.co.jp/guide/fare/'],
   eidenTime: ['叡山電鉄・標準所要時分','https://eizandensha.co.jp/uploads/424_file_path2.pdf'],
   busKita8: ['松ヶ崎駅前・市バス北8号時刻表','https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/70410002.htm'],
   bus65: ['修学院駅前・市バス65号時刻表','https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/24320001.htm'],
@@ -67,8 +69,8 @@ export const around = {
   demachi:['出町座は5番出口から徒歩5分。市バス4号は出町柳駅前。自転車は田中上柳町の出町柳駐輪場へ。','bus','cycle'],
   kyoto:['市バス4号は京都駅前。ジャンカラは中央口側、T・ジョイは八条口側。','bus'],
   oike:['東西線への乗換は構内移動と次の電車の待ち時間を見込もう。','time'],
-  mototanaka:['叡山電鉄叡山本線（出町柳から3分・220円）。東大路通沿いに住宅街・学生向け飲食店が集まる。','eidenFare','eidenTime'],
-  chayama:['叡山電鉄叡山本線（出町柳から5分・220円）。京都芸術大学・北白川エリアの最寄り。','eidenFare','eidenTime'],
-  ichijoji:['叡山電鉄叡山本線（出町柳から7分・280円）。ラーメン街道・白川通・高野方面への拠点。','eidenFare','eidenTime'],
-  shugakuin:['叡山電鉄叡山本線（出町柳から9分・280円）。松ヶ崎駅前から市バス北8号（高野・北大路バスターミナル行）、修学院駅前から市バス65号（熊野神社・烏丸丸太町・四条烏丸行）が利用可能。','eidenFare','eidenTime','busKita8','bus65'],
+  mototanaka:['叡山電鉄叡山本線（出町柳から3分・'+eidenFromDemachiFare.mototanaka+'円）。東大路通沿いに住宅街・学生向け飲食店が集まる。','eidenFare','eidenTime'],
+  chayama:['叡山電鉄叡山本線（出町柳から5分・'+eidenFromDemachiFare.chayama+'円）。京都芸術大学・北白川エリアの最寄り。','eidenFare','eidenTime'],
+  ichijoji:['叡山電鉄叡山本線（出町柳から7分・'+eidenFromDemachiFare.ichijoji+'円）。ラーメン街道・白川通・高野方面への拠点。','eidenFare','eidenTime'],
+  shugakuin:['叡山電鉄叡山本線（出町柳から9分・'+eidenFromDemachiFare.shugakuin+'円）。松ヶ崎駅前から市バス北8号（高野・北大路バスターミナル行）、修学院駅前には市バス65号（熊野神社・烏丸丸太町・四条烏丸行）も停車しますが、松ヶ崎発の検索候補には含めていません。','eidenFare','eidenTime','busKita8','bus65'],
 };

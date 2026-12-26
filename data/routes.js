@@ -1,4 +1,4 @@
-import {stations,byId,lines,checked} from './stations.js';
+import {stations,byId,lines,checked,eidenFromDemachiFare} from './stations.js';
 import {walks} from './tips.js';
 
 export const routes = [];
@@ -46,12 +46,13 @@ add({end:'demachi',mode:'bike',title:'自分の自転車で出町柳へ',fare:0,
 
 // 叡山電鉄 叡山本線（出町柳乗換）および京都市バス北8号（松ヶ崎駅前→修学院駅前）
 const eidenChecked='2026-12-27';
-for(const [end,name,eidenFare,eidenRide,path,isBase] of [
-  ['mototanaka','元田中',220,3,['matsu','demachi','mototanaka'],true],
-  ['chayama','茶山・京都芸術大学',220,5,['matsu','demachi','mototanaka','chayama'],true],
-  ['ichijoji','一乗寺',280,7,['matsu','demachi','mototanaka','chayama','ichijoji'],true],
-  ['shugakuin','修学院',280,9,['matsu','demachi','mototanaka','chayama','ichijoji','shugakuin'],false],
+for(const [end,name,eidenRide,path,isBase] of [
+  ['mototanaka','元田中',3,['matsu','demachi','mototanaka'],true],
+  ['chayama','茶山・京都芸術大学',5,['matsu','demachi','mototanaka','chayama'],true],
+  ['ichijoji','一乗寺',7,['matsu','demachi','mototanaka','chayama','ichijoji'],true],
+  ['shugakuin','修学院',9,['matsu','demachi','mototanaka','chayama','ichijoji','shugakuin'],false],
 ]){
+  const eidenFare=eidenFromDemachiFare[end];
   routes.push({
     id:end+'-'+(isBase?'base':'eiden'),base:isBase,end,
     title:'市バス4号→出町柳で叡山電鉄に乗換（'+name+'）',
@@ -65,5 +66,5 @@ routes.push({
   title:'市バス北8号で修学院駅前へ',
   path:['matsu','shugakuin'],mode:'bus',fare:230,ride:7,transfer:0,
   outside:6,meters:null,refs:['busKita8','flat'],checked:eidenChecked,
-  note:'松ヶ崎駅前（高野・北大路バスターミナル行）から市バス北8号（均一230円）。乗車約7分、松ヶ崎駅前へ徒歩4分・降車後徒歩2分を仮定。'
+  note:'松ヶ崎駅前（高野・北大路バスターミナル行）から市バス北8号（均一230円）。乗車約7分は比較用の概算で、実測や時刻表の保証ではありません。松ヶ崎駅前へ徒歩4分・降車後徒歩2分を仮定。'
 });
