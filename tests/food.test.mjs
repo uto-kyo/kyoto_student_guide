@@ -75,11 +75,11 @@ test('食事の資格の相互排他、予算境界、組合員の別商品と�
   }
 });
 test('店舗の一食価格だけで上限を判定し、参考・条件付き価格を除外',()=>{
-  assert.equal(find({}).length,86);
+  assert.equal(find({}).length,91);
   assert.deepEqual(find({budget:'500'}).map(p=>p.id),['food-nakau-kita','food-nakau-kyoto','food-marugame-kyoto','food-maru-city','food-hotto-sai','food-hotto-nana']);
   assert.equal(find({budget:'800'}).length,20);
   assert.equal(find({budget:'1000'}).length,28);
-  assert.equal(find({budget:'unknown'}).length,57);
+  assert.equal(find({budget:'unknown'}).length,62);
   assert.equal(find({budget:'800',genre:'弁当'}).length,4);
   assert.equal(find({budget:'500',genre:'丼'}).length,2);
   assert.equal(find({genre:'食べ放題',budget:'1000'}).length,0);
@@ -153,16 +153,16 @@ test('同一条件の通常ラーメンを比較し、別商品の学割を差�
 });
 test('参考額は希望時の予算検索に限定し、最低額・旧価格は除く',()=>{
   const meals=find({});
-  for(const [budget,count] of [['500',11],['800',30],['1000',38],['unknown',57]]){
+  for(const [budget,count] of [['500',12],['800',33],['1000',41],['unknown',62]]){
     assert.equal(find({budget,includeReference:true}).length,count);
   }
   assert.equal(find({find:'松屋',budget:'500',includeReference:true}).length,2);
   assert.equal(find({budget:'500',genre:'うどん',includeReference:true}).length,2);
   assert.equal(find({budget:'500',genre:'定食',includeReference:true}).length,0);
-  assert.equal(find({budget:'500',genre:'丼',includeReference:true}).length,7);
+  assert.equal(find({budget:'500',genre:'丼',includeReference:true}).length,8);
   assert.equal(find({find:'サイゼリヤ',budget:'500',includeReference:true}).length,0);
   assert.equal(find({find:'ハイカラ',budget:'800',includeReference:true}).length,0);
-  assert.deepEqual(['verified','reference','past','conditional','unknown'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[29,14,13,11,19]);
+  assert.deepEqual(['verified','reference','past','conditional','unknown'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[29,17,14,12,19]);
   for(const p of meals.filter(p=>p.reference||p.historical)){
     assert.equal(budgetPrice(p),null);
     const mock={...p,price:480,regular:480,surcharge:0,meal:true};
@@ -190,14 +190,14 @@ test('同じ店舗でも注文商品・学割条件を分ける',()=>{
 test('範囲・料理・商品名を同じ一食に適用する',()=>{
   const range={budget:'500to800'};
   assert.equal(find(range).length,20);
-  assert.equal(find({...range,includeReference:true}).length,25);
+  assert.equal(find({...range,includeReference:true}).length,27);
   assert.equal(find({...range,find:'のり弁当'}).length,3); // しゃけのり弁当は範囲内
   assert.equal(find({...range,find:'釜玉うどん'}).length,2); // 明太釜玉うどん
   assert.equal(find({...range,find:'ぶっかけ'}).length,1);
   assert.equal(find({budget:'500',find:'ロースかつ丼'}).length,0);
   assert.equal(find({genre:'弁当',find:'ロースかつ丼'}).length,0);
   assert.equal(find({genre:'中華',budget:'800'}).length,3);
-  assert.equal(find({genre:'中華',budget:'800',includeReference:true}).length,5);
+  assert.equal(find({genre:'中華',budget:'800',includeReference:true}).length,6);
   const p=find({find:'ほっともっと'})[0];
   assert.equal(mealPrice(matchingMeal(p,range)),550);
   assert.equal(mealPrice(matchingMeal(p,{...range,genre:'丼'})),690);

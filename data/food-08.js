@@ -10,6 +10,7 @@ function add(key,area,name,[osmId,lat,lng],address,access,hours,source,foodType,
 const ohshoWest={genre:'中華',amount:638,source:'https://www.ohsho.co.jp/menu/west/'};
 const sukiyaRef={genre:'丼',amount:480,source:'https://www.sukiya.jp/menu/in/gyudon/100100/index.html'};
 const yoshinoyaRef={genre:'丼',amount:498,source:'https://www.yoshinoya.com/menu/gyudon/gyu-don/'};
+const hokkahokkaRef={genre:'弁当',amount:530,source:'https://store.hokkahokka-tei.jp/menu'};
 
 // Batch 1: 松ヶ崎・一乗寺・修学院・北白川
 add('sukiya-kitashirakawa','demachi','すき家 北白川店',['n1715351781',35.036458,135.7914844],
@@ -47,3 +48,35 @@ add('yoshinoya-rakuhoku','kitayama','吉野家 京都洛北店',['n1717929126',3
   'https://stores.yoshinoya.com/yoshinoya/spot/detail?code=ysn_042548',['丼'],
   '牛丼 並盛','店内の公式共通税込額。京都洛北店の店頭実価格・深夜加算は要確認。',
   {basis:'公式共通メニュー・税込',reference:yoshinoyaRef});
+
+// Batch 2: 西賀茂・紫竹・上賀茂・御薗橋
+const macchan='https://nishigamo-macchan.com/';
+add('macchan','kita','西賀茂橋 お食事処 まっちゃん',['n3662100385',35.0640049,135.7456104],
+  '京都市北区西賀茂柿ノ木町5-1','西賀茂橋すぐ（駅から離れた市バス圏）','11:30〜14:30、17:00〜22:00（L.O.21:30）。月曜・第3火曜休',
+  macchan,['うどん'],
+  'かけうどん','手打ちうどん単品。公式メニュー掲載額だが税区分は店頭確認が必要。',
+  {basis:'店のメニュー・税区分未確認',evidence:{kind:'shop',source:macchan,asOf:checked,amount:750,genre:'うどん',more:[['なま醤油うどん',780,'うどん']]}});
+
+add('misono-sakai','kita','みその橋 サカイ',['n1973876727',35.0570879,135.7470465],
+  '京都市北区大宮東総門口町38-3','市バス「大宮田尻町」停すぐ（御薗橋801商店街）','11:00〜22:00。月曜休（祝日の場合は翌日）',
+  'https://www.leafkyoto.net/store/219722_misonobashisakai/',['中華'],
+  '天津飯','過去取材時の税込額。焼豚冷麺など現行価格は店頭確認が必要。',
+  {basis:'地域取材・過去の掲載',historical:{amount:700,asOf:'2021-07-02',source:'https://www.leafkyoto.net/store/219722_misonobashisakai/'}});
+
+add('sukiya-horikawa-imamiya','kita','すき家 堀川通今宮店',['w1135461266',35.0461477,135.7513622],
+  '京都市北区紫竹東高縄町10-1','堀川今宮付近（紫竹エリア・北大路駅から西へ）',null,
+  'https://maps.sukiya.jp/jp/detail/5368.html',['丼'],
+  '牛丼 並盛','店内の公式共通税込額。22時〜翌5時は深夜料金7％加算。店頭実価格は要確認。',
+  {basis:'公式共通メニュー・税込',reference:sukiyaRef});
+
+add('ohsho-misono','kita','餃子の王将 御薗橋店',['n1305638953',35.0570602,135.750205],
+  '京都市北区大宮南田尻町67-5','御薗橋801商店街（駅から離れた市バス圏）','月11:00〜24:00、金11:00〜翌5:00、火〜木土日11:00〜翌3:00',
+  'https://map.ohsho.co.jp/b/ohsho/info/1024/',['中華'],
+  '炒飯','関西エリア公式共通の店内税込額。持ち帰り・容器代別。支店別実価格は要確認。',
+  {basis:'公式共通メニュー・税込',reference:ohshoWest});
+
+add('hokkahokka-misono','kita','ほっかほっか亭 御薗橋大宮店',['n1973874199',35.0570739,135.7481267],
+  '京都市北区大宮南田尻町18','御薗橋801商店街（駅から離れた市バス圏）','10:00〜22:00（年始3日間休）',
+  'https://misonobashi-801.com/shop/hokka-hokka-tei-misonobashi-oomiya-ten/',['弁当'],
+  'のり弁当','公式西日本共通メニューの税込額（2026年9月改定）。御薗橋大宮店の店頭実価格は要確認。',
+  {basis:'公式共通メニュー・税込',reference:hokkahokkaRef});
