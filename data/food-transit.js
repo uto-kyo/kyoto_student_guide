@@ -173,6 +173,11 @@ at(206,'大徳寺前','food-sakai-honten');
 at(5,'東天王町','food-gonta-shishigatani',2,'https://gonta-oshokuji.gorp.jp/');
 at(203,'錦林車庫前','food-kitchen-nakao',2,'https://kitchen-nakao.com/access');
 
+// Batch 20: 店舗資料に徒歩分の記載がない藤芳・サンサン食堂は空欄。
+at('eizan','茶山・京都芸術大学','food-fujiyoshi-kitashirakawa',null,'https://r.gnavi.co.jp/cuc3mae60000/map/');
+at(203,'銀閣寺道','food-sansan-jodoji',null,'https://www.hotpepper.jp/strJ000723919/','停留所前の建物2階');
+at(203,'銀閣寺道','food-katsukura-ginkakuji',5,'https://www.katsukura.jp/shops/ginkakuji/');
+
 // 会社と停留所が一致する場合だけ行先選択ページを補足。方向別の時刻表は自動選択しない。
 export const takanobashi={
   operator:'京都市交通局',stop:'高野橋東詰',

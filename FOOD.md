@@ -317,3 +317,11 @@
 
 - [お食事処 ごん太](https://gonta-oshokuji.gorp.jp/): [店頭向けメニュー](https://r.gnavi.co.jp/sagjknpt0000/menu1/)で、きつねうどん・カレーライス各830円。700円からの品は定額フィルターに入れない。[東天王町](https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu107.htm)徒歩2分。
 - [キッチンなかお](https://kitchen-nakao.com/): [公式メニュー](https://kitchen-nakao.com/menu)で、スパゲッティー＆コロッケの単品一皿1,400円（税込）。[錦林車庫前](https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu105.htm)徒歩2分。950円の単品おかずを定食扱いしない。
+
+## 2026-12-27 追加: 北白川・浄土寺の3店
+
+144店から147店。店の資料、代表座標、実在する降車地点を再照合した3店だけを追加。
+
+- [手打蕎麦 藤芳](https://blog.livedoor.jp/sobayafujiyosi/): [店舗関係者による案内](https://tabelog.com/kyoto/A2601/A260302/26000334/)のきつね950円（税込）。過去案内の850円は採用しない。[茶山・京都芸術大学駅](https://eizandensha.co.jp/guide/station/chayama.html)。
+- [南国サンサン食堂](https://www.hotpepper.jp/strJ000723919/food/): 鶏の唐揚げ定食890円、ゴーヤーチャンプルー定食990円（税込・夜）。[銀閣寺道](https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu103.htm)停留所前の建物2階。徒歩分数の推定はしない。
+- [かつくら 銀閣寺店](https://www.katsukura.jp/shops/ginkakuji/): [銀閣寺店公式の持ち帰りメニュー](https://www.katsukura.jp/wp/wp-content/uploads/2020/09/b_ginkakuzi.pdf)でロースかつ弁当90g 1,300円（税込・2026年9月時点）。店内価格ではない。銀閣寺道から徒歩5分（店舗案内）。
