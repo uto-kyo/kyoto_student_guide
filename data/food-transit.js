@@ -1,3 +1,4 @@
+import {transit34} from './food-34.js';
 import {transit33} from './food-33.js';
 import {transit32} from './food-32.js';
 import {transit31} from './food-31.js';
@@ -221,3 +222,5 @@ for (const row of transit31) at(...row);
 for (const row of transit32) at(...row);
 
 for (const row of transit33) at(...row);
+
+for (const row of transit34) at(...row);
