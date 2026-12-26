@@ -1,3 +1,4 @@
+import {shops32} from '../data/food-32.js';
 import {shops31} from '../data/food-31.js';
 import {shops30} from '../data/food-30.js';
 import {shops29} from '../data/food-29.js';
@@ -171,7 +172,7 @@ for(const p of places){
     check(p.foodType?.length&&p.foodType.every(g=>genres.includes(g)),p.id);
     if(p.positionSource){
       url(p.positionSource);text(p,['position']);
-      check(!p.osmId&&(p.areaOnly?['food-meien','food-kyoya','food-kanbaikan','food-gonzo','food-earth-kita','food-fucho','food-coco-shimogamo','food-coco-ichijoji','food-coco-kita','food-karky','food-purukogi','food-roku','food-dorf']:['food-kutsurogi','food-seikatei','food-gonta-shishigatani','food-kitchen-nakao','food-fujiyoshi-kitashirakawa','food-sansan-jodoji','food-katsukura-ginkakuji','food-nakanaka-ichijoji','food-minagawa-kitashirakawa',...shops23.map(p=>p.id),...shops24.map(p=>p.id),...shops25.map(p=>p.id),...shops26.map(p=>p.id),...shops27.map(p=>p.id),...shops28.map(p=>p.id),...shops29.map(p=>p.id),...shops30.map(p=>p.id),...shops31.map(p=>p.id)]).includes(p.id),p.id);
+      check(!p.osmId&&(p.areaOnly?['food-meien','food-kyoya','food-kanbaikan','food-gonzo','food-earth-kita','food-fucho','food-coco-shimogamo','food-coco-ichijoji','food-coco-kita','food-karky','food-purukogi','food-roku','food-dorf']:['food-kutsurogi','food-seikatei','food-gonta-shishigatani','food-kitchen-nakao','food-fujiyoshi-kitashirakawa','food-sansan-jodoji','food-katsukura-ginkakuji','food-nakanaka-ichijoji','food-minagawa-kitashirakawa',...shops23.map(p=>p.id),...shops24.map(p=>p.id),...shops25.map(p=>p.id),...shops26.map(p=>p.id),...shops27.map(p=>p.id),...shops28.map(p=>p.id),...shops29.map(p=>p.id),...shops30.map(p=>p.id),...shops31.map(p=>p.id),...shops32.map(p=>p.id)]).includes(p.id),p.id);
     }else check(/^[nw][1-9]\d*$/.test(p.osmId),p.id);
     date(p.located);
     if(q.uncertainDays){

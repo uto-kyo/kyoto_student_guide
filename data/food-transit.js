@@ -1,3 +1,4 @@
+import {transit32} from './food-32.js';
 import {transit31} from './food-31.js';
 import {transit30} from './food-30.js';
 import {transit29} from './food-29.js';
@@ -27,11 +28,11 @@ export const services={
   randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','北野白梅町'],
     'https://www.keifuku.co.jp/randen_timetable.php',['京福北野線']),
   randenMain:rail('京福電気鉄道','嵐電嵐山本線',['四条大宮','太秦広隆寺'],'https://www.keifuku.co.jp/randen_timetable.php',['京福嵐山本線']),
-  hankyu:rail('阪急電鉄','京都本線',['西院','大宮','烏丸','京都河原町'],
+  hankyu:rail('阪急電鉄','京都本線',['西京極','西院','大宮','烏丸','京都河原町'],
     'https://www.hankyu.co.jp/station/kyoto/index.html',['阪急京都線','阪急京都本線']),
   keihan:rail('京阪電気鉄道','鴨東線',['三条','神宮丸太町','出町柳'],
     'https://www.keihan.co.jp/traffic/station/noriba/',['京阪電車','京阪鴨東線']),
-  jr:rail('JR西日本','JR京都線',['大阪','高槻','京都'],'https://eki.jr-odekake.net/premises?id=0610116',['西日本旅客鉄道']),
+  jr:rail('JR西日本','JR京都線',['大阪','高槻','西大路','京都'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['西日本旅客鉄道']),
   jrSagano:rail('JR西日本','JR嵯峨野線',['梅小路京都西','円町','花園'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['JR山陰本線','嵯峨野線']),
   4:bus(4,['松ヶ崎駅前','北園町','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
   5:bus(5,['京都駅前','岡崎公園 美術館・平安神宮前','北白川別当町','上終町・瓜生山学園 京都芸術大学前','一乗寺木ノ本町','東山三条','東天王町','浄土寺','修学院道','修学院離宮道']),
@@ -215,3 +216,5 @@ for (const row of transit29) at(...row);
 for (const row of transit30) at(...row);
 
 for (const row of transit31) at(...row);
+
+for (const row of transit32) at(...row);
