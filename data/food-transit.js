@@ -185,3 +185,4 @@ export const takanobashi={
 };
 
 at('eizan','茶山・京都芸術大学','food-nakanaka-ichijoji',6,'https://nakanaka-ichijoji.owst.jp/map');
+at('eizan','茶山・京都芸術大学','food-minagawa-kitashirakawa',10,'https://soba-minagawa-shirakawa.com/');

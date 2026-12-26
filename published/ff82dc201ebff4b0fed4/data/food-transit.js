@@ -1,0 +1,188 @@
+// 食事の最終区間。乗換計算・運賃・路線図の駅IDとは独立。停車地点は抜粋で、全停車順ではない。
+export const transitChecked='2026-12-26';
+const city='https://www2.city.kyoto.lg.jp/kotsu/';
+const subway=city+'tikadia/hyperdia/';
+const rail=(operator,line,stops,source,aliases=[])=>({operator,line,stops,source,aliases});
+const bus=(number,stops)=>({
+  operator:'京都市交通局',line:'京都市バス '+number+'号系統',number,stops,
+  source:city+'busdia/keitou/kto/'+String(number).padStart(3,'0')+'00.htm',
+  aliases:['市バス'+number,'市バス'+number+'系統',number+'系統']
+});
+export const services={
+  karasuma:rail('京都市交通局','地下鉄烏丸線',
+    ['国際会館','松ヶ崎','北山','北大路','今出川','丸太町','四条','五条','京都'],
+    subway+'line02.htm',['京都市営地下鉄烏丸線']),
+  tozai:rail('京都市交通局','地下鉄東西線',['東山','京都市役所前','二条'],subway+'line01.htm',['京都市営地下鉄東西線']),
+  eizan:rail('叡山電鉄','叡山本線',['出町柳','元田中','茶山・京都芸術大学','一乗寺','修学院','宝ケ池'],
+    'https://eizandensha.co.jp/guide/station/mototanaka.html',['叡電','叡山電車']),
+  randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','北野白梅町'],
+    'https://www.keifuku.co.jp/randen_timetable.php',['京福北野線']),
+  hankyu:rail('阪急電鉄','京都本線',['西院','大宮','烏丸','京都河原町'],
+    'https://www.hankyu.co.jp/station/kyoto/index.html',['阪急京都線','阪急京都本線']),
+  keihan:rail('京阪電気鉄道','鴨東線',['三条','神宮丸太町','出町柳'],
+    'https://www.keihan.co.jp/traffic/station/noriba/',['京阪電車','京阪鴨東線']),
+  jr:rail('JR西日本','JR京都線',['大阪','高槻','京都'],'https://eki.jr-odekake.net/premises?id=0610116',['西日本旅客鉄道']),
+  4:bus(4,['松ヶ崎駅前','北園町','洛北高校前','下鴨神社前','深泥池','西賀茂車庫前']),
+  5:bus(5,['京都駅前','岡崎公園 美術館・平安神宮前','北白川別当町','上終町・瓜生山学園 京都芸術大学前','一乗寺木ノ本町','東山三条','東天王町','浄土寺','修学院道','修学院離宮道']),
+  32:bus(32,['四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前']),
+  9:bus(9,['京都駅前','堀川中立売','堀川今出川','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町']),
+  201:bus(201,['東山三条','熊野神社前']),
+  202:bus(202,['東山三条','熊野神社前']),
+  203:bus(203,['出町柳駅前','百万遍','京大農学部前','北白川','銀閣寺道','錦林車庫前']),
+  204:bus(204,['北大路バスターミナル','植物園前','下鴨東本町','高野橋東詰','丸太町京阪前','文化庁前・府庁前','洛北高校前']),
+  205:bus(205,['北大路バスターミナル','わら天神前','西大路七条']),
+  206:bus(206,['北大路バスターミナル','大徳寺前','千本今出川','千本中立売','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前'])
+};
+
+// 同じ乗降地点を共有しても、徒歩分数は店ごとにだけ指定する。
+// 資料の指定がない場合は各店舗の所在地・アクセス出典を参照する。
+export const foodTransit={};
+function at(service,stop,ids,minutes=null,source=null,via=''){
+  for(const id of ids.split(' ')){
+    if(Object.hasOwn(foodTransit,id))throw Error('Duplicate food transit: '+id);
+    foodTransit[id]={service,stop,minutes,source,via};
+  }
+}
+
+// 地区別拡充の19店
+at(5,'上終町・瓜生山学園 京都芸術大学前','food-sukiya-kitashirakawa',1,'https://www.ekiten.jp/shop_39914856/access/');
+at(5,'北白川別当町','food-daigin',null,'https://www.ekiten.jp/shop_30740095/access/','北白川小学校前');
+at('eizan','修学院','food-wanpu',2,'https://tabelog.com/kyoto/A2601/A260303/26003679/');
+at(5,'一乗寺木ノ本町','food-ohsho-kitashirakawa',4,'https://www.ekiten.jp/shop_1555303/');
+at('karasuma','国際会館','food-ohsho-takaragaike',3);
+at(4,'洛北高校前','food-yoshinoya-rakuhoku',null,'https://tabelog.com/kyoto/A2601/A260503/26013560/');
+at(4,'西賀茂車庫前','food-macchan',1,'https://www.ekiten.jp/shop_1540507/');
+at(9,'大宮田尻町','food-misono-sakai',1,'https://tabelog.com/kyoto/A2601/A260503/26000396/');
+at('karasuma','北大路','food-sukiya-horikawa-imamiya',12,'https://work.sukiya.jp/brand-jobfind/job/Kansai/15132');
+at(9,'上賀茂御薗橋','food-ohsho-misono',null,'https://misonobashi-801.com/shop/gyoza-no-ohsho-misonobashi-ten/');
+at(9,'上賀茂御薗橋','food-hokkahokka-misono');
+at('randen','北野白梅町','food-matsuya-ritsumei',8,'https://www.ekiten.jp/shop_6486559/');
+at(205,'わら天神前','food-ohsho-kinkakuji',3,'https://gyouza-ohsho.com/jobfind-pc/job/All/8835');
+at('randen','北野白梅町','food-ohsho-hakubaicho');
+at(206,'千本中立売','food-sukiya-senbon-nakadachiuri',null,'https://maps.sukiya.jp/jp/detail/659.html','千本通を南へ');
+at('karasuma','今出川','food-nakau-imadegawa',2,'https://maps.nakau.co.jp/jp/detail/2067.html');
+at('randen','北野白梅町','food-nakau-hakubaicho',3,'https://maps.nakau.co.jp/jp/detail/2417.html');
+at(5,'北白川別当町','food-tonryu-kitashirakawa',3,'https://kyoto.graphic.co.jp/guide/tonryu/index.html');
+at('eizan','元田中','food-hiraganakan',6,'https://tabelog.com/kyoto/A2601/A260302/26004532/');
+
+// 岡崎・下鴨
+at('tozai','東山','food-yamamoto-menzou',11,null,'1番出口');
+at(4,'下鴨神社前','food-kamo-mitarashi',null,null,'下車すぐ');
+at(5,'岡崎公園 美術館・平安神宮前','food-momak-505',null,'https://www.momak.go.jp/Japanese/guide/access.html','下車すぐ、京都国立近代美術館1階');
+
+// 既存80店。大学構内・商業施設内の移動に駅からの徒歩時間を流用しない。
+at('karasuma','松ヶ崎','ortus food-ars food-veritas',null,'https://www.kit.ac.jp/uni_index/campus-map/','京都工芸繊維大学 松ヶ崎キャンパス');
+at('karasuma','松ヶ崎','food-yushoku-kita food-kura-kitayama');
+at('karasuma','松ヶ崎','food-saisai',7,'https://www.ekiten.jp/shop_1554200/');
+at('karasuma','北山','food-briant food-umami');
+at('karasuma','北山','food-capcap',null,'https://www.kpu.ac.jp/access/','府立大学正門まで南へ約600m');
+at('karasuma','北山','food-shin-kita',null,null,'2番出口すぐ');
+at('karasuma','北山','food-gonbe',3,null,'1番出口から東へ');
+at('karasuma','北大路','saiz-kita food-otoya food-ogiso',null,null,'イオンモール北大路');
+at('karasuma','北大路','food-nakau-kita',null,null,'駅すぐ');
+at('karasuma','今出川','food-ryoshin food-yayoi-ima food-matsunoya food-kawamura');
+at('karasuma','今出川','food-vera',null,'https://www.dwc.doshisha.ac.jp/access','3番出口から大学まで東へ徒歩約5分、構内は別');
+at('karasuma','丸太町','food-miyabi');
+at('karasuma','四条','saiz-shijo',1,null,'5番出口');
+at('karasuma','四条','food-kairiki-muromachi food-matsuya-shijo food-hana-nishiki');
+at('karasuma','四条','food-asahi-shijo',7);
+at('karasuma','五条','food-matsumoto food-kamadoya');
+at('karasuma','京都','food-kairiki-kyoto food-shinpuku food-marugame-kyoto');
+at('karasuma','京都','food-nakau-kyoto',3);
+at('jr','京都','food-asahi-kyoto',4);
+at('tozai','二条','food-kairiki-nijo food-hana-nijo');
+at('tozai','東山','food-marushin');
+at('tozai','京都市役所前','food-maru-city food-kairiki-sanjo food-shin-oike');
+at('hankyu','西院','food-hotto-sai');
+at('hankyu','西院','food-ohsho-sai',1);
+at('hankyu','大宮','food-genkiya food-kyoichi');
+at('hankyu','京都河原町','saiz-kawa',4,null,'3A出口');
+at('hankyu','京都河原町','food-tajima-donki',3);
+at('hankyu','京都河原町','food-tajima-shijo',3,null,'2番出口');
+at('keihan','三条','food-ohsho-sanjo',3);
+at('keihan','神宮丸太町','food-caravan',13,'https://tabelog.com/kyoto/A2601/A260302/26021481/dtlrvwlst/');
+at('keihan','出町柳','food-sanko food-ryu food-falafel');
+at('keihan','出町柳','food-tanaka',1);
+at('keihan','出町柳','food-haikara',9);
+at('keihan','出町柳','food-ohsho-hyaku',10);
+at('eizan','元田中','food-okuda');
+at('eizan','一乗寺','food-motokame',4);
+at('eizan','一乗寺','food-takayasu food-chinyu');
+at(4,'深泥池','food-radio',null,'https://www.radiobagel.com/about_us');
+at(4,'北園町','food-friend',null,'https://www.friendfood.jp/access','下車すぐ');
+at(4,'洛北高校前','food-verdi',1,'https://www.verdi.jp/shop/');
+at(9,'上堀川','food-kairiki-kita',2,'https://www.ekiten.jp/shop_4851406/');
+at(9,'下鳥田町','food-hohi');
+at(9,'堀川中立売','food-sendai');
+at(9,'堀川今出川','food-bleu');
+at(203,'百万遍','saiz-hyaku food-hilite food-matsuya-hyaku food-james food-koanosuke food-yoshinoya');
+at(203,'百万遍','food-ku-650118');
+at(203,'京大農学部前','food-ku-650113');
+at(203,'京大農学部前','food-yoshida',null,'https://yoshida-chicken.com/shop.html','停留所から約100m');
+at(203,'北白川','food-halina',1,'https://www.ekiten.jp/shop_42378505/access/');
+at(205,'西大路七条','food-hotto-nana');
+at(206,'京大正門前','food-ku-650111 food-ku-650112');
+at(206,'下鴨東本町','food-akky',1);
+at(206,'千本今出川','food-kitchen-papa');
+
+// 神宮丸太町周辺。熊野神社前の3系統は同じ停留所を利用する。
+at('keihan','神宮丸太町','food-hiryu',5,null,'3番出口');
+at(206,'熊野神社前','food-spicy-kumano');
+foodTransit['food-spicy-kumano'].also=[201,202];
+
+at(206,'植物園前','food-minamoto',1);
+at(206,'下鴨東本町','food-shiomi-tonton');
+at(206,'高野橋東詰','food-maru-rakuhoku',null,'https://hankyu-square.jp/access/','施設まで徒歩約1分・館内は別');
+for(const id of ['food-minamoto','food-shiomi-tonton','food-maru-rakuhoku'])foodTransit[id].also=[204];
+
+at(32,'東山二条・岡崎公園口','food-kutsurogi',5);
+at(5,'浄土寺','food-seikatei',1,'https://seikatei.skr.jp/access/index.html');
+at(32,'岡崎公園 動物園前','food-gontaro-okazaki',1);
+at(203,'銀閣寺道','food-meien',3);
+at(203,'銀閣寺道','food-kyoya',2);
+at('keihan','出町柳','food-kiran-demachi',5,'https://kirankiran.owst.jp/','2番出口');
+at('karasuma','今出川','food-kanbaikan',1);
+at('karasuma','北大路','food-earth-kita',3);
+at('keihan','出町柳','food-gonzo',6);
+at('keihan','出町柳','food-rinya',8);
+at(204,'文化庁前・府庁前','food-fucho',null,'https://www.pref.kyoto.jp/access.html','府庁まで徒歩約5分・構内は別');
+at(204,'洛北高校前','food-coco-shimogamo',null,'https://tabelog.com/kyoto/A2601/A260503/26011620/','徒歩分数未確認');
+at(5,'一乗寺木ノ本町','food-coco-ichijoji',null,'https://www.ekiten.jp/shop_6008781/','徒歩分数未確認');
+at('karasuma','北大路','food-coco-kita',1);
+at('karasuma','北山','food-karky',10,null,'1番出口');
+at('eizan','宝ケ池','food-purukogi',5);
+at(5,'修学院道','food-roku',8);
+at('karasuma','国際会館','food-dorf',null,'https://tabelog.com/kyoto/A2601/A260503/26001772/dtlmap/','徒歩分数は公式未確認');
+
+// Batch 18: 左京区（叡電沿線・北白川・修学院）→ 百万遍・出町柳 → 北大路の個人店17店
+at('eizan','元田中','food-golira',5);
+at('eizan','元田中','food-tengu-mototanaka food-kafugen');
+at('eizan','一乗寺','food-dhaulagiri-ichijoji',1);
+at('eizan','一乗寺','food-gokkei',5);
+at('eizan','一乗寺','food-sennari food-tentenyu-ichijoji food-enaku');
+at(5,'北白川別当町','food-akatsuki');
+at('eizan','修学院','food-kobayashiya',15);
+at('keihan','出町柳','food-dairiki-hyaku',5);
+at(203,'百万遍','food-roman-hyaku');
+at(206,'植物園前','food-ryujin');
+foodTransit['food-ryujin'].also=[204];
+at('karasuma','北大路','food-tatsuki food-aioi food-kitaoji-curry');
+at(206,'大徳寺前','food-sakai-honten');
+
+// Batch 19: 鹿ヶ谷・浄土寺。店舗発信の徒歩案内を採用し、バス停時刻表で照合。
+at(5,'東天王町','food-gonta-shishigatani',2,'https://gonta-oshokuji.gorp.jp/');
+at(203,'錦林車庫前','food-kitchen-nakao',2,'https://kitchen-nakao.com/access');
+
+// Batch 20: 店舗資料に徒歩分の記載がない藤芳・サンサン食堂は空欄。
+at('eizan','茶山・京都芸術大学','food-fujiyoshi-kitashirakawa',null,'https://r.gnavi.co.jp/cuc3mae60000/map/');
+at(203,'銀閣寺道','food-sansan-jodoji',null,'https://www.hotpepper.jp/strJ000723919/','停留所前の建物2階');
+at(203,'銀閣寺道','food-katsukura-ginkakuji',5,'https://www.katsukura.jp/shops/ginkakuji/');
+
+// 会社と停留所が一致する場合だけ行先選択ページを補足。方向別の時刻表は自動選択しない。
+export const takanobashi={
+  operator:'京都市交通局',stop:'高野橋東詰',
+  source:city+'busdia/hyperdia/menu446.htm'
+};
+
+at('eizan','茶山・京都芸術大学','food-nakanaka-ichijoji',6,'https://nakanaka-ichijoji.owst.jp/map');
+at('eizan','茶山・京都芸術大学','food-minagawa-kitashirakawa',10,'https://soba-minagawa-shirakawa.com/');
