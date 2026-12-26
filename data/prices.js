@@ -1,3 +1,4 @@
+import {prices08} from './food-08.js';
 import {prices07} from './food-07.js';
 import {prices06} from './food-06.js';
 import {prices05,kairiki} from './food-05.js';
@@ -412,7 +413,7 @@ export const prices = {
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   },
-  ...newPrices,...offers,...prices05,...prices06,...prices07
+  ...newPrices,...offers,...prices05,...prices06,...prices07,...prices08
 };
 export const terms = {
   ohsho:{product:'餃子の王将・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'容器1個込み・割引なし',kinds:{price:'通常・非会員'}},
