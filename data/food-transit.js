@@ -1,3 +1,4 @@
+import {transit23} from './food-23.js';
 // 食事の最終区間。乗換計算・運賃・路線図の駅IDとは独立。停車地点は抜粋で、全停車順ではない。
 export const transitChecked='2026-12-26';
 const city='https://www2.city.kyoto.lg.jp/kotsu/';
@@ -10,7 +11,7 @@ const bus=(number,stops)=>({
 });
 export const services={
   karasuma:rail('京都市交通局','地下鉄烏丸線',
-    ['国際会館','松ヶ崎','北山','北大路','今出川','丸太町','四条','五条','京都'],
+    ['国際会館','松ヶ崎','北山','北大路','鞍馬口','今出川','丸太町','四条','五条','京都'],
     subway+'line02.htm',['京都市営地下鉄烏丸線']),
   tozai:rail('京都市交通局','地下鉄東西線',['東山','京都市役所前','二条'],subway+'line01.htm',['京都市営地下鉄東西線']),
   eizan:rail('叡山電鉄','叡山本線',['出町柳','元田中','茶山・京都芸術大学','一乗寺','修学院','宝ケ池'],
@@ -186,3 +187,5 @@ export const takanobashi={
 
 at('eizan','茶山・京都芸術大学','food-nakanaka-ichijoji',6,'https://nakanaka-ichijoji.owst.jp/map');
 at('eizan','茶山・京都芸術大学','food-minagawa-kitashirakawa',10,'https://soba-minagawa-shirakawa.com/');
+
+for (const row of transit23) at(...row);
