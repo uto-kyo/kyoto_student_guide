@@ -11,6 +11,8 @@ const ohshoWest={genre:'中華',amount:638,source:'https://www.ohsho.co.jp/menu/
 const sukiyaRef={genre:'丼',amount:480,source:'https://www.sukiya.jp/menu/in/gyudon/100100/index.html'};
 const yoshinoyaRef={genre:'丼',amount:498,source:'https://www.yoshinoya.com/menu/gyudon/gyu-don/'};
 const hokkahokkaRef={genre:'弁当',amount:530,source:'https://store.hokkahokka-tei.jp/menu'};
+const nakauRef={genre:'丼',amount:480,source:'https://www.nakau.co.jp/jp/menu/category/1.html'};
+const matsuyaRef={genre:'丼',amount:460,source:'https://www.matsuyafoods.co.jp/matsuya/menu/gyumeshi/gyu_hp_090803.html'};
 
 // Batch 1: 松ヶ崎・一乗寺・修学院・北白川
 add('sukiya-kitashirakawa','demachi','すき家 北白川店',['n1715351781',35.036458,135.7914844],
@@ -80,3 +82,40 @@ add('hokkahokka-misono','kita','ほっかほっか亭 御薗橋大宮店',['n197
   'https://misonobashi-801.com/shop/hokka-hokka-tei-misonobashi-oomiya-ten/',['弁当'],
   'のり弁当','公式西日本共通メニューの税込額（2026年9月改定）。御薗橋大宮店の店頭実価格は要確認。',
   {basis:'公式共通メニュー・税込',reference:hokkahokkaRef});
+
+// Batch 3: 西陣・今出川・北野白梅町・金閣寺
+add('matsuya-ritsumei','ima','松屋 立命館大前店（松のや併設）',['n1719172733',35.0329948,135.7311944],
+  '京都市北区平野宮西町117-3','嵐電北野白梅町駅から徒歩約8分、立命館大学衣笠キャンパス近く','24時間営業',
+  'https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000001817',['丼','定食'],
+  '牛めし 並盛','公式共通の税込額。立命館大前店の店頭実価格・深夜加算は要確認。',
+  {basis:'公式共通メニュー・税込',reference:matsuyaRef});
+
+add('ohsho-kinkakuji','kita','餃子の王将 金閣寺店',['n2091851981',35.0343153,135.7400724],
+  '京都市北区衣笠天神森町27','市バス「わら天神前」停から徒歩約2分','月水木日11:00〜23:00（L.O.22:30）、金土〜23:30、火〜22:30',
+  'https://map.ohsho.co.jp/b/ohsho/info/1480/',['中華'],
+  '炒飯','関西エリア公式共通の店内税込額。持ち帰り・容器代別。支店別実価格は要確認。',
+  {basis:'公式共通メニュー・税込',reference:ohshoWest});
+
+add('ohsho-hakubaicho','ima','餃子の王将 白梅町店',['n1532494985',35.0271238,135.7330935],
+  '京都市上京区今出川通御前西入る3丁目西町2-2','嵐電北野白梅町駅周辺（今出川通沿い）','11:00〜22:30（L.O.22:00）',
+  'https://map.ohsho.co.jp/b/ohsho/info/1457/',['中華'],
+  '炒飯','関西エリア公式共通の店内税込額。持ち帰り・容器代別。支店別実価格は要確認。',
+  {basis:'公式共通メニュー・税込',reference:ohshoWest});
+
+add('sukiya-senbon-nakadachiuri','ima','すき家 千本中立売店',['n2110511500',35.0248382,135.7423129],
+  '京都市上京区千本通中立売下ル亀屋町50','千本通中立売（西陣エリア・市バス圏）',null,
+  'https://www.sukiya.jp/menu/in/gyudon/100100/index.html',['丼'],
+  '牛丼 並盛','店内の公式共通税込額。22時〜翌5時は深夜料金7％加算。店頭実価格は要確認。',
+  {basis:'公式共通メニュー・税込',reference:sukiyaRef});
+
+add('nakau-imadegawa','ima','なか卯 烏丸今出川店',['n2290839978',35.0321538,135.7595546],
+  '京都市上京区烏丸通上立売上ル東側','地下鉄今出川駅北側、烏丸通沿い',null,
+  'https://www.nakau.co.jp/jp/menu/category/1.html',['丼','うどん'],
+  '親子丼 並盛','公式共通の税込額。22時〜翌5時は深夜料金7％加算（モバイルオーダー除く）。支店実価格は要確認。',
+  {basis:'公式共通メニュー・税込',reference:nakauRef});
+
+add('nakau-hakubaicho','ima','なか卯 北野白梅町店',['n1532496522',35.0279846,135.7312672],
+  '京都市北区北野上白梅町8 ハイツくすの木1F','嵐電北野白梅町駅周辺',null,
+  'https://www.nakau.co.jp/jp/menu/category/1.html',['丼','うどん'],
+  '親子丼 並盛','公式共通の税込額。22時〜翌5時は深夜料金7％加算（モバイルオーダー除く）。支店実価格は要確認。',
+  {basis:'公式共通メニュー・税込',reference:nakauRef});
