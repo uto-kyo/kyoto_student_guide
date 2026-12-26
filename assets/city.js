@@ -20,6 +20,10 @@ export const xy={
   demachi:[683,305],
   gion:[702,596],
   seven:[683,720],
+  mototanaka:[746,255],
+  chayama:[795,215],
+  ichijoji:[842,168],
+  shugakuin:[882,120],
 };
 // 実在する道路・河川の方向だけを示す。駅周辺地図とは別の模式図。
 function base(){
@@ -36,7 +40,8 @@ const rail=[
  ['M726 94H474Q406 94 406 167V917','#279365'],
  ['M-600 494H512Q536 494 551 484T616 480L679 504Q686 508 704 508H1700','#e05c37'],
  ['M-600 596H574','#833652'],
- ['M683 305V380Q683 422 696 459Q702 475 702 497V629Q702 667 683 720L624 886','#236f9a']
+ ['M683 305V380Q683 422 696 459Q702 475 702 497V629Q702 667 683 720L624 886','#236f9a'],
+ ['M683 305L746 255L795 215L842 168L882 120','#5b7c2d']
 ];
 const railArt=rail.map(([d,c])=>'<path d="'+d+'" stroke="white" stroke-width="11" fill="none"/><path d="'+d+'" stroke="'+c+'" stroke-width="6.5" fill="none"/>').join('');
 export const mapBody=base()+railArt;

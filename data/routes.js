@@ -43,3 +43,27 @@ for(const [via,end,meters,outside,note,ref] of walks){
 add({end:'demachi',mode:'bike',title:'自分の自転車で出町柳へ',fare:0,parking:150,
   ride:16,outside:3,meters:null,transfer:0,path:['matsu','demachi'],refs:['cycle'],checked,
   note:'約3kmを想定。駐輪・徒歩に計6分。出町柳駐輪場で当日1回150円。空き状況・走行経路は未確認。'});
+
+// 叡山電鉄 叡山本線（出町柳乗換）および京都市バス北8号（松ヶ崎駅前→修学院駅前）
+const eidenChecked='2026-12-27';
+for(const [end,name,eidenFare,eidenRide,path,isBase] of [
+  ['mototanaka','元田中',220,3,['matsu','demachi','mototanaka'],true],
+  ['chayama','茶山・京都芸術大学',220,5,['matsu','demachi','mototanaka','chayama'],true],
+  ['ichijoji','一乗寺',280,7,['matsu','demachi','mototanaka','chayama','ichijoji'],true],
+  ['shugakuin','修学院',280,9,['matsu','demachi','mototanaka','chayama','ichijoji','shugakuin'],false],
+]){
+  routes.push({
+    id:end+'-'+(isBase?'base':'eiden'),base:isBase,end,
+    title:'市バス4号→出町柳で叡山電鉄に乗換（'+name+'）',
+    path,mode:'bus',fare:230+eidenFare,ride:12+eidenRide,transfer:1,
+    outside:7,meters:null,refs:['bus','flat','bDemachi','eidenFare','eidenTime'],checked:eidenChecked,
+    note:'市バス4号（230円・約12分）で出町柳駅前へ出て叡山電鉄叡山本線（'+eidenFare+'円・標準'+eidenRide+'分）に乗換。出町柳での乗換徒歩3分を仮定。'
+  });
+}
+routes.push({
+  id:'shugakuin-base',base:true,end:'shugakuin',
+  title:'市バス北8号で修学院駅前へ',
+  path:['matsu','shugakuin'],mode:'bus',fare:230,ride:7,transfer:0,
+  outside:6,meters:null,refs:['busKita8','flat'],checked:eidenChecked,
+  note:'松ヶ崎駅前（高野・北大路バスターミナル行）から市バス北8号（均一230円）。乗車約7分、松ヶ崎駅前へ徒歩4分・降車後徒歩2分を仮定。'
+});

@@ -286,7 +286,8 @@ function atlas(){
     const active=s.id===state.station,origin=s.id==='matsu';
     const dir=({
       matsu:focus?'w':'n',kitayama:'n',sai:'n',castle:'s',nijo:'n',city:'n',kawara:'s',
-      demachi:'e',seven:'e',gion:'e',sanjo:'e',east:'n',ima:'w'
+      demachi:'e',seven:'e',gion:'e',sanjo:'e',east:'n',ima:'w',
+      mototanaka:'e',chayama:'e',ichijoji:'e',shugakuin:'e'
     })[s.id]||'w';
     const main=active||origin;
     const radius=main?9:compact?4.6:6.5;
@@ -304,7 +305,7 @@ function atlas(){
   layer.style.width=w+'px';layer.style.height=h+'px';
   layer.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+drawing+'</svg>'+nodes.join('');
   $('mapnote').textContent='模式図・縮尺なし';
-  $('legend').innerHTML=lines.map((l,i)=>'<span><b style="background:'+['#279365','#e05c37','#833652','#236f9a'][i]+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
+  $('legend').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
 }
 function fit(){
   if(!state)return;

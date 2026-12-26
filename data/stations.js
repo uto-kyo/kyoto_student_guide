@@ -17,6 +17,10 @@ export const sources = {
   season: ['京都市観光Navi・バスの混雑','https://ja.kyoto.travel/feature/traffic/bus.php'],
   festival: ['京都市交通局・祇園祭の交通規制','https://www.city.kyoto.lg.jp/kotsu/page/0000355768.html'],
   comfort: ['京都観光快適度マップ','https://ja.kyoto.travel/comfort/'],
+  eidenFare: ['叡山電鉄・普通旅客運賃表（2023-04-01改定）','https://eizandensha.co.jp/wp-content/uploads/2023/02/01-fare_2023.04.01-a.pdf'],
+  eidenTime: ['叡山電鉄・標準所要時分','https://eizandensha.co.jp/uploads/424_file_path2.pdf'],
+  busKita8: ['松ヶ崎駅前・市バス北8号時刻表','https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/70410002.htm'],
+  bus65: ['修学院駅前・市バス65号時刻表','https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/24320001.htm'],
 };
 // 概略位置。複合駅は代表点。地下鉄の大人片道運賃・乗車分は松ヶ崎発。
 const records = [
@@ -40,6 +44,10 @@ const records = [
   ['demachi','出町柳','でまちやなぎ','KH42',35.0301,135.7731,null,null],
   ['gion','祇園四条','ぎおんしじょう','KH39',35.0037,135.7722,null,null],
   ['seven','七条','しちじょう ななじょう','KH37',34.9895,135.7679,null,null],
+  ['mototanaka','元田中','もとたなか えいでん えいざんでんてつ','E02',35.0348449,135.7806879,null,null],
+  ['chayama','茶山・京都芸術大学','ちゃやま きょうとげいじゅつだいがく えいでん えいざんでんてつ','E03',35.0382632,135.7845296,null,null],
+  ['ichijoji','一乗寺','いちじょうじ えいでん えいざんでんてつ','E04',35.0442096,135.7874156,null,null],
+  ['shugakuin','修学院','しゅうがくいん えいでん えいざんでんてつ','E05',35.0502462,135.7904061,null,null],
 ];
 export const stations = records.map(([id,name,kana,code,lat,lng,fare,ride]) =>
   ({id,name,kana,code,lat,lng,fare,ride,checked}));
@@ -49,6 +57,7 @@ export const lines = [
   {id:'T',name:'東西線',color:'#d84c31',ids:['nijo','castle','oike','city','sanjo','east']},
   {id:'H',name:'阪急',color:'#86254c',ids:['sai','shijo','kawara']},
   {id:'E',name:'京阪',color:'#007d8a',ids:['demachi','sanjo','gion','seven']},
+  {id:'R',name:'叡山電鉄',color:'#5b7c2d',ids:['demachi','mototanaka','chayama','ichijoji','shugakuin']},
 ];
 export const around = {
   matsu:['工繊大へは1番出口から東へ。4つ目の信号を南へ180m、大学まで約8分。2番出口側に地下駐輪場。市バス4号は松ヶ崎駅前から。','kit','exit','bus'],
@@ -58,4 +67,8 @@ export const around = {
   demachi:['出町座は5番出口から徒歩5分。市バス4号は出町柳駅前。自転車は田中上柳町の出町柳駐輪場へ。','bus','cycle'],
   kyoto:['市バス4号は京都駅前。ジャンカラは中央口側、T・ジョイは八条口側。','bus'],
   oike:['東西線への乗換は構内移動と次の電車の待ち時間を見込もう。','time'],
+  mototanaka:['叡山電鉄叡山本線（出町柳から3分・220円）。東大路通沿いに住宅街・学生向け飲食店が集まる。','eidenFare','eidenTime'],
+  chayama:['叡山電鉄叡山本線（出町柳から5分・220円）。京都芸術大学・北白川エリアの最寄り。','eidenFare','eidenTime'],
+  ichijoji:['叡山電鉄叡山本線（出町柳から7分・280円）。ラーメン街道・白川通・高野方面への拠点。','eidenFare','eidenTime'],
+  shugakuin:['叡山電鉄叡山本線（出町柳から9分・280円）。松ヶ崎駅前から市バス北8号（高野・北大路バスターミナル行）、修学院駅前から市バス65号（熊野神社・烏丸丸太町・四条烏丸行）が利用可能。','eidenFare','eidenTime','busKita8','bus65'],
 };
