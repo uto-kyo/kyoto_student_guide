@@ -93,9 +93,9 @@ export function background(map,el,redraw){
       }
     }
   }
-  // Always keep the current viewport, evict older off-screen data first.
+  // Always keep the current viewport, evict older off-screen data only when cache grows.
   for(const [key,value] of cells){
-    if(cells.size<=6)break;
+    if(cells.size<=24)break;
     if(!visible.has(key)&&value!=='loading')cells.delete(key);
   }
   ctx.lineJoin=ctx.lineCap='round';

@@ -9,9 +9,19 @@ const canvas=$('canvas'),paper=$('paper');
 const latlng=p=>[p.lat,p.lng];
 const base=document.createElement('canvas');
 base.id='streets';
-let map,state,street=false,zoom=1,frame;
+let map,state,street=false,zoom=1,frame,lastCanvasW=0,lastCanvasH=0;
+const pinChoice=new Map();
+const visiblePins=new Set();
+const pinEls=new Map();
+const roadEls=new Map();
+let overlaySvg=null,walkEndEl=null;
 function redraw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=null;if(street&&map)local()});
+}
+function resetOverlay(){
+  pinChoice.clear();visiblePins.clear();pinEls.clear();roadEls.clear();
+  overlaySvg=null;walkEndEl=null;
+  $('overlay').replaceChildren();
 }
 function initialize(){
   const lib=$('leaf-js');
@@ -35,7 +45,9 @@ function local(){
   const {roads,loading,failed}=background(map,base,redraw);
   const project=p=>map.latLngToContainerPoint(latlng(p));
   $('mapnote').textContent=failed?'背景取得失敗・再試行は周辺地図':loading?'地図読込中':trail?'歩道網の参考線・未実測':'OSM 12/12 ・ 建物等は抜粋';
-  let svg='',html='';
+  let svg='';
+  const nextPins=new Map(),nextRoads=new Map();
+  let nextWalkEnd=null;
   const reserved=[[0,0,compact?156:191,compact?58:72],[w-70,0,w,196],
     [0,h-24,w,h],[0,h-60,110,h]];
   const hits=([a,b,c,d])=>reserved.some(([x,y,r,s])=>a<r&&c>x&&b<s&&d>y);
@@ -62,7 +74,7 @@ function local(){
       const t=horizontal?end.y+12:end.y-14;
       if(!hits([l,t,l+96,t+28])){
         reserved.push([l,t,l+96,t+28]);
-        html+='<span class="walk-end" style="left:'+l+'px;top:'+t+'px">歩道案内ここまで</span>';
+        nextWalkEnd={l,t};
       }
     }
     svg+='<circle cx="'+end.x+'" cy="'+end.y+'" r="6" fill="#b83e16" stroke="white" stroke-width="2"/>';
@@ -77,7 +89,11 @@ function local(){
   function pin(p,type,active=false){
     if(!p||p.lat==null||added.has(p.id))return;
     const {x,y}=project(p);
-    if(x<4||x>w-4||y<4||y>h-20)return;
+    const pinKey=type+':'+p.id;
+    const wasVisible=visiblePins.has(pinKey);
+    const pad=wasVisible?-12:4;
+    const padB=wasVisible?4:20;
+    if(x<pad||x>w-pad||y<pad||y>h-padB)return;
     const exit=type==='exit',shop=type==='place',stop=type==='station';
     const kind=exit?p.operator:shop?'施設':stop?'駅':p.kind;
     const label=exit?p.operator+' '+p.number:shop&&p.chain?p.name.split(' ')[0]:p.name;
@@ -85,21 +101,30 @@ function local(){
     const width=exit?68:Math.max(46,Array.from(label).reduce((sum,ch)=>sum+(ch.charCodeAt(0)<128?.62:1),0)*size+(kind==='バス'?45:26));
     const color=exit?p.operator==='阪急'?'#7e2848':'#00644f':
       shop?'#ac3b15':p.kind==='バス'?'#255992':p.kind==='駐輪'?'#694586':'#213e4b';
-    let pos;
+    let pos,chosenIdx=-1;
     const choices=exit?[[0,-32],[0,32],[46,0],[-46,0],[0,0]]:[[width/2+10,0],[-width/2-10,0],[0,-32],[0,32]];
     for(const radius of (active?[46,68,90,122]:exit?[45,68]:[38,59])){
       for(const sign of [-1,1])for(const direction of [1,-1])choices.push([sign*(width/2+6),radius*direction]);
     }
-    for(const [dx,dy] of choices){
-      const l=Math.round(x+dx-width/2),t=y+dy-22;
+    const order=choices.map((_,i)=>i);
+    const prevIdx=pinChoice.get(pinKey);
+    if(prevIdx!=null&&prevIdx<choices.length){
+      order.splice(order.indexOf(prevIdx),1);
+      order.unshift(prevIdx);
+    }
+    const edgeMin=wasVisible?-14:2;
+    for(const idx of order){
+      const [dx,dy]=choices[idx];
+      const l=Math.round(x+dx-width/2),t=Math.round(y+dy-22);
       const box=[l-2,t,l+width+2,t+44];
-      if(l<2||l+width>w-2||t<1||hits(box))continue;
+      if(l<edgeMin||l+width>w-edgeMin||t<(wasVisible?-10:1)||hits(box))continue;
       if(exit&&z>=17.5&&exitDots.some(q=>q.id!==p.id&&q.x>l-8&&q.x<l+width+8&&q.y>t-6&&q.y<t+50))continue;
       if(routeBoxes.some(([a,b,c,d])=>l<c&&l+width>a&&t+6<d&&t+38>b))continue;
-      reserved.push(box);pos=[l,t];break;
+      reserved.push(box);pos=[l,t];chosenIdx=idx;break;
     }
     if(!pos)return;
     added.add(p.id);
+    pinChoice.set(pinKey,chosenIdx);
     if(exit)reserved.push([x-6,y-6,x+6,y+6]);
     const [l,t]=pos;
     const title=exit?kind+byId[p.station].name+' '+p.name:kind+' '+p.name;
@@ -109,8 +134,8 @@ function local(){
       svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(active?6:4)+'" fill="'+color+'" stroke="white" stroke-width="2"/>';
     }
     const prefix=kind==='駐輪'?'P ':kind==='バス'?'バス ':shop?'● ':'';
-    html+='<button data-'+type+'="'+p.id+'" class="pin '+type+(active?' chosen':'')+'" aria-label="'+esc(title)+'" style="--tone:'+color+';left:'+l+'px;top:'+t+'px;width:'+width+'px;font-size:'+size+'px"><span>'+
-      (exit?'<small>'+kind+'</small> <b>'+p.number+'</b>':esc(prefix+label))+'</span></button>';
+    const inner=exit?'<small>'+kind+'</small> <b>'+p.number+'</b>':esc(prefix+label);
+    nextPins.set(pinKey,{type,id:p.id,active,title,color,l,t,width,size,inner});
   }
   const here=byId[station];
   const near=landmarks.filter(m=>m.station===station);
@@ -138,7 +163,7 @@ function local(){
       return;
     }
     roadNames.add(name);reserved.push(box);
-    html+='<span class="road '+(vertical?'vertical':'')+'" style="left:'+x+'px;top:'+y+'px">'+esc(name)+'</span>';
+    nextRoads.set(name,{name,x:Math.round(x),y:Math.round(y),vertical});
   }
   const key=({matsu:'k02-1',shijo:'k09-2',kawara:'hk86-4',kyoto:'k11-3'})[station];
   if(!trail)pin(areaExits.find(e=>e.id===key),'exit');
@@ -155,7 +180,67 @@ function local(){
     if(!trail||p.kind!=='バス')pin(p,'landmark');
   });
   if(z>=16)roads.forEach(streetName);
-  $('overlay').innerHTML='<svg width="100%" height="100%" aria-hidden="true">'+svg+'</svg>'+html;
+  const overlay=$('overlay');
+  if(!overlaySvg||overlaySvg.parentNode!==overlay){
+    overlaySvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    overlaySvg.setAttribute('width','100%');
+    overlaySvg.setAttribute('height','100%');
+    overlaySvg.setAttribute('aria-hidden','true');
+    overlay.prepend(overlaySvg);
+  }
+  overlaySvg.innerHTML=svg;
+  if(nextWalkEnd){
+    if(!walkEndEl||walkEndEl.parentNode!==overlay){
+      walkEndEl=document.createElement('span');
+      walkEndEl.className='walk-end';
+      walkEndEl.textContent='歩道案内ここまで';
+      overlay.append(walkEndEl);
+    }
+    walkEndEl.style.left=nextWalkEnd.l+'px';
+    walkEndEl.style.top=nextWalkEnd.t+'px';
+  }else if(walkEndEl){walkEndEl.remove();walkEndEl=null;}
+  visiblePins.clear();
+  for(const [k,el] of pinEls){
+    if(!nextPins.has(k)){el.remove();pinEls.delete(k);pinChoice.delete(k);}
+  }
+  for(const [k,info] of nextPins){
+    visiblePins.add(k);
+    let el=pinEls.get(k);
+    if(!el||el.parentNode!==overlay){
+      el=document.createElement('button');
+      el.setAttribute('data-'+info.type,info.id);
+      const span=document.createElement('span');
+      el.append(span);
+      overlay.append(el);
+      pinEls.set(k,el);
+    }
+    const cls='pin '+info.type+(info.active?' chosen':'');
+    if(el.className!==cls)el.className=cls;
+    if(el.getAttribute('aria-label')!==info.title)el.setAttribute('aria-label',info.title);
+    el.style.setProperty('--tone',info.color);
+    el.style.left=info.l+'px';
+    el.style.top=info.t+'px';
+    el.style.width=info.width+'px';
+    el.style.fontSize=info.size+'px';
+    const span=el.firstElementChild;
+    if(span.innerHTML!==info.inner)span.innerHTML=info.inner;
+  }
+  for(const [k,el] of roadEls){
+    if(!nextRoads.has(k)){el.remove();roadEls.delete(k);}
+  }
+  for(const [k,info] of nextRoads){
+    let el=roadEls.get(k);
+    if(!el||el.parentNode!==overlay){
+      el=document.createElement('span');
+      el.textContent=info.name;
+      overlay.append(el);
+      roadEls.set(k,el);
+    }
+    const cls='road'+(info.vertical?' vertical':'');
+    if(el.className!==cls)el.className=cls;
+    el.style.left=info.x+'px';
+    el.style.top=info.y+'px';
+  }
 }
 function atlas(){
   const w=paper.clientWidth*zoom,h=paper.clientHeight*zoom;
@@ -227,7 +312,7 @@ function fit(){
   initialize();
   if(!map){
     $('mapnote').textContent=!window.L&&!$('leaf-js').dataset.failed?'地図読込中':'背景地図を取得できません。出口・周辺の一覧へ';
-    $('overlay').replaceChildren();return;
+    resetOverlay();return;
   }
   const {station,trail,focus,place}=state;
   map.invalidateSize({pan:false});
@@ -271,5 +356,12 @@ export function setup(){
     }
   });
   for(const id of ['leaf-js','leaf-css'])$(id).addEventListener('load',fit);
-  new ResizeObserver(fit).observe(canvas);
+  new ResizeObserver(()=>{
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(w===lastCanvasW&&h===lastCanvasH)return;
+    const minorMobileHeight=street&&map&&lastCanvasW>0&&w===lastCanvasW&&Math.abs(h-lastCanvasH)<80;
+    lastCanvasW=w;lastCanvasH=h;
+    if(minorMobileHeight){map.invalidateSize({pan:false});redraw();return;}
+    fit();
+  }).observe(canvas);
 }
