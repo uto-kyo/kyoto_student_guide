@@ -31,7 +31,7 @@ export const services={
   203:bus(203,['出町柳駅前','百万遍','京大農学部前','北白川','銀閣寺道']),
   204:bus(204,['北大路バスターミナル','植物園前','下鴨東本町','高野橋東詰','丸太町京阪前','文化庁前・府庁前','洛北高校前']),
   205:bus(205,['北大路バスターミナル','わら天神前','西大路七条']),
-  206:bus(206,['北大路バスターミナル','千本今出川','千本中立売','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前'])
+  206:bus(206,['北大路バスターミナル','大徳寺前','千本今出川','千本中立売','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前'])
 };
 
 // 同じ乗降地点を共有しても、徒歩分数は店ごとにだけ指定する。
@@ -153,6 +153,21 @@ at('karasuma','北山','food-karky',10,null,'1番出口');
 at('eizan','宝ケ池','food-purukogi',5);
 at(5,'修学院道','food-roku',8);
 at('karasuma','国際会館','food-dorf',null,'https://tabelog.com/kyoto/A2601/A260503/26001772/dtlmap/','徒歩分数は公式未確認');
+
+// Batch 18: 左京区（叡電沿線・北白川・修学院）→ 百万遍・出町柳 → 北大路の個人店17店
+at('eizan','元田中','food-golira',5);
+at('eizan','元田中','food-tengu-mototanaka food-kafugen');
+at('eizan','一乗寺','food-dhaulagiri-ichijoji',1);
+at('eizan','一乗寺','food-gokkei',5);
+at('eizan','一乗寺','food-sennari food-tentenyu-ichijoji food-enaku');
+at(5,'北白川別当町','food-akatsuki');
+at('eizan','修学院','food-kobayashiya',15);
+at('keihan','出町柳','food-dairiki-hyaku',5);
+at(203,'百万遍','food-roman-hyaku');
+at(206,'植物園前','food-ryujin');
+foodTransit['food-ryujin'].also=[204];
+at('karasuma','北大路','food-tatsuki food-aioi food-kitaoji-curry');
+at(206,'大徳寺前','food-sakai-honten');
 
 // 会社と停留所が一致する場合だけ行先選択ページを補足。方向別の時刻表は自動選択しない。
 export const takanobashi={
