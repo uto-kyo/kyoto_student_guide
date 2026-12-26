@@ -183,3 +183,5 @@ export const takanobashi={
   operator:'京都市交通局',stop:'高野橋東詰',
   source:city+'busdia/hyperdia/menu446.htm'
 };
+
+at('eizan','茶山・京都芸術大学','food-nakanaka-ichijoji',6,'https://nakanaka-ichijoji.owst.jp/map');

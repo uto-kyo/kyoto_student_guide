@@ -325,3 +325,7 @@
 - [手打蕎麦 藤芳](https://blog.livedoor.jp/sobayafujiyosi/): [店舗関係者による案内](https://tabelog.com/kyoto/A2601/A260302/26000334/)のきつね950円（税込）。過去案内の850円は採用しない。[茶山・京都芸術大学駅](https://eizandensha.co.jp/guide/station/chayama.html)。
 - [南国サンサン食堂](https://www.hotpepper.jp/strJ000723919/food/): 鶏の唐揚げ定食890円、ゴーヤーチャンプルー定食990円（税込・夜）。[銀閣寺道](https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu103.htm)停留所前の建物2階。徒歩分数の推定はしない。
 - [かつくら 銀閣寺店](https://www.katsukura.jp/shops/ginkakuji/): [銀閣寺店公式の持ち帰りメニュー](https://www.katsukura.jp/wp/wp-content/uploads/2020/09/b_ginkakuzi.pdf)でロースかつ弁当90g 1,300円（税込・2026年9月時点）。店内価格ではない。銀閣寺道から徒歩5分（店舗案内）。
+
+### 2026-12-27 一乗寺・茶山の追加（第21便）
+
+- なかなか一乗寺店のみ追加。店公式の一乗寺店用メニューで豚玉792円・イカ玉836円（いずれも税込・店内）。北区の本店メニューは未使用。店舗の公式アクセスは茶山駅から徒歩約6分。駅名は叡山電車公式と照合。店情報の追加で、経路検索の路線自体は変更していない。
