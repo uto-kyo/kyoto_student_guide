@@ -1,3 +1,4 @@
+import {transit25} from './food-25.js';
 import {transit24} from './food-24.js';
 import {transit23} from './food-23.js';
 // 食事の最終区間。乗換計算・運賃・路線図の駅IDとは独立。停車地点は抜粋で、全停車順ではない。
@@ -192,3 +193,5 @@ at('eizan','茶山・京都芸術大学','food-minagawa-kitashirakawa',10,'https
 for (const row of transit23) at(...row);
 
 for (const row of transit24) at(...row);
+
+for (const row of transit25) at(...row);
