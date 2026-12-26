@@ -310,3 +310,10 @@
 | 33 | [但馬屋 四条河原町店](https://tajimaya-shijokawaramachi.manzo.club/student-discount-course/) | 掲載・kawara・[w273065518](https://www.openstreetmap.org/way/273065518) |
 | 34 | [丸亀製麺 イオンモールKYOTO店](https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849) | 掲載・kyoto・[w202088298](https://www.openstreetmap.org/way/202088298) |
 | 35 | [つくもうどん 塩小路本店](https://tabelog.com/kyoto/A2601/A260101/26031063/) | 保留・地下2階東口の店舗位置が未照合。駅中心を代用せず、過去の350円も採用しない |
+
+## 2026-12-27 追加: 鹿ヶ谷・浄土寺の2店
+
+142店から144店。店舗資料・停留所を照合した2店だけを追加。徒歩分数は店舗案内。時刻・運賃の経路計算は変更していない。
+
+- [お食事処 ごん太](https://gonta-oshokuji.gorp.jp/): [店頭向けメニュー](https://r.gnavi.co.jp/sagjknpt0000/menu1/)で、きつねうどん・カレーライス各830円。700円からの品は定額フィルターに入れない。[東天王町](https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu107.htm)徒歩2分。
+- [キッチンなかお](https://kitchen-nakao.com/): [公式メニュー](https://kitchen-nakao.com/menu)で、スパゲッティー＆コロッケの単品一皿1,400円（税込）。[錦林車庫前](https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu105.htm)徒歩2分。950円の単品おかずを定食扱いしない。
