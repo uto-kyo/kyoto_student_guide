@@ -279,7 +279,7 @@ function renderCard(store, brand, checked) {
     `  <p class="deal-benefit">${escapeHtml(brand.benefit)}</p>`,
     `  <p class="deal-conditions">${escapeHtml(brand.conditions)}</p>`,
     `  <p class="deal-checked">確認日: ${escapeHtml(store.observed)}${store.visibleThrough ? " / 掲載期限: " + store.visibleThrough + "（日本時間）" : ""}</p>`,
-    ...(brand.chainLabel ? [`  <h3>${escapeHtml(store.name)}</h3>`, `  <p class="deal-area">${escapeHtml(store.place)}</p>`] : []),
+    ...(brand.chainLabel ? [`  <h4>${escapeHtml(store.name)}</h4>`, `  <p class="deal-area">${escapeHtml(store.place)}</p>`] : []),
     `  <div class="deal-links">`,
     `    <a href="${escapeHtml(store.url)}" target="_blank" rel="noopener noreferrer">店舗情報</a>`,
     `    <a href="${escapeHtml(brand.url)}" target="_blank" rel="noopener noreferrer">特典の案内</a>`,
@@ -325,20 +325,28 @@ for (const store of stores) {
   }
   grouped.get(store.brandKey).push(card);
 }
-const sections = cards.map(entry => typeof entry === "string" ? entry :
+const sections = cards.filter(entry => typeof entry !== "string").map(entry =>
   `<section class="deal-chain" aria-labelledby="chain-${escapeHtml(entry.key)}">
-<h2 id="chain-${escapeHtml(entry.key)}">${escapeHtml(entry.label)}</h2>
+<div class="deal-chain-head"><h3 id="chain-${escapeHtml(entry.key)}">${escapeHtml(entry.label)}</h3>
 <p class="deal-badge">${escapeHtml(BADGE_LABELS.get(entry.brand.kind))}</p>
-<p class="deal-benefit">${escapeHtml(entry.brand.benefit)}</p>
+<p class="deal-benefit">${escapeHtml(entry.brand.benefit)}</p></div>
 <p class="deal-conditions">${escapeHtml(entry.brand.conditions)}</p>
 <p class="deal-checked">対象：下記の確認店舗。利用前に公式案内を確認してください。</p>
-<p><a href="${escapeHtml(entry.brand.url)}" target="_blank" rel="noopener noreferrer">特典の公式案内</a></p>
+
 <details><summary>店舗を見る</summary>
+<a class="chain-source" href="${escapeHtml(entry.brand.url)}" target="_blank" rel="noopener noreferrer">特典の公式案内</a>
 <div class="deal-chain-grid">
 ${entry.group.join("\n")}
 </div></details>
 </section>`);
-const body = cards.length > 0 ? `${sections.join("\n")}\n` : "";
+const body = [
+  ...cards.filter(entry => typeof entry === "string"),
+  "</div>",
+  '<h2 id="chain-deals-heading" class="deal-section-heading">チェーン店の特典</h2>',
+  '<div id="chain-deals" class="chain-list">',
+  ...sections,
+  "</div>",
+].join("\n") + "\n";
 const nextHtml = `${before}\n${body}${after}`.replace(/\n*$/, "\n");
 
 const changed = Buffer.compare(Buffer.from(currentHtml, "utf8"), Buffer.from(nextHtml, "utf8")) !== 0;

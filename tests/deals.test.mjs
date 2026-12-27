@@ -7,7 +7,7 @@ const get = name => readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const page=get('deals.html');
 const records=[...page.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)].map(([,attrs,body])=>{
  const data=Object.fromEntries([...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map(([,k,v])=>[k,v]));
- return {data,body,querySelectorAll:()=>[...body.matchAll(/<(?:h[23]|p class="deal-area"|p class="deal-benefit"|span class="deal-badge")>([^<]*)</g)].map(m=>({textContent:m[1]})),dataset:{area:data['data-area'],kind:data['data-kind'],review:data['data-review'],visibleFrom:data['data-visible-from'],visibleThrough:data['data-visible-through']},hidden:false};
+ return {data,body,querySelectorAll:()=>[...body.matchAll(/<(?:h[234]|p class="deal-area"|p class="deal-benefit"|span class="deal-badge")>([^<]*)</g)].map(m=>({textContent:m[1]})),dataset:{area:data['data-area'],kind:data['data-kind'],review:data['data-review'],visibleFrom:data['data-visible-from'],visibleThrough:data['data-visible-through']},hidden:false};
 });
 
 const groups=[...page.matchAll(/<section class="deal-chain"[^>]*>([\s\S]*?)<\/section>/g)].map(([,body])=>({
@@ -19,7 +19,7 @@ test('only explicit eligible chains receive group headings and keep their indivi
  const chains=Object.entries(data.brands).filter(([,b])=>b.chainLabel);
  assert.equal(groups.length,chains.length);
  for(const [key,brand] of chains){
-   const group=groups.find(g=>g.body.includes(`>${brand.chainLabel}</h2>`));
+   const group=groups.find(g=>g.body.includes(`>${brand.chainLabel}</h3>`));
    assert.ok(group);
    assert.deepEqual(group.querySelectorAll().map(r=>r.data.id),data.stores.filter(s=>s.brand===key).map(s=>s.id));
  }
@@ -135,4 +135,12 @@ test('Kairikiya has one initially closed group and the historic branches live in
  assert.match(group.body, /150円[\s\S]*<details><summary>店舗を見る<\/summary>/);
  assert.ok(group.querySelectorAll().some(r=>r.data.id==='kairikiya-honten'));
  assert.ok(group.querySelectorAll().some(r=>r.data.id==='kairikiya-kitayama'));
+});
+
+test('individual cards precede one separate chain list',()=>{
+ const individual=page.indexOf('id="individual-deals"'),chains=page.indexOf('id="chain-deals"');
+ assert.ok(individual >= 0 && chains > individual);
+ assert.equal((page.match(/id="chain-deals-heading"/g)||[]).length,1);
+ assert.doesNotMatch(page.slice(individual,chains),/class="deal-chain"/);
+ assert.equal((page.slice(chains).match(/class="deal-chain"/g)||[]).length,groups.length);
 });
