@@ -321,17 +321,22 @@ for (const store of stores) {
   if (!grouped.has(store.brandKey)) {
     const group = [];
     grouped.set(store.brandKey, group);
-    cards.push({ key: store.brandKey, label: brand.chainLabel, group });
+    cards.push({ key: store.brandKey, label: brand.chainLabel, brand, group });
   }
   grouped.get(store.brandKey).push(card);
 }
 const sections = cards.map(entry => typeof entry === "string" ? entry :
   `<section class="deal-chain" aria-labelledby="chain-${escapeHtml(entry.key)}">
 <h2 id="chain-${escapeHtml(entry.key)}">${escapeHtml(entry.label)}</h2>
-<p>京都で確認した対象店舗・特典</p>
+<p class="deal-badge">${escapeHtml(BADGE_LABELS.get(entry.brand.kind))}</p>
+<p class="deal-benefit">${escapeHtml(entry.brand.benefit)}</p>
+<p class="deal-conditions">${escapeHtml(entry.brand.conditions)}</p>
+<p class="deal-checked">対象：下記の確認店舗。利用前に公式案内を確認してください。</p>
+<p><a href="${escapeHtml(entry.brand.url)}" target="_blank" rel="noopener noreferrer">特典の公式案内</a></p>
+<details><summary>店舗を見る</summary>
 <div class="deal-chain-grid">
 ${entry.group.join("\n")}
-</div>
+</div></details>
 </section>`);
 const body = cards.length > 0 ? `${sections.join("\n")}\n` : "";
 const nextHtml = `${before}\n${body}${after}`.replace(/\n*$/, "\n");

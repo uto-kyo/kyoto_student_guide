@@ -32,10 +32,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,69);
+ assert.equal(expansion.stores.length,80);
  assert.equal(records.length,84);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,28);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,69);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,31);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,80);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -128,3 +128,11 @@ test('facility benefits distinguish enrollment from student ID only',()=>{
 });
 
 test('Daikoku coupon is a source notice, not a verified branch discount',()=>{ const r=records.find(r=>r.data.id==='deal-daikoku-coupon'); assert.equal(r.dataset.kind,'coupon'); assert.match(r.body,/100円/); assert.match(r.body,/明記されていません/); assert.doesNotMatch(r.body,/伏見桃山|東福寺/); assert.ok(!groups.some(g=>g.body.includes('deal-daikoku-coupon'))); });
+
+test('Kairikiya has one initially closed group and the historic branches live inside it',()=>{
+ const group=groups.find(g=>g.body.includes('id="chain-kai"'));
+ assert.ok(group);
+ assert.match(group.body, /150円[\s\S]*<details><summary>店舗を見る<\/summary>/);
+ assert.ok(group.querySelectorAll().some(r=>r.data.id==='kairikiya-honten'));
+ assert.ok(group.querySelectorAll().some(r=>r.data.id==='kairikiya-kitayama'));
+});

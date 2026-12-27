@@ -201,6 +201,105 @@
   },
   "stores": [
     {
+      "id": "kairikiya-honten",
+      "brand": "kai",
+      "name": "魁力屋 本店",
+      "place": "一乗寺 / 一乗寺向畑町17",
+      "url": "https://shop.kairikiya.co.jp/stores/41",
+      "area": "ichijoji",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "kairikiya-kitayama",
+      "brand": "kai",
+      "name": "魁力屋 北山店",
+      "place": "北山・紫竹 / 北区紫竹下芝本町61",
+      "url": "https://shop.kairikiya.co.jp/stores/66",
+      "area": "matsugasaki",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "mcd-kita",
+      "brand": "mcd",
+      "name": "マクドナルド 北白川店",
+      "place": "一乗寺・北白川",
+      "url": "https://map.mcdonalds.co.jp/map/26017",
+      "area": "ichijoji",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "mcd-raku",
+      "brand": "mcd",
+      "name": "マクドナルド 洛北阪急スクエア店",
+      "place": "高野・洛北阪急スクエア",
+      "url": "https://map.mcdonalds.co.jp/map/26595",
+      "area": "takano",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "jankara-kyodai",
+      "brand": "kara",
+      "name": "ジャジャーンカラ京大BOX店",
+      "place": "百万遍 / 田中門前町29",
+      "url": "https://jankara.ne.jp/shop/228/",
+      "area": "hyakumanben",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ohsho-kitashirakawa",
+      "brand": "ohsho",
+      "name": "餃子の王将 北白川店",
+      "place": "一乗寺 / 一乗寺築田町98-1",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1075/",
+      "area": "ichijoji",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ohsho-rakuhoku",
+      "brand": "ohsho",
+      "name": "餃子の王将 洛北阪急スクエア店",
+      "place": "高野 / 高野西開町36 洛北阪急スクエア2F",
+      "url": "https://map.ohsho.co.jp/b/ohsho/info/1486/",
+      "area": "takano",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "marugame-rakuhoku",
+      "brand": "maru",
+      "name": "丸亀製麺 洛北阪急スクエア",
+      "place": "高野 / 高野西開町36",
+      "url": "https://stores.marugame.com/111262",
+      "area": "takano",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "misdo-rakuhoku",
+      "brand": "misdo",
+      "name": "ミスタードーナツ 洛北阪急スクエアショップ",
+      "place": "高野 / 高野西開町36",
+      "url": "https://md.mapion.co.jp/b/misterdonut/info/1961",
+      "area": "takano",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "kfc-kitaoji",
+      "brand": "kfc",
+      "name": "ケンタッキーフライドチキン イオンモール北大路店",
+      "place": "北大路",
+      "url": "https://search.kfc.co.jp/map/3385",
+      "area": "matsugasaki",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "life-matsugasaki",
+      "brand": "life",
+      "name": "ライフ松ヶ崎店",
+      "place": "松ヶ崎・日用品と食料品",
+      "url": "https://store.lifecorp.jp/detail/west444/",
+      "area": "matsugasaki",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "deal-kai-1",
       "brand": "kai",
       "name": "魁力屋 河原町三条店",
