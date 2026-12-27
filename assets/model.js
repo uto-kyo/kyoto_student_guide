@@ -50,6 +50,12 @@ export function options(end,passes={},filter={}) {
   return all.filter(r=>(!filter.walk||r.outside<=+filter.walk)&&(!filter.extra||r.extra<=+filter.extra)
     &&(!filter.pareto||r.optimal)).sort((a,b)=>score(a)-score(b)||a.minutes-b.minutes||a.round-b.round);
 }
+export function routeModeName(r){
+  if(r.mode==='bus')return r.scheduleKey==='busNorth8'?'市バス北8号':r.refs.includes('eidenFare')||r.refs.includes('eidenNorthFare')?'市バス4号＋叡山電鉄':'市バス4号';
+  if(r.mode==='foot')return '松ヶ崎';
+  if(r.mode==='bike')return '自転車';
+  return r.refs.includes('hk')||r.refs.includes('sai')?'地下鉄＋阪急':'地下鉄';
+}
 export function crowdNote(r,f={}){
   const rush=(+f.time>=420&&+f.time<540||+f.time>=1020&&+f.time<1140)&&!(+f.day);
   if(r.mode==='bus'&&(rush||f.season==='busy'))return {status:'注意情報あり',note:'市バスは通勤通学・春秋の混雑に注意（京都市観光Navi）。'};

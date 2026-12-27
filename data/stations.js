@@ -32,6 +32,7 @@ export const sources = {
   eiden_iwakura: ['叡山電鉄 岩倉駅・地図','https://eizandensha.co.jp/guide/station/iwakura.html'],
   eiden_kino: ['叡山電鉄 木野駅・地図','https://eizandensha.co.jp/guide/station/kino.html'],
   eiden_seika: ['叡山電鉄 京都精華大前駅・地図','https://eizandensha.co.jp/guide/station/kyoto-seikadai-mae.html'],
+  busKita8Travel: ['松ヶ崎駅前→修学院駅前・北8号の検索例','https://www.navitime.co.jp/bus/diagram/timelist?arrival=00056605&date=2026-12-16&departure=00056810&hour=10&line=00025088'],
   busKita8: ['松ヶ崎駅前・市バス北8号時刻表','https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/70410002.htm'],
   bus65: ['修学院駅前・市バス65号時刻表','https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/24320001.htm'],
 };

@@ -68,9 +68,9 @@ for(const [end,name,eidenRide,path,isBase] of [
 routes.push({
   id:'shugakuin-base',base:true,end:'shugakuin',
   title:'市バス北8号で修学院駅前へ',
-  path:['matsu','shugakuin'],mode:'bus',fare:230,ride:7,transfer:0,
-  outside:6,meters:null,refs:['busKita8','flat'],checked:eidenChecked,
-  note:'松ヶ崎駅前（高野・北大路バスターミナル行）から市バス北8号（均一230円）。乗車約7分は比較用の概算で、実測や時刻表の保証ではありません。松ヶ崎駅前へ徒歩4分・降車後徒歩2分を仮定。'
+  path:['matsu','shugakuin'],mode:'bus',fare:230,ride:5,transfer:0,scheduleKey:'busNorth8',
+  outside:6,meters:null,refs:['busKita8','flat','busKita8Travel'],checked:'2026-12-27',
+  note:'松ヶ崎駅前（高野・北大路バスターミナル行）から市バス北8号（均一230円）。乗車約5分は同一区間の検索例。発車時刻は松ヶ崎駅前の専用北8号時刻表を参照し、年末年始の変更は公式で確認してください。松ヶ崎駅前へ徒歩4分・降車後徒歩2分を仮定。'
 });
 
 // 鞍馬方面は宝ケ池で分岐する。出町柳で鞍馬方面を選べば宝ケ池での乗換は不要。

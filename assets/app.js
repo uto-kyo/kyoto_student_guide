@@ -6,7 +6,7 @@ import {walks} from '../data/tips.js';
 import {$,icon,link,select,esc} from './ui.js';
 import {setup,display} from './map.js';
 import {explore,toDoor} from './explore.js';
-import {options,money,today,unavailable,score,crowdNote,total} from './model.js';
+import {options,money,today,unavailable,score,crowdNote,total,routeModeName} from './model.js';
 import {matches,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice,readPlan,serviceLabel} from './food.js';
 import {dialogs,costSelection} from './dialogs.js';
 import {accessSummary,transitDetail,comparisonNote,hasFareAnchor,foodContext,foodAreaLabel} from './food-transit.js';
@@ -85,7 +85,7 @@ function headline(r,base,count){
     </div>
     <p class="basis">${r.base?'基準の経路':noDiff?'運賃は同じです':base.title+'と比較'}　${r.base?'':r.savedRound<0?'往復'+money(-r.savedRound)+'増':'往復'+money(r.savedRound)+'節約'}</p>
     <div class="sequence">${icon(r.mode==='bike'?'bike':r.mode==='bus'?'bus':r.mode==='foot'?'walk':'train')}
-      ${r.mode==='foot'?'松ヶ崎':r.mode==='bus'?'市バス4号':r.mode==='bike'?'自転車':r.refs.includes('hk')||r.refs.includes('sai')?'地下鉄＋阪急':'地下鉄'}${r.mode==='foot'?'':r.ride+'分'}
+      ${routeModeName(r)}${r.mode==='foot'?'':r.ride+'分'}
       <span>→</span>${r.via||r.outside?icon('walk')+'徒歩 '+r.outside+'分':'乗換 '+r.transfer+'回'}
       <button class="more" data-route="${r.id}">内訳${icon('right')}</button>
     </div>
