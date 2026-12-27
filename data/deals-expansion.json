@@ -119,6 +119,20 @@
       "benefit": "メインメニュー5%引き",
       "conditions": "来店時提示・精算後提示不可・期間中何度でも。北大路をイオンモールアプリでお気に入り登録し、対象の券面を提示。券面の個別有効期限を優先してください。",
       "url": "https://kitaoji.aeonmall.jp/sale/eae06212-f91a-4922-8369-3c7ff2a642de"
+    },
+    "demachiza": {
+      "label": "出町座",
+      "kind": "age",
+      "benefit": "U25は1,000円",
+      "conditions": "25歳以下を証明できる身分証を提示。学生である必要はありません。作品・上映回で異なる場合があります。",
+      "url": "https://demachiza.com/price"
+    },
+    "railway-museum": {
+      "label": "京都鉄道博物館",
+      "kind": "student",
+      "benefit": "大学・高校等の当日入館料（税込）：2027年2月28日まで1,300円、3月1日以降1,400円",
+      "conditions": "入館時に学生証を提示。専門学校・短大・高専を含む。SLなど別料金の体験は対象に含めていません。",
+      "url": "https://www.kyotorailwaymuseum.jp/about/info/"
     }
   },
   "stores": [
@@ -608,6 +622,24 @@
       "url": "https://kitaoji.aeonmall.jp/gourmet/02d0829b-8070-46ab-abc9-b25dea8bd5f9",
       "checked": "2026-12-27",
       "visibleThrough": "2026-12-31"
+    },
+    {
+      "id": "deal-demachiza",
+      "brand": "demachiza",
+      "name": "出町座",
+      "area": "hyakumanben",
+      "place": "出町柳",
+      "url": "https://demachiza.com/",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "deal-railway-museum",
+      "brand": "railway-museum",
+      "name": "京都鉄道博物館",
+      "area": "kyoto",
+      "place": "梅小路京都西",
+      "url": "https://www.kyotorailwaymuseum.jp/",
+      "checked": "2026-12-27"
     }
   ]
 }

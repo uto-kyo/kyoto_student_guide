@@ -25,6 +25,7 @@ const VALID_AREAS = new Set([
 
 const BADGE_LABELS = new Map([
   ["student", "学割"],
+  ["age", "年齢割"],
   ["coupon", "アプリクーポン"],
 ]);
 

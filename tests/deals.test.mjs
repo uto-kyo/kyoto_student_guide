@@ -17,15 +17,15 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,59);
- assert.equal(records.length,74);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,20);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,59);
+ assert.equal(expansion.stores.length,61);
+ assert.equal(records.length,76);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,21);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,61);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
   assert.ok(areas.has(dataset.area));
-  assert.ok(['student','coupon'].includes(dataset.kind));
+  assert.ok(['student','coupon','age'].includes(dataset.kind));
   for(const css of ['deal-benefit','deal-conditions','deal-checked','deal-links']) assert.ok(body.includes(css));
   assert.match(body,/<a href="https:\/\//);
   if(dataset.review==='true') assert.match(body,/撮影日不明/);
@@ -46,23 +46,29 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  const visible=()=>records.filter(r=>!r.hidden);
  const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
  assert.equal(el['filter-form'].hidden,false);
- assert.equal(visible().length,68);
+ assert.equal(visible().length,70);
  set('filter-area','matsugasaki');
  assert.ok(visible().some(r=>r.data.id==='life-matsugasaki'));
  assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'));
  set('filter-kind','student');
  assert.ok(visible().some(r=>r.data.id==='kairikiya-kitayama'));
  assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'&&r.dataset.kind==='student'));
+ set('filter-kind','age');
+ assert.equal(visible().length,0);
+ set('filter-kind','student');
  set('filter-review',true);
  assert.equal(visible().length,0);
  assert.equal(el['no-results'].hidden,false);
  el['empty-clear'].events.click();
- assert.equal(visible().length,68);
+ assert.equal(visible().length,70);
  assert.equal(el['no-results'].hidden,true);
+ set('filter-kind','age');
+ assert.deepEqual(visible().map(r=>r.data.id),['deal-demachiza']);
+ set('filter-kind','');
  set('filter-review',true);
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
  el['filter-clear'].events.click();
- assert.equal(visible().length,68);
+ assert.equal(visible().length,70);
  el['filter-query'].value='マクドナルド　百万遍'; el['filter-query'].events.input();
  assert.deepEqual(visible().map(r=>r.data.id),['deal-mcd-26537']);
  el['filter-query'].value='まくどなるど　百万遍'; el['filter-query'].events.input();
@@ -70,7 +76,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  el['filter-query'].value='https://'; el['filter-query'].events.input();
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
- assert.equal(visible().length,68);
+ assert.equal(visible().length,70);
 });
 
 test('JST date window excludes expired and future coupons without affecting undated records',()=>{
@@ -83,7 +89,14 @@ test('JST date window excludes expired and future coupons without affecting unda
   ms=Date.parse(instant);
   runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
   assert.equal(records.filter(r=>r.dataset.visibleThrough&&!r.hidden).length,n,instant);
-  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,68,instant);
+  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,70,instant);
  }
  assert.match(page,/data-visible-through="2026-12-31" hidden>/);
+});
+
+test('age rates remain distinct and railway price dates are explicit',()=>{
+ assert.deepEqual(records.filter(r=>r.dataset.kind==='age').map(r=>r.data.id),['deal-demachiza']);
+ const card=records.find(r=>r.data.id==='deal-railway-museum');
+ assert.equal(card.dataset.kind,'student');
+ assert.match(card.body,/2027年2月28日まで1,300円、3月1日以降1,400円/);
 });
