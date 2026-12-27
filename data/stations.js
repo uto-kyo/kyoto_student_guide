@@ -4,6 +4,9 @@ export const eidenFromDemachiFare = Object.freeze({mototanaka:220,chayama:220,ic
 // 運賃表の出町柳行、所要は公式駅案内の昼間標準。値は片道、同じ鞍馬行に乗車。
 export const eidenNorth=Object.freeze({"takaragaike":{"fare":280,"ride":9},"hachiman":{"fare":280,"ride":11},"iwakura":{"fare":280,"ride":13},"kino":{"fare":350,"ride":15},"seika":{"fare":350,"ride":17}});
 export const sources = {
+  kiyomizuKeihan: ['京阪・清水五条駅の停車種別と時刻表','https://www.keihan.co.jp/traffic/station/161/info.html'],
+  kiyomizuKeihanFare: ['京阪・清水五条の公式運賃表（出町柳300円）','https://www.keihan.co.jp/traffic/station/assets/pdf/fare/161.pdf'],
+  kiyomizuKeihanRide: ['乗車目安・出町柳から清水五条','https://www.navitime.co.jp/transfer/searchlist?defaultCondition=0&dnvStationCode=00002235&orvStationCode=00003573'],
   uzumasaTenjingawa: ['京都市交通局・太秦天神川駅','https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0139.htm'],
   nishiojiOike: ['京都市交通局・西大路御池駅・出口と時刻表','https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0138.htm'],
   matsuNorthTimetable: ['京都市交通局・松ヶ崎2番線（国際会館方面）の時刻表','https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/021201.htm'],
@@ -62,6 +65,7 @@ const records = [
   ['kawara','京都河原町','きょうとかわらまち','HK86',35.0037633,135.769608,null,null],
   ['demachi','出町柳','でまちやなぎ','KH42',35.0301,135.7731,null,null],
   ['gion','祇園四条','ぎおんしじょう','KH39',35.0037,135.7722,null,null],
+  ['kiyomizu-gojo','清水五条','きよみずごじょう 京阪五条','KH38',34.99656,135.7687,null,null,'2026-12-27'],
   ['seven','七条','しちじょう ななじょう','KH37',34.9895,135.7679,null,null],
   ['mototanaka','元田中','もとたなか えいでん えいざんでんてつ','E02',35.0348449,135.7806879,null,null],
   ['chayama','茶山・京都芸術大学','ちゃやま きょうとげいじゅつだいがく えいでん えいざんでんてつ','E03',35.0382632,135.7845296,null,null],
@@ -80,10 +84,11 @@ export const lines = [
   {id:'K',name:'烏丸線',color:'#339447',ids:['kokusaikaikan','matsu','kitayama','kita','kura','ima','maru','oike','shijo','gojo','kyoto']},
   {id:'T',name:'東西線',color:'#d84c31',ids:['uzumasa-tenjingawa','nishioji-oike','nijo','castle','oike','city','sanjo','east']},
   {id:'H',name:'阪急',color:'#86254c',ids:['sai','shijo','kawara']},
-  {id:'E',name:'京阪',color:'#007d8a',ids:['demachi','sanjo','gion','seven']},
+  {id:'E',name:'京阪',color:'#007d8a',ids:['demachi','sanjo','gion','kiyomizu-gojo','seven']},
   {id:'R',name:'叡山電鉄',color:'#5b7c2d',ids:['demachi','mototanaka','chayama','ichijoji','shugakuin','takaragaike','hachiman','iwakura','kino','seika']},
 ];
 export const around = {
+  'kiyomizu-gojo':['出町柳から京阪の清水五条に停まる準急・普通などを利用。特急は通過します。','kiyomizuKeihan','kiyomizuKeihanFare'],
   'uzumasa-tenjingawa':['烏丸御池で太秦天神川方面（東西線1番線）に乗換。普通大人片道290円、標準乗車20分。待ち時間と乗換移動は別。','fare','time','uzumasaTenjingawa'],
   'nishioji-oike':['烏丸御池で太秦天神川方面（東西線1番線）に乗換。普通大人片道290円、標準乗車18分。待ち時間と乗換移動は別。','fare','time','nishiojiOike'],
   kokusaikaikan:['松ヶ崎から烏丸線の国際会館行で1駅。普通大人片道220円、標準2分（待ち時間を除く）。出口は公式駅案内を参照。','fare','time','kokusaikaikan'],

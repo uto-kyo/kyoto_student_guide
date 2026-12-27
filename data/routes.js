@@ -81,6 +81,12 @@ routes.push({
   note:'松ヶ崎駅前（高野・北大路バスターミナル行）から市バス北8号（均一230円）。乗車約5分は同一区間の検索例。発車時刻は松ヶ崎駅前の専用北8号時刻表を参照し、年末年始の変更は公式で確認してください。松ヶ崎駅前へ徒歩4分・降車後徒歩2分を仮定。'
 });
 
+// 松ヶ崎駅前→出町柳、京阪で清水五条。京阪は停車種別を公式で確認。
+add({end:'kiyomizu-gojo',title:'市バス4号→出町柳で京阪（清水五条）',
+  path:['matsu','demachi','sanjo','gion','kiyomizu-gojo'],mode:'bus',fare:530,ride:23,transfer:1,
+  outside:7,meters:null,refs:['bus','flat','bDemachi','kiyomizuKeihan','kiyomizuKeihanFare','kiyomizuKeihanRide'],checked:'2026-12-27',
+  note:'市バス4号230円＋京阪300円。京阪は準急・普通など停車する電車を選択（特急は通過）。乗車約23分はバス12分＋準急11分の例。待ち時間と出町柳の駅構内移動は別。徒歩は乗場まで4分・出町柳で3分の目安。'},true);
+
 // 鞍馬方面は宝ケ池で分岐する。出町柳で鞍馬方面を選べば宝ケ池での乗換は不要。
 const localEidenPath=['matsu','demachi','mototanaka','chayama','ichijoji','shugakuin','takaragaike','hachiman','iwakura','kino','seika'];
 for(const [end,{fare,ride}] of Object.entries(eidenNorth)){

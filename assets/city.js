@@ -22,6 +22,7 @@ export const xy={
   kawara:[574,596],
   demachi:[683,305],
   gion:[702,596],
+  'kiyomizu-gojo':[726,664],
   seven:[683,720],
   mototanaka:[746,255],
   chayama:[795,215],

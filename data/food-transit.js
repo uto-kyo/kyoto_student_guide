@@ -59,7 +59,7 @@ export const services={
     'https://www.hankyu.co.jp/station/kyoto/index.html',['阪急京都線','阪急京都本線']),
   keihan:rail('京阪電気鉄道','鴨東線',['三条','神宮丸太町','出町柳'],
     'https://www.keihan.co.jp/traffic/station/noriba/',['京阪電車','京阪鴨東線']),
-  keihanMain:rail('京阪電気鉄道','京阪本線',['七条','東福寺','龍谷大前深草','藤森','墨染','伏見桃山'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
+  keihanMain:rail('京阪電気鉄道','京阪本線',['清水五条','七条','東福寺','龍谷大前深草','藤森','墨染','伏見桃山'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
   kintetsuKyoto:rail('近畿日本鉄道','近鉄京都線',['京都','東寺','伏見'],'https://www.kintetsu.co.jp/station/',['近鉄']),
   jrNara:rail('JR西日本','JR奈良線',['京都','東福寺','JR藤森'],'https://eki.jr-odekake.net/top?id=0621616',['奈良線','JR奈良線']),
   jr:rail('JR西日本','JR京都線',['大阪','高槻','西大路','京都'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['西日本旅客鉄道']),
