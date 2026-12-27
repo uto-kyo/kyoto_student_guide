@@ -49,6 +49,9 @@ import {shops119} from './food-119.js';
 import {shops120} from './food-120.js';
 import {shops121} from './food-121.js';
 import {shops122} from './food-122.js';
+import {shops123} from './food-123.js';
+import {shops124} from './food-124.js';
+import {shops125} from './food-125.js';
 import {shops71} from './food-71.js';
 import {shops70} from './food-70.js';
 import {shops69} from './food-69.js';
@@ -885,5 +888,5 @@ export const places = [
       "うどん"
     ]
   },
-  ...newShops,...additions,...shops05,...shops06,...shops07,...shops08,...shops09,...shops10,...shops11,...shops12,...shops13,...shops14,...shops15,...shops16,...shops17,...shops18,...shops19,...shops20,...shops21,...shops22,...shops23,...shops24,...shops25,...shops26,...shops27,...shops28,...shops29,...shops30,...shops31,...shops32,...shops33,...shops34,...shops35,...shops36,...shops37,...shops38,...shops39,...shops40,...shops41,...shops42,...shops43,...shops44,...shops45,...shops46,...shops47,...shops48,...shops49,...shops50,...shops51,...shops52,...shops53,...shops54,...shops55,...shops56,...shops57,...shops58,...shops59,...shops60,...shops61,...shops62,...shops63,...shops64,...shops65,...shops66,...shops67,...shops68,...shops69,...shops70,...shops71,...shops72,...shops73,...shops74,...shops75,...shops76,...shops77,...shops78,...shops79,...shops80,...shops81,...shops82,...shops83,...shops84,...shops85,...shops86,...shops87,...shops88,...shops89,...shops90,...shops91,...shops92,...shops93,...shops94,...shops95,...shops96,...shops97,...shops98,...shops99,...shops100,...shops101,...shops102,...shops103,...shops104,...shops105,...shops106,...shops107,...shops108,...shops109,...shops110,...shops111,...shops112,...shops113,...shops114,...shops115,...shops116,...shops117,...shops118,...shops119,...shops120,...shops121,...shops122
+  ...newShops,...additions,...shops05,...shops06,...shops07,...shops08,...shops09,...shops10,...shops11,...shops12,...shops13,...shops14,...shops15,...shops16,...shops17,...shops18,...shops19,...shops20,...shops21,...shops22,...shops23,...shops24,...shops25,...shops26,...shops27,...shops28,...shops29,...shops30,...shops31,...shops32,...shops33,...shops34,...shops35,...shops36,...shops37,...shops38,...shops39,...shops40,...shops41,...shops42,...shops43,...shops44,...shops45,...shops46,...shops47,...shops48,...shops49,...shops50,...shops51,...shops52,...shops53,...shops54,...shops55,...shops56,...shops57,...shops58,...shops59,...shops60,...shops61,...shops62,...shops63,...shops64,...shops65,...shops66,...shops67,...shops68,...shops69,...shops70,...shops71,...shops72,...shops73,...shops74,...shops75,...shops76,...shops77,...shops78,...shops79,...shops80,...shops81,...shops82,...shops83,...shops84,...shops85,...shops86,...shops87,...shops88,...shops89,...shops90,...shops91,...shops92,...shops93,...shops94,...shops95,...shops96,...shops97,...shops98,...shops99,...shops100,...shops101,...shops102,...shops103,...shops104,...shops105,...shops106,...shops107,...shops108,...shops109,...shops110,...shops111,...shops112,...shops113,...shops114,...shops115,...shops116,...shops117,...shops118,...shops119,...shops120,...shops121,...shops122,...shops123,...shops124,...shops125
 ];
