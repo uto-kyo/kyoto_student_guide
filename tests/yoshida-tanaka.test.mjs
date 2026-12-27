@@ -73,7 +73,7 @@ test('提供時間ありの条件は商品に適用。未確認、施設のみ�
   for(const mealDay of [1,2,3,4,5]){
     const f={...noon,mealDay};
     const rows=meals.filter(p=>match(p,f));
-    assert.equal(rows.length,[15,16,17,16,17][mealDay-1]+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03'));
+    assert.equal(rows.length,[16,17,18,17,18][mealDay-1]+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03'));
     for(const p of rows){
       const chosen=matchingMeal(p,f);
       const i=chosen.items.find(i=>i.key===chosen.selected);
