@@ -1,6 +1,7 @@
 import {stations,byId,lines} from '../data/stations.js';
 import {mapBody,xy} from './city.js';
 import {$,esc} from './ui.js';
+import {opensSheet} from './panel-sheet.js';
 import {exits} from '../data/exits.js';
 import {landmarks} from '../data/landmarks.js';
 import {background,retry} from './streets.js';
@@ -350,9 +351,7 @@ export function display(s,useStreet){
 }
 export function setup(){
   $('diagram').onclick=()=>{
-    document.querySelector('main').classList.remove('expanded');
-    $('handle').setAttribute('aria-expanded','false');
-    $('handle').setAttribute('aria-label','案内を広げる');
+    opensSheet(false);
     street=false;zoom=1;fit();
   };
   $('street').onclick=()=>{street=true;retry();fit()};
@@ -369,12 +368,15 @@ export function setup(){
     }
   });
   for(const id of ['leaf-js','leaf-css'])$(id).addEventListener('load',fit);
+  let sheet=document.querySelector('main').dataset.sheet;
   new ResizeObserver(()=>{
     const w=canvas.clientWidth,h=canvas.clientHeight;
+    const nextSheet=document.querySelector('main').dataset.sheet, sheetChange=sheet!==nextSheet;
+    sheet=nextSheet;
     if(w===lastCanvasW&&h===lastCanvasH)return;
     const minorMobileHeight=street&&map&&lastCanvasW>0&&w===lastCanvasW&&Math.abs(h-lastCanvasH)<80;
     lastCanvasW=w;lastCanvasH=h;
-    if(minorMobileHeight){map.invalidateSize({pan:false});redraw();return;}
+    if(minorMobileHeight||sheetChange&&street&&map){map.invalidateSize({pan:false});redraw();return;}
     fit();
   }).observe(canvas);
 }

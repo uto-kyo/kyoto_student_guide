@@ -5,6 +5,7 @@ import {prices} from '../data/prices.js';
 import {walks} from '../data/tips.js';
 import {$,icon,link,select,esc} from './ui.js';
 import {setup,display} from './map.js';
+import {setupSheet,opensSheet} from './panel-sheet.js';
 import {explore,toDoor} from './explore.js';
 import {options,money,today,unavailable,score,crowdNote,total,routeModeName} from './model.js';
 import {matches,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice,readPlan,serviceLabel} from './food.js';
@@ -250,11 +251,7 @@ function render(street){
   if($('spots'))filterShops();else display(state,street);
   panel.scrollTop=0;
 }
-function expand(on){
-  document.querySelector('main').classList.toggle('expanded',on);
-  $('handle').setAttribute('aria-expanded',on);
-  $('handle').setAttribute('aria-label',on?'地図を広げる':'案内を広げる');
-}
+function expand(on){opensSheet(on);}
 function open(station,tab='route',route=null,place=null,street=true,focus=null,trail=null){
   $('picker').close();
   Object.assign(state,{station,tab,route,place,walk:false,focus,trail:place?forPlace(place.id):trail});
@@ -264,7 +261,7 @@ function open(station,tab='route',route=null,place=null,street=true,focus=null,t
 }
 $('choose').onclick=()=>{$('query').value='';search();$('picker').showModal();$('query').focus()};
 $('query').oninput=search;
-$('query').onkeydown=e=>{if(e.key==='Enter')$('list').querySelector('button')?.click()};
+$('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('list').querySelector('button')?.click()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
@@ -345,7 +342,7 @@ panel.addEventListener('input',e=>{
 });
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const refreshBudget=dialogs(all,state,passes,refs);
-setup();render(false);
+setupSheet();setup();render(false);
 
 // Keep open facility records accurate across a time boundary.
 const availabilityKey=()=>today()+all.filter(p=>p.window).map(p=>unavailable(p)).join('|');
