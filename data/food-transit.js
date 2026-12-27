@@ -35,6 +35,9 @@ import {transit105} from './food-105.js';
 import {transit106} from './food-106.js';
 import {transit107} from './food-107.js';
 import {transit108} from './food-108.js';
+import {transit109} from './food-109.js';
+import {transit110} from './food-110.js';
+import {transit111} from './food-111.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -95,6 +98,7 @@ const bus=(number,stops)=>({
   aliases:['市バス'+number,'市バス'+number+'系統',number+'系統']
 });
 export const services={
+  kyotoBusSouth3:rail('京都市交通局','京都市バス南3号系統',['竹田駅西口','油小路丹波橋・アクト京都前','国道下鳥羽','京阪中書島・伏見港公園'],city+'busdia/hyperdia/88330004.htm',['市バス南3','南3号系統']),
   13:bus(13,['吉祥院長田町','久世橋西詰','久世殿城町','久世大藪町']),
   42:bus(42,['吉祥院前田町','吉祥院天満宮前','吉祥院池田町','久世橋西詰','中久世']),
   43:bus(43,['石原団地前','吉祥院前田町']),
@@ -431,3 +435,6 @@ for (const row of transit105) at(...row);
 for (const row of transit106) at(...row);
 for (const row of transit107) at(...row);
 for (const row of transit108) at(...row);
+for (const row of transit109) at(...row);
+for (const row of transit110) at(...row);
+for (const row of transit111) at(...row);

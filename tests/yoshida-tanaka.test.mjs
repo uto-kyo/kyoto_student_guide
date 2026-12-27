@@ -73,7 +73,8 @@ test('提供時間ありの条件は商品に適用。未確認、施設のみ�
   for(const mealDay of [1,2,3,4,5]){
     const f={...noon,mealDay};
     const rows=meals.filter(p=>match(p,f));
-    assert.equal(rows.length,[29,32,32,32,33][mealDay-1]+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03'));
+    assert.equal(rows.length,[30,33,33,33,34][mealDay-1]+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03'));
+    assert.ok(rows.some(p=>p.id==='food-cafe-manoir-saiin')); // 個店の平日ランチのみ。
     for(const p of rows){
       const chosen=matchingMeal(p,f);
       const i=chosen.items.find(i=>i.key===chosen.selected);
