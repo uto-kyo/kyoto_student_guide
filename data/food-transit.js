@@ -56,6 +56,8 @@ import {transit126} from './food-126.js';
 import {transit127} from './food-127.js';
 import {transit128} from './food-128.js';
 import {transit129} from './food-129.js';
+import {transit130} from './food-130.js';
+import {transit131} from './food-131.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -116,6 +118,7 @@ const bus=(number,stops)=>({
   aliases:['市バス'+number,'市バス'+number+'系統',number+'系統']
 });
 export const services={
+  kyotoBusSouth1:rail('京都市交通局','京都市バス南1号系統',['上鳥羽塔ノ森','竹田駅西口'],city+'busdia/hyperdia/84210001.htm',['市バス南1','南1号系統']),
   kyotoBusSouth3:rail('京都市交通局','京都市バス南3号系統',['竹田駅西口','油小路丹波橋・アクト京都前','国道下鳥羽','京阪中書島・伏見港公園'],city+'busdia/hyperdia/88330004.htm',['市バス南3','南3号系統']),
   keihanKyotoTsukahara:{operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1042',aliases:['京阪京都交通バス']},
   keihanKyotoShimizu:{operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1044',aliases:['京阪京都交通バス']},
@@ -486,3 +489,5 @@ for (const row of transit126) at(...row);
 for (const row of transit127) at(...row);
 for (const row of transit128) at(...row);
 for (const row of transit129) at(...row);
+for (const row of transit130) at(...row);
+for (const row of transit131) at(...row);
