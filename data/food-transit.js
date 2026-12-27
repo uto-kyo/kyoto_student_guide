@@ -31,6 +31,10 @@ import {transit101} from './food-101.js';
 import {transit102} from './food-102.js';
 import {transit103} from './food-103.js';
 import {transit104} from './food-104.js';
+import {transit105} from './food-105.js';
+import {transit106} from './food-106.js';
+import {transit107} from './food-107.js';
+import {transit108} from './food-108.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -106,7 +110,7 @@ export const services={
   karasuma:rail('京都市交通局','地下鉄烏丸線',
     ['国際会館','松ヶ崎','北山','北大路','鞍馬口','今出川','丸太町','烏丸御池','四条','五条','京都','九条','十条','くいな橋','竹田'],
     subway+'line02.htm',['京都市営地下鉄烏丸線']),
-  tozai:rail('京都市交通局','地下鉄東西線',['六地蔵','小野','椥辻','東野','山科','御陵','東山','京都市役所前','二条城前','二条','西大路御池','太秦天神川'],subway+'line01.htm',['京都市営地下鉄東西線']),
+  tozai:rail('京都市交通局','地下鉄東西線',['六地蔵','石田','醍醐','小野','椥辻','東野','山科','御陵','東山','京都市役所前','二条城前','二条','西大路御池','太秦天神川'],subway+'line01.htm',['京都市営地下鉄東西線']),
   eizanKurama:rail('叡山電鉄','叡山電鉄鞍馬線',['宝ケ池','八幡前','岩倉'],'https://eizandensha.co.jp/guide/station/hachiman-mae.html',['叡電','叡山電車']),
   eizan:rail('叡山電鉄','叡山本線',['出町柳','元田中','茶山・京都芸術大学','一乗寺','修学院','宝ケ池'],
     'https://eizandensha.co.jp/guide/station/mototanaka.html',['叡電','叡山電車']),
@@ -119,7 +123,7 @@ export const services={
   keihanKeishin:rail('京阪電気鉄道','京阪京津線',['御陵','京阪山科','四宮','追分'],'https://www.keihan.co.jp/traffic/station/502/info.html',['京津線']),
   keihan:rail('京阪電気鉄道','鴨東線',['三条','神宮丸太町','出町柳'],
     'https://www.keihan.co.jp/traffic/station/noriba/',['京阪電車','京阪鴨東線']),
-  keihanMain:rail('京阪電気鉄道','京阪本線',['三条','清水五条','七条','東福寺','伏見稲荷','龍谷大前深草','藤森','墨染','丹波橋','伏見桃山','中書島'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
+  keihanMain:rail('京阪電気鉄道','京阪本線',['三条','清水五条','神宮丸太町','七条','東福寺','伏見稲荷','龍谷大前深草','藤森','墨染','丹波橋','伏見桃山','中書島'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
   kintetsuKyoto:rail('近畿日本鉄道','近鉄京都線',['京都','東寺','十条','伏見'],'https://www.kintetsu.co.jp/station/',['近鉄']),
   jrNara:rail('JR西日本','JR奈良線',['京都','東福寺','JR藤森'],'https://eki.jr-odekake.net/top?id=0621616',['奈良線','JR奈良線']),
   jrBiwako:rail('JR西日本','JR琵琶湖線',['京都','山科','大津'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['琵琶湖線','JR東海道本線']),
@@ -423,3 +427,7 @@ for (const row of transit101) at(...row);
 for (const row of transit102) at(...row);
 for (const row of transit103) at(...row);
 for (const row of transit104) at(...row);
+for (const row of transit105) at(...row);
+for (const row of transit106) at(...row);
+for (const row of transit107) at(...row);
+for (const row of transit108) at(...row);

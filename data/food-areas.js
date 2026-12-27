@@ -1,5 +1,6 @@
 // 飲食一覧で検索できる地理的な区画。路線グラフの駅や運賃には登録しない。
 export const foodOnlyAreas=Object.freeze({
+  'foodarea-daigo-ishida':Object.freeze({label:'醍醐・石田'}),
   'foodarea-tanbaguchi-west':Object.freeze({label:'丹波口西・京都リサーチパーク周辺'}),
   'foodarea-ryoanji-north':Object.freeze({label:'龍安寺駅・谷口垣ノ内町'}),
   'foodarea-kurumazaki':Object.freeze({label:'車折神社・有栖川・嵯峨広沢'}),
