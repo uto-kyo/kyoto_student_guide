@@ -260,3 +260,9 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
 #panel details:not(#filters)[open] summary:after{content:"−"}
 .journey.originOnly .origin,.journey.originOnly>svg{display:none}
 .journey.originOnly:before{content:"出発駅周辺";color:white;font-weight:650;font-size:14px}
+
+/* Cost comparison only. Keep long verified facility names inside the modal. */
+#modal .cost-filter-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%, 13rem),1fr));align-items:end}
+#modal .cost-filter-grid label,#costResults .main {min-width:0;overflow-wrap:anywhere}
+#costResults .row {align-items:flex-start}
+#costResults .money {flex:0 0 auto;max-width:42%;text-align:right;white-space:normal}

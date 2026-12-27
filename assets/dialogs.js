@@ -5,7 +5,7 @@ import {guidance,observations} from '../data/observations.js';
 import {terms} from '../data/prices.js';
 import {kinds,prompts,issue} from '../data/submission.js';
 import {$,select,esc} from './ui.js';
-import {priceInfo,selectMeal,qualify,qualifications,mealControls,readPlan} from './food.js';
+import {priceInfo,selectMeal,qualify,qualifications,mealControls,readPlan,genres,types,matchingMeal} from './food.js';
 import {today,fareChoices,total,unavailable,useTime,money} from './model.js';
 
 // 試算から店舗に戻るときも、選択した商品・資格・日時を同時に渡す。
@@ -18,28 +18,78 @@ export function costSelection(place){
 function budget(all,state,passes,routes){
   const plan=state.place?.plan||($('spots')?{...readPlan('meal'),audience:$('audience').value}:{});
   const eligible=all.filter(p=>p.category!=='駐輪場'&&hasFareAnchor(p));
-  const start=eligible.find(p=>p.id===state.place?.id)||eligible.find(p=>p.group==='jankara');
+  const start=eligible.find(p=>p.id===state.place?.id);
   $('body').innerHTML=`<p>1人分の利用料金と松ヶ崎からの往復費用を足します。定期券の入力額を適用します。</p>
+    <div class="grid cost-filter-grid">
+    ${select('costPurpose','何がしたい？',{'':'すべて',meal:'食事',cafe:'カフェ・甘味',play:'遊び・鑑賞',other:'買い物・その他'})}
+    ${select('costGenre','何が食べたい？',{'':'すべて',...Object.fromEntries(genres.map(x=>[x,x]))})}
+    ${select('costBudget','1人の予算上限',{'':'上限なし',500:'500円',800:'800円',1000:'1,000円',1500:'1,500円',2000:'2,000円',3000:'3,000円'},'')}
+    ${select('costBasis','予算に含める費用',{use:'利用料＋必須料金のみ',trip:'松ヶ崎からの往復＋利用料＋必須料金＋追加額'},'trip')}
     ${select('costArea','駅で絞り込む',{'':'全駅',...Object.fromEntries(stations.filter(s=>eligible.some(p=>p.area===s.id)).map(s=>[s.id,s.name]))})}
-    <div id="costChoices"></div>
+    <button type="button" class="quiet" id="costReset">絞り込みを解除</button></div>
+    <p class="small">往復込みの一覧は通常経路（保存済みの食事経路と定期券を反映）の概算です。利用料のみでは往復と任意の追加額を含めません。条件付き料金は詳細で確認できます。</p>
+    <p id="costCount" role="status"></p><div id="costResults"></div>
+    <details id="costLegacy"><summary>店舗を直接選んで内訳を見る</summary><div id="costChoices"></div></details>
     <div id="mealSettings">${select('costAudience','食事の利用資格',qualifications,plan.audience||state.place?.applied)}
     ${mealControls('costMeal',plan)}</div>
-    <div id="terms"></div><label>自分で追加する料金（1人・円）<input id="extraFee" type="number" min="0" step="1" value="0"></label>
+    <div id="costDetail"><div id="terms"></div></div><label>自分で追加する料金（1人・円）<input id="extraFee" type="number" min="0" step="1" value="0"></label>
     <div id="budgets"></div><small>店舗価格・必須料金・交通費がそろわない場合や期限切れの記録は合計しません。期間限定の掲載例は対象日だけ有効です。</small>`;
   let ps;
   const fares=new Map();
   const regularChoices=new Map();
+  const purpose=p=>{
+    if(/カフェ|甘味|喫茶|スイーツ/.test([p.category,p.type].join(' ')))return 'cafe';
+    if(p.category==='食事')return 'meal';
+    return p.window||p.group==='jankara'||/映画|娯楽|カラオケ|鑑賞|遊び|レジャー/.test([p.category,p.type,p.unit].join(' '))?'play':'other';
+  };
+  let shown=20, focusedItem;
+  function listing(){
+    const selectedPurpose=$('costPurpose').value;
+    const genre=$('costGenre').value;
+    const max=Number($('costBudget').value)||Infinity;
+    const area=$('costArea').value;
+    const included=$('costBasis').value==='trip';
+    const f={...readPlan('costMeal'),audience:$('costAudience').value,genre};
+    const fareByArea=new Map();
+    const rows=eligible.filter(p=>(!area||p.area===area)&&(!selectedPurpose||purpose(p)===selectedPurpose)
+      &&(!genre||p.category==='食事'&&types(p).includes(genre))).map(original=>{
+      const p=matchingMeal(original,f);
+      if(included&&!fareByArea.has(p.area))fareByArea.set(p.area,fareChoices(p.area,passes));
+      const choices=fareByArea.get(p.area)||[];
+      const route=included?(choices.find(r=>r.id===routes.get(p.id))||choices.find(r=>r.base)||choices[0]):{round:0};
+      const sum=total(p,route,p.category==='食事'?'price':'regular',included?$('extraFee').valueAsNumber:0);
+      return {p,sum};
+    });
+    const unknown=rows.filter(x=>x.sum===null).length;
+    const filtered=rows.filter(x=>max===Infinity||x.sum!==null&&x.sum<=max)
+      .sort((a,b)=>(a.sum??Infinity)-(b.sum??Infinity)||a.p.name.localeCompare(b.p.name,'ja'));
+    $('costCount').textContent=filtered.length+'件'+(unknown?'（価格・条件未確認または対象日時外 '+unknown+'件'+(max!==Infinity?'は予算判定から除外':'')+'）':'');
+    $('costResults').innerHTML=filtered.length?filtered.slice(0,shown).map(({p,sum})=>
+      '<button type="button" class="row" data-cost-target="'+esc(p.group||p.id)+'" data-cost-item="'+esc(p.selected)+'"><span class="main">'+esc(p.name)+'<small>'+
+      esc([byId[p.area]?.name,p.unit].filter(Boolean).join(' ・ '))+'</small></span><span class="money">'+
+      (sum===null?'料金未確認・対象外':money(sum))+'</span></button>').join('')+
+      (shown<filtered.length?'<button type="button" class="quiet" id="costMore">さらに表示</button>':''):
+      '<p>条件に合う候補はありません。上限を上げるか、絞り込みを解除してください。</p>';
+    $('costMore')?.addEventListener('click',()=>{shown+=20;listing();});
+    $('costResults').querySelectorAll('[data-cost-target]').forEach(b=>b.onclick=()=>{
+      $('target').value=b.dataset.costTarget;focusedItem=b.dataset.costItem;populate();$('costDetail').scrollIntoView({block:'start'});
+    });
+  }
   function updateChoices(initial){
     const area=$('costArea').value;
+    focusedItem=null;
     const choices=eligible.filter(p=>!area||p.area===area);
     const groups=Object.fromEntries(Object.keys(terms).filter(g=>choices.some(p=>p.group===g))
       .map(g=>{const rows=eligible.filter(p=>p.group===g);return [g,rows[0].name.split(' ')[0]+' '+rows.length+'店舗']}));
-    $('costChoices').innerHTML=select('target','チェーン・施設',{...groups,...Object.fromEntries(choices.filter(p=>!p.group).map(p=>[p.id,p.name]))},initial);
+    $('costChoices').innerHTML=select('target','店舗・施設',{'':'選択してください',...groups,...Object.fromEntries(choices.filter(p=>!p.group).map(p=>[p.id,p.name]))},initial);
     populate();
   }
   function populate(){
     const key=$('target').value,t=terms[key];
     const audience=$('costAudience').value;
+    if(!key){
+      ps=[];$('terms').innerHTML='';$('budgets').innerHTML='';return;
+    }
     ps=eligible.filter(p=>p.group===key||p.id===key).map(p=>qualify(p,audience));
     $('terms').innerHTML=t?`<p class="tip">${[t.product,t.day,t.slot,t.duration,t.party,t.period].join(' ・ ')}</p>${select('kind','料金区分',t.kinds)}`:
       '<p class="tip">'+(ps[0].items?'':ps[0].unit+' ・ ')+ps[0].conditions+'</p>';
@@ -52,7 +102,7 @@ function budget(all,state,passes,routes){
     if(first.items){
       const available=first.items.filter(item=>ps.every(p=>p.items?.some(i=>i.key===item.key&&
         (i.unconfirmed||i.regular!=null||audience==='student'&&i.student!=null&&i.eligibility))));
-      const previous=(audience!=='student'||!first.items.some(i=>i.student!=null))&&regularChoices.get(key)||
+      const previous=focusedItem||(audience!=='student'||!first.items.some(i=>i.student!=null))&&regularChoices.get(key)||
         (ps.some(p=>p.id===state.place?.id)?state.place.selected:null);
       // 学生専用の商品を検索して開いた時、一般メニューの先頭にすり替えない。
       const pending=audience!=='student'&&first.items.find(i=>i.key===previous&&i.regular==null&&i.student!=null);
@@ -78,6 +128,7 @@ function budget(all,state,passes,routes){
     calculate();
   }
   function calculate(){
+    if(!ps?.length)return;
     const kind=$('kind')?.value||'price';
     const selected=ps[0].items?.find(i=>i.key===$('mealItem')?.value);
     if((selected?.regular!=null||selected?.unconfirmed)&&!ps[0].applied)regularChoices.set($('target').value,selected.key);
@@ -106,8 +157,21 @@ function budget(all,state,passes,routes){
         <b class="money">合計　${reason?'対象外':money(sum)}</b>`;
     }
   }
-  $('body').oninput=e=>e.target.id==='costArea'?updateChoices():['target','costAudience'].includes(e.target.id)?populate():calculate();
-  updateChoices(start.group||start.id);
+  $('body').oninput=e=>{
+    const id=e.target.id;
+    if(id==='costArea')updateChoices();
+    else if(['target','costAudience'].includes(id)){if(id==='target')focusedItem=null;populate();}
+    else calculate();
+    if(['costArea','costAudience','costPurpose','costGenre','costBudget','costBasis','extraFee'].includes(id)||id.startsWith('costMeal')){
+      shown=20;listing();
+    }
+  };
+  $('costReset').onclick=()=>{
+    for(const id of ['costPurpose','costGenre','costBudget','costArea'])$(id).value='';
+    $('costBasis').value='trip';shown=20;updateChoices();listing();
+  };
+  updateChoices(start&&(start.group||start.id));
+  listing();
   return calculate;
 }
 function submission(state){
