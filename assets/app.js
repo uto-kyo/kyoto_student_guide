@@ -9,7 +9,7 @@ import {explore,toDoor} from './explore.js';
 import {options,money,today,unavailable,score,crowdNote,total} from './model.js';
 import {matches,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice,readPlan,serviceLabel} from './food.js';
 import {dialogs,costSelection} from './dialogs.js';
-import {accessSummary,transitDetail,comparisonNote} from './food-transit.js';
+import {accessSummary,transitDetail,comparisonNote,hasFareAnchor,foodContext,foodAreaLabel} from './food-transit.js';
 
 const all=places.map(p=>({...p,...prices[p.id]}));
 const state={station:'kawara',tab:'route',route:null,place:null,spots:[],walk:false};
@@ -201,7 +201,7 @@ function filterShops(updateMap=true){
   const list=all.filter(p=>matches(p,f,state.station)).map(p=>matchingMeal(p,f)).sort((a,b)=>
     f.sort==='name'?a.name.localeCompare(b.name,'ja'):f.sort==='price'?amount(a)-amount(b):(score(b)??-1)-(score(a)??-1));
   state.spots=list.filter(p=>p.area===state.station);
-  $('found').textContent=list.length+'件'+(f.scope==='all'?' ・ 全駅':'')+
+  $('found').textContent=list.length+'件'+(f.scope==='all'?' ・ 全掲載エリア':'')+
     (f.timedOnly?' ・ 提供時間あり':'')+
     (food?' ・ 通常価格 '+list.filter(p=>!p.applied&&mealPrice(p)!=null).length+'件 ・ 資格適用 '+list.filter(p=>p.applied).length+'件 ・ 共通参考 '+list.filter(p=>p.reference).length+'件':'');
   $('spots').innerHTML=list.map(p=>{
@@ -217,7 +217,9 @@ function filterShops(updateMap=true){
 function placeView(p){
   const transit=transitDetail(p);
   const comparison=comparisonNote(p);
-  const access=transit+(comparison?'<small>'+esc(comparison)+'</small>':'');
+  const fareAnchor=hasFareAnchor(p);
+  const access=transit+(comparison?'<small>'+esc(comparison)+'</small>':'')+
+    (fareAnchor?'':'<p>'+esc(foodAreaLabel(p.area))+' ・ '+routeLink(byId.matsu,p,'transit')+'（外部地図）</p>');
   return `<button class="back" data-tab="places">${icon('back')}施設一覧に戻る</button><h2>${p.name}</h2>${p.category==='食事'?mealDetail(p,access):`<p class="money">${p.type}　${placePrice(p)}　${p.unit}</p>`}
    ${p.id==='jankara-kawa'?'<small>地図は阪急京都河原町駅'+getExit(state.trail.start).number+'番から。店舗案内は2番から徒歩2分ですが、2番の地上位置は未照合です。</small>':''}
    ${state.trail?walkGuide(state.trail,+filter.speed||75):p.id==='cinema'?'<p>地下鉄四条2番からCOCON烏丸へ直結。館内で3階へ。阪急側は23・25番。館内の線形・距離は未確認です。</p>'+link('https://coconkarasuma.com/access/','建物のアクセス'):'<p>出口からの徒歩経路は未確認です。</p>'}
@@ -225,11 +227,11 @@ function placeView(p){
    ${p.category==='食事'?foodNotes(p):`<p>一般 ${unavailable(p)||money(p.regular)}${p.member&&!unavailable(p)?' ・ 学生会員 '+money(p.member):''}</p>`}
    <p>${p.conditions}</p><small>${p.notes||''} ${p.validUntil?'日本時間の現在の判定です。費用比較で利用開始日時を指定できます。':''}</small>
    <p>営業時間　${p.hours||'未確認'}</p><p>${p.address}<br>${p.access}</p>
-   ${transit?'':'<p>'+routeLink(byId[p.area],p)+'</p>'}<small>施設は代表点です。徒歩分数は入口・出口により変わります。</small>
+   ${transit||!fareAnchor?'':'<p>'+routeLink(byId[p.area],p)+'</p>'}<small>施設は代表点です。徒歩分数は入口・出口により変わります。</small>
    ${doorTimes(p)}
    ${p.category==='食事'?'':`<p>割引評価　${score(p)==null?'保留':score(p)+' / 100'}</p>`}
    <small>${p.basis} ・ ${p.category==='食事'?'資料照合日 ':''}${p.checked}</small><div class="refs">${link(p.source,p.category==='食事'?'店舗・施設情報':'施設・料金出典')}${p.accessSource?link(p.accessSource,'アクセス出典'):''}</div>
-   <button data-dialog="cost" class="outline wide">交通費を含めて比較</button>`;
+   ${fareAnchor?'<button data-dialog="cost" class="outline wide">交通費を含めて比較</button>':''}`;
 }
 
 function render(street){
@@ -299,7 +301,7 @@ document.addEventListener('click',e=>{
       if(state.place?.id!==p.id)shops={};
     }
     else if($('spots'))shops.expanded=panel.querySelector('.shopfilters').open;
-    open(p.area,'places',null,p);
+    open(foodContext(p,state.station),'places',null,p);
   }
   if(b.id==='walkOnly'){
     state.walk=!state.walk;

@@ -1,5 +1,5 @@
 import {coverageView} from './coverage.js';
-import {accessSummary,comparisonNote} from './food-transit.js';
+import {accessSummary,comparisonNote,hasFareAnchor} from './food-transit.js';
 import {stations,byId,checked} from '../data/stations.js';
 import {guidance,observations} from '../data/observations.js';
 import {terms} from '../data/prices.js';
@@ -17,7 +17,7 @@ export function costSelection(place){
 }
 function budget(all,state,passes,routes){
   const plan=state.place?.plan||($('spots')?{...readPlan('meal'),audience:$('audience').value}:{});
-  const eligible=all.filter(p=>p.category!=='駐輪場');
+  const eligible=all.filter(p=>p.category!=='駐輪場'&&hasFareAnchor(p));
   const start=eligible.find(p=>p.id===state.place?.id)||eligible.find(p=>p.group==='jankara');
   $('body').innerHTML=`<p>1人分の利用料金と松ヶ崎からの往復費用を足します。定期券の入力額を適用します。</p>
     ${select('costArea','駅で絞り込む',{'':'全駅',...Object.fromEntries(stations.filter(s=>eligible.some(p=>p.area===s.id)).map(s=>[s.id,s.name]))})}

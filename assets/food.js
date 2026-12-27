@@ -1,7 +1,6 @@
 import {today,unavailable,money,total,fareChoices} from './model.js';
-import {byId} from '../data/stations.js';
 import {esc,link,select} from './ui.js';
-import {accessFor,matchesAccess} from './food-transit.js';
+import {accessFor,matchesAccess,foodAreaLabel} from './food-transit.js';
 
 export const genres=['定食','丼','ラーメン','うどん','中華','カレー','弁当','軽食','学食','食べ放題','洋食','パン','惣菜','お好み焼き','そば'];
 export const qualifications={'':'通常価格のみ',student:'学割を試算（条件要確認）',kyotoCoop:'京都大学生協の組合員（証明あり）'};
@@ -149,7 +148,7 @@ export function matches(place,f,station){
   if(f.discount==='cheap'&&p.type!=='格安候補'&&!(mealPrice(p)!=null&&mealPrice(p)<=1000))return false;
   if(food&&/^\d{1,3}$/.test(normalize(f.find||'')))return normalize(p.name).match(/\d+/g)?.includes(normalize(f.find))||matchesAccess(p,f.find);
   if(food&&/^(?:京都市交通局)?(?:京都市バス|市バス|京都バス)高野$/.test(normalize(f.find||'')))return matchesAccess(p,f.find);
-  return normalize([p.name,byId[p.area].name,p.address,p.access,p.type,p.conditions,p.unit,extra?.upgrade,...types(p),...b].join(' ')).includes(normalize(f.find||''))||
+  return normalize([p.name,foodAreaLabel(p.area),p.address,p.access,p.type,p.conditions,p.unit,extra?.upgrade,...types(p),...b].join(' ')).includes(normalize(f.find||''))||
     (food&&matchesAccess(p,f.find));
 }
 const options=names=>Object.fromEntries(names.map(x=>[x,x]));

@@ -24,6 +24,7 @@ import {shops24} from '../data/food-24.js';
 import {shops23} from '../data/food-23.js';
 import {genres,perks,evidenceKinds} from '../assets/food.js';
 import {checkFoodTransit} from './check-food-transit.mjs';
+import {foodOnlyAreas} from '../data/food-areas.js';
 import assert from 'node:assert/strict';
 import {xy} from '../assets/city.js';
 import {stations,byId,sources,lines,around} from '../data/stations.js';
@@ -104,7 +105,11 @@ for(const r of routes){
 assert.deepEqual(new Set(Object.keys(prices)),new Set(places.map(p=>p.id)));
 checkFoodTransit(places);
 for(const p of places){
-  text(p,['name','category','type','address','access']);point(p);station(p.area);url(p.source);
+  text(p,['name','category','type','address','access']);point(p);url(p.source);
+  if(Object.hasOwn(foodOnlyAreas,p.area)){
+    assert.equal(p.category,'食事',p.id);assert.ok(!Object.hasOwn(byId,p.area),p.area);
+    text(foodOnlyAreas[p.area],['label']);assert.ok(p.positionSource,p.id);
+  }else station(p.area);
   if(p.accessSource)url(p.accessSource);
   check(p.hours===null||p.hours?.trim(),p.id);amount(p.walk,true);
   const q=prices[p.id];date(q.checked);text(q,['unit','conditions','basis']);

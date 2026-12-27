@@ -1,5 +1,6 @@
 import {foodTransit,services,takanobashi} from '../data/food-transit.js';
 import {byId} from '../data/stations.js';
+import {foodOnlyAreas} from '../data/food-areas.js';
 import {esc,link} from './ui.js';
 
 // area は費用比較の起点。最寄りを area から自動補完しない。
@@ -49,7 +50,11 @@ export function transitDetail(p){
     official+guide+
     link(source,'店舗資料')+'</div></section>';
 }
+export function hasFareAnchor(p){return Object.hasOwn(byId,p.area);}
+export function foodAreaLabel(id){return byId[id]?.name||foodOnlyAreas[id]?.label||'';}
+export function foodContext(p,currentStation){return hasFareAnchor(p)?p.area:currentStation;}
 export function comparisonNote(p){
+  if(!hasFareAnchor(p))return 'このエリアは最寄り交通のみ掲載しています。経路検索・往復運賃は未登録です。';
   const a=accessFor(p);
   if(!a||(!a.service.number&&a.stop===byId[p.area].name+'駅'))return '';
   return '費用比較は'+byId[p.area].name+'駅を基準に計算。'+a.stop+'までの別途乗車分は含みません。';

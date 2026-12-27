@@ -6,6 +6,7 @@ import {routes} from '../data/routes.js';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
 import {observations} from '../data/observations.js';
+import {foodOnlyAreas} from '../data/food-areas.js';
 
 // Count only registered data. A complete set of coordinates is not proof of completeness.
 export const coverage=stations.map(s=>{
@@ -23,7 +24,9 @@ export const coverage=stations.map(s=>{
 });
 export function coverageView(){
   const sum=key=>coverage.reduce((n,c)=>n+(Array.isArray(c[key])?c[key].length:c[key]),0);
-  return '<p>β版 ・ 徒歩の現地実測0件。出口未登録'+coverage.filter(c=>!c.exits).length+'駅、施設'+sum('places')+'件のうち価格未確認'+sum('prices')+'件。期間料金は別途日時を確認してください。</p>'+
+  const accessOnly=places.filter(p=>Object.hasOwn(foodOnlyAreas,p.area)).length;
+  return '<p>β版 ・ 徒歩の現地実測0件。出口未登録'+coverage.filter(c=>!c.exits).length+'駅、登録駅周辺の施設'+sum('places')+'件のうち価格未確認'+sum('prices')+'件。期間料金は別途日時を確認してください。</p>'+
+    (accessOnly?'<small>最寄り交通のみ掲載の食事 '+accessOnly+'件。これらの経路・往復運賃は未登録です。</small>':'')+
     '<small>出口は座標を照合した数／登録数。各駅の全出口数は未確認。徒歩線は地上の参考経路。混雑は承認済みの観測数です。</small>'+
     '<p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> ・ <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> ・ <a href="https://github.com/uto-kyo/kyoto_student_guide/blob/9a6e3c751de12692299f982ff998ebc319f09258/GEO.md" target="_blank" rel="noopener">地図の出典（基準版）</a></p>'+
     coverage.map(c=>'<button class="row" data-station="'+c.id+'"><span class="main">'+c.name+
