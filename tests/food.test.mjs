@@ -1118,7 +1118,7 @@ test('宇多野・鳴滝・常盤等の通常食7件と昼限定条件を照合'
 test('桂・洛西の昼食と住宅地の交通を照合',()=>{
   assert.deepEqual(shops115.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[880,858,870,850,750,640,980,490,850,1050]);
   assert.match(shops115[1].access,/国道塚原（京阪京都交通バス）/);
-  assert.match(shops115[3].access,/川田（清水焼団地）（京阪バス）/);
+  assert.match(shops115[3].access,/川田（京阪バス）/);
 });
 
 test('西九条の支店・テルサ休館と洛西の新規2店舗を照合',()=>{

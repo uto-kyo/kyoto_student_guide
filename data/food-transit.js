@@ -116,37 +116,38 @@ import {transit23} from './food-23.js';
 export const transitChecked='2026-12-26';
 const city='https://www2.city.kyoto.lg.jp/kotsu/';
 const subway=city+'tikadia/hyperdia/';
-const rail=(operator,line,stops,source,aliases=[])=>({operator,line,stops,source,aliases});
+const rail=(operator,line,stops,source,aliases=[])=>({mode:"rail",operator,line,stops,source,aliases});
+const cityBus=(line,stops,source,aliases=[])=>({mode:"bus",operator:"京都市交通局",line,stops,source,aliases});
 const bus=(number,stops)=>({
-  operator:'京都市交通局',line:'京都市バス '+number+'号系統',number,stops,
+  mode:'bus',operator:'京都市交通局',line:'京都市バス '+number+'号系統',number,stops,
   source:city+'busdia/keitou/kto/'+String(number).padStart(3,'0')+'00.htm',
   aliases:['市バス'+number,'市バス'+number+'系統',number+'系統']
 });
 export const services={
-  kyotoBusSouth1:rail('京都市交通局','京都市バス南1号系統',['上鳥羽塔ノ森','竹田駅西口'],city+'busdia/hyperdia/84210001.htm',['市バス南1','南1号系統']),
-  kyotoBusSouth3:rail('京都市交通局','京都市バス南3号系統',['竹田駅西口','油小路丹波橋・アクト京都前','国道下鳥羽','京阪中書島・伏見港公園'],city+'busdia/hyperdia/88330004.htm',['市バス南3','南3号系統']),
-  keihanKyotoTsukahara:{operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1042',aliases:['京阪京都交通バス']},
-  keihanKyotoShimizu:{operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1044',aliases:['京阪京都交通バス']},
-  keihanYamashina29:{operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','川田（清水焼団地）'],source:'https://www.keihanbus.jp/local/bus_route.html',aliases:['京阪バス29']},
-  kyotoBusWest5:{operator:'京都市交通局',line:'京都市バス 西5号系統',stops:['国道沓掛口','桂坂口'],source:city+'busdia/hyperdia/34340001.htm',aliases:['西5号系統','市バス西5']},
+  kyotoBusSouth1:cityBus('京都市バス南1号系統',['上鳥羽塔ノ森','竹田駅西口'],city+'busdia/hyperdia/84210001.htm',['市バス南1','南1号系統']),
+  kyotoBusSouth3:cityBus('京都市バス南3号系統',['竹田駅西口','油小路丹波橋・アクト京都前','国道下鳥羽','京阪中書島・伏見港公園'],city+'busdia/hyperdia/88330004.htm',['市バス南3','南3号系統']),
+  keihanKyotoTsukahara:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1042',aliases:['京阪京都交通バス']},
+  keihanKyotoShimizu:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1044',aliases:['京阪京都交通バス']},
+  keihanYamashina29:{mode:'bus',operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','川田'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=4',aliases:['京阪バス29']},
+  kyotoBusWest5:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西5号系統',stops:['国道沓掛口','桂坂口'],source:city+'busdia/hyperdia/34340001.htm',aliases:['西5号系統','市バス西5']},
   16:bus(16,['地下鉄十条駅前','十条油小路']),
-  kyotoBusWest3:{operator:'京都市交通局',line:'京都市バス 西3号系統',stops:['洛西バスターミナル','境谷大橋'],source:city+'busdia/hyperdia/79920005.htm',aliases:['西3号系統','市バス西3']},
+  kyotoBusWest3:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西3号系統',stops:['洛西バスターミナル','境谷大橋'],source:city+'busdia/hyperdia/79920005.htm',aliases:['西3号系統','市バス西3']},
   13:bus(13,['吉祥院長田町','久世橋西詰','久世殿城町','久世大藪町']),
   42:bus(42,['吉祥院前田町','吉祥院天満宮前','吉祥院池田町','久世橋西詰','中久世']),
   43:bus(43,['石原団地前','吉祥院前田町']),
-  kyotoBusNorth1:rail('京都市交通局','京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
-  kyotoBusSpecial13:rail('京都市交通局','京都市バス 特13号系統',['吉祥院車道町','東土川橋'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
+  kyotoBusNorth1:cityBus('京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
+  kyotoBusSpecial13:cityBus('京都市バス 特13号系統',['吉祥院車道町','東土川橋'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
   19:bus(19,['京都駅前','市民防災センター前','国道赤池','国道大手筋']),
   20:bus(20,['下三栖','横大路車庫前','菱川']),
   81:bus(81,['下三栖','横大路車庫前']),
   29:bus(29,['国道三ノ宮','国道中山']),
   28:bus(28,['西大路四条（阪急・嵐電西院駅）','梅宮大社前','内田町']),
-  kyotoBusWest6:{operator:'京都市交通局',line:'京都市バス 西6号系統',stops:['桂駅西口','京大桂キャンパス前'],source:city+'busdia/keitou/kto/W0060.htm',aliases:['西6号系統','市バス西6']},
+  kyotoBusWest6:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西6号系統',stops:['桂駅西口','京大桂キャンパス前'],source:city+'busdia/keitou/kto/W0060.htm',aliases:['西6号系統','市バス西6']},
   12:bus(12,['大徳寺前','立命館大学前']),
   50:bus(50,['堀川中立売','大宮中立売','智恵光院中立売']),
-  kita8:{operator:'京都市交通局',line:'京都市バス 北8号系統',busCode:'北8',stops:['松ヶ崎駅前','松ヶ崎大黒天','下緑町','紫野泉堂町'],source:city+'busdia/keitou/kto/N0080.htm',aliases:['北8','北8号','市バス北8']},
+  kita8:{mode:'bus',operator:'京都市交通局',line:'京都市バス 北8号系統',busCode:'北8',stops:['松ヶ崎駅前','松ヶ崎大黒天','下緑町','紫野泉堂町'],source:city+'busdia/keitou/kto/N0080.htm',aliases:['北8','北8号','市バス北8']},
   91:bus(91,['広沢御所ノ内町','嵯峨瀬戸川町']),
-  keihanYamashina20:{operator:'京阪バス',line:'山科北部線 20号系統',stops:['山科駅','大塚野溝町'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=3',aliases:['京阪バス20']},
+  keihanYamashina20:{mode:'bus',operator:'京阪バス',line:'山科北部線 20号系統',stops:['山科駅','大塚野溝町'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=3',aliases:['京阪バス20']},
   93:bus(93,['太秦北路町','太秦開日町']),
   karasuma:rail('京都市交通局','地下鉄烏丸線',
     ['国際会館','松ヶ崎','北山','北大路','鞍馬口','今出川','丸太町','烏丸御池','四条','五条','京都','九条','十条','くいな橋','竹田'],

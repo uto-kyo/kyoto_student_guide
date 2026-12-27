@@ -5,7 +5,7 @@ import {foodTransit,services} from '../data/food-transit.js';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
 import {matches} from '../assets/food.js';
-import {accessFor,accessSummary,transitDetail} from '../assets/food-transit.js';
+import {accessFor,accessSummary,transitDetail,walkingOrigin,matchesAccess} from '../assets/food-transit.js';
 
 const meals=places.filter(p=>p.category==='食事').map(p=>({...p,...prices[p.id]}));
 const found=(p,find,filters={})=>matches(p,{scope:'all',find,...filters},'matsu');
@@ -55,4 +55,22 @@ test('岡崎の新規店舗と5号系統の停留所を一緒に確認',()=>{
   }
   assert.equal(cafe.evidence.amount,1180);
   assert.equal(found(cafe,'5号系統',{budget:'1500',includeReference:true}),false);
+});
+
+test('停留所種別と事業者を分離し、鉄道駅や別事業者を推定しない',()=>{
+  const rows=[['food-nishikiwarai-rakusai','国道塚原','京阪京都交通','bus'],
+    ['food-ryuho-kawata','川田','京阪バス','bus'],['food-kamo-mitarashi','下鴨神社前','京都市バス','bus'],
+    ['food-yamamoto-menzou','東山駅','地下鉄東西線','rail']];
+  for(const [id,stop,operator,mode] of rows){
+    const p=meals.find(p=>p.id===id),a=accessFor(p);
+    assert.equal(a.stop,stop);
+    assert.equal(a.service.mode,mode);
+    assert.ok(matchesAccess(p,stop));
+    assert.equal(walkingOrigin(a.service,a.stop),[operator,stop,...(mode==='bus'?['バス停']:[]),'京都市'].join(' '));
+    assert.match(transitDetail(p),mode==='bus'?/公式の停留所/:/公式の駅案内/);
+    if(operator.startsWith('京阪'))assert.ok(matchesAccess(p,operator+stop));
+    if(operator.startsWith('京阪'))assert.ok(!matchesAccess(p,'京都市バス'+stop));
+  }
+  assert.equal(walkingOrigin({mode:'bus'},'未確認の停留所'),'未確認の停留所 バス停 京都市');
+  assert.equal(walkingOrigin({},'未確認の降車地点'),'未確認の降車地点 京都市');
 });
