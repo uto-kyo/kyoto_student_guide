@@ -1,3 +1,4 @@
+import {shops39} from './food-39.js';
 import {shops38} from './food-38.js';
 import {shops37} from './food-37.js';
 import {shops36} from './food-36.js';
@@ -801,5 +802,5 @@ export const places = [
       "うどん"
     ]
   },
-  ...newShops,...additions,...shops05,...shops06,...shops07,...shops08,...shops09,...shops10,...shops11,...shops12,...shops13,...shops14,...shops15,...shops16,...shops17,...shops18,...shops19,...shops20,...shops21,...shops22,...shops23,...shops24,...shops25,...shops26,...shops27,...shops28,...shops29,...shops30,...shops31,...shops32,...shops33,...shops34,...shops35,...shops36,...shops37,...shops38
+  ...newShops,...additions,...shops05,...shops06,...shops07,...shops08,...shops09,...shops10,...shops11,...shops12,...shops13,...shops14,...shops15,...shops16,...shops17,...shops18,...shops19,...shops20,...shops21,...shops22,...shops23,...shops24,...shops25,...shops26,...shops27,...shops28,...shops29,...shops30,...shops31,...shops32,...shops33,...shops34,...shops35,...shops36,...shops37,...shops38,...shops39
 ];
