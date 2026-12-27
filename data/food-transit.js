@@ -1,3 +1,4 @@
+import {transit41} from './food-41.js';
 import {transit40} from './food-40.js';
 import {transit39} from './food-39.js';
 import {transit38} from './food-38.js';
@@ -42,7 +43,7 @@ export const services={
     'https://www.keihan.co.jp/traffic/station/noriba/',['京阪電車','京阪鴨東線']),
   jr:rail('JR西日本','JR京都線',['大阪','高槻','西大路','京都'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['西日本旅客鉄道']),
   jrSagano:rail('JR西日本','JR嵯峨野線',['梅小路京都西','円町','花園'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['JR山陰本線','嵯峨野線']),
-  1:bus(1,['山ノ前町','北大路バスターミナル','出町柳駅前']),
+  1:bus(1,['山ノ前町','佛教大学前','北大路バスターミナル','出町柳駅前']),
   4:bus(4,['松ヶ崎駅前','北園町','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
   5:bus(5,['京都駅前','岡崎公園 美術館・平安神宮前','銀閣寺道','北白川別当町','上終町・瓜生山学園 京都芸術大学前','一乗寺木ノ本町','東山三条','東天王町','浄土寺','修学院道','修学院離宮道']),
   32:bus(32,['四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前']),
@@ -243,3 +244,5 @@ for (const row of transit38) at(...row);
 for (const row of transit39) at(...row);
 
 for (const row of transit40) at(...row);
+
+for (const row of transit41) at(...row);
