@@ -15,8 +15,9 @@ const pinChoice=new Map();
 const visiblePins=new Set();
 const pinEls=new Map();
 const roadEls=new Map();
+const discoveryEls=new Map();
 let overlaySvg=null,walkEndEl=null;
-let streetLayout=null, streetZooming=false, streetDeadline=0, streetWake=0;
+let streetLayout=null, streetZooming=false, streetDeadline=0, streetWake=0, discoveryLayer=null, discoveryPress=null;
 const mobileMap=()=>window.matchMedia('(max-width:620px)').matches;
 function mobileTop(){
   const top=canvas.getBoundingClientRect().top;
@@ -28,9 +29,9 @@ function redraw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=null;if(street&&map)local()});
 }
 function resetOverlay(){
-  streetLayout=null;streetDeadline=0;
+  streetLayout=null;streetDeadline=0;discoveryLayer?.remove();discoveryLayer=null;
   clearTimeout(streetWake);streetWake=0;
-  pinChoice.clear();visiblePins.clear();pinEls.clear();roadEls.clear();
+  pinChoice.clear();visiblePins.clear();pinEls.clear();roadEls.clear();discoveryEls.clear();
   overlaySvg=null;walkEndEl=null;
   $('overlay').replaceChildren();
 }
@@ -53,6 +54,39 @@ function initialize(){
   map.on('zoomstart',()=>{streetZooming=true;});
   map.on('zoomend',()=>{streetZooming=false;redraw();});
 }
+function updateDiscoveryTabStops(w,h,clipTop,scale,dx,dy){
+  for(const [id,{el,x,y}] of discoveryEls){
+    const px=dx+x*scale,py=dy+y*scale,near=14*scale;
+    el.tabIndex=pinEls.get('place:'+id)?.tabIndex===0?-1:
+      px>=near&&px<=w-near&&py>=clipTop+near&&py<=h-20-near?0:-1;
+  }
+}
+function shopPoints(layer,spots,project){
+  const groups=new Map();
+  for(const p of spots){
+    if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng))continue;
+    const k=p.lat+','+p.lng;
+    if(!groups.has(k))groups.set(k,[]);
+    groups.get(k).push(p);
+  }
+  // Mount the complete locally eligible set; moving the map never re-selects
+  // these controls or their names. Exact shared coordinates fan out slightly.
+  for(const group of groups.values()){
+    group.sort((a,b)=>a.id.localeCompare(b.id));
+    group.forEach((p,i)=>{
+      const {x:anchorX,y}=project(p);
+      const x=anchorX+(i-(group.length-1)/2)*26;
+      const el=document.createElement('button');
+      el.type='button';el.className='discovery-point'+(p.areaOnly?' area-point':'');
+      el.dataset.place=p.id;
+      el.setAttribute('aria-label',p.name+(p.areaOnly?'（町域の中心・店舗位置未確認）':''));
+      el.title=el.getAttribute('aria-label');
+      el.style.left=x+'px';el.style.top=y+'px';
+      layer.append(el);
+      discoveryEls.set(p.id,{el,x,y});
+    });
+  }
+}
 function local(){
   const {station,place,spots,focus,trail}=state;
   const {x:w,y:h}=map.getSize(),z=map.getZoom(),compact=w<610;
@@ -67,12 +101,18 @@ function local(){
     const at=map.latLngToContainerPoint(streetLayout.anchor);
     const scale=map.getZoomScale(z,streetLayout.zoom);
     const dx=at.x-streetLayout.x*scale,dy=at.y-streetLayout.y*scale;
-    streetLayout.layer.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
+    const transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
+    streetLayout.layer.style.transform=transform;
+    if(discoveryLayer){
+      discoveryLayer.style.setProperty('--discovery-top',mobileTop()+'px');
+      discoveryLayer.firstElementChild.style.transform=transform;
+    }
     const clipTop=mobileTop();
     for(const el of pinEls.values()){
       const {left,top,width}=el.style, x=dx+parseFloat(left)*scale,y=dy+parseFloat(top)*scale;
       el.tabIndex=x>=0&&x+parseFloat(width)*scale<=w&&y>=clipTop&&y+44*scale<=h-20?0:-1;
     }
+    updateDiscoveryTabStops(w,h,clipTop,scale,dx,dy);
     return;
   }
   if(streetLayout)resetOverlay();
@@ -91,6 +131,25 @@ function local(){
     outer.append(overlay);
     const anchor=map.getCenter(), at=map.latLngToContainerPoint(anchor);
     streetLayout={zoom:z,anchor,x:at.x,y:at.y,layer:overlay};
+    if(!trail&&!place&&spots.length){
+      discoveryLayer=document.createElement('div');
+      discoveryLayer.className='discovery-layer';
+      discoveryLayer.style.setProperty('--discovery-top',mobileTop()+'px');
+      const points=document.createElement('div');
+      points.className='discovery-points';
+      discoveryLayer.append(points);
+      $('map').append(discoveryLayer);
+      // Inside the Leaflet container so a touch starting on a marker can pan.
+      // A click synthesized at the end of a drag must not open a shop.
+      points.addEventListener('click',e=>{
+        const marker=e.target.closest('.discovery-point');
+        if(e.detail!==0&&(marker!==discoveryPress?.marker||discoveryPress.moved||map.dragging.moved())){
+          e.preventDefault();e.stopPropagation();
+        }
+        discoveryPress=null;
+      });
+      shopPoints(points,spots,project);
+    }
   }
   let svg='';
   const nextPins=new Map(),nextRoads=new Map();
@@ -291,6 +350,7 @@ function local(){
     el.style.left=info.x+'px';
     el.style.top=info.y+'px';
   }
+  if(phone)updateDiscoveryTabStops(w,h,mobileTop(),1,0,0);
 }
 function diagramLabels(layer,priority,w,h,zoomLevel){
   const overlap=(a,b)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
@@ -480,6 +540,15 @@ export function display(s,useStreet){
   fit();
 }
 export function setup(){
+  canvas.addEventListener('pointerdown',e=>{
+    const marker=e.target.closest('.discovery-point');
+    discoveryPress=marker?{marker,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}:null;
+  },true);
+  canvas.addEventListener('pointermove',e=>{
+    const p=discoveryPress;
+    if(p?.id===e.pointerId&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>8)p.moved=true;
+  },true);
+  canvas.addEventListener('pointercancel',()=>{discoveryPress=null;},true);
   const catalog=$('atlasPicker');
   $('atlasBrowse').onclick=()=>{$('atlasCatalog').innerHTML=selectors();catalog.showModal();};
   $('atlasClose').onclick=()=>catalog.close();

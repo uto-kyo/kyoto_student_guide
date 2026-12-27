@@ -339,3 +339,12 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
  .street-layout{position:absolute;inset:0;transform-origin:0 0}
  .street-layout>svg{overflow:visible}
 }
+
+.discovery-layer,.discovery-points{position:absolute;inset:0;pointer-events:none}
+.discovery-layer{z-index:401;clip-path:inset(var(--discovery-top,0px) 0 20px 0)}
+.discovery-points{transform-origin:0 0}
+.discovery-point{position:absolute;z-index:1;pointer-events:auto;transform:translate(-50%,-50%);width:28px;height:28px;min-height:28px;padding:0;border-radius:50%}
+.discovery-point::after{content:"";width:11px;height:11px;border-radius:50%;border:2px solid white;background:#ac3b15;box-shadow:0 0 0 1px #ac3b15}
+.discovery-point.area-point::after{background:white;border-color:#ac3b15;box-shadow:0 0 0 1px white}
+.discovery-point:hover::after,.discovery-point:focus-visible::after{width:15px;height:15px}
+.street-layout .pin{z-index:2}
