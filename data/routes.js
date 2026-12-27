@@ -1,4 +1,4 @@
-import {stations,byId,lines,checked,eidenFromDemachiFare} from './stations.js';
+import {stations,byId,lines,checked,eidenFromDemachiFare,eidenNorth} from './stations.js';
 import {walks} from './tips.js';
 
 export const routes = [];
@@ -68,3 +68,14 @@ routes.push({
   outside:6,meters:null,refs:['busKita8','flat'],checked:eidenChecked,
   note:'松ヶ崎駅前（高野・北大路バスターミナル行）から市バス北8号（均一230円）。乗車約7分は比較用の概算で、実測や時刻表の保証ではありません。松ヶ崎駅前へ徒歩4分・降車後徒歩2分を仮定。'
 });
+
+// 鞍馬方面は宝ケ池で分岐する。出町柳で鞍馬方面を選べば宝ケ池での乗換は不要。
+const localEidenPath=['matsu','demachi','mototanaka','chayama','ichijoji','shugakuin','takaragaike','hachiman','iwakura','kino','seika'];
+for(const [end,{fare,ride}] of Object.entries(eidenNorth)){
+  const name=byId[end].name;
+  add({end,title:'市バス4号→出町柳で叡山電鉄（'+name+'）',
+    path:localEidenPath.slice(0,localEidenPath.indexOf(end)+1),mode:'bus',
+    fare:230+fare,ride:12+ride,transfer:1,outside:7,meters:null,
+    refs:['bus','flat','bDemachi','eidenNorthFare','eidenNorthTime','eiden_'+end],checked:eidenChecked,
+    note:'市バス4号（230円・乗車約12分は検索例）で出町柳駅前へ。叡山電鉄の鞍馬方面へ乗換、宝ケ池での乗換は不要（電車片道'+fare+'円・昼間標準'+ride+'分）。バス停まで徒歩4分・出町柳乗換徒歩3分の仮定。待ち時間は含みません。'},true);
+}

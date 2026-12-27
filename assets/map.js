@@ -287,7 +287,7 @@ function atlas(){
     const dir=({
       matsu:focus?'w':'n',kitayama:'n',sai:'n',castle:'s',nijo:'n',city:'n',kawara:'s',
       demachi:'e',seven:'e',gion:'e',sanjo:'e',east:'n',ima:'w',
-      mototanaka:'e',chayama:'e',ichijoji:'e',shugakuin:'e'
+      mototanaka:'e',chayama:'e',ichijoji:'e',shugakuin:'e',takaragaike:'w',hachiman:'w',iwakura:'s',kino:'s',seika:'s'
     })[s.id]||'w';
     const main=active||origin;
     const radius=main?9:compact?4.6:6.5;
@@ -295,7 +295,7 @@ function atlas(){
     drawing+='<circle cx="'+x+'" cy="'+y+'" r="'+(radius+1.4)+'" fill="white"/>'+
       '<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+(main?fill:'#fff')+'" stroke="'+(main?fill:'#193746')+'" stroke-width="'+(compact?2:3)+'"/>';
     if(main)drawing+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="white"/>';
-    let title=compact?({sanjo:'三条',shijo:'四条',city:'市役所前',kawara:'河原町'})[s.id]||s.name:s.name;
+    let title=compact?({sanjo:'三条',shijo:'四条',city:'市役所前',kawara:'河原町',seika:'精華大前'})[s.id]||s.name:s.name;
     nodes.push('<button tabindex="-1" class="node" data-station="'+s.id+'" aria-label="'+s.name+'の駅点" style="left:'+x+'px;top:'+y+'px"></button>');
     nodes.push('<button data-station="'+s.id+'" aria-label="'+s.name+'" class="stop '+dir+
       (origin?' start':active?' finish':'')+'" style="left:'+x+'px;top:'+y+'px"><span>'+title+'</span></button>');
@@ -304,11 +304,12 @@ function atlas(){
   layer.classList.toggle('compact',compact);
   layer.style.width=w+'px';layer.style.height=h+'px';
   layer.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+drawing+'</svg>'+nodes.join('');
-  $('mapnote').textContent='模式図・縮尺なし';
+  $('mapnote').textContent=byId[state.station].localMap===false?'模式図・縮尺なし／この駅周辺の地図は未収録':'模式図・縮尺なし';
   $('legend').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
 }
 function fit(){
   if(!state)return;
+  if(byId[state.station].localMap===false&&!state.place&&!state.focus)street=false;
   paper.hidden=$('legend').hidden=street;
   $('map').hidden=$('overlay').hidden=$('north').hidden=!street;
   $('street').setAttribute('aria-pressed',street);

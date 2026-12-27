@@ -1,6 +1,8 @@
 export const checked = '2026-12-13';
 // 出町柳発の普通大人片道。この4駅は公式表の同一区間。
 export const eidenFromDemachiFare = Object.freeze({mototanaka:220,chayama:220,ichijoji:220,shugakuin:220});
+// 運賃表の出町柳行、所要は公式駅案内の昼間標準。値は片道、同じ鞍馬行に乗車。
+export const eidenNorth=Object.freeze({"takaragaike":{"fare":280,"ride":9},"hachiman":{"fare":280,"ride":11},"iwakura":{"fare":280,"ride":13},"kino":{"fare":350,"ride":15},"seika":{"fare":350,"ride":17}});
 export const sources = {
   fare: ['地下鉄運賃（松ヶ崎を選択）','https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html'],
   time: ['地下鉄所要時分（乗換を除く）','https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/tika/travel_time.html'],
@@ -21,6 +23,13 @@ export const sources = {
   comfort: ['京都観光快適度マップ','https://ja.kyoto.travel/comfort/'],
   eidenFare: ['叡山電鉄・普通旅客運賃表（2023-04-01改定）','https://eizandensha.co.jp/guide/fare/'],
   eidenTime: ['叡山電鉄・標準所要時分','https://eizandensha.co.jp/uploads/424_file_path2.pdf'],
+  eidenNorthTime: ['叡山電鉄 出町柳駅・昼間標準所要時分','https://eizandensha.co.jp/guide/station/demachiyanagi.html'],
+  eidenNorthFare: ['叡山電鉄 普通大人旅客運賃表（出町柳発）','https://eizandensha.co.jp/wp-content/uploads/2023/03/01-fare_2023.04.01-b.pdf'],
+  eiden_takaragaike: ['叡山電鉄 宝ケ池駅・地図','https://eizandensha.co.jp/guide/station/takaragaike.html'],
+  eiden_hachiman: ['叡山電鉄 八幡前駅・地図','https://eizandensha.co.jp/guide/station/hachiman-mae.html'],
+  eiden_iwakura: ['叡山電鉄 岩倉駅・地図','https://eizandensha.co.jp/guide/station/iwakura.html'],
+  eiden_kino: ['叡山電鉄 木野駅・地図','https://eizandensha.co.jp/guide/station/kino.html'],
+  eiden_seika: ['叡山電鉄 京都精華大前駅・地図','https://eizandensha.co.jp/guide/station/kyoto-seikadai-mae.html'],
   busKita8: ['松ヶ崎駅前・市バス北8号時刻表','https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/70410002.htm'],
   bus65: ['修学院駅前・市バス65号時刻表','https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/24320001.htm'],
 };
@@ -50,18 +59,28 @@ const records = [
   ['chayama','茶山・京都芸術大学','ちゃやま きょうとげいじゅつだいがく えいでん えいざんでんてつ','E03',35.0382632,135.7845296,null,null],
   ['ichijoji','一乗寺','いちじょうじ えいでん えいざんでんてつ','E04',35.0442096,135.7874156,null,null],
   ['shugakuin','修学院','しゅうがくいん えいでん えいざんでんてつ','E05',35.0502462,135.7904061,null,null],
+  ["takaragaike","宝ケ池","たからがいけ 宝ヶ池 宝が池 えいざんでんてつ","E06",35.058098,135.792299,null,null,"2026-12-27"],
+  ["hachiman","八幡前","はちまんまえ 岩倉 左京 えいざんでんてつ","E09",35.066375,135.792327,null,null,"2026-12-27"],
+  ["iwakura","岩倉","いわくら 実相院 えいざんでんてつ","E10",35.071208,135.786577,null,null,"2026-12-27",false],
+  ["kino","木野","きの えいざんでんてつ","E11",35.0710402,135.7764422,null,null,"2026-12-27",false],
+  ["seika","京都精華大前","きょうとせいかだいまえ 精華大学 えいざんでんてつ","E12",35.073096,135.768856,null,null,"2026-12-27",false],
 ];
-export const stations = records.map(([id,name,kana,code,lat,lng,fare,ride]) =>
-  ({id,name,kana,code,lat,lng,fare,ride,checked}));
+export const stations = records.map(([id,name,kana,code,lat,lng,fare,ride,stationChecked=checked,localMap=true]) =>
+  ({id,name,kana,code,lat,lng,fare,ride,checked:stationChecked,...(localMap?{}:{localMap:false})}));
 export const byId = Object.fromEntries(stations.map(s=>[s.id,s]));
 export const lines = [
   {id:'K',name:'烏丸線',color:'#339447',ids:['matsu','kitayama','kita','kura','ima','maru','oike','shijo','gojo','kyoto']},
   {id:'T',name:'東西線',color:'#d84c31',ids:['nijo','castle','oike','city','sanjo','east']},
   {id:'H',name:'阪急',color:'#86254c',ids:['sai','shijo','kawara']},
   {id:'E',name:'京阪',color:'#007d8a',ids:['demachi','sanjo','gion','seven']},
-  {id:'R',name:'叡山電鉄',color:'#5b7c2d',ids:['demachi','mototanaka','chayama','ichijoji','shugakuin']},
+  {id:'R',name:'叡山電鉄',color:'#5b7c2d',ids:['demachi','mototanaka','chayama','ichijoji','shugakuin','takaragaike','hachiman','iwakura','kino','seika']},
 ];
 export const around = {
+  takaragaike:['出町柳から鞍馬方面へ乗車。標準9分、普通大人片道280円。','eidenNorthFare','eidenNorthTime','eiden_takaragaike'],
+  hachiman:['出町柳から鞍馬方面へ乗車。標準11分、普通大人片道280円。','eidenNorthFare','eidenNorthTime','eiden_hachiman'],
+  iwakura:['出町柳から鞍馬方面へ乗車。標準13分、普通大人片道280円。','eidenNorthFare','eidenNorthTime','eiden_iwakura'],
+  kino:['出町柳から鞍馬方面へ乗車。標準15分、普通大人片道350円。','eidenNorthFare','eidenNorthTime','eiden_kino'],
+  seika:['出町柳から鞍馬方面へ乗車。標準17分、普通大人片道350円。','eidenNorthFare','eidenNorthTime','eiden_seika'],
   matsu:['工繊大へは1番出口から東へ。4つ目の信号を南へ180m、大学まで約8分。2番出口側に地下駐輪場。市バス4号は松ヶ崎駅前から。','kit','exit','bus'],
   kitayama:['歴彩館へは1番出口から南へ約4分。'],
   shijo:['京都シネマへは2番出口直結。河原町へは四条地下道を東へ。','walk'],

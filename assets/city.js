@@ -24,6 +24,11 @@ export const xy={
   chayama:[795,215],
   ichijoji:[842,168],
   shugakuin:[882,120],
+  takaragaike:[940,92],
+  hachiman:[920,42],
+  iwakura:[819,32],
+  kino:[726,27],
+  seika:[616,25],
 };
 // 実在する道路・河川の方向だけを示す。駅周辺地図とは別の模式図。
 function base(){
@@ -41,7 +46,7 @@ const rail=[
  ['M-600 494H512Q536 494 551 484T616 480L679 504Q686 508 704 508H1700','#e05c37'],
  ['M-600 596H574','#833652'],
  ['M683 305V380Q683 422 696 459Q702 475 702 497V629Q702 667 683 720L624 886','#236f9a'],
- ['M683 305L746 255L795 215L842 168L882 120','#5b7c2d']
+ ['M683 305L746 255L795 215L842 168L882 120L940 92L920 42L819 32L726 27L616 25','#5b7c2d']
 ];
 const railArt=rail.map(([d,c])=>'<path d="'+d+'" stroke="white" stroke-width="11" fill="none"/><path d="'+d+'" stroke="'+c+'" stroke-width="6.5" fill="none"/>').join('');
 export const mapBody=base()+railArt;

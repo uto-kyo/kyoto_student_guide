@@ -274,7 +274,13 @@ for(const [mode,sets] of Object.entries(schedule)){
 const dir=new URL('../data/geo/',import.meta.url);
 const cells=readdirSync(dir);
 const segments=new Map(footpaths.flatMap(f=>f.ways).map(id=>[id,[]]));
-for(const s of stations)check(cells.includes(Math.floor(100*s.lat)+'-'+Math.floor(100*s.lng)+'.json'),s.id);
+for(const s of stations){
+  const cell=cells.includes(Math.floor(100*s.lat)+'-'+Math.floor(100*s.lng)+'.json');
+  if(s.localMap===false){
+    check(!cell,s.id+' は地図収録区画');
+    check(sources['eiden_'+s.id]?.[1]?.startsWith('https://eizandensha.co.jp/guide/station/'),s.id+' の代替となる公式駅案内');
+  }else check(cell,s.id);
+}
 for(const file of cells){
   const [a,b]=file.replace('.json','').split('-').map(Number);
   const ids=new Set();
