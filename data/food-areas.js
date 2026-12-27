@@ -5,4 +5,8 @@ export const foodOnlyAreas=Object.freeze({
   'foodarea-imakumano':Object.freeze({label:'今熊野・泉涌寺・東福寺'}),
   'foodarea-fukakusa':Object.freeze({label:'深草・藤森'}),
   'foodarea-sumizome':Object.freeze({label:'墨染・伏見駅周辺'}),
+  'foodarea-toji':Object.freeze({label:'東寺・九条大宮・羅城門'}),
+  'foodarea-umekoji':Object.freeze({label:'梅小路・中央市場'}),
+  'foodarea-kamigamo':Object.freeze({label:'上賀茂・西賀茂・紫竹'}),
+  'foodarea-okazaki-hill':Object.freeze({label:'岡崎東・鹿ケ谷・哲学の道'}),
 });
