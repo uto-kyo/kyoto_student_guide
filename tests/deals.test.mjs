@@ -17,10 +17,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,50);
- assert.equal(records.length,65);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,17);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,50);
+ assert.equal(expansion.stores.length,53);
+ assert.equal(records.length,68);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,20);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,53);
  const areas=new Set(['matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -69,5 +69,5 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  el['filter-query'].value='https://'; el['filter-query'].events.input();
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
- assert.equal(visible().length,65);
+ assert.equal(visible().length,68);
 });

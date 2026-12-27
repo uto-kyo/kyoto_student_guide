@@ -56,6 +56,27 @@
       "benefit": "会員向け公式アプリ・WEBクーポン",
       "conditions": "無料会員登録が必要です。配信の有無・対象店舗・利用条件を券面で確認してください。",
       "url": "https://www.kfc.co.jp/coupon"
+    },
+    "rikka": {
+      "label": "総本家 媽媽菜館 六花",
+      "kind": "student",
+      "benefit": "学生証提示で学割サービス",
+      "conditions": "店舗掲載メニューで学生証提示の学割を確認。対象メニュー・価格・併用条件は来店前に店舗で確認してください。",
+      "url": "https://www.hotpepper.jp/strJ001263075/food/"
+    },
+    "kyoto-cinema": {
+      "label": "京都シネマ",
+      "kind": "student",
+      "benefit": "大学生・専門学生の通常鑑賞料金1,100円",
+      "conditions": "学割証明書をご用意ください。特別興行では異なる場合があります。",
+      "url": "https://www.kyotocinema.jp/menu/category/about/"
+    },
+    "momak": {
+      "label": "京都国立近代美術館",
+      "kind": "student",
+      "benefit": "加盟校学生はコレクション展無料",
+      "conditions": "京都工芸繊維大学・京都大学など公式指定の加盟校が対象。学生証を提示。企画展は別条件です。最新の加盟校を確認してください。",
+      "url": "https://www.momak.go.jp/Japanese/membership/campusMembers.html"
     }
   },
   "stores": [
@@ -458,6 +479,30 @@
       "area": "center",
       "place": "河原町三条",
       "url": "https://search.kfc.co.jp/map/3166"
+    },
+    {
+      "id": "deal-rikka",
+      "brand": "rikka",
+      "name": "総本家 媽媽菜館 六花",
+      "area": "hyakumanben",
+      "place": "百万遍",
+      "url": "https://www.hotpepper.jp/strJ001263075/"
+    },
+    {
+      "id": "deal-kyoto-cinema",
+      "brand": "kyoto-cinema",
+      "name": "京都シネマ",
+      "area": "center",
+      "place": "四条烏丸",
+      "url": "https://www.kyotocinema.jp/"
+    },
+    {
+      "id": "deal-momak",
+      "brand": "momak",
+      "name": "京都国立近代美術館",
+      "area": "center",
+      "place": "岡崎",
+      "url": "https://www.momak.go.jp/Japanese/"
     }
   ]
 }
