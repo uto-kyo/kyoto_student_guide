@@ -21,6 +21,16 @@ import {prices91} from './food-91.js';
 import {prices92} from './food-92.js';
 import {prices93} from './food-93.js';
 import {prices94} from './food-94.js';
+import {prices95} from './food-95.js';
+import {prices96} from './food-96.js';
+import {prices97} from './food-97.js';
+import {prices98} from './food-98.js';
+import {prices99} from './food-99.js';
+import {prices100} from './food-100.js';
+import {prices101} from './food-101.js';
+import {prices102} from './food-102.js';
+import {prices103} from './food-103.js';
+import {prices104} from './food-104.js';
 import {prices71} from './food-71.js';
 import {prices70} from './food-70.js';
 import {prices69} from './food-69.js';
@@ -499,7 +509,7 @@ export const prices = {
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   },
-  ...newPrices,...offers,...prices05,...prices06,...prices07,...prices08,...prices09,...prices10,...prices11,...prices12,...prices13,...prices14,...prices15,...prices16,...prices17,...prices18,...prices19,...prices20,...prices21,...prices22,...prices23,...prices24,...prices25,...prices26,...prices27,...prices28,...prices29,...prices30,...prices31,...prices32,...prices33,...prices34,...prices35,...prices36,...prices37,...prices38,...prices39,...prices40,...prices41,...prices42,...prices43,...prices44,...prices45,...prices46,...prices47,...prices48,...prices49,...prices50,...prices51,...prices52,...prices53,...prices54,...prices55,...prices56,...prices57,...prices58,...prices59,...prices60,...prices61,...prices62,...prices63,...prices64,...prices65,...prices66,...prices67,...prices68,...prices69,...prices70,...prices71,...prices72,...prices73,...prices74,...prices75,...prices76,...prices77,...prices78,...prices79,...prices80,...prices81,...prices82,...prices83,...prices84,...prices85,...prices86,...prices87,...prices88,...prices89,...prices90,...prices91,...prices92,...prices93,...prices94
+  ...newPrices,...offers,...prices05,...prices06,...prices07,...prices08,...prices09,...prices10,...prices11,...prices12,...prices13,...prices14,...prices15,...prices16,...prices17,...prices18,...prices19,...prices20,...prices21,...prices22,...prices23,...prices24,...prices25,...prices26,...prices27,...prices28,...prices29,...prices30,...prices31,...prices32,...prices33,...prices34,...prices35,...prices36,...prices37,...prices38,...prices39,...prices40,...prices41,...prices42,...prices43,...prices44,...prices45,...prices46,...prices47,...prices48,...prices49,...prices50,...prices51,...prices52,...prices53,...prices54,...prices55,...prices56,...prices57,...prices58,...prices59,...prices60,...prices61,...prices62,...prices63,...prices64,...prices65,...prices66,...prices67,...prices68,...prices69,...prices70,...prices71,...prices72,...prices73,...prices74,...prices75,...prices76,...prices77,...prices78,...prices79,...prices80,...prices81,...prices82,...prices83,...prices84,...prices85,...prices86,...prices87,...prices88,...prices89,...prices90,...prices91,...prices92,...prices93,...prices94,...prices95,...prices96,...prices97,...prices98,...prices99,...prices100,...prices101,...prices102,...prices103,...prices104
 };
 export const terms = {
   ohsho:{product:'餃子の王将・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'容器1個込み・割引なし',kinds:{price:'通常・非会員'}},
