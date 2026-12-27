@@ -16,11 +16,20 @@ const visiblePins=new Set();
 const pinEls=new Map();
 const roadEls=new Map();
 let overlaySvg=null,walkEndEl=null;
+let streetLayout=null, streetZooming=false, streetDeadline=0, streetWake=0;
+const mobileMap=()=>window.matchMedia('(max-width:620px)').matches;
+function mobileTop(){
+  const top=canvas.getBoundingClientRect().top;
+  return Math.ceil(Math.max(...[...canvas.querySelectorAll('.layers,.scale')]
+    .map(n=>n.getBoundingClientRect().bottom-top))+6);
+}
 let catalogLine=null, highlightedLine=null;
 function redraw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=null;if(street&&map)local()});
 }
 function resetOverlay(){
+  streetLayout=null;streetDeadline=0;
+  clearTimeout(streetWake);streetWake=0;
   pinChoice.clear();visiblePins.clear();pinEls.clear();roadEls.clear();
   overlaySvg=null;walkEndEl=null;
   $('overlay').replaceChildren();
@@ -33,7 +42,7 @@ function initialize(){
   }
   if(map||!window.L||!$('leaf-css').sheet)return;
   map=L.map('map',{zoomControl:false,zoomSnap:.1,attributionControl:false,
-    zoomAnimation:false,fadeAnimation:false,minZoom:15.5,maxZoom:19,
+    zoomAnimation:false,fadeAnimation:false,trackResize:!mobileMap(),minZoom:15.5,maxZoom:19,
     // 北端の3506区画にある宝ヶ池・西賀茂橋の店舗も表示範囲に含める。
     maxBounds:[[34.975,135.721],[35.069,135.797]],maxBoundsViscosity:1});
   $('map').prepend(base);
@@ -41,6 +50,8 @@ function initialize(){
     '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors');
   L.control.scale({imperial:false,maxWidth:94}).addTo(map);
   map.on('move zoom',redraw);
+  map.on('zoomstart',()=>{streetZooming=true;});
+  map.on('zoomend',()=>{streetZooming=false;redraw();});
 }
 function local(){
   const {station,place,spots,focus,trail}=state;
@@ -49,12 +60,45 @@ function local(){
   const project=p=>map.latLngToContainerPoint(latlng(p));
   const note=map.getBounds().getNorth()>35.062?'北端の道路・建物は一部未収録':'OSM 12/12 ・ 建物等は抜粋';
   $('mapnote').textContent=failed?'背景取得失敗・再試行は周辺地図':loading?'地図読込中':trail?'歩道網の参考線・未実測':note;
+  const phone=mobileMap(), outer=$('overlay');
+  if(phone&&streetLayout&&(streetLayout.zoom===z||streetZooming)){
+    // Keep the selected layer in map coordinates. Viewport clipping, not
+    // collision re-selection, determines when a label leaves the screen.
+    const at=map.latLngToContainerPoint(streetLayout.anchor);
+    const scale=map.getZoomScale(z,streetLayout.zoom);
+    const dx=at.x-streetLayout.x*scale,dy=at.y-streetLayout.y*scale;
+    streetLayout.layer.style.transform='translate('+dx+'px,'+dy+'px) scale('+scale+')';
+    const clipTop=mobileTop();
+    for(const el of pinEls.values()){
+      const {left,top,width}=el.style, x=dx+parseFloat(left)*scale,y=dy+parseFloat(top)*scale;
+      el.tabIndex=x>=0&&x+parseFloat(width)*scale<=w&&y>=clipTop&&y+44*scale<=h-20?0:-1;
+    }
+    return;
+  }
+  if(streetLayout)resetOverlay();
+  if(phone&&loading&&!failed){
+    // Give locally served road cells a short window to contribute to the
+    // initial snapshot. A slow or unavailable background cannot block POIs.
+    streetDeadline ||= performance.now()+350;
+    if(performance.now()<streetDeadline){
+      if(!streetWake)streetWake=setTimeout(()=>{streetWake=0;redraw();},streetDeadline-performance.now());
+      return;
+    }
+  }
+  const overlay=phone?document.createElement('div'):outer;
+  if(phone){
+    overlay.className='street-layout';
+    outer.append(overlay);
+    const anchor=map.getCenter(), at=map.latLngToContainerPoint(anchor);
+    streetLayout={zoom:z,anchor,x:at.x,y:at.y,layer:overlay};
+  }
   let svg='';
   const nextPins=new Map(),nextRoads=new Map();
   let nextWalkEnd=null;
   const reserved=[[0,0,compact?156:191,compact?58:72],[w-70,0,w,196],
     [0,h-24,w,h],[0,h-60,110,h]];
   const hits=([a,b,c,d])=>reserved.some(([x,y,r,s])=>a<r&&c>x&&b<s&&d>y);
+  if(phone)reserved.push([0,0,w,mobileTop()]);
   const routeBoxes=[];
   if(trail){
     const pts=trail.points.map(p=>map.latLngToContainerPoint(p));
@@ -187,7 +231,6 @@ function local(){
     if(!trail||p.kind!=='バス')pin(p,'landmark');
   });
   if(z>=16)roads.forEach(streetName);
-  const overlay=$('overlay');
   if(!overlaySvg||overlaySvg.parentNode!==overlay){
     overlaySvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     overlaySvg.setAttribute('width','100%');
@@ -309,14 +352,14 @@ function selectors(){
 function setPaperInsets(phone){
   if(!phone){paper.style.removeProperty('--chart-top');paper.style.removeProperty('--chart-bottom');return;}
   const a=canvas.getBoundingClientRect();
-  const top=Math.max(...[...canvas.querySelectorAll('.layers,.scale')].map(n=>n.getBoundingClientRect().bottom-a.top))+6;
+  const top=mobileTop();
   const legend=$('legend'), l=legend.getBoundingClientRect();
   const bottom=getComputedStyle(legend).display==='none'?4:a.bottom-l.top+5;
   paper.style.setProperty('--chart-top',Math.ceil(top)+'px');
   paper.style.setProperty('--chart-bottom',Math.ceil(bottom)+'px');
 }
 function atlas(){
-  const phone=window.matchMedia('(max-width:620px)').matches;
+  const phone=mobileMap();
   const r=state.route||state.preview,tip=r?.via;
   $('legend').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
   $('legend').tabIndex=phone?0:-1;
@@ -402,11 +445,13 @@ function fit(){
   $('diagram').setAttribute('aria-pressed',!street);
   if(!street){atlas();return}
   initialize();
+  if(mobileMap())$('overlay').style.setProperty('--street-top',mobileTop()+'px');
   if(!map){
     $('mapnote').textContent=!window.L&&!$('leaf-js').dataset.failed?'地図読込中':'背景地図を取得できません。出口・周辺の一覧へ';
     resetOverlay();return;
   }
   const {station,trail,focus,place}=state;
+  if(mobileMap())resetOverlay();
   map.invalidateSize({pan:false});
   const w=canvas.clientWidth,h=canvas.clientHeight;
   const center=latlng(focus?.lat?focus:place||byId[station]);
@@ -475,9 +520,16 @@ export function setup(){
     const nextSheet=document.querySelector('main').dataset.sheet, sheetChange=sheet!==nextSheet;
     sheet=nextSheet;
     if(w===lastCanvasW&&h===lastCanvasH)return;
-    const minorMobileHeight=street&&map&&lastCanvasW>0&&w===lastCanvasW&&Math.abs(h-lastCanvasH)<80;
+    const sameMobileWidth=mobileMap()&&lastCanvasW>0&&w===lastCanvasW;
     lastCanvasW=w;lastCanvasH=h;
-    if(minorMobileHeight||sheetChange&&street&&map){map.invalidateSize({pan:false});redraw();return;}
+    if(sameMobileWidth){
+      if(street&&map){
+        $('overlay').style.setProperty('--street-top',mobileTop()+'px');
+        map.invalidateSize({pan:false});redraw();
+      }else if(!street)setPaperInsets(true);
+      return;
+    }
+    if(sheetChange&&street&&map){map.invalidateSize({pan:false});redraw();return;}
     fit();
   }).observe(canvas);
 }

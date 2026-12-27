@@ -15,8 +15,8 @@ test('地図オーバーレイは毎フレーム全破棄せず差分更新と�
 });
 
 test('モバイルの微細な高さ変動で地図位置を強制リセットしない', () => {
-  assert.match(mapSrc, /minorMobileHeight/);
-  assert.match(mapSrc, /map\.invalidateSize\(\{pan:false\}\);redraw\(\);return/);
+  assert.match(mapSrc, /sameMobileWidth=mobileMap\(\)&&lastCanvasW>0&&w===lastCanvasW/);
+  assert.match(mapSrc, /map\.invalidateSize\(\{pan:false\}\);redraw\(\);\s*\}else if\(!street\)setPaperInsets\(true\);\s*return;/);
 });
 
 test('背景地図セルキャッシュは境界往復での再読込ちらつきを防ぐ上限を持つ', () => {
