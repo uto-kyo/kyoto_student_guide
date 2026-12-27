@@ -1,3 +1,4 @@
+import {transit56} from './food-56.js';
 import {transit55} from './food-55.js';
 import {transit54} from './food-54.js';
 import {transit53} from './food-53.js';
@@ -42,6 +43,7 @@ const bus=(number,stops)=>({
   aliases:['市バス'+number,'市バス'+number+'系統',number+'系統']
 });
 export const services={
+  kita8:{operator:'京都市交通局',line:'京都市バス 北8号系統',busCode:'北8',stops:['松ヶ崎駅前','下緑町'],source:city+'busdia/keitou/kto/N0080.htm',aliases:['北8','北8号','市バス北8']},
   93:bus(93,['太秦北路町','太秦開日町']),
   karasuma:rail('京都市交通局','地下鉄烏丸線',
     ['国際会館','松ヶ崎','北山','北大路','鞍馬口','今出川','丸太町','烏丸御池','四条','五条','京都','九条'],
@@ -292,3 +294,5 @@ for (const row of transit53) at(...row);
 for (const row of transit54) at(...row);
 
 for (const row of transit55) at(...row);
+
+for (const row of transit56) at(...row);

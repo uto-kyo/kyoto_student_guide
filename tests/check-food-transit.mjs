@@ -16,7 +16,10 @@ export function checkFoodTransit(places,entries=foodTransit,lines=services){
       assert.equal(s.number,Number(key));
       assert.equal(s.line,'京都市バス '+key+'号系統');
       assert.equal(s.source,'https://www2.city.kyoto.lg.jp/kotsu/busdia/keitou/kto/'+key.padStart(3,'0')+'00.htm');
-    }else assert.equal(s.number,undefined,key);
+    }else {
+      assert.equal(s.number,undefined,key);
+      if(s.busCode) assert.deepEqual([key,s.busCode,s.line,s.source],['kita8','北8','京都市バス 北8号系統','https://www2.city.kyoto.lg.jp/kotsu/busdia/keitou/kto/N0080.htm']);
+    }
     assert.ok(Object.values(entries).some(e=>[e.service,...(e.also||[])].map(String).includes(key)),key+' は未使用');
   }
   for(const p of meals){
