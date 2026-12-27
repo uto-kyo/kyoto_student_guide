@@ -154,6 +154,7 @@ function local(){
   if(focus)pin(focus,focus.number?'exit':'landmark',true);
   pin(place,'place',true);
   if(trail?.id==='east'){pin(exits.find(e=>e.id==='hk86-4'),'exit',true);eastMarks()}
+  if(compact&&state.tab==='route'&&!trail&&!place&&!focus)pin(here,'station',true);
   if(!place&&!trail&&state.tab==='places')spots.forEach(p=>pin(p,'place'));
   const roadNames=new Set();
   function streetName(r){
@@ -247,8 +248,58 @@ function local(){
     el.style.top=info.y+'px';
   }
 }
+function diagramLabels(layer,priority,w,h,zoomLevel){
+  const overlap=(a,b)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
+  const cl=layer.getBoundingClientRect();
+  const rect=span=>{
+    const b=span.getBoundingClientRect();
+    return {left:b.left-cl.left,top:b.top-cl.top,right:b.right-cl.left,bottom:b.bottom-cl.top};
+  };
+  const controls=[...canvas.querySelectorAll('.layers,.scale,#legend')]
+    .filter(n=>!n.hidden&&getComputedStyle(n).display!=='none').map(rect);
+  const stationDots=[...layer.querySelectorAll('.node')].map(n=>{
+    const b=rect(n),x=(b.left+b.right)/2,y=(b.top+b.bottom)/2;
+    return {id:n.dataset.station,box:{left:x-4,right:x+4,top:y-4,bottom:y+4}};
+  });
+  const order=[...layer.querySelectorAll('.stop')].sort((a,b)=>
+    (priority.get(b.dataset.station)||0)-(priority.get(a.dataset.station)||0));
+  const shown=[];
+  for(const stop of order){
+    const id=stop.dataset.station, rank=priority.get(id)||0;
+    const span=stop.firstElementChild;
+    const direction=['n','s','w','e'].find(d=>stop.classList.contains(d));
+    const directions=rank?[direction,...['n','s','w','e'].filter(d=>d!==direction)]:[direction];
+    let chosen=null,best=null,bestCost=Infinity;
+    for(const dir of directions){
+      stop.classList.remove('n','s','w','e');stop.classList.add(dir);
+      const box=rect(span);
+      const outside=Math.max(0,2-box.left)+Math.max(0,box.right-w+2)+Math.max(0,2-box.top)+Math.max(0,box.bottom-h+2);
+      const avoidControls=zoomLevel<1.5?controls:[];
+      const dots=rank?0:stationDots.filter(n=>n.id!==id&&overlap(box,n.box)).length;
+      const cost=outside*5+20*shown.filter(b=>overlap(box,b)).length+15*avoidControls.filter(b=>overlap(box,b)).length+10*dots;
+      if(cost<bestCost){best={dir,box};bestCost=cost;}
+      if(cost===0){chosen={dir,box};break;}
+    }
+    if(rank&&!chosen)chosen=best;
+    if(chosen){
+      stop.classList.remove('n','s','w','e');stop.classList.add(chosen.dir);
+      shown.push(chosen.box);
+    }else stop.classList.add('collision-muted');
+  }
+}
+function transferStations(route){
+  const ids=route?.path;
+  if(!route?.transfer||!ids)return [];
+  return ids.filter((id,i)=>{
+    if(!i||i===ids.length-1)return false;
+    const before=lines.filter(line=>line.ids.includes(ids[i-1])&&line.ids.includes(id));
+    const after=lines.filter(line=>line.ids.includes(id)&&line.ids.includes(ids[i+1]));
+    return before.length&&after.length&&!before.some(line=>after.includes(line));
+  });
+}
 function atlas(){
   const w=paper.clientWidth*zoom,h=paper.clientHeight*zoom;
+  const phone=window.matchMedia('(max-width:620px)').matches;
   const compact=w<680;
   const focus=h<325&&(state.route||state.preview);
   const sx=Math.min(w/(compact?964:1000),h/720);
@@ -282,7 +333,7 @@ function atlas(){
   const nodes=[];
   for(const s of stations){
     if(!xy[s.id])continue;
-    if(focus&&!['matsu',state.station,tip].includes(s.id))continue;
+    if(focus&&!phone&&!['matsu',state.station,tip].includes(s.id))continue;
     const [x,y]=project(s.id);
     const active=s.id===state.station,origin=s.id==='matsu';
     const dir=({
@@ -303,10 +354,20 @@ function atlas(){
   }
   const layer=$('atlas');
   layer.classList.toggle('compact',compact);
+  layer.classList.toggle('phone-atlas',phone);
+  layer.classList.toggle('low-detail',phone&&zoom<1.5);
   layer.style.width=w+'px';layer.style.height=h+'px';
   layer.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+drawing+'</svg>'+nodes.join('');
   $('mapnote').textContent=byId[state.station].localMap===false?'模式図・縮尺なし／この駅周辺の地図は未収録':'模式図・縮尺なし';
   $('legend').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
+  $('legend').tabIndex=phone?0:-1;
+  if(phone){
+    const priority=new Map(transferStations(r).map(id=>[id,2]));
+    if(tip)priority.set(tip,2);
+    priority.set('matsu',4);
+    priority.set(state.station,4);
+    diagramLabels(layer,priority,w,h,zoom);
+  }
 }
 function fit(){
   if(!state)return;
