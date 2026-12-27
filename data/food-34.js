@@ -1,7 +1,6 @@
 import {confirmed} from './food-04.js';
 const checked='2026-12-27';
 const rows=[
-["tanaka-detanaka","demachi","田中でたなか","丼",35.02871887785872,135.7731739305926,"京都市左京区田中下柳町13-6","https://www.tanakadetanaka.com/about.html","https://www.tanakadetanaka.com/menu.html","昼11:30〜14:00・営業日は公式案内を確認","海鮮丼定食（昼）",1200,"keihan","出町柳",null,"公式のお昼の税込額。小鉢とみそ汁込み。夜の注文条件は別。","https://tabelog.com/kyoto/A2601/A260302/26039245/dtlmap/"],
 ["gansodaiei-jingu","maru","元祖らーめん大栄 本店","ラーメン",35.0188311678637,135.7690844604956,"京都市上京区出水町275 1F","https://www.gansodaiei.com/","https://www.gansodaiei.com/","営業時間は公式案内を確認","醤油らーめん（並）",1000,"keihan","神宮丸太町",null,"河原町丸太町本店の公式価格。旧い900円の記録は不採用。","https://tabelog.com/kyoto/A2601/A260302/26006518/dtlmap/"],
 ["bridge-nijojo","castle","立ち呑みブリッジ","定食",35.01688114968577,135.7522263288306,"京都市中京区東堀川丸太町7-4","https://tabelog.com/kyoto/A2601/A260203/26036711/","https://tabelog.com/kyoto/A2601/A260203/26036711/dtlmenu/lunch/","ランチ営業の時刻は店舗掲載で確認","チキン南蛮定食（昼）",980,"tozai","二条城前",null,"店舗が公開する昼の税込額。夜の立ち飲みとは別。","https://tabelog.com/kyoto/A2601/A260203/26036711/dtlmap/"],
 ["dairiki-takano-shimizu","chayama","大力餅（高野清水町）","洋食",35.037482597854805,135.7783388206775,"京都市左京区高野清水町53-2","https://tabelog.com/kyoto/A2601/A260302/26011280/","https://tabelog.com/kyoto/A2601/A260302/26011280/dtlrvwlst/","営業時刻は店舗掲載で確認","オムライス",800,"eizan","元田中",null,"2026年10月の現地注文額。百万遍の大力餅とは別住所・別店舗。","https://tabelog.com/kyoto/A2601/A260302/26011280/dtlmap/"],

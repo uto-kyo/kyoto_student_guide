@@ -1,3 +1,39 @@
+import {shops72} from '../data/food-72.js';
+import {shops73} from '../data/food-73.js';
+import {shops74} from '../data/food-74.js';
+import {shops75} from '../data/food-75.js';
+import {shops76} from '../data/food-76.js';
+import {shops77} from '../data/food-77.js';
+import {shops78} from '../data/food-78.js';
+import {shops79} from '../data/food-79.js';
+import {shops80} from '../data/food-80.js';
+import {shops81} from '../data/food-81.js';
+import {shops82} from '../data/food-82.js';
+import {shops83} from '../data/food-83.js';
+import {shops84} from '../data/food-84.js';
+import {shops85} from '../data/food-85.js';
+import {shops86} from '../data/food-86.js';
+import {shops87} from '../data/food-87.js';
+import {shops88} from '../data/food-88.js';
+import {shops89} from '../data/food-89.js';
+import {shops90} from '../data/food-90.js';
+import {shops91} from '../data/food-91.js';
+import {shops92} from '../data/food-92.js';
+import {shops93} from '../data/food-93.js';
+import {shops94} from '../data/food-94.js';
+import {shops71} from '../data/food-71.js';
+import {shops70} from '../data/food-70.js';
+import {shops69} from '../data/food-69.js';
+import {shops68} from '../data/food-68.js';
+import {shops67} from '../data/food-67.js';
+import {shops66} from '../data/food-66.js';
+import {shops65} from '../data/food-65.js';
+import {shops64} from '../data/food-64.js';
+import {shops63} from '../data/food-63.js';
+import {shops62} from '../data/food-62.js';
+import {shops61} from '../data/food-61.js';
+import {shops60} from '../data/food-60.js';
+import {shops59} from '../data/food-59.js';
 import {shops58} from '../data/food-58.js';
 import {shops57} from '../data/food-57.js';
 import {shops56} from '../data/food-56.js';
@@ -203,7 +239,7 @@ for(const p of places){
     check(p.foodType?.length&&p.foodType.every(g=>genres.includes(g)),p.id);
     if(p.positionSource){
       url(p.positionSource);text(p,['position']);
-      check(!p.osmId&&(p.areaOnly?['food-meien','food-kyoya','food-kanbaikan','food-gonzo','food-earth-kita','food-fucho','food-coco-shimogamo','food-coco-ichijoji','food-coco-kita','food-karky','food-purukogi','food-roku','food-dorf']:['food-kutsurogi','food-seikatei','food-gonta-shishigatani','food-kitchen-nakao','food-fujiyoshi-kitashirakawa','food-sansan-jodoji','food-katsukura-ginkakuji','food-nakanaka-ichijoji','food-minagawa-kitashirakawa',...shops23.map(p=>p.id),...shops24.map(p=>p.id),...shops25.map(p=>p.id),...shops26.map(p=>p.id),...shops27.map(p=>p.id),...shops28.map(p=>p.id),...shops29.map(p=>p.id),...shops30.map(p=>p.id),...shops31.map(p=>p.id),...shops32.map(p=>p.id),...shops33.map(p=>p.id),...shops34.map(p=>p.id),...shops35.map(p=>p.id),...shops36.map(p=>p.id),...shops37.map(p=>p.id),...shops38.map(p=>p.id),...shops39.map(p=>p.id),...shops40.map(p=>p.id),...shops41.map(p=>p.id),...shops42.map(p=>p.id),...shops43.map(p=>p.id),...shops44.map(p=>p.id),...shops45.map(p=>p.id),...shops46.map(p=>p.id),...shops47.map(p=>p.id),...shops48.map(p=>p.id),...shops49.map(p=>p.id),...shops50.map(p=>p.id),...shops51.map(p=>p.id),...shops52.map(p=>p.id),...shops53.map(p=>p.id),...shops54.map(p=>p.id),...shops55.map(p=>p.id),...shops56.map(p=>p.id),...shops57.map(p=>p.id),...shops58.map(p=>p.id)]).includes(p.id),p.id);
+      check(!p.osmId&&(p.areaOnly?['food-meien','food-kyoya','food-kanbaikan','food-gonzo','food-earth-kita','food-fucho','food-coco-shimogamo','food-coco-ichijoji','food-coco-kita','food-karky','food-purukogi','food-roku','food-dorf']:['food-kutsurogi','food-seikatei','food-gonta-shishigatani','food-kitchen-nakao','food-fujiyoshi-kitashirakawa','food-sansan-jodoji','food-katsukura-ginkakuji','food-nakanaka-ichijoji','food-minagawa-kitashirakawa',...shops23.map(p=>p.id),...shops24.map(p=>p.id),...shops25.map(p=>p.id),...shops26.map(p=>p.id),...shops27.map(p=>p.id),...shops28.map(p=>p.id),...shops29.map(p=>p.id),...shops30.map(p=>p.id),...shops31.map(p=>p.id),...shops32.map(p=>p.id),...shops33.map(p=>p.id),...shops34.map(p=>p.id),...shops35.map(p=>p.id),...shops36.map(p=>p.id),...shops37.map(p=>p.id),...shops38.map(p=>p.id),...shops39.map(p=>p.id),...shops40.map(p=>p.id),...shops41.map(p=>p.id),...shops42.map(p=>p.id),...shops43.map(p=>p.id),...shops44.map(p=>p.id),...shops45.map(p=>p.id),...shops46.map(p=>p.id),...shops47.map(p=>p.id),...shops48.map(p=>p.id),...shops49.map(p=>p.id),...shops50.map(p=>p.id),...shops51.map(p=>p.id),...shops52.map(p=>p.id),...shops53.map(p=>p.id),...shops54.map(p=>p.id),...shops55.map(p=>p.id),...shops56.map(p=>p.id),...shops57.map(p=>p.id),...shops58.map(p=>p.id),...shops59.map(p=>p.id),...shops60.map(p=>p.id),...shops61.map(p=>p.id),...shops62.map(p=>p.id),...shops63.map(p=>p.id),...shops64.map(p=>p.id),...shops65.map(p=>p.id),...shops66.map(p=>p.id),...shops67.map(p=>p.id),...shops68.map(p=>p.id),...shops69.map(p=>p.id),...shops70.map(p=>p.id),...shops71.map(p=>p.id),...shops72.map(p=>p.id),...shops73.map(p=>p.id),...shops74.map(p=>p.id),...shops75.map(p=>p.id),...shops76.map(p=>p.id),...shops77.map(p=>p.id),...shops78.map(p=>p.id),...shops79.map(p=>p.id),...shops80.map(p=>p.id),...shops81.map(p=>p.id),...shops82.map(p=>p.id),...shops83.map(p=>p.id),...shops84.map(p=>p.id),...shops85.map(p=>p.id),...shops86.map(p=>p.id),...shops87.map(p=>p.id),...shops88.map(p=>p.id),...shops89.map(p=>p.id),...shops90.map(p=>p.id),...shops91.map(p=>p.id),...shops92.map(p=>p.id),...shops93.map(p=>p.id),...shops94.map(p=>p.id)]).includes(p.id),p.id);
     }else check(/^[nw][1-9]\d*$/.test(p.osmId),p.id);
     date(p.located);
     if(q.uncertainDays){
@@ -290,8 +326,9 @@ for(const s of stations){
   const cell=cells.includes(Math.floor(100*s.lat)+'-'+Math.floor(100*s.lng)+'.json');
   if(s.localMap===false){
     check(!cell,s.id+' は地図収録区画');
-    const officialFallback=s.id==='uzumasa-tenjingawa'
-      ? sources.uzumasaTenjingawa?.[1]==='https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0139.htm'
+    const officialTozai={misasagi:['tozaiMisasagi','0130'],yamashina:['tozaiYamashina','0129'],higashino:['tozaiHigashino','0128'],nagitsuji:['tozaiNagitsuji','0127'],ono:['tozaiOno','0126'],'uzumasa-tenjingawa':['uzumasaTenjingawa','0139'],kuinabashi:['karasumaKuinabashi','0224'],'karasuma-takeda':['karasumaTakeda','0225']}[s.id];
+    const officialFallback=officialTozai
+      ? sources[officialTozai[0]]?.[1]==='https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu'+officialTozai[1]+'.htm'
       : sources['eiden_'+s.id]?.[1]?.startsWith('https://eizandensha.co.jp/guide/station/');
     check(officialFallback,s.id+' の代替となる公式駅案内');
   }else check(cell,s.id);

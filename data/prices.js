@@ -1,3 +1,39 @@
+import {prices72} from './food-72.js';
+import {prices73} from './food-73.js';
+import {prices74} from './food-74.js';
+import {prices75} from './food-75.js';
+import {prices76} from './food-76.js';
+import {prices77} from './food-77.js';
+import {prices78} from './food-78.js';
+import {prices79} from './food-79.js';
+import {prices80} from './food-80.js';
+import {prices81} from './food-81.js';
+import {prices82} from './food-82.js';
+import {prices83} from './food-83.js';
+import {prices84} from './food-84.js';
+import {prices85} from './food-85.js';
+import {prices86} from './food-86.js';
+import {prices87} from './food-87.js';
+import {prices88} from './food-88.js';
+import {prices89} from './food-89.js';
+import {prices90} from './food-90.js';
+import {prices91} from './food-91.js';
+import {prices92} from './food-92.js';
+import {prices93} from './food-93.js';
+import {prices94} from './food-94.js';
+import {prices71} from './food-71.js';
+import {prices70} from './food-70.js';
+import {prices69} from './food-69.js';
+import {prices68} from './food-68.js';
+import {prices67} from './food-67.js';
+import {prices66} from './food-66.js';
+import {prices65} from './food-65.js';
+import {prices64} from './food-64.js';
+import {prices63} from './food-63.js';
+import {prices62} from './food-62.js';
+import {prices61} from './food-61.js';
+import {prices60} from './food-60.js';
+import {prices59} from './food-59.js';
 import {prices58} from './food-58.js';
 import {prices57} from './food-57.js';
 import {prices56} from './food-56.js';
@@ -280,11 +316,11 @@ export const prices = {
       {"key":"japanese","unit":"和風腹八分目弁当","regular":756,"student":null,"surcharge":0},
       {"key":"western","unit":"洋風腹八分目弁当","regular":756,"student":null,"surcharge":0}
     ]),
-    "checked": "2026-12-13",
+    "checked": "2026-12-27",
     "basis": "支店公式メニュー・税込",
     "perks": [],
-    "conditions": "北山店の持ち帰り弁当1個。丼は別料金。",
-    "priceSource": "https://yushokutei.jp/kitayama/"
+    "conditions": "北山店の小ぶりな持ち帰り弁当1個。丼は別料金。",
+    "priceSource": "https://yushokutei.jp/relays/download/33/230/122/0/?file=%2Ffiles%2Flibs%2F1969%2F202511201746201762.pdf#page=1"
   },
   "food-capcap": {
     "price": null,
@@ -463,7 +499,7 @@ export const prices = {
     "priceSource": "https://stores.marugame.com/110452",
     "benefitSource": "https://kyoto.aeonmall.jp/gourmet/9c310933-5ec6-4533-859f-5dd699250849"
   },
-  ...newPrices,...offers,...prices05,...prices06,...prices07,...prices08,...prices09,...prices10,...prices11,...prices12,...prices13,...prices14,...prices15,...prices16,...prices17,...prices18,...prices19,...prices20,...prices21,...prices22,...prices23,...prices24,...prices25,...prices26,...prices27,...prices28,...prices29,...prices30,...prices31,...prices32,...prices33,...prices34,...prices35,...prices36,...prices37,...prices38,...prices39,...prices40,...prices41,...prices42,...prices43,...prices44,...prices45,...prices46,...prices47,...prices48,...prices49,...prices50,...prices51,...prices52,...prices53,...prices54,...prices55,...prices56,...prices57,...prices58
+  ...newPrices,...offers,...prices05,...prices06,...prices07,...prices08,...prices09,...prices10,...prices11,...prices12,...prices13,...prices14,...prices15,...prices16,...prices17,...prices18,...prices19,...prices20,...prices21,...prices22,...prices23,...prices24,...prices25,...prices26,...prices27,...prices28,...prices29,...prices30,...prices31,...prices32,...prices33,...prices34,...prices35,...prices36,...prices37,...prices38,...prices39,...prices40,...prices41,...prices42,...prices43,...prices44,...prices45,...prices46,...prices47,...prices48,...prices49,...prices50,...prices51,...prices52,...prices53,...prices54,...prices55,...prices56,...prices57,...prices58,...prices59,...prices60,...prices61,...prices62,...prices63,...prices64,...prices65,...prices66,...prices67,...prices68,...prices69,...prices70,...prices71,...prices72,...prices73,...prices74,...prices75,...prices76,...prices77,...prices78,...prices79,...prices80,...prices81,...prices82,...prices83,...prices84,...prices85,...prices86,...prices87,...prices88,...prices89,...prices90,...prices91,...prices92,...prices93,...prices94
 };
 export const terms = {
   ohsho:{product:'餃子の王将・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'容器1個込み・割引なし',kinds:{price:'通常・非会員'}},

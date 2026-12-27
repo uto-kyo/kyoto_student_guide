@@ -1,3 +1,39 @@
+import {shops72} from './food-72.js';
+import {shops73} from './food-73.js';
+import {shops74} from './food-74.js';
+import {shops75} from './food-75.js';
+import {shops76} from './food-76.js';
+import {shops77} from './food-77.js';
+import {shops78} from './food-78.js';
+import {shops79} from './food-79.js';
+import {shops80} from './food-80.js';
+import {shops81} from './food-81.js';
+import {shops82} from './food-82.js';
+import {shops83} from './food-83.js';
+import {shops84} from './food-84.js';
+import {shops85} from './food-85.js';
+import {shops86} from './food-86.js';
+import {shops87} from './food-87.js';
+import {shops88} from './food-88.js';
+import {shops89} from './food-89.js';
+import {shops90} from './food-90.js';
+import {shops91} from './food-91.js';
+import {shops92} from './food-92.js';
+import {shops93} from './food-93.js';
+import {shops94} from './food-94.js';
+import {shops71} from './food-71.js';
+import {shops70} from './food-70.js';
+import {shops69} from './food-69.js';
+import {shops68} from './food-68.js';
+import {shops67} from './food-67.js';
+import {shops66} from './food-66.js';
+import {shops65} from './food-65.js';
+import {shops64} from './food-64.js';
+import {shops63} from './food-63.js';
+import {shops62} from './food-62.js';
+import {shops61} from './food-61.js';
+import {shops60} from './food-60.js';
+import {shops59} from './food-59.js';
 import {shops58} from './food-58.js';
 import {shops57} from './food-57.js';
 import {shops56} from './food-56.js';
@@ -363,7 +399,7 @@ export const places = [
     "area": "matsu",
     "name": "遊食邸 北山店",
     "address": "京都市左京区松ヶ崎木ノ本町8-2",
-    "access": "駅からの経路・出口は未照合",
+    "access": "地下鉄烏丸線 松ヶ崎駅から徒歩約5分（店舗求人記載）。",
     "hours": "11:00〜20:30、不定休",
     "walk": null,
     "source": "https://yushokutei.jp/kitayama/",
@@ -821,5 +857,5 @@ export const places = [
       "うどん"
     ]
   },
-  ...newShops,...additions,...shops05,...shops06,...shops07,...shops08,...shops09,...shops10,...shops11,...shops12,...shops13,...shops14,...shops15,...shops16,...shops17,...shops18,...shops19,...shops20,...shops21,...shops22,...shops23,...shops24,...shops25,...shops26,...shops27,...shops28,...shops29,...shops30,...shops31,...shops32,...shops33,...shops34,...shops35,...shops36,...shops37,...shops38,...shops39,...shops40,...shops41,...shops42,...shops43,...shops44,...shops45,...shops46,...shops47,...shops48,...shops49,...shops50,...shops51,...shops52,...shops53,...shops54,...shops55,...shops56,...shops57,...shops58
+  ...newShops,...additions,...shops05,...shops06,...shops07,...shops08,...shops09,...shops10,...shops11,...shops12,...shops13,...shops14,...shops15,...shops16,...shops17,...shops18,...shops19,...shops20,...shops21,...shops22,...shops23,...shops24,...shops25,...shops26,...shops27,...shops28,...shops29,...shops30,...shops31,...shops32,...shops33,...shops34,...shops35,...shops36,...shops37,...shops38,...shops39,...shops40,...shops41,...shops42,...shops43,...shops44,...shops45,...shops46,...shops47,...shops48,...shops49,...shops50,...shops51,...shops52,...shops53,...shops54,...shops55,...shops56,...shops57,...shops58,...shops59,...shops60,...shops61,...shops62,...shops63,...shops64,...shops65,...shops66,...shops67,...shops68,...shops69,...shops70,...shops71,...shops72,...shops73,...shops74,...shops75,...shops76,...shops77,...shops78,...shops79,...shops80,...shops81,...shops82,...shops83,...shops84,...shops85,...shops86,...shops87,...shops88,...shops89,...shops90,...shops91,...shops92,...shops93,...shops94
 ];

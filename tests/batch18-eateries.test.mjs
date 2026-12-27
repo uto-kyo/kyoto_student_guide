@@ -10,8 +10,8 @@ import {accessFor,accessSummary,transitDetail} from '../assets/food-transit.js';
 const all=places.map(p=>({...p,...prices[p.id]}));
 const shop=id=>all.find(p=>p.id===id);
 
-test('Batch 18 の個人店17店が重複なく登録され、全店が経路検索と降車案内へ繋がる',()=>{
-  assert.equal(shops18.length,17);
+test('Batch 18 の営業中の個人店16店が重複なく登録され、全店が経路検索と降車案内へ繋がる',()=>{
+  assert.equal(shops18.length,16);
   assert.ok(all.filter(p=>p.category==='食事').length>=142);
   for(const s of shops18){
     const p=shop(s.id);
@@ -56,7 +56,7 @@ test('百万遍 大力餅の公式通常価格と、取材・過去価格店の�
   assert.ok(matches(dairiki,{scope:'all',budget:'500to800',mealDay:'1',mealTime:'12:00'},'matsu'));
   assert.equal(matches(dairiki,{scope:'all',budget:'500to800',mealDay:'0',mealTime:'12:00'},'matsu'),false);
 
-  for(const id of ['food-tengu-mototanaka','food-sennari','food-tatsuki','food-kitaoji-curry','food-ryujin']){
+  for(const id of ['food-tengu-mototanaka','food-sennari','food-tatsuki','food-kitaoji-curry']){
     const p=shop(id);
     assert.equal(mealPrice(p),null,id);
     assert.equal(matches(p,{scope:'all',budget:'1000',includeReference:true},'matsu'),false,id);

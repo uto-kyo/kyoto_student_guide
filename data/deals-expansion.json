@@ -197,6 +197,27 @@
       "benefit": "来店の帰りに次回向け100円割引券を配布と案内",
       "conditions": "初回来店の通常価格からは引かれません。配布店舗・利用対象店舗・券の期限・併用条件は公式サイトに明記されていません。来店時に店舗と券面を確認してください。",
       "url": "https://daikokuramen.jp/"
+    },
+    "tunanuts-kinugasa": {
+      "label": "tunanuts（ツナナッツ）",
+      "kind": "student",
+      "benefit": "1,000円以上のお食事を学生証提示で10%引き",
+      "conditions": "学生本人が学生証を提示。食事1,000円以上が対象。ドリンクだけの利用や1,000円未満は対象に含めません。学校区分・併用可否・終了日は公式記載なし。",
+      "url": "https://tunanuts.jimdofree.com/"
+    },
+    "satonoya-tanaka": {
+      "label": "焼肉 里乃家（里ノ前）",
+      "kind": "student",
+      "benefit": "団体向けBコース90分：学生3,800円／一般4,600円（税込）",
+      "conditions": "学生証提示、2名以上、同一グループは同じコース。店舗は事前予約を推奨。通常の一人分の食事価格ではありません。終了日未記載。アルコールは20歳以上。ソフトドリンクあり。",
+      "url": "https://satonoya.com/ebiss/"
+    },
+    "shogetsu-fukakusa": {
+      "label": "将月 深草店",
+      "kind": "student",
+      "benefit": "学生4名以上のソフトドリンク付き食べ放題：掲載3,000円→2,200円",
+      "conditions": "学生限定、4名以上で17:30までの開始枠を要予約。予約時・入店時に提示、席2時間、他券併用不可。深草店の掲載がある間のみ。学生証の細則・終了日・税区分は掲載券に明記なし。通常の一人分の食事とは別。酒付きコースはここでは扱いません。",
+      "url": "https://www.hotpepper.jp/strJ001283827/map/"
     }
   },
   "stores": [
@@ -875,6 +896,33 @@
       "place": "公式の店舗案内を参照（券の対象店舗は未確定）",
       "url": "https://daikokuramen.jp/",
       "checked": "2026-12-27"
+    },
+    {
+      "id": "deal-tunanuts-kinugasa",
+      "brand": "tunanuts-kinugasa",
+      "name": "tunanuts（ツナナッツ）",
+      "area": "west",
+      "place": "衣笠馬場町46-7・金閣寺方面",
+      "url": "https://tunanuts.jimdofree.com/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-satonoya-tanaka",
+      "brand": "satonoya-tanaka",
+      "name": "焼肉 里乃家（里ノ前）",
+      "area": "hyakumanben",
+      "place": "出町柳駅から徒歩約11分（店舗案内）",
+      "url": "https://satonoya.com/ebiss/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-shogetsu-fukakusa",
+      "brand": "shogetsu-fukakusa",
+      "name": "将月 深草店",
+      "area": "south",
+      "place": "京阪藤森駅西口から徒歩約9分（店舗案内）",
+      "url": "https://www.hotpepper.jp/strJ001283827/map/",
+      "checked": "2026-12-28"
     }
   ]
 }

@@ -18,19 +18,19 @@ export function measure(r,passes={},filter={}) {
     r={...r,title:'四条2番から地上を歩く',meters,outside:Math.ceil(meters/75),
       refs:r.refs.filter(id=>id!=='walk'),note:'四条通南側のOSM歩道をたどる別案。地下道の時間は含みません。'};
   }
-  const rail=r.mode==='rail',bus=r.mode==='bus';
+  const rail=r.mode==='rail',bus=r.mode==='bus',railFirst=rail||r.boardingMode==='rail';
   const speed=+filter.speed||0;
   const scale=m=>speed?Math.ceil(m*75/speed):m;
   const outside=speed&&r.meters?Math.ceil(r.meters/speed):
-    bus?scale(4)+scale(r.outside-4):scale(r.outside);
+    bus&&!railFirst?scale(4)+scale(r.outside-4):scale(r.outside);
   const signal=r.meters&&(r.id!=='kawara-shijo'||filter.surface)?+filter.signal||0:0;
-  const access=rail?2:bus?scale(4):0;
+  const access=railFirst?2:bus?scale(4):0;
   const change=rail?4*r.transfer:0;
-  const inside=rail?4+change:r.mode==='bike'?3:0;
+  const inside=railFirst?4+change:r.mode==='bike'?3:0;
   const ready=+filter.time+access;
   const depart=filter.time&&(rail||bus)?departure(r.scheduleKey||r.mode,+filter.day||0,ready):null;
-  const wait=depart!=null?depart-ready:rail?4:bus?15:0;
-  const connection=rail?r.transfer*(filter.connection==null?4:+filter.connection):0;
+  const wait=depart!=null?depart-ready:railFirst?4:bus?15:0;
+  const connection=railFirst?r.transfer*(filter.connection==null?(r.connectionDefault??4):+filter.connection):0;
   const minutes=r.ride+wait+inside+outside+connection+signal;
   const cost=passes[r.id]??r.fare;
   return {...r,wait:wait+connection,initialWait:wait,inside,minutes,cost,connection,signal,depart,outside,change,round:2*cost+(r.parking||0)};
@@ -51,6 +51,7 @@ export function options(end,passes={},filter={}) {
     &&(!filter.pareto||r.optimal)).sort((a,b)=>score(a)-score(b)||a.minutes-b.minutes||a.round-b.round);
 }
 export function routeModeName(r){
+  if(r.modeLabel)return r.modeLabel;
   if(r.mode==='bus')return r.scheduleKey==='busNorth8'?'市バス北8号':r.refs.includes('eidenFare')||r.refs.includes('eidenNorthFare')?'市バス4号＋叡山電鉄':'市バス4号';
   if(r.mode==='foot')return '松ヶ崎';
   if(r.mode==='bike')return '自転車';
