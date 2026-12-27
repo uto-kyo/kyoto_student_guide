@@ -7,9 +7,24 @@ const get = name => readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const page=get('deals.html');
 const records=[...page.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)].map(([,attrs,body])=>{
  const data=Object.fromEntries([...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map(([,k,v])=>[k,v]));
- return {data,body,querySelectorAll:()=>[...body.matchAll(/<(?:h2|p class="deal-area"|p class="deal-benefit"|span class="deal-badge")>([^<]*)</g)].map(m=>({textContent:m[1]})),dataset:{area:data['data-area'],kind:data['data-kind'],review:data['data-review'],visibleFrom:data['data-visible-from'],visibleThrough:data['data-visible-through']},hidden:false};
+ return {data,body,querySelectorAll:()=>[...body.matchAll(/<(?:h[23]|p class="deal-area"|p class="deal-benefit"|span class="deal-badge")>([^<]*)</g)].map(m=>({textContent:m[1]})),dataset:{area:data['data-area'],kind:data['data-kind'],review:data['data-review'],visibleFrom:data['data-visible-from'],visibleThrough:data['data-visible-through']},hidden:false};
 });
 
+const groups=[...page.matchAll(/<section class="deal-chain"[^>]*>([\s\S]*?)<\/section>/g)].map(([,body])=>({
+  hidden:false, body,
+  querySelectorAll:()=>records.filter(r=>body.includes(`id="${r.data.id}"`))
+}));
+test('only explicit eligible chains receive group headings and keep their individual linked offers',()=>{
+ const data=JSON.parse(get('data/deals-expansion.json'));
+ const chains=Object.entries(data.brands).filter(([,b])=>b.chainLabel);
+ assert.equal(groups.length,chains.length);
+ for(const [key,brand] of chains){
+   const group=groups.find(g=>g.body.includes(`>${brand.chainLabel}</h2>`));
+   assert.ok(group);
+   assert.deepEqual(group.querySelectorAll().map(r=>r.data.id),data.stores.filter(s=>s.brand===key).map(s=>s.id));
+ }
+ assert.ok(groups.every(g=>g.querySelectorAll().length>1));
+});
 test('Pages navigation, original headings and self-contained deal cards',()=>{
  for(const file of ['index.html','tools/index.template.html']) assert.match(get(file),/href="\.\/deals\.html"/);
  assert.match(page,/href="\.\/index\.html"/);
@@ -39,7 +54,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  const ids=['deal-list','filter-form','filter-area','filter-kind','filter-review','filter-query','deal-count','no-results','filter-clear','empty-clear'];
  const el=Object.fromEntries(ids.map(id=>[id,{value:'',hidden:true,checked:false,events:{},
    addEventListener(k,f){this.events[k]=f;}}]));
- el['deal-list'].querySelectorAll=()=>records;
+ el['deal-list'].querySelectorAll=selector=>selector==="article.deal-card"?records:groups;
  el['filter-area'].options=[{value:'matsugasaki',textContent:'松ヶ崎・北山・京都北部'}];
  const DateForTest=class extends Date {static now(){return Date.parse('2027-01-01T00:00:00+09:00');}};
  runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:DateForTest,document:{getElementById:id=>el[id]}});
@@ -82,7 +97,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
 test('JST date window excludes expired and future coupons without affecting undated records',()=>{
  const ids=['deal-list','filter-form','filter-area','filter-kind','filter-review','filter-query','deal-count','no-results','filter-clear','empty-clear'];
  const el=Object.fromEntries(ids.map(id=>[id,{value:'',hidden:true,checked:false,addEventListener(){}}]));
- el['deal-list'].querySelectorAll=()=>records; el['filter-area'].options=[];
+ el['deal-list'].querySelectorAll=selector=>selector==="article.deal-card"?records:groups; el['filter-area'].options=[];
  let ms;
  const Clock=class extends Date {static now(){return ms;}};
  for(const [instant,n] of [['2026-12-26T14:59:59.999Z',0],['2026-12-26T15:00:00Z',6],['2026-12-31T14:59:59.999Z',6],['2026-12-31T15:00:00Z',0]]){

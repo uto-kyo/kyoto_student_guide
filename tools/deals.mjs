@@ -199,7 +199,8 @@ function parseExpansionData(rawText, existingIds) {
     if (!isPlainObject(brand)) {
       throw new Error(`${ctx} must be a plain JSON object.`);
     }
-    assertExactKeys(brand, BRAND_KEYS, ctx);
+    assertExactKeys(brand, Object.hasOwn(brand,"chainLabel") ? [...BRAND_KEYS,"chainLabel"] : BRAND_KEYS, ctx);
+    const chainLabel = Object.hasOwn(brand,"chainLabel") ? assertNonEmptyString(brand.chainLabel, ctx+".chainLabel") : null;
 
     const label = assertNonEmptyString(brand.label, `${ctx}.label`);
     const kind = brand.kind;
@@ -210,7 +211,7 @@ function parseExpansionData(rawText, existingIds) {
     const conditions = assertNonEmptyString(brand.conditions, `${ctx}.conditions`);
     const url = validateHttpsUrl(brand.url, `${ctx}.url`);
 
-    brands.set(key, { label, kind, benefit, conditions, url });
+    brands.set(key, { label, kind, benefit, conditions, url, chainLabel });
   }
 
   if (!Array.isArray(data.stores)) {
@@ -273,12 +274,12 @@ function renderCard(store, brand, checked) {
   const bound = store.visibleThrough ? " data-visible-from=\"" + store.observed + "\" data-visible-through=\"" + store.visibleThrough + "\" hidden" : "";
   return [
     `<article class="deal-card" id="${escapeHtml(store.id)}" data-area="${escapeHtml(store.area)}" data-kind="${escapeHtml(brand.kind)}"${bound}>`,
-    `  <h2>${escapeHtml(store.name)}</h2>`,
-    `  <p class="deal-area">${escapeHtml(store.place)}</p>`,
+    ...(!brand.chainLabel ? [`  <h2>${escapeHtml(store.name)}</h2>`, `  <p class="deal-area">${escapeHtml(store.place)}</p>`] : []),
     `  <span class="deal-badge">${escapeHtml(badge)}</span>`,
     `  <p class="deal-benefit">${escapeHtml(brand.benefit)}</p>`,
     `  <p class="deal-conditions">${escapeHtml(brand.conditions)}</p>`,
     `  <p class="deal-checked">確認日: ${escapeHtml(store.observed)}${store.visibleThrough ? " / 掲載期限: " + store.visibleThrough + "（日本時間）" : ""}</p>`,
+    ...(brand.chainLabel ? [`  <h3>${escapeHtml(store.name)}</h3>`, `  <p class="deal-area">${escapeHtml(store.place)}</p>`] : []),
     `  <div class="deal-links">`,
     `    <a href="${escapeHtml(store.url)}" target="_blank" rel="noopener noreferrer">店舗情報</a>`,
     `    <a href="${escapeHtml(brand.url)}" target="_blank" rel="noopener noreferrer">特典の案内</a>`,
@@ -311,8 +312,28 @@ const after = lines.slice(endIndex).join("\n");
 const existingIds = extractExistingIds(`${before}\n${after}`);
 
 const { checked, brands, stores } = parseExpansionData(rawJson, existingIds);
-const cards = stores.map((store) => renderCard(store, brands.get(store.brandKey), checked));
-const body = cards.length > 0 ? `${cards.join("\n")}\n` : "";
+const cards = [];
+const grouped = new Map();
+for (const store of stores) {
+  const brand = brands.get(store.brandKey);
+  const card = renderCard(store, brand, checked);
+  if (!brand.chainLabel) { cards.push(card); continue; }
+  if (!grouped.has(store.brandKey)) {
+    const group = [];
+    grouped.set(store.brandKey, group);
+    cards.push({ key: store.brandKey, label: brand.chainLabel, group });
+  }
+  grouped.get(store.brandKey).push(card);
+}
+const sections = cards.map(entry => typeof entry === "string" ? entry :
+  `<section class="deal-chain" aria-labelledby="chain-${escapeHtml(entry.key)}">
+<h2 id="chain-${escapeHtml(entry.key)}">${escapeHtml(entry.label)}</h2>
+<p>京都で確認した対象店舗・特典</p>
+<div class="deal-chain-grid">
+${entry.group.join("\n")}
+</div>
+</section>`);
+const body = cards.length > 0 ? `${sections.join("\n")}\n` : "";
 const nextHtml = `${before}\n${body}${after}`.replace(/\n*$/, "\n");
 
 const changed = Buffer.compare(Buffer.from(currentHtml, "utf8"), Buffer.from(nextHtml, "utf8")) !== 0;

@@ -6,56 +6,64 @@
       "kind": "student",
       "benefit": "学割カード提示で定食150円引き",
       "conditions": "中学生以上の学生本人が学生証を提示してカードを受け取ります。店内飲食のみ。ラーメン10杯分のスタンプで次回対象ラーメン1杯無料。配布は2027年3月31日まで（カード利用期限とは別）。",
-      "url": "https://www.kairikiya.co.jp/news/7070"
+      "url": "https://www.kairikiya.co.jp/news/7070",
+      "chainLabel": "魁力屋"
     },
     "kara": {
       "label": "ジャンカラ",
       "kind": "student",
       "benefit": "学生証提示で学割料金",
       "conditions": "中学・高校・大学・大学院・専門学校の学生が対象。入室時に学生証を提示。曜日・時間・繁忙期の料金は、店舗ページの料金表をご確認ください。",
-      "url": "https://jankara.ne.jp/mm/fee.html"
+      "url": "https://jankara.ne.jp/mm/fee.html",
+      "chainLabel": "ジャンカラ"
     },
     "ohsho": {
       "label": "餃子の王将",
       "kind": "coupon",
       "benefit": "配信されている公式アプリのクーポンを利用",
       "conditions": "対象券をアプリで開き、店頭会計でバーコードを提示。店舗・商品・期限などは券面で確認してください。",
-      "url": "https://www.ohsho.co.jp/info/2018/post_21.html"
+      "url": "https://www.ohsho.co.jp/info/2018/post_21.html",
+      "chainLabel": "餃子の王将"
     },
     "mcd": {
       "label": "マクドナルド",
       "kind": "coupon",
       "benefit": "公式アプリで選択店舗のクーポンを確認",
       "conditions": "受取店舗を選び、対象の商品・期限・注文方法をご確認ください。使える券は店舗や配信時期で異なります。",
-      "url": "https://www.mcdonalds.co.jp/cservice/list.mobileorder/"
+      "url": "https://www.mcdonalds.co.jp/cservice/list.mobileorder/",
+      "chainLabel": "マクドナルド"
     },
     "misdo": {
       "label": "ミスタードーナツ",
       "kind": "coupon",
       "benefit": "公式アプリに表示されるクーポンや来店特典",
       "conditions": "会員登録や対象商品の購入が必要な特典があります。ショップや販売形態による対象外の場合もあるため、アプリで確認してください。",
-      "url": "https://www.misterdonut.jp/app/"
+      "url": "https://www.misterdonut.jp/app/",
+      "chainLabel": "ミスタードーナツ"
     },
     "maru": {
       "label": "丸亀製麺",
       "kind": "coupon",
       "benefit": "公式アプリの配信券・来店スタンプ交換券",
       "conditions": "対象商品・店舗・利用期限をアプリの券面で確認してください。配信内容は時期により変わります。",
-      "url": "https://jp.marugame.com/shop/app/"
+      "url": "https://jp.marugame.com/shop/app/",
+      "chainLabel": "丸亀製麺"
     },
     "life": {
       "label": "ライフ",
       "kind": "coupon",
       "benefit": "ライフアプリで対象商品クーポンをセット",
       "conditions": "店舗と対象商品を確認し、該当クーポンを事前にセット。期限や使える会計方法はアプリでご確認ください。",
-      "url": "https://www.lifecorp.jp/lp_app/howto-detail/use-coupon.html"
+      "url": "https://www.lifecorp.jp/lp_app/howto-detail/use-coupon.html",
+      "chainLabel": "ライフ"
     },
     "kfc": {
       "label": "ケンタッキーフライドチキン",
       "kind": "coupon",
       "benefit": "会員向け公式アプリ・WEBクーポン",
       "conditions": "無料会員登録が必要です。配信の有無・対象店舗・利用条件を券面で確認してください。",
-      "url": "https://www.kfc.co.jp/coupon"
+      "url": "https://www.kfc.co.jp/coupon",
+      "chainLabel": "ケンタッキーフライドチキン"
     },
     "rikka": {
       "label": "総本家 媽媽菜館 六花",
