@@ -1,5 +1,7 @@
 // 飲食一覧で検索できる地理的な区画。路線グラフの駅や運賃には登録しない。
 export const foodOnlyAreas=Object.freeze({
+  'foodarea-uzumasa-west':Object.freeze({label:'太秦・広隆寺・帷子ノ辻'}),
+  'foodarea-yamanouchi':Object.freeze({label:'山ノ内・外大前・葛野大路四条'}),
   'foodarea-iwakura':Object.freeze({label:'岩倉・木野・京都精華大学'}),
   'foodarea-momoyama':Object.freeze({label:'伏見桃山・伏見大手筋・納屋町'}),
   'foodarea-omiya-south':Object.freeze({label:'四条大宮・松原大宮・五条大宮'}),

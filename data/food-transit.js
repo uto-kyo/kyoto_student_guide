@@ -1,3 +1,4 @@
+import {transit55} from './food-55.js';
 import {transit54} from './food-54.js';
 import {transit53} from './food-53.js';
 import {transit52} from './food-52.js';
@@ -41,15 +42,16 @@ const bus=(number,stops)=>({
   aliases:['市バス'+number,'市バス'+number+'系統',number+'系統']
 });
 export const services={
+  93:bus(93,['太秦北路町','太秦開日町']),
   karasuma:rail('京都市交通局','地下鉄烏丸線',
     ['国際会館','松ヶ崎','北山','北大路','鞍馬口','今出川','丸太町','烏丸御池','四条','五条','京都','九条'],
     subway+'line02.htm',['京都市営地下鉄烏丸線']),
-  tozai:rail('京都市交通局','地下鉄東西線',['東山','京都市役所前','二条城前','二条','西大路御池'],subway+'line01.htm',['京都市営地下鉄東西線']),
+  tozai:rail('京都市交通局','地下鉄東西線',['東山','京都市役所前','二条城前','二条','西大路御池','太秦天神川'],subway+'line01.htm',['京都市営地下鉄東西線']),
   eizan:rail('叡山電鉄','叡山本線',['出町柳','元田中','茶山・京都芸術大学','一乗寺','修学院','宝ケ池'],
     'https://eizandensha.co.jp/guide/station/mototanaka.html',['叡電','叡山電車']),
   randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','龍安寺','等持院・立命館大学衣笠キャンパス前','北野白梅町'],
     'https://www.keifuku.co.jp/randen_timetable.php',['京福北野線']),
-  randenMain:rail('京福電気鉄道','嵐電嵐山本線',['四条大宮','太秦広隆寺'],'https://www.keifuku.co.jp/randen_timetable.php',['京福嵐山本線']),
+  randenMain:rail('京福電気鉄道','嵐電嵐山本線',['四条大宮','山ノ内','太秦広隆寺','帷子ノ辻'],'https://www.keifuku.co.jp/randen_timetable.php',['京福嵐山本線']),
   hankyu:rail('阪急電鉄','京都本線',['西京極','西院','大宮','烏丸','京都河原町'],
     'https://www.hankyu.co.jp/station/kyoto/index.html',['阪急京都線','阪急京都本線']),
   keihan:rail('京阪電気鉄道','鴨東線',['三条','神宮丸太町','出町柳'],
@@ -288,3 +290,5 @@ for (const row of transit52) at(...row);
 for (const row of transit53) at(...row);
 
 for (const row of transit54) at(...row);
+
+for (const row of transit55) at(...row);
