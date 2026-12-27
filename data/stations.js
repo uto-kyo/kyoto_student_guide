@@ -4,6 +4,7 @@ export const eidenFromDemachiFare = Object.freeze({mototanaka:220,chayama:220,ic
 // 運賃表の出町柳行、所要は公式駅案内の昼間標準。値は片道、同じ鞍馬行に乗車。
 export const eidenNorth=Object.freeze({"takaragaike":{"fare":280,"ride":9},"hachiman":{"fare":280,"ride":11},"iwakura":{"fare":280,"ride":13},"kino":{"fare":350,"ride":15},"seika":{"fare":350,"ride":17}});
 export const sources = {
+  matsuNorthTimetable: ['京都市交通局・松ヶ崎2番線（国際会館方面）の時刻表','https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/021201.htm'],
   kokusaikaikan: ['京都市交通局・国際会館駅','https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0211.htm'],
   fare: ['地下鉄運賃（松ヶ崎を選択）','https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html'],
   time: ['地下鉄所要時分（乗換を除く）','https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/tika/travel_time.html'],

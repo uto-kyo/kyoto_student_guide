@@ -4,7 +4,7 @@ export const money = n=>n==null?'未確認':n.toLocaleString('ja-JP')+'円';
 export const today = ()=> new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
 import {schedule} from '../data/schedule.js';
 export function departure(mode,day,ready){
-  const table=schedule[mode]?.[mode==='rail'?Math.min(1,day):day];
+  const table=schedule[mode]?.[mode.startsWith('rail')?Math.min(1,day):day];
   if(!table)return null;
   for(let h=Math.floor(ready/60);h<=21;h++){
     const minute=table[h]?.find(m=>60*h+m>=ready);
@@ -28,7 +28,7 @@ export function measure(r,passes={},filter={}) {
   const change=rail?4*r.transfer:0;
   const inside=rail?4+change:r.mode==='bike'?3:0;
   const ready=+filter.time+access;
-  const depart=filter.time&&!r.estimateWaitOnly&&(rail||bus)?departure(r.mode,+filter.day||0,ready):null;
+  const depart=filter.time&&(rail||bus)?departure(r.scheduleKey||r.mode,+filter.day||0,ready):null;
   const wait=depart!=null?depart-ready:rail?4:bus?15:0;
   const connection=rail?r.transfer*(filter.connection==null?4:+filter.connection):0;
   const minutes=r.ride+wait+inside+outside+connection+signal;

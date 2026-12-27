@@ -267,7 +267,7 @@ for(const f of footpaths){
   assert.equal(Math.round(m),f.meters);
 }
 for(const [mode,sets] of Object.entries(schedule)){
-  assert.equal(sets.length,mode==='rail'?2:3);
+  assert.equal(sets.length,mode.startsWith('rail')?2:3);
   for(const table of sets)for(let h=6;h<=21;h++){
     const mins=table[h];
     check(mins.every((m,i)=>Number.isInteger(m)&&m>=0&&m<60&&(!i||m>mins[i-1])),mode+h);

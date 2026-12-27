@@ -5,8 +5,8 @@ export const routes = [];
 const [K,T] = lines;
 function subway(end) {
   if(end==='kokusaikaikan')return {end,path:['matsu',end],title:'烏丸線・国際会館行で1駅',fare:byId[end].fare,ride:byId[end].ride,transfer:0,mode:'rail',
-    refs:['fare','time','kokusaikaikan'],checked:byId[end].checked,outside:0,meters:0,estimateWaitOnly:true,
-    note:'松ヶ崎2番線から国際会館方面へ。公式標準2分。北行の発車時刻は未収録のため、待ち時間は参考値です。'};
+    refs:['fare','time','kokusaikaikan','matsuNorthTimetable'],checked:byId[end].checked,outside:0,meters:0,scheduleKey:'railNorth',
+    note:'松ヶ崎2番線から国際会館方面へ。公式標準2分。初乗り時刻は平日・土休日の6〜21時台を収録し、範囲外の待ち時間は参考値です。'};
   const start=K.ids.indexOf('matsu');
   const eastWest = T.ids.includes(end) && end!=='oike';
   const connection = eastWest ? ['oike',end] : [];
