@@ -52,5 +52,6 @@ const rail=[
  ['M683 305V380Q683 422 696 459Q702 475 702 497V629Q702 667 683 720L624 886','#236f9a'],
  ['M683 305L746 255L795 215L842 168L882 120L940 92L920 42L819 32L726 27L616 25','#5b7c2d']
 ];
-const railArt=rail.map(([d,c])=>'<path d="'+d+'" stroke="white" stroke-width="11" fill="none"/><path d="'+d+'" stroke="'+c+'" stroke-width="6.5" fill="none"/>').join('');
+export const railway=Object.fromEntries(rail.map(([d],i)=>[['K','T','H','E','R'][i],d]));
+const railArt=rail.map(([d,c],i)=>'<path d="'+d+'" stroke="white" stroke-width="11" fill="none"/><path d="'+d+'" data-railway="'+['K','T','H','E','R'][i]+'" stroke="'+c+'" stroke-width="6.5" fill="none"/>').join('');
 export const mapBody=base()+railArt;

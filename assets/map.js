@@ -1,5 +1,5 @@
 import {stations,byId,lines} from '../data/stations.js';
-import {mapBody,xy} from './city.js';
+import {mapBody,xy,railway} from './city.js';
 import {$,esc} from './ui.js';
 import {opensSheet} from './panel-sheet.js';
 import {exits} from '../data/exits.js';
@@ -16,6 +16,7 @@ const visiblePins=new Set();
 const pinEls=new Map();
 const roadEls=new Map();
 let overlaySvg=null,walkEndEl=null;
+let catalogLine=null, highlightedLine=null;
 function redraw(){
   if(!frame)frame=requestAnimationFrame(()=>{frame=null;if(street&&map)local()});
 }
@@ -297,17 +298,37 @@ function transferStations(route){
     return before.length&&after.length&&!before.some(line=>after.includes(line));
   });
 }
+function selectors(){
+  const line=lines.find(x=>x.id===catalogLine);
+  const list=line?line.ids.map(id=>byId[id]).filter(Boolean):stations;
+  return '<div class="atlas-lines" role="group" aria-label="路線で絞る">'+
+    [{id:'all',name:'すべて'},...lines].map(l=>'<button type="button" data-atlas-line="'+l.id+'" aria-pressed="'+(l.id===(catalogLine||'all'))+'">'+esc(l.name)+'</button>').join('')+'</div>'+
+    (line?'<button type="button" id="atlasShowLine">'+esc(line.name)+'を地図で表示</button>':'')+
+    '<div class="atlas-stations" aria-label="駅を選ぶ">'+list.map(st=>'<button type="button" data-station="'+esc(st.id)+'">'+esc(st.name)+'</button>').join('')+'</div>';
+}
+function setPaperInsets(phone){
+  if(!phone){paper.style.removeProperty('--chart-top');paper.style.removeProperty('--chart-bottom');return;}
+  const a=canvas.getBoundingClientRect();
+  const top=Math.max(...[...canvas.querySelectorAll('.layers,.scale')].map(n=>n.getBoundingClientRect().bottom-a.top))+6;
+  const legend=$('legend'), l=legend.getBoundingClientRect();
+  const bottom=getComputedStyle(legend).display==='none'?4:a.bottom-l.top+5;
+  paper.style.setProperty('--chart-top',Math.ceil(top)+'px');
+  paper.style.setProperty('--chart-bottom',Math.ceil(bottom)+'px');
+}
 function atlas(){
-  const w=paper.clientWidth*zoom,h=paper.clientHeight*zoom;
   const phone=window.matchMedia('(max-width:620px)').matches;
+  const r=state.route||state.preview,tip=r?.via;
+  $('legend').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
+  $('legend').tabIndex=phone?0:-1;
+  setPaperInsets(phone);
+  const w=paper.clientWidth*zoom,h=paper.clientHeight*zoom;
   const compact=w<680;
-  const focus=h<325&&(state.route||state.preview);
-  const sx=Math.min(w/(compact?964:1000),h/720);
-  const sy=Math.min(h/(compact?922:863),w/660);
-  const ox=(w-1000*sx)/2,oy=(h-820*sy)/2;
+  const focus=(phone?document.querySelector('main').dataset.sheet==='detail':h<325)&&r;
+  const sx=phone?Math.max(.02,Math.min((w-26*zoom)/924,(h-20*zoom)/745)):Math.min(w/(compact?964:1000),h/720);
+  const sy=phone?sx:Math.min(h/(compact?922:863),w/660);
+  const ox=phone?(w-993*sx)/2:(w-1000*sx)/2,
+    oy=phone?(h-771*sy)/2:(h-820*sy)/2;
   const project=id=>[ox+xy[id][0]*sx,oy+xy[id][1]*sy];
-  const r=state.route||state.preview;
-  const tip=r?.via;
   let drawing='<g transform="translate('+ox+' '+oy+') scale('+sx+' '+sy+')">'+mapBody+'</g>';
   if(focus)drawing+='<rect width="100%" height="100%" fill="#fffef9" opacity=".5"/>';
   if(r?.path&&r.mode==='rail'){
@@ -329,6 +350,10 @@ function atlas(){
       const y=tip==='shijo'&&r.end==='kawara'?b-15:b-20;
       drawing+='<rect x="'+(x-18)+'" y="'+(y-11)+'" width="36" height="20" fill="#fff"/><text x="'+x+'" y="'+(y+4)+'" font-weight="700" text-anchor="middle" font-size="12" fill="#a73915">徒歩</text>';
     }
+  }
+  const highlighted=lines.find(l=>l.id===highlightedLine);
+  if(highlighted){
+    drawing+='<path data-selected-line="'+highlighted.id+'" transform="translate('+ox+' '+oy+') scale('+sx+' '+sy+')" d="'+railway[highlighted.id]+'" stroke="'+highlighted.color+'" stroke-width="16" fill="none" stroke-linecap="round"/>';
   }
   const nodes=[];
   for(const s of stations){
@@ -359,10 +384,9 @@ function atlas(){
   layer.style.width=w+'px';layer.style.height=h+'px';
   layer.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+drawing+'</svg>'+nodes.join('');
   $('mapnote').textContent=byId[state.station].localMap===false?'模式図・縮尺なし／この駅周辺の地図は未収録':'模式図・縮尺なし';
-  $('legend').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
-  $('legend').tabIndex=phone?0:-1;
   if(phone){
-    const priority=new Map(transferStations(r).map(id=>[id,2]));
+    const priority=new Map((highlighted?.ids||[]).map(id=>[id,1]));
+    for(const id of transferStations(r))priority.set(id,2);
     if(tip)priority.set(tip,2);
     priority.set('matsu',4);
     priority.set(state.station,4);
@@ -407,10 +431,26 @@ function fit(){
 }
 export function display(s,useStreet){
   state=s;
-  if(useStreet!=null){street=useStreet;zoom=1}
+  if(useStreet!=null){street=useStreet;zoom=1;highlightedLine=null}
   fit();
 }
 export function setup(){
+  const catalog=$('atlasPicker');
+  $('atlasBrowse').onclick=()=>{$('atlasCatalog').innerHTML=selectors();catalog.showModal();};
+  $('atlasClose').onclick=()=>catalog.close();
+  $('atlasCatalog').onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.dataset.atlasLine){
+      catalogLine=b.dataset.atlasLine==='all'?null:b.dataset.atlasLine;
+      $('atlasCatalog').innerHTML=selectors();
+      $('atlasCatalog').querySelector('[aria-pressed=true]')?.focus();
+    }
+    if(b.id==='atlasShowLine'&&catalogLine){
+      catalog.close();highlightedLine=catalogLine;street=false;zoom=1;fit();
+      paper.focus({preventScroll:true});
+    }
+  };
   $('diagram').onclick=()=>{
     opensSheet(false);
     street=false;zoom=1;fit();

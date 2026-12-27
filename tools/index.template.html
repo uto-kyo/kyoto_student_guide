@@ -33,7 +33,7 @@
   <section id="canvas" aria-label="京都市街の交通地図">
     <div id="paper" tabindex="0" aria-label="路線図。駅名で選択できます"><div id="atlas"></div></div>
     <div id="map"></div><div id="overlay"></div>
-    <div class="layers"><button id="diagram">路線図</button><button id="street">周辺地図</button></div>
+    <div class="layers"><button id="diagram">路線図</button><button id="street">周辺地図</button><button id="atlasBrowse" type="button" aria-haspopup="dialog">駅・路線</button></div>
     <div class="scale">
       <button id="reset" aria-label="全体表示" title="全体表示"><i data-icon="expand"></i></button>
       <button data-zoom="1" aria-label="拡大"><i data-icon="plus"></i></button>
@@ -59,6 +59,10 @@
   <label class="finder"><i data-icon="search"></i><input id="query" type="search" placeholder="駅名・よみ・駅番号" aria-label="駅名を検索"></label>
   <button class="quiet wide" data-dialog="coverage">β版 ・ 全駅の調査状況と未確認項目</button>
   <div id="list"></div>
+</dialog>
+<dialog id="atlasPicker" aria-labelledby="atlasTitle">
+  <div class="dialoghead"><h2 id="atlasTitle">駅・路線から選ぶ</h2><button type="button" id="atlasClose" aria-label="閉じる"><i data-icon="close"></i></button></div>
+  <div id="atlasCatalog"></div>
 </dialog>
 <dialog id="modal" aria-labelledby="heading">
   <div class="dialoghead"><h2 id="heading"></h2><button aria-label="閉じる" id="close"><i data-icon="close"></i></button></div>

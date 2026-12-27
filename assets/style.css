@@ -316,3 +316,20 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
  header nav{margin:0;display:grid;grid-template-columns:repeat(4,minmax(44px,1fr))}
  header nav button,header nav button:last-child,header nav .student-deals-nav{flex-direction:row;gap:3px}
 }
+
+#atlasBrowse{display:none}
+#atlasCatalog{padding:12px 16px;overflow:auto}
+.atlas-lines,.atlas-stations{display:flex;gap:6px;flex-wrap:wrap}
+.atlas-lines button,.atlas-stations button,#atlasShowLine{border:1px solid var(--rule);border-radius:4px}
+.atlas-lines button[aria-pressed=true],#atlasShowLine{color:white;background:var(--navy)}
+.atlas-stations{margin-top:12px}
+#atlasShowLine{margin-top:12px}
+@media(max-width:620px){
+ #atlasBrowse{display:inline-flex}
+ #paper{top:var(--chart-top,0px);bottom:var(--chart-bottom,0px)}
+ #canvas .layers button{min-width:48px;font-size:12px;padding-inline:4px;white-space:nowrap}
+ #canvas .scale{top:8px;bottom:auto;right:8px;flex-direction:row}
+ #canvas .scale [data-zoom]{display:inline-flex}
+ #canvas .scale button{width:44px;padding:0}
+ #canvas .scale button+button{border-top:0;border-left:1px solid var(--rule)}
+}

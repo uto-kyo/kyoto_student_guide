@@ -268,7 +268,13 @@ document.addEventListener('click',e=>{
   if('dismiss'in d)$('picker').close();
   if('home'in d)open('kawara','route',null,null,false);
   if(d.station||'home'in d||d.route||d.exit||d.landmark||d.tab&&d.tab!=='places')shops={};
-  if(d.station)open(d.station);
+  if(d.station){
+    if(b.closest('#atlasPicker')){
+      $('atlasPicker').close();
+      open(d.station,'route',null,null,false);
+      $('paper').focus({preventScroll:true});
+    }else open(d.station);
+  }
   if(b.id==='meals'){
     expand(true);const box=panel.querySelector('.shopfilters');box.open=true;
     $('category').value='食事';$('sort').value='price';filterShops();$('budget').focus();

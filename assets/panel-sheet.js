@@ -5,6 +5,12 @@ const labels=['地図優先','標準','詳細'];
 const phone=window.matchMedia('(max-width:620px)');
 const main=document.querySelector('main');
 const grip=$('sheetGrip');
+const preference='kyoto.guide.sheet.v1';
+function readPreference(){
+  try{const n=modes.indexOf(localStorage.getItem(preference));return n<0?0:n;}
+  catch{return 0;}
+}
+let preferred=readPreference();
 let at=1, drag=null, blockClick=false;
 
 function set(next,announce=false){
@@ -15,10 +21,14 @@ function set(next,announce=false){
   $('handle').setAttribute('aria-label',at===2?'地図を広げる':'案内を広げる');
   grip.setAttribute('aria-label','案内の高さ: '+labels[at]+'。上下キーで変更');
   $('sheetMode').textContent=labels[at];
+  if(announce){
+    preferred=at;
+    try{localStorage.setItem(preference,modes[at]);}catch{}
+  }
   if(announce)$('sheetStatus').textContent='案内の高さ: '+labels[at];
 }
 export function opensSheet(on){
-  if(phone.matches)set(on?2:1);
+  if(phone.matches)set(on?2:preferred);
   else{
     main.classList.toggle('expanded',on);
     $('handle').setAttribute('aria-expanded',on);
@@ -26,8 +36,8 @@ export function opensSheet(on){
   }
 }
 export function setupSheet(){
-  set(1);
-  phone.addEventListener('change',()=>set(1));
+  set(phone.matches?preferred:1);
+  phone.addEventListener('change',()=>set(phone.matches?preferred:1));
   grip.addEventListener('click',e=>{
     if(blockClick&&e.detail!==0){blockClick=false;return;}
     set((at+1)%modes.length,true);
