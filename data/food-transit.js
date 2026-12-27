@@ -41,6 +41,8 @@ import {transit111} from './food-111.js';
 import {transit112} from './food-112.js';
 import {transit113} from './food-113.js';
 import {transit114} from './food-114.js';
+import {transit115} from './food-115.js';
+import {transit116} from './food-116.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -102,6 +104,12 @@ const bus=(number,stops)=>({
 });
 export const services={
   kyotoBusSouth3:rail('京都市交通局','京都市バス南3号系統',['竹田駅西口','油小路丹波橋・アクト京都前','国道下鳥羽','京阪中書島・伏見港公園'],city+'busdia/hyperdia/88330004.htm',['市バス南3','南3号系統']),
+  keihanKyotoTsukahara:{operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1042',aliases:['京阪京都交通バス']},
+  keihanKyotoShimizu:{operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1044',aliases:['京阪京都交通バス']},
+  keihanYamashina29:{operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','川田（清水焼団地）'],source:'https://www.keihanbus.jp/local/bus_route.html',aliases:['京阪バス29']},
+  kyotoBusWest5:{operator:'京都市交通局',line:'京都市バス 西5号系統',stops:['国道沓掛口','桂坂口'],source:city+'busdia/hyperdia/34340001.htm',aliases:['西5号系統','市バス西5']},
+  16:bus(16,['地下鉄十条駅前','十条油小路']),
+  kyotoBusWest3:{operator:'京都市交通局',line:'京都市バス 西3号系統',stops:['洛西バスターミナル','境谷大橋'],source:city+'busdia/hyperdia/79920005.htm',aliases:['西3号系統','市バス西3']},
   13:bus(13,['吉祥院長田町','久世橋西詰','久世殿城町','久世大藪町']),
   42:bus(42,['吉祥院前田町','吉祥院天満宮前','吉祥院池田町','久世橋西詰','中久世']),
   43:bus(43,['石原団地前','吉祥院前田町']),
@@ -144,7 +152,7 @@ export const services={
   32:bus(32,['四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前','銀閣寺前']),
   9:bus(9,['京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内']),
   201:bus(201,['東山三条','熊野神社前','近衛通','今出川浄福寺','千本今出川','千本丸太町']),
-  202:bus(202,['太子道','東山三条','熊野神社前','今熊野','泉涌寺道','東福寺','羅城門','西大路七条','西大路八条']),
+  202:bus(202,['太子道','東山三条','熊野神社前','今熊野','泉涌寺道','東福寺','九条車庫前','九条近鉄前','羅城門','西大路七条','西大路八条']),
   203:bus(203,['出町柳駅前','百万遍','上七軒','京大農学部前','北白川','銀閣寺道','錦林車庫前','岡崎道','東山二条・岡崎公園口','熊野神社前']),
   204:bus(204,['伊織町','府立大学前','高木町','建勲神社前','北大路バスターミナル','植物園前','下鴨東本町','高野橋東詰','丸太町京阪前','文化庁前・府庁前','洛北高校前','丸太町智恵光院','丸太町七本松']),
   205:bus(205,['北大路バスターミナル','金閣寺道','わら天神前','衣笠校前','大将軍','西大路五条','西大路七条','西大路花屋町','七条千本']),
@@ -444,3 +452,5 @@ for (const row of transit111) at(...row);
 for (const row of transit112) at(...row);
 for (const row of transit113) at(...row);
 for (const row of transit114) at(...row);
+for (const row of transit115) at(...row);
+for (const row of transit116) at(...row);

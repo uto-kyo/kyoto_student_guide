@@ -26,7 +26,7 @@ test('各店の店名・乗車路線・降車地点を検索でき、駅の代�
     for(const label of [a.service.operator,a.service.line,a.stop])assert.ok(summary.includes(label),p.id);
     assert.doesNotMatch(summary,/\d[\d,]*\s*円|\d+:\d+/);
     const html=transitDetail(p);
-    assert.ok(html.includes(a.service.source)&&html.includes(a.source.replaceAll('&','&#38;')),p.id);
+    assert.ok(html.includes(a.service.source.replaceAll('&','&#38;'))&&html.includes(a.source.replaceAll('&','&#38;')),p.id);
     const url=new URL(html.match(/href="([^"]+)"/)[1].replaceAll('&#38;','&'));
     assert.ok(url.searchParams.get('origin').includes(a.stop),p.id);
     assert.ok(url.searchParams.get('destination').includes(p.address),p.id);
