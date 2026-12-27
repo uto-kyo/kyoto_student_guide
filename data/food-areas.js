@@ -1,5 +1,8 @@
 // 飲食一覧で検索できる地理的な区画。路線グラフの駅や運賃には登録しない。
 export const foodOnlyAreas=Object.freeze({
+  'foodarea-mukaijima':Object.freeze({label:'向島'}),
+  'foodarea-yokoji':Object.freeze({label:'横大路・羽束師・下鳥羽南'}),
+  'foodarea-yodo':Object.freeze({label:'淀・納所'}),
   'foodarea-shinomiya':Object.freeze({label:'四宮・山科小山'}),
   'foodarea-daigo-ishida':Object.freeze({label:'醍醐・石田'}),
   'foodarea-tanbaguchi-west':Object.freeze({label:'丹波口西・京都リサーチパーク周辺'}),

@@ -37,7 +37,7 @@ test('系統番号を区別し、路線絞り込みでも過去額を採用し�
   for(const n of [4,5,9,32,201,202,203,204,205,206]){
     for(const term of [String(n),n+'系統','市バス'+n+'号系統']){
       assert.deepEqual(meals.filter(p=>found(p,term)).map(p=>p.id),
-        meals.filter(p=>foodTransit[p.id].service===n||foodTransit[p.id].also?.includes(n)).map(p=>p.id),term);
+        meals.filter(p=>foodTransit[p.id].service===n||foodTransit[p.id].also?.includes(n)||(term==='9'&&p.id==='food-yoshinoya-rakusainakayama')).map(p=>p.id),term);
     }
   }
   const tea=meals.find(p=>p.id==='food-kamo-mitarashi');

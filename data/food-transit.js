@@ -43,6 +43,8 @@ import {transit113} from './food-113.js';
 import {transit114} from './food-114.js';
 import {transit115} from './food-115.js';
 import {transit116} from './food-116.js';
+import {transit117} from './food-117.js';
+import {transit118} from './food-118.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -115,12 +117,16 @@ export const services={
   43:bus(43,['石原団地前','吉祥院前田町']),
   kyotoBusNorth1:rail('京都市交通局','京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
   kyotoBusSpecial13:rail('京都市交通局','京都市バス 特13号系統',['吉祥院車道町','東土川橋'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
-  19:bus(19,['京都駅前','市民防災センター前','国道赤池']),
+  19:bus(19,['京都駅前','市民防災センター前','国道赤池','国道大手筋']),
+  20:bus(20,['下三栖','横大路車庫前','菱川']),
+  81:bus(81,['下三栖','横大路車庫前']),
   29:bus(29,['国道三ノ宮','国道中山']),
   28:bus(28,['西大路四条（阪急・嵐電西院駅）','梅宮大社前','内田町']),
   12:bus(12,['大徳寺前','立命館大学前']),
   50:bus(50,['堀川中立売','大宮中立売','智恵光院中立売']),
   kita8:{operator:'京都市交通局',line:'京都市バス 北8号系統',busCode:'北8',stops:['松ヶ崎駅前','松ヶ崎大黒天','下緑町','紫野泉堂町'],source:city+'busdia/keitou/kto/N0080.htm',aliases:['北8','北8号','市バス北8']},
+  91:bus(91,['広沢御所ノ内町','嵯峨瀬戸川町']),
+  keihanYamashina20:{operator:'京阪バス',line:'山科北部線 20号系統',stops:['山科駅','大塚野溝町'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=3',aliases:['京阪バス20']},
   93:bus(93,['太秦北路町','太秦開日町']),
   karasuma:rail('京都市交通局','地下鉄烏丸線',
     ['国際会館','松ヶ崎','北山','北大路','鞍馬口','今出川','丸太町','烏丸御池','四条','五条','京都','九条','十条','くいな橋','竹田'],
@@ -138,12 +144,12 @@ export const services={
   keihanKeishin:rail('京阪電気鉄道','京阪京津線',['御陵','京阪山科','四宮','追分'],'https://www.keihan.co.jp/traffic/station/502/info.html',['京津線']),
   keihan:rail('京阪電気鉄道','鴨東線',['三条','神宮丸太町','出町柳'],
     'https://www.keihan.co.jp/traffic/station/noriba/',['京阪電車','京阪鴨東線']),
-  keihanMain:rail('京阪電気鉄道','京阪本線',['三条','清水五条','神宮丸太町','七条','東福寺','伏見稲荷','龍谷大前深草','藤森','墨染','丹波橋','伏見桃山','中書島'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
-  kintetsuKyoto:rail('近畿日本鉄道','近鉄京都線',['京都','東寺','十条','伏見'],'https://www.kintetsu.co.jp/station/',['近鉄']),
+  keihanMain:rail('京阪電気鉄道','京阪本線',['三条','清水五条','神宮丸太町','七条','東福寺','伏見稲荷','龍谷大前深草','藤森','墨染','丹波橋','伏見桃山','中書島','淀'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
+  kintetsuKyoto:rail('近畿日本鉄道','近鉄京都線',['京都','東寺','十条','伏見','向島'],'https://www.kintetsu.co.jp/station/',['近鉄']),
   jrNara:rail('JR西日本','JR奈良線',['京都','東福寺','JR藤森'],'https://eki.jr-odekake.net/top?id=0621616',['奈良線','JR奈良線']),
   jrBiwako:rail('JR西日本','JR琵琶湖線',['京都','山科','大津'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['琵琶湖線','JR東海道本線']),
   jr:rail('JR西日本','JR京都線',['大阪','高槻','桂川','西大路','京都'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['西日本旅客鉄道']),
-  jrSagano:rail('JR西日本','JR嵯峨野線',['梅小路京都西','丹波口','二条','円町','花園'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['JR山陰本線','嵯峨野線']),
+  jrSagano:rail('JR西日本','JR嵯峨野線',['梅小路京都西','丹波口','二条','円町','花園','嵯峨嵐山'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['JR山陰本線','嵯峨野線']),
   1:bus(1,['玄琢下','紫野泉堂町','山ノ前町','佛教大学前','北大路バスターミナル','出町柳駅前']),
   4:bus(4,['松ヶ崎駅前','河原町今出川','河原町正面','北園町','一本松','府立医大病院前','荒神口','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
   5:bus(5,['京都駅前','岡崎公園 美術館・平安神宮前','銀閣寺道','北白川別当町','上終町・瓜生山学園 京都芸術大学前','一乗寺木ノ本町','東山三条','東天王町','浄土寺','修学院道','修学院離宮道']),
@@ -454,3 +460,5 @@ for (const row of transit113) at(...row);
 for (const row of transit114) at(...row);
 for (const row of transit115) at(...row);
 for (const row of transit116) at(...row);
+for (const row of transit117) at(...row);
+for (const row of transit118) at(...row);
