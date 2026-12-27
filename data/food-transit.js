@@ -1,3 +1,4 @@
+import {transit47} from './food-47.js';
 import {transit46} from './food-46.js';
 import {transit45} from './food-45.js';
 import {transit44} from './food-44.js';
@@ -39,13 +40,16 @@ export const services={
   tozai:rail('京都市交通局','地下鉄東西線',['東山','京都市役所前','二条城前','二条'],subway+'line01.htm',['京都市営地下鉄東西線']),
   eizan:rail('叡山電鉄','叡山本線',['出町柳','元田中','茶山・京都芸術大学','一乗寺','修学院','宝ケ池'],
     'https://eizandensha.co.jp/guide/station/mototanaka.html',['叡電','叡山電車']),
-  randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','北野白梅町'],
+  randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','龍安寺','北野白梅町'],
     'https://www.keifuku.co.jp/randen_timetable.php',['京福北野線']),
   randenMain:rail('京福電気鉄道','嵐電嵐山本線',['四条大宮','太秦広隆寺'],'https://www.keifuku.co.jp/randen_timetable.php',['京福嵐山本線']),
   hankyu:rail('阪急電鉄','京都本線',['西京極','西院','大宮','烏丸','京都河原町'],
     'https://www.hankyu.co.jp/station/kyoto/index.html',['阪急京都線','阪急京都本線']),
   keihan:rail('京阪電気鉄道','鴨東線',['三条','神宮丸太町','出町柳'],
     'https://www.keihan.co.jp/traffic/station/noriba/',['京阪電車','京阪鴨東線']),
+  keihanMain:rail('京阪電気鉄道','京阪本線',['七条','東福寺','龍谷大前深草','藤森','墨染'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
+  kintetsuKyoto:rail('近畿日本鉄道','近鉄京都線',['京都','伏見'],'https://www.kintetsu.co.jp/station/',['近鉄']),
+  jrNara:rail('JR西日本','JR奈良線',['京都','東福寺','JR藤森'],'https://eki.jr-odekake.net/top?id=0621616',['奈良線','JR奈良線']),
   jr:rail('JR西日本','JR京都線',['大阪','高槻','西大路','京都'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['西日本旅客鉄道']),
   jrSagano:rail('JR西日本','JR嵯峨野線',['梅小路京都西','円町','花園'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['JR山陰本線','嵯峨野線']),
   1:bus(1,['玄琢下','山ノ前町','佛教大学前','北大路バスターミナル','出町柳駅前']),
@@ -261,3 +265,5 @@ for (const row of transit44) at(...row);
 for (const row of transit45) at(...row);
 
 for (const row of transit46) at(...row);
+
+for (const row of transit47) at(...row);
