@@ -38,6 +38,9 @@ import {transit108} from './food-108.js';
 import {transit109} from './food-109.js';
 import {transit110} from './food-110.js';
 import {transit111} from './food-111.js';
+import {transit112} from './food-112.js';
+import {transit113} from './food-113.js';
+import {transit114} from './food-114.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -106,7 +109,7 @@ export const services={
   kyotoBusSpecial13:rail('京都市交通局','京都市バス 特13号系統',['吉祥院車道町','東土川橋'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
   19:bus(19,['京都駅前','市民防災センター前','国道赤池']),
   29:bus(29,['国道三ノ宮','国道中山']),
-  28:bus(28,['西大路四条（阪急・嵐電西院駅）','内田町']),
+  28:bus(28,['西大路四条（阪急・嵐電西院駅）','梅宮大社前','内田町']),
   12:bus(12,['大徳寺前','立命館大学前']),
   50:bus(50,['堀川中立売','大宮中立売','智恵光院中立売']),
   kita8:{operator:'京都市交通局',line:'京都市バス 北8号系統',busCode:'北8',stops:['松ヶ崎駅前','松ヶ崎大黒天','下緑町','紫野泉堂町'],source:city+'busdia/keitou/kto/N0080.htm',aliases:['北8','北8号','市バス北8']},
@@ -118,7 +121,7 @@ export const services={
   eizanKurama:rail('叡山電鉄','叡山電鉄鞍馬線',['宝ケ池','八幡前','岩倉'],'https://eizandensha.co.jp/guide/station/hachiman-mae.html',['叡電','叡山電車']),
   eizan:rail('叡山電鉄','叡山本線',['出町柳','元田中','茶山・京都芸術大学','一乗寺','修学院','宝ケ池'],
     'https://eizandensha.co.jp/guide/station/mototanaka.html',['叡電','叡山電車']),
-  randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','撮影所前','常盤','龍安寺','等持院・立命館大学衣笠キャンパス前','北野白梅町'],
+  randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','撮影所前','常盤','鳴滝','宇多野','龍安寺','等持院・立命館大学衣笠キャンパス前','北野白梅町'],
     'https://www.keifuku.co.jp/randen_timetable.php',['京福北野線']),
   randenMain:rail('京福電気鉄道','嵐電嵐山本線',['四条大宮','山ノ内','太秦広隆寺','帷子ノ辻','有栖川','車折神社'],'https://www.keifuku.co.jp/randen_timetable.php',['京福嵐山本線']),
   hankyuArashi:rail('阪急電鉄','阪急嵐山線',['桂','上桂','松尾大社','嵐山'],'https://www.hankyu.co.jp/station/kamikatsura.html',['阪急電車','嵐山線']),
@@ -438,3 +441,6 @@ for (const row of transit108) at(...row);
 for (const row of transit109) at(...row);
 for (const row of transit110) at(...row);
 for (const row of transit111) at(...row);
+for (const row of transit112) at(...row);
+for (const row of transit113) at(...row);
+for (const row of transit114) at(...row);

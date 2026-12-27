@@ -24,6 +24,7 @@ export const foodOnlyAreas=Object.freeze({
   'foodarea-iwakura':Object.freeze({label:'岩倉・木野・京都精華大学'}),
   'foodarea-momoyama':Object.freeze({label:'伏見桃山・伏見大手筋・納屋町'}),
   'foodarea-omiya-south':Object.freeze({label:'四条大宮・松原大宮・五条大宮'}),
+  'foodarea-utano-narutaki':Object.freeze({label:'宇多野・鳴滝・双ヶ丘'}),
   'foodarea-kinugasa':Object.freeze({label:'衣笠西・龍安寺・御室'}),
   'foodarea-imakumano':Object.freeze({label:'今熊野・泉涌寺・東福寺'}),
   'foodarea-fukakusa':Object.freeze({label:'深草・藤森'}),
