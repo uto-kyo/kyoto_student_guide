@@ -6,7 +6,7 @@
 <meta name="description" content="松ヶ崎駅から京都市内へ。地下鉄、市バス、徒歩の時間と往復費用を比べ、学割や駅出口を地図で確認。">
 <title>京都のりかえ帖 β版 | 学生の街・京都 再興計画</title>
 <link rel="icon" href="published/914027f6d3706bb40b62/assets/mark.svg">
-<link rel="stylesheet" href="published/a6984230ae02513f9793/assets/style.css">
+<link rel="stylesheet" href="published/d833e1ba2340630c75be/assets/style.css">
 <link id="leaf-css" rel="stylesheet" href="published/984066cae814e330fec4/assets/leaflet/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <link rel="modulepreload" href="published/f4300b1bdd40e0ccd3da/assets/map.js">
 <link rel="modulepreload" href="published/c92dbf30405a3467660b/assets/model.js">
@@ -14,7 +14,7 @@
 <link rel="modulepreload" href="published/1ece1385baf2f7ce6dae/data/stations.js">
 <link rel="modulepreload" href="published/6d25ff86ef676d5ff8b6/data/routes.js">
 <script id="leaf-js" data-src="published/984066cae814e330fec4/assets/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-<script type="module" src="published/bc555e78f88366086e62/assets/app.js"></script>
+<script type="module" src="published/94a8bdf4223124537730/assets/app.js"></script>
 <style>.student-deals-nav{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;font-size:12px;font-weight:740;line-height:1.2}.student-deals-nav span{font-size:10px;color:#53636c}</style>
 </head>
 <body>
@@ -63,6 +63,10 @@
 <dialog id="atlasPicker" aria-labelledby="atlasTitle">
   <div class="dialoghead"><h2 id="atlasTitle">駅・路線から選ぶ</h2><button type="button" id="atlasClose" aria-label="閉じる"><i data-icon="close"></i></button></div>
   <div id="atlasCatalog"></div>
+</dialog>
+<dialog id="shopPeek" aria-labelledby="shopPeekTitle">
+  <div class="dialoghead"><h2 id="shopPeekTitle">店舗詳細</h2><button type="button" id="shopPeekBack">地図に戻る</button></div>
+  <div id="shopPeekBody"></div>
 </dialog>
 <dialog id="modal" aria-labelledby="heading">
   <div class="dialoghead"><h2 id="heading"></h2><button aria-label="閉じる" id="close"><i data-icon="close"></i></button></div>

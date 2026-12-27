@@ -54,8 +54,7 @@ function suggestions(){
     '<p class="small">登録済みの乗車と徒歩を最大3区間つないだ試算。既存と重複する案を除外。乗車区間の定期負担を引き継ぎます。歩道の形・通行可否は未確認です。</p>'+
     (more.map(r=>'<p><b>'+r.title+'</b><br>片道'+money(r.cost)+' ・ 約'+r.minutes+'分（徒歩'+r.outside+'分）<br>'+saving(r)+' ・ '+delta(r)+'</p>').join('')||'<p>追加の候補はありません。</p>');
 }
-function doorTimes(p){
-  const f=state.trail;
+function doorTimes(p,f=state.trail){
   if(!f||p.area==='matsu')return '';
   const rows=toDoor(p.area,f,passes,filter);
   return '<h3>松ヶ崎から店舗付近まで</h3>'+rows.map(r=>'<p><b>'+r.title+'</b><br>片道 '+money(r.cost)+' ・ 計約'+r.minutes+'分（地上'+r.meters+'m、設定した待ち時間込みで'+r.walk+'分）<br>往復＋掲載料金 '+(unavailable(p)||money(total(p,r)))+'</p>').join('')+
@@ -218,21 +217,21 @@ function filterShops(updateMap=true){
   }).join('')||'<p>該当する施設がありません。条件を変えるか、近くの情報を投稿してください。</p>';
   if(updateMap)display(state,true);
 }
-function placeView(p){
+function placeView(p,trail=state.trail){
   const transit=transitDetail(p);
   const comparison=comparisonNote(p);
   const fareAnchor=hasFareAnchor(p);
   const access=transit+(comparison?'<small>'+esc(comparison)+'</small>':'')+
     (fareAnchor?'':'<p>'+esc(foodAreaLabel(p.area))+' ・ '+routeLink(byId.matsu,p,'transit')+'（外部地図）</p>');
   return `<button class="back" data-tab="places">${icon('back')}施設一覧に戻る</button><h2>${p.name}</h2>${p.category==='食事'?mealDetail(p,access):`<p class="money">${p.type}　${placePrice(p)}　${p.unit}</p>`}
-   ${p.id==='jankara-kawa'?'<small>地図は阪急京都河原町駅'+getExit(state.trail.start).number+'番から。店舗案内は2番から徒歩2分ですが、2番の地上位置は未照合です。</small>':''}
-   ${state.trail?walkGuide(state.trail,+filter.speed||75):p.id==='cinema'?'<p>地下鉄四条2番からCOCON烏丸へ直結。館内で3階へ。阪急側は23・25番。館内の線形・距離は未確認です。</p>'+link('https://coconkarasuma.com/access/','建物のアクセス'):'<p>出口からの徒歩経路は未確認です。</p>'}
+   ${p.id==='jankara-kawa'&&trail?'<small>地図は阪急京都河原町駅'+getExit(trail.start).number+'番から。店舗案内は2番から徒歩2分ですが、2番の地上位置は未照合です。</small>':''}
+   ${trail?walkGuide(trail,+filter.speed||75):p.id==='cinema'?'<p>地下鉄四条2番からCOCON烏丸へ直結。館内で3階へ。阪急側は23・25番。館内の線形・距離は未確認です。</p>'+link('https://coconkarasuma.com/access/','建物のアクセス'):'<p>出口からの徒歩経路は未確認です。</p>'}
    ${trailsFor(p.id).length>1?'<p>登録した地上経路の短い順（改札からの距離は別）</p>'+trailsFor(p.id).map(f=>'<button class="outline" data-path="'+f.id+'">'+getExit(f.start).number+'番 約'+f.meters+'m</button>').join(''):''}
    ${p.category==='食事'?foodNotes(p):`<p>一般 ${unavailable(p)||money(p.regular)}${p.member&&!unavailable(p)?' ・ 学生会員 '+money(p.member):''}</p>`}
    <p>${p.conditions}</p><small>${p.notes||''} ${p.validUntil?'日本時間の現在の判定です。費用比較で利用開始日時を指定できます。':''}</small>
    <p>営業時間　${p.hours||'未確認'}</p><p>${p.address}<br>${p.access}</p>
    ${transit||!fareAnchor?'':'<p>'+routeLink(byId[p.area],p)+'</p>'}<small>施設は代表点です。徒歩分数は入口・出口により変わります。</small>
-   ${doorTimes(p)}
+   ${doorTimes(p,trail)}
    ${p.category==='食事'?'':`<p>割引評価　${score(p)==null?'保留':score(p)+' / 100'}</p>`}
    <small>${p.basis} ・ ${p.category==='食事'?'資料照合日 ':''}${p.checked}</small><div class="refs">${link(p.source,p.category==='食事'?'店舗・施設情報':'施設・料金出典')}${p.accessSource?link(p.accessSource,'アクセス出典'):''}</div>
    ${fareAnchor?'<button data-dialog="cost" class="outline wide">交通費を含めて比較</button>':''}`;
@@ -276,6 +275,52 @@ function open(station,tab='route',route=null,place=null,street=true,focus=null,t
   render(street);
   panel.focus({preventScroll:true});
 }
+const shopPeek=$('shopPeek');
+let peek=null, peekClosing=false, nextPeek=0;
+const isPhone=()=>window.matchMedia('(max-width:620px)').matches;
+// Rapidly reopening a shop is not a map double-tap to zoom.
+$('canvas').addEventListener('dblclick',e=>{
+  if(isPhone()&&e.target.closest('button[data-place]')){
+    e.preventDefault();e.stopPropagation();
+  }
+},true);
+function hideShopPeek(){
+  if(!peek)return;
+  const {opener,after}=peek;
+  peek=null;peekClosing=false;
+  if(shopPeek.open)shopPeek.close();
+  if(after)after();else if(opener.isConnected)opener.focus({preventScroll:true});
+}
+function closeShopPeek(after=null){
+  if(!peek||peekClosing)return;
+  peek.after=after;
+  if(history.state?.kyotoShopPeek===peek.token){peekClosing=true;history.back();}
+  else hideShopPeek();
+}
+window.addEventListener('popstate',e=>{
+  if(peek&&e.state?.kyotoShopPeek!==peek.token)hideShopPeek();
+});
+shopPeek.addEventListener('cancel',e=>{e.preventDefault();closeShopPeek();});
+shopPeek.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeShopPeek();}});
+$('shopPeekBack').onclick=()=>closeShopPeek();
+function previewShop(p,opener){
+  const token=Date.now()+':'+(++nextPeek);
+  peek={token,opener};
+  $('shopPeekTitle').textContent=p.name;
+  const body=$('shopPeekBody');
+  body.innerHTML=placeView(p,forPlace(p.id));
+  for(const node of body.querySelectorAll('.back, h2, [data-path], [data-dialog]'))node.remove();
+  const detailButton=document.createElement('button');
+  detailButton.type='button';detailButton.className='outline wide';
+  detailButton.textContent='この店への経路・費用を開く';
+  detailButton.onclick=()=>closeShopPeek(()=>{
+    open(foodContext(p,state.station),'places',null,p);
+  });
+  body.append(detailButton);body.scrollTop=0;
+  try{history.pushState({...history.state,kyotoShopPeek:token},'');}catch{}
+  shopPeek.showModal();
+  $('shopPeekBack').focus({preventScroll:true});
+}
 $('choose').onclick=()=>{$('query').value='';search();$('picker').showModal();$('query').focus()};
 $('query').oninput=search;
 $('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('list').querySelector('button')?.click()};
@@ -317,6 +362,7 @@ document.addEventListener('click',e=>{
     const place=all.find(p=>p.id===d.place);
     const fromCost=b.closest('#budgets');
     const p=fromCost?costSelection(place):$('spots')&&!b.closest('#modal')?matchingMeal(place,shops):place;
+    if(isPhone()&&b.closest('#canvas')){previewShop(p,b);return;}
     if(b.closest('#modal')){
       if(state.place?.id!==p.id)shops={};
     }
