@@ -1,3 +1,4 @@
+import {transit58} from './food-58.js';
 import {transit57} from './food-57.js';
 import {transit56} from './food-56.js';
 import {transit55} from './food-55.js';
@@ -65,7 +66,7 @@ export const services={
   jr:rail('JR西日本','JR京都線',['大阪','高槻','西大路','京都'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['西日本旅客鉄道']),
   jrSagano:rail('JR西日本','JR嵯峨野線',['梅小路京都西','丹波口','円町','花園'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['JR山陰本線','嵯峨野線']),
   1:bus(1,['玄琢下','山ノ前町','佛教大学前','北大路バスターミナル','出町柳駅前']),
-  4:bus(4,['松ヶ崎駅前','北園町','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
+  4:bus(4,['松ヶ崎駅前','河原町正面','北園町','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
   5:bus(5,['京都駅前','岡崎公園 美術館・平安神宮前','銀閣寺道','北白川別当町','上終町・瓜生山学園 京都芸術大学前','一乗寺木ノ本町','東山三条','東天王町','浄土寺','修学院道','修学院離宮道']),
   32:bus(32,['四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前']),
   9:bus(9,['京都駅前','加茂川中学前','堀川中立売','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内']),
@@ -299,3 +300,5 @@ for (const row of transit55) at(...row);
 for (const row of transit56) at(...row);
 
 for (const row of transit57) at(...row);
+
+for (const row of transit58) at(...row);
