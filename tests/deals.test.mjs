@@ -137,10 +137,13 @@ test('Kairikiya has one initially closed group and the historic branches live in
  assert.ok(group.querySelectorAll().some(r=>r.data.id==='kairikiya-kitayama'));
 });
 
-test('individual cards precede one separate chain list',()=>{
+test('one compact chain list follows filters and count and precedes all individual cards',()=>{
  const individual=page.indexOf('id="individual-deals"'),chains=page.indexOf('id="chain-deals"');
- assert.ok(individual >= 0 && chains > individual);
+ assert.ok(page.indexOf('id="filter-form"') < page.indexOf('id="deal-count"'));
+ assert.ok(page.indexOf('id="deal-count"') < chains && chains < individual);
  assert.equal((page.match(/id="chain-deals-heading"/g)||[]).length,1);
- assert.doesNotMatch(page.slice(individual,chains),/class="deal-chain"/);
- assert.equal((page.slice(chains).match(/class="deal-chain"/g)||[]).length,groups.length);
+ assert.doesNotMatch(page.slice(individual),/class="deal-chain"/);
+ assert.equal((page.slice(chains,individual).match(/class="deal-chain"/g)||[]).length,groups.length);
+ assert.match(page.slice(chains,individual),/アプリクーポン/);
+ assert.match(page.slice(individual),/id="chinyu-honten"/);
 });

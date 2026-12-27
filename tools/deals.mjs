@@ -123,7 +123,7 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function findMarkers(lines) {
+function findMarkers(lines, START_MARKER, END_MARKER) {
   const startIndices = [];
   const endIndices = [];
   for (let i = 0; i < lines.length; i += 1) {
@@ -305,11 +305,14 @@ const rawJson = readFileSync(DATA_PATH, "utf8");
 const rawHtml = readFileSync(HTML_PATH, "utf8");
 const currentHtml = rawHtml.replace(/\r\n/g, "\n");
 const lines = currentHtml.split("\n");
-const { startIndex, endIndex } = findMarkers(lines);
+const { startIndex, endIndex } = findMarkers(lines, START_MARKER, END_MARKER);
+const chain = findMarkers(lines, "<!-- CHAIN_START -->", "<!-- CHAIN_END -->");
+if (chain.endIndex >= startIndex) throw new Error("Chain markers must precede expansion markers.");
 
-const before = lines.slice(0, startIndex + 1).join("\n");
+const before = lines.slice(0, chain.startIndex + 1).join("\n");
+const between = lines.slice(chain.endIndex, startIndex + 1).join("\n");
 const after = lines.slice(endIndex).join("\n");
-const existingIds = extractExistingIds(`${before}\n${after}`);
+const existingIds = extractExistingIds(`${before}\n${between}\n${after}`);
 
 const { checked, brands, stores } = parseExpansionData(rawJson, existingIds);
 const cards = [];
@@ -339,15 +342,14 @@ const sections = cards.filter(entry => typeof entry !== "string").map(entry =>
 ${entry.group.join("\n")}
 </div></details>
 </section>`);
-const body = [
-  ...cards.filter(entry => typeof entry === "string"),
-  "</div>",
+const chainBody = [
   '<h2 id="chain-deals-heading" class="deal-section-heading">チェーン店の特典</h2>',
   '<div id="chain-deals" class="chain-list">',
   ...sections,
   "</div>",
 ].join("\n") + "\n";
-const nextHtml = `${before}\n${body}${after}`.replace(/\n*$/, "\n");
+const body = [...cards.filter(entry => typeof entry === "string"), "</div>"].join("\n");
+const nextHtml = `${before}\n${chainBody}${between}\n${body}\n${after}`.replace(/\n*$/, "\n");
 
 const changed = Buffer.compare(Buffer.from(currentHtml, "utf8"), Buffer.from(nextHtml, "utf8")) !== 0;
 
