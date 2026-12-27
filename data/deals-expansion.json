@@ -77,6 +77,48 @@
       "benefit": "加盟校学生はコレクション展無料",
       "conditions": "京都工芸繊維大学・京都大学など公式指定の加盟校が対象。学生証を提示。企画展は別条件です。最新の加盟校を確認してください。",
       "url": "https://www.momak.go.jp/Japanese/membership/campusMembers.html"
+    },
+    "north-komeda": {
+      "label": "コメダ珈琲店",
+      "kind": "coupon",
+      "benefit": "たっぷりサイズドリンク100円引き",
+      "conditions": "店内飲食限定・他券併用不可・1人1個・会計提示・期間中1回。北大路をイオンモールアプリでお気に入り登録し、対象の券面を提示。券面の個別有効期限を優先してください。",
+      "url": "https://kitaoji.aeonmall.jp/sale/eae06212-f91a-4922-8369-3c7ff2a642de"
+    },
+    "north-ootoya": {
+      "label": "大戸屋 ごはん処",
+      "kind": "coupon",
+      "benefit": "店内飲食でコーヒー1杯",
+      "conditions": "タブレットでコーヒー注文・併用不可・会計提示・期間中1回。北大路をイオンモールアプリでお気に入り登録し、対象の券面を提示。券面の個別有効期限を優先してください。",
+      "url": "https://kitaoji.aeonmall.jp/sale/eae06212-f91a-4922-8369-3c7ff2a642de"
+    },
+    "north-kamakura": {
+      "label": "鎌倉パスタ",
+      "kind": "coupon",
+      "benefit": "期間限定パスタでバニラアイス1皿",
+      "conditions": "店内飲食・一部対象外・併用不可・来店時提示・期間中1回。北大路をイオンモールアプリでお気に入り登録し、対象の券面を提示。券面の個別有効期限を優先してください。",
+      "url": "https://kitaoji.aeonmall.jp/sale/eae06212-f91a-4922-8369-3c7ff2a642de"
+    },
+    "north-seishuan": {
+      "label": "京都・嵐山 清修庵",
+      "kind": "coupon",
+      "benefit": "店内商品5%引き",
+      "conditions": "併用不可・会計提示・期間中何度でも。北大路をイオンモールアプリでお気に入り登録し、対象の券面を提示。券面の個別有効期限を優先してください。",
+      "url": "https://kitaoji.aeonmall.jp/sale/eae06212-f91a-4922-8369-3c7ff2a642de"
+    },
+    "north-ichibakoji": {
+      "label": "牛鉄板とおばんざい 市場小路",
+      "kind": "coupon",
+      "benefit": "店内飲食5%引き",
+      "conditions": "併用不可・会計提示・期間中何度でも。北大路をイオンモールアプリでお気に入り登録し、対象の券面を提示。券面の個別有効期限を優先してください。",
+      "url": "https://kitaoji.aeonmall.jp/sale/eae06212-f91a-4922-8369-3c7ff2a642de"
+    },
+    "north-ringer": {
+      "label": "リンガーハット",
+      "kind": "coupon",
+      "benefit": "メインメニュー5%引き",
+      "conditions": "来店時提示・精算後提示不可・期間中何度でも。北大路をイオンモールアプリでお気に入り登録し、対象の券面を提示。券面の個別有効期限を優先してください。",
+      "url": "https://kitaoji.aeonmall.jp/sale/eae06212-f91a-4922-8369-3c7ff2a642de"
     }
   },
   "stores": [
@@ -486,7 +528,8 @@
       "name": "総本家 媽媽菜館 六花",
       "area": "hyakumanben",
       "place": "百万遍",
-      "url": "https://www.hotpepper.jp/strJ001263075/"
+      "url": "https://www.hotpepper.jp/strJ001263075/",
+      "checked": "2026-12-27"
     },
     {
       "id": "deal-kyoto-cinema",
@@ -494,7 +537,8 @@
       "name": "京都シネマ",
       "area": "center",
       "place": "四条烏丸",
-      "url": "https://www.kyotocinema.jp/"
+      "url": "https://www.kyotocinema.jp/",
+      "checked": "2026-12-27"
     },
     {
       "id": "deal-momak",
@@ -502,7 +546,68 @@
       "name": "京都国立近代美術館",
       "area": "center",
       "place": "岡崎",
-      "url": "https://www.momak.go.jp/Japanese/"
+      "url": "https://www.momak.go.jp/Japanese/",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "deal-north-komeda",
+      "brand": "north-komeda",
+      "name": "コメダ珈琲店 イオンモール北大路",
+      "area": "kitaoji",
+      "place": "北大路",
+      "url": "https://kitaoji.aeonmall.jp/shop/16780caa-fd61-4770-be2e-4f7ed0fb4e5a",
+      "checked": "2026-12-27",
+      "visibleThrough": "2026-12-31"
+    },
+    {
+      "id": "deal-north-ootoya",
+      "brand": "north-ootoya",
+      "name": "大戸屋 ごはん処 イオンモール北大路",
+      "area": "kitaoji",
+      "place": "北大路",
+      "url": "https://kitaoji.aeonmall.jp/gourmet/193ab816-2878-446d-a610-ebc628973d62",
+      "checked": "2026-12-27",
+      "visibleThrough": "2026-12-31"
+    },
+    {
+      "id": "deal-north-kamakura",
+      "brand": "north-kamakura",
+      "name": "鎌倉パスタ イオンモール北大路",
+      "area": "kitaoji",
+      "place": "北大路",
+      "url": "https://kitaoji.aeonmall.jp/shop/b830f8a0-1e0f-4132-a118-4fcf746ef44c",
+      "checked": "2026-12-27",
+      "visibleThrough": "2026-12-31"
+    },
+    {
+      "id": "deal-north-seishuan",
+      "brand": "north-seishuan",
+      "name": "京都・嵐山 清修庵 イオンモール北大路",
+      "area": "kitaoji",
+      "place": "北大路",
+      "url": "https://kitaoji.aeonmall.jp/shop/bf1d068a-43cf-48b2-9acf-07c4cf891b22",
+      "checked": "2026-12-27",
+      "visibleThrough": "2026-12-31"
+    },
+    {
+      "id": "deal-north-ichibakoji",
+      "brand": "north-ichibakoji",
+      "name": "牛鉄板とおばんざい 市場小路 イオンモール北大路",
+      "area": "kitaoji",
+      "place": "北大路",
+      "url": "https://kitaoji.aeonmall.jp/shop/63ece7e2-749c-4908-97f8-3f79e6080fbc",
+      "checked": "2026-12-27",
+      "visibleThrough": "2026-12-31"
+    },
+    {
+      "id": "deal-north-ringer",
+      "brand": "north-ringer",
+      "name": "リンガーハット イオンモール北大路",
+      "area": "kitaoji",
+      "place": "北大路",
+      "url": "https://kitaoji.aeonmall.jp/gourmet/02d0829b-8070-46ab-abc9-b25dea8bd5f9",
+      "checked": "2026-12-27",
+      "visibleThrough": "2026-12-31"
     }
   ]
 }

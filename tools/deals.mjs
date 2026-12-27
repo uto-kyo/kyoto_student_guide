@@ -12,6 +12,7 @@ const END_MARKER = "<!-- EXPANSION_END -->";
 
 const VALID_AREAS = new Set([
   "matsugasaki",
+  "kitaoji",
   "ichijoji",
   "takano",
   "hyakumanben",
@@ -225,7 +226,8 @@ function parseExpansionData(rawText, existingIds) {
     if (!isPlainObject(store)) {
       throw new Error(`${ctx} must be a plain JSON object.`);
     }
-    assertExactKeys(store, STORE_KEYS, ctx);
+    const optional = ["checked","visibleThrough"].filter(key=>Object.hasOwn(store,key));
+    assertExactKeys(store, [...STORE_KEYS,...optional], ctx);
 
     const id = assertNonEmptyString(store.id, `${ctx}.id`);
     if (!SLUG_PATTERN.test(id)) {
@@ -256,7 +258,10 @@ function parseExpansionData(rawText, existingIds) {
     }
     seenUrls.add(url);
 
-    stores.push({ id, brandKey, name, area, place, url });
+    const observed = Object.hasOwn(store,"checked") ? assertIsoDate(store.checked,ctx+".checked") : checked;
+    const visibleThrough = Object.hasOwn(store,"visibleThrough") ? assertIsoDate(store.visibleThrough,ctx+".visibleThrough") : null;
+    if (visibleThrough && (!Object.hasOwn(store,"checked") || visibleThrough < observed)) throw new Error("Invalid bounded offer: "+id);
+    stores.push({ id, brandKey, name, area, place, url, observed, visibleThrough });
   }
 
   return { checked, brands, stores };
@@ -264,14 +269,15 @@ function parseExpansionData(rawText, existingIds) {
 
 function renderCard(store, brand, checked) {
   const badge = BADGE_LABELS.get(brand.kind);
+  const bound = store.visibleThrough ? " data-visible-from=\"" + store.observed + "\" data-visible-through=\"" + store.visibleThrough + "\" hidden" : "";
   return [
-    `<article class="deal-card" id="${escapeHtml(store.id)}" data-area="${escapeHtml(store.area)}" data-kind="${escapeHtml(brand.kind)}">`,
+    `<article class="deal-card" id="${escapeHtml(store.id)}" data-area="${escapeHtml(store.area)}" data-kind="${escapeHtml(brand.kind)}"${bound}>`,
     `  <h2>${escapeHtml(store.name)}</h2>`,
     `  <p class="deal-area">${escapeHtml(store.place)}</p>`,
     `  <span class="deal-badge">${escapeHtml(badge)}</span>`,
     `  <p class="deal-benefit">${escapeHtml(brand.benefit)}</p>`,
     `  <p class="deal-conditions">${escapeHtml(brand.conditions)}</p>`,
-    `  <p class="deal-checked">確認日: ${escapeHtml(checked)}</p>`,
+    `  <p class="deal-checked">確認日: ${escapeHtml(store.observed)}${store.visibleThrough ? " / 掲載期限: " + store.visibleThrough + "（日本時間）" : ""}</p>`,
     `  <div class="deal-links">`,
     `    <a href="${escapeHtml(store.url)}" target="_blank" rel="noopener noreferrer">店舗情報</a>`,
     `    <a href="${escapeHtml(brand.url)}" target="_blank" rel="noopener noreferrer">特典の案内</a>`,

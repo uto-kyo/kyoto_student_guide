@@ -7,7 +7,7 @@ const get = name => readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const page=get('deals.html');
 const records=[...page.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)].map(([,attrs,body])=>{
  const data=Object.fromEntries([...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map(([,k,v])=>[k,v]));
- return {data,body,querySelectorAll:()=>[...body.matchAll(/<(?:h2|p class="deal-area"|p class="deal-benefit"|span class="deal-badge")>([^<]*)</g)].map(m=>({textContent:m[1]})),dataset:{area:data['data-area'],kind:data['data-kind'],review:data['data-review']},hidden:false};
+ return {data,body,querySelectorAll:()=>[...body.matchAll(/<(?:h2|p class="deal-area"|p class="deal-benefit"|span class="deal-badge")>([^<]*)</g)].map(m=>({textContent:m[1]})),dataset:{area:data['data-area'],kind:data['data-kind'],review:data['data-review'],visibleFrom:data['data-visible-from'],visibleThrough:data['data-visible-through']},hidden:false};
 });
 
 test('Pages navigation, original headings and self-contained deal cards',()=>{
@@ -17,11 +17,11 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,53);
- assert.equal(records.length,68);
+ assert.equal(expansion.stores.length,59);
+ assert.equal(records.length,74);
  assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,20);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,53);
- const areas=new Set(['matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south']);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,59);
+ const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
   assert.ok(areas.has(dataset.area));
@@ -41,11 +41,12 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
    addEventListener(k,f){this.events[k]=f;}}]));
  el['deal-list'].querySelectorAll=()=>records;
  el['filter-area'].options=[{value:'matsugasaki',textContent:'松ヶ崎・北山・京都北部'}];
- runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>el[id]}});
+ const DateForTest=class extends Date {static now(){return Date.parse('2027-01-01T00:00:00+09:00');}};
+ runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:DateForTest,document:{getElementById:id=>el[id]}});
  const visible=()=>records.filter(r=>!r.hidden);
  const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
  assert.equal(el['filter-form'].hidden,false);
- assert.equal(visible().length,records.length);
+ assert.equal(visible().length,68);
  set('filter-area','matsugasaki');
  assert.ok(visible().some(r=>r.data.id==='life-matsugasaki'));
  assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'));
@@ -56,12 +57,12 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.equal(visible().length,0);
  assert.equal(el['no-results'].hidden,false);
  el['empty-clear'].events.click();
- assert.equal(visible().length,records.length);
+ assert.equal(visible().length,68);
  assert.equal(el['no-results'].hidden,true);
  set('filter-review',true);
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
  el['filter-clear'].events.click();
- assert.equal(visible().length,records.length);
+ assert.equal(visible().length,68);
  el['filter-query'].value='マクドナルド　百万遍'; el['filter-query'].events.input();
  assert.deepEqual(visible().map(r=>r.data.id),['deal-mcd-26537']);
  el['filter-query'].value='まくどなるど　百万遍'; el['filter-query'].events.input();
@@ -70,4 +71,19 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
  assert.equal(visible().length,68);
+});
+
+test('JST date window excludes expired and future coupons without affecting undated records',()=>{
+ const ids=['deal-list','filter-form','filter-area','filter-kind','filter-review','filter-query','deal-count','no-results','filter-clear','empty-clear'];
+ const el=Object.fromEntries(ids.map(id=>[id,{value:'',hidden:true,checked:false,addEventListener(){}}]));
+ el['deal-list'].querySelectorAll=()=>records; el['filter-area'].options=[];
+ let ms;
+ const Clock=class extends Date {static now(){return ms;}};
+ for(const [instant,n] of [['2026-12-26T14:59:59.999Z',0],['2026-12-26T15:00:00Z',6],['2026-12-31T14:59:59.999Z',6],['2026-12-31T15:00:00Z',0]]){
+  ms=Date.parse(instant);
+  runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
+  assert.equal(records.filter(r=>r.dataset.visibleThrough&&!r.hidden).length,n,instant);
+  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,68,instant);
+ }
+ assert.match(page,/data-visible-through="2026-12-31" hidden>/);
 });
