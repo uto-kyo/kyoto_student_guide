@@ -27,6 +27,9 @@ function set(next,announce=false){
   }
   if(announce)$('sheetStatus').textContent='案内の高さ: '+labels[at];
 }
+export function showMapSheet(){
+  if(phone.matches)set(0);
+}
 export function opensSheet(on){
   if(phone.matches)set(on?2:preferred);
   else{
@@ -37,6 +40,11 @@ export function opensSheet(on){
 }
 export function setupSheet(){
   set(phone.matches?preferred:1);
+  $('sheetMap').addEventListener('click',()=>{
+    showMapSheet();
+    $('sheetStatus').textContent='地図優先';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>($('paper').hidden?$('street'):$('paper')).focus({preventScroll:true})));
+  });
   phone.addEventListener('change',()=>set(phone.matches?preferred:1));
   grip.addEventListener('click',e=>{
     if(blockClick&&e.detail!==0){blockClick=false;return;}

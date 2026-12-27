@@ -5,7 +5,8 @@ import {prices} from '../data/prices.js';
 import {walks} from '../data/tips.js';
 import {$,icon,link,select,esc} from './ui.js';
 import {setup,display} from './map.js';
-import {setupSheet,opensSheet} from './panel-sheet.js';
+import {routeFlow} from './route-flow.js';
+import {setupSheet,opensSheet,showMapSheet} from './panel-sheet.js';
 import {explore,toDoor} from './explore.js';
 import {options,money,today,unavailable,score,crowdNote,total,routeModeName} from './model.js';
 import {matches,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice,readPlan,serviceLabel} from './food.js';
@@ -98,6 +99,7 @@ function comparisons(){
   const noSort=!filter.order||['balance','crowd'].includes(filter.order);
   const first=(noSort?list.find(r=>r.via&&r.save>0&&r.extra<=15):null)||list[0];
   state.preview=first;
+  updateRouteFlow();
   $('lead').innerHTML=first?headline(first,base,list.length)+(filter.order==='crowd'?'<p class="small">混雑は全経路で未計測です。費用・時間で比較しています。</p>':''):'';
   $('rows').innerHTML=list.map(r=>`<button data-route="${r.id}" class="option ${r.id===first.id?'selected':''}">
     <span class="main">${r.title}<small>${r.base?'通常経路 ・ ':''}${r.outside?'徒歩'+r.outside+'分 ・ ':''}乗換${r.transfer}回${r.parking?' ・ 駐輪込み':''}</small>${filter.order==='crowd'?'<small>'+crowdNote(r,filter).note+'</small>':''}</span>
@@ -235,6 +237,17 @@ function placeView(p){
    ${fareAnchor?'<button data-dialog="cost" class="outline wide">交通費を含めて比較</button>':''}`;
 }
 
+function updateRouteFlow(){
+  const el=$('routeFlow');
+  if(!el)return;
+  const r=state.route||state.preview, rows=routeFlow(r);
+  const content=rows.length?
+    '<h2>経路の流れ</h2><p>'+esc(r.title)+'</p><ol>'+rows.map(step=>
+      '<li><span>'+esc(step.label)+'</span><strong>'+esc(step.value)+'</strong>'+
+      (Number.isFinite(step.minutes)?'<small>約'+step.minutes+'分</small>':'')+'</li>').join('')+'</ol>':
+    '<h2>経路の流れ</h2><p>'+(!state.route&&state.station==='matsu'?'目的地を選ぶと、経路をここに表示します。':'表示できる経路はありません。')+'</p>';
+  if(el.innerHTML!==content)el.innerHTML=content;
+}
 function render(street){
   const s=byId[state.station];
   state.spots=all.filter(p=>p.area===s.id);
@@ -247,7 +260,10 @@ function render(street){
     state.tab==='route'?routesView(s):state.tab==='places'?placesView():areaView(s))+
     '<button class="quiet" data-dialog="coverage">β版 ・ 実測0件／全駅の調査状況</button>'+
     '<button class="quiet" data-dialog="post">'+icon('plus')+s.name+'の情報を投稿</button>';
-  if($('rows'))comparisons();
+  if(state.tab==='route'){
+    panel.insertAdjacentHTML('afterbegin','<section id="routeFlow" aria-label="経路の流れ"></section>');
+  }
+  if($('rows'))comparisons();else updateRouteFlow();
   if($('spots'))filterShops();else display(state,street);
   panel.scrollTop=0;
 }
@@ -309,7 +325,9 @@ document.addEventListener('click',e=>{
   if(b.id==='walkOnly'){
     state.walk=!state.walk;
     state.trail=state.walk&&state.route.id==='kawara-shijo'?getTrail('east'):null;
-    expand(!state.walk);render(state.walk);
+    expand(!state.walk);
+    if(state.walk)showMapSheet();
+    render(state.walk);
     const toggle=$('walkOnly');
     toggle.focus({preventScroll:true});
     if(state.walk)panel.scrollTop+=toggle.getBoundingClientRect().top-panel.getBoundingClientRect().top;

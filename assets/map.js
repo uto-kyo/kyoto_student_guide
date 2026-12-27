@@ -10,7 +10,7 @@ const canvas=$('canvas'),paper=$('paper');
 const latlng=p=>[p.lat,p.lng];
 const base=document.createElement('canvas');
 base.id='streets';
-let map,state,street=false,zoom=1,frame,lastCanvasW=0,lastCanvasH=0;
+let map,state,street=false,zoom=1,frame,lastCanvasW=0,lastCanvasH=0,pendingFit=false;
 const pinChoice=new Map();
 const visiblePins=new Set();
 const pinEls=new Map();
@@ -498,6 +498,8 @@ function atlas(){
 }
 function fit(){
   if(!state)return;
+  if(mobileMap()&&!canvas.clientWidth){pendingFit=true;return;}
+  pendingFit=false;
   if(byId[state.station].localMap===false&&!state.place&&!state.focus)street=false;
   paper.hidden=$('legend').hidden=street;
   $('map').hidden=$('overlay').hidden=$('north').hidden=!street;
@@ -588,6 +590,8 @@ export function setup(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const nextSheet=document.querySelector('main').dataset.sheet, sheetChange=sheet!==nextSheet;
     sheet=nextSheet;
+    if(mobileMap()&&!w)return;
+    if(pendingFit){lastCanvasW=w;lastCanvasH=h;fit();return;}
     if(w===lastCanvasW&&h===lastCanvasH)return;
     const sameMobileWidth=mobileMap()&&lastCanvasW>0&&w===lastCanvasW;
     lastCanvasW=w;lastCanvasH=h;
