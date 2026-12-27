@@ -4,11 +4,15 @@ import {walks} from './tips.js';
 export const routes = [];
 const [K,T] = lines;
 function subway(end) {
+  if(end==='kokusaikaikan')return {end,path:['matsu',end],title:'烏丸線・国際会館行で1駅',fare:byId[end].fare,ride:byId[end].ride,transfer:0,mode:'rail',
+    refs:['fare','time','kokusaikaikan'],checked:byId[end].checked,outside:0,meters:0,estimateWaitOnly:true,
+    note:'松ヶ崎2番線から国際会館方面へ。公式標準2分。北行の発車時刻は未収録のため、待ち時間は参考値です。'};
+  const start=K.ids.indexOf('matsu');
   const eastWest = T.ids.includes(end) && end!=='oike';
   const connection = eastWest ? ['oike',end] : [];
   return {
-    end, path: eastWest ? [...K.ids.slice(0,K.ids.indexOf('oike')),...connection] :
-      K.ids.slice(0,K.ids.indexOf(end)+1),
+    end, path: eastWest ? [...K.ids.slice(start,K.ids.indexOf('oike')),...connection] :
+      K.ids.slice(start,K.ids.indexOf(end)+1),
     title: eastWest ? '烏丸御池で東西線に乗換' : '烏丸線で直通',
     fare:byId[end].fare,ride:byId[end].ride,transfer:eastWest?1:0,mode:'rail',
     refs:['fare','time'],checked, outside:0,meters:0,

@@ -287,7 +287,7 @@ function atlas(){
     const dir=({
       matsu:focus?'w':'n',kitayama:'n',sai:'n',castle:'s',nijo:'n',city:'n',kawara:'s',
       demachi:'e',seven:'e',gion:'e',sanjo:'e',east:'n',ima:'w',
-      mototanaka:'e',chayama:'e',ichijoji:'e',shugakuin:'e',takaragaike:'w',hachiman:'w',iwakura:'s',kino:'s',seika:'s'
+      mototanaka:'e',chayama:'e',ichijoji:'e',shugakuin:'e',kokusaikaikan:'w',takaragaike:'w',hachiman:'w',iwakura:'s',kino:'s',seika:'s'
     })[s.id]||'w';
     const main=active||origin;
     const radius=main?9:compact?4.6:6.5;

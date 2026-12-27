@@ -20,7 +20,7 @@ export const shops17=[
     access:'京都市バス5号系統 修学院道・修学院離宮道から各徒歩約8分。叡山電鉄 叡山本線 修学院駅から徒歩約10分。',
     hours:'通常 11:30〜18:00（L.O.17:30）。火・水定休。行事や弁当配達で変更あり。公式カレンダー要確認。'+notice},
   {...town(35.064279,135.781915,'https://geoshape.ex.nii.ac.jp/ka/resource/26/26103001322.html'),
-    id:'food-dorf',name:'コーヒーレストラン ドルフ',pinName:'ドルフ',type:'洋食',foodType:['洋食'],
+    area:'kokusaikaikan',id:'food-dorf',name:'コーヒーレストラン ドルフ',pinName:'ドルフ',type:'洋食',foodType:['洋食'],
     address:'京都市左京区岩倉東五田町4',source:'https://dorf-web.net/coffeerestaurantdorf/',
     access:'地下鉄烏丸線 国際会館駅から。徒歩分数は公式未確認。',
     hours:'通常 8:30〜20:00（L.O.19:00）。水曜定休・変更あり。'+notice}

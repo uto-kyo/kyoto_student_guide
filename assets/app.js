@@ -43,7 +43,7 @@ function conditions(){
   ${select('signal','地上徒歩の信号待ち',{'0':'加算なし','2':'合計2分','5':'合計5分'},filter.signal)}</div>
   <div class="grid">${select('connection','乗換先の待ち',{'4':'4分','2':'2分','8':'8分'},filter.connection??'4')}
   ${select('season','時期',{normal:'通常期',busy:'桜・紅葉の時期',festival:'祇園祭'},filter.season)}</div>
-  <p class="small">指定時刻から地下鉄ホームまで2分、バス停まで徒歩4分を見込み、初乗りのみ時刻表を使用。信号待ちは距離のある地上徒歩案に加算。年末年始・臨時便は対象外。</p>`;
+  <p class="small">指定時刻から地下鉄ホームまで2分、バス停まで徒歩4分を見込み、収録方向の初乗りのみ時刻表を使用。未収録方向は待ち時間の参考値を使用。信号待ちは距離のある地上徒歩案に加算。年末年始・臨時便は対象外。</p>`;
 }
 function suggestions(){
   const more=explore(state.station,passes,filter);
@@ -146,7 +146,7 @@ function detail(r){
     ${surface?'':routeLink(byId[r.via],byId[r.end])}`:r.outside?'<p class="small">徒歩距離は未確認</p>':''}
   <div id="walkInfo">${surface?'<p>地上案　'+r.meters+'m ・ 徒歩'+r.outside+'分＋信号'+r.signal+'分<br>松ヶ崎から計'+r.minutes+'分 ・ 阪急乗換比 '+delta(r)+'</p>'+walkGuide(state.trail,+filter.speed||75):state.walk?'<p>徒歩経路の形状は未確認です。目的駅周辺を表示しています。</p>':''}</div>
   <details><summary>歩く速さと乗換待ちを変えると</summary>${sensitivity}<small>指定した出発時刻と信号条件を固定。乗換なしでは乗換待ちを加算しません。</small></details><div class="tip">${!r.base&&r.savedRound===0?'この経路でも交通費は変わりません。':''}${guide}${weather}</div>
-  <p class="small">現地未実測 ・ ${r.checked} 確認。地下鉄は公式概算、市バスと阪急は検索例。時刻指定なしでは初乗り待ちは鉄道4分、バス15分と仮定。構内4分、乗換移動は1回4分。徒歩距離は通りに沿った概算。路線図は模式表示。地上の矢印はOSM歩道網の参考線です。</p>
+  <p class="small">現地未実測 ・ ${r.checked} 確認。地下鉄は公式概算、市バスと阪急は検索例。時刻を指定しない場合や方向別時刻表が未収録の場合、初乗り待ちは鉄道4分、バス15分と仮定。構内4分、乗換移動は1回4分。徒歩距離は通りに沿った概算。路線図は模式表示。地上の矢印はOSM歩道網の参考線です。</p>
   ${refs(r.refs)} ${r.mode==='rail'?link('https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/021200.htm','松ヶ崎駅の時刻表'):''}<button class="quiet" data-dialog="crowd">混雑傾向と出典</button>`;
 }
 function areaView(s){
