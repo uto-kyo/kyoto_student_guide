@@ -73,12 +73,13 @@ test('提供時間ありの条件は商品に適用。未確認、施設のみ�
   for(const mealDay of [1,2,3,4,5]){
     const f={...noon,mealDay};
     const rows=meals.filter(p=>match(p,f));
-    assert.equal(rows.length,[34,39,39,39,40][mealDay-1]+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3));
+    assert.equal(rows.length,[34,39,39,39,40][mealDay-1]+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3)+Number(mealDay!==1));
     assert.equal(rows.some(p=>p.id==='food-dana-choga-shichiku'),mealDay!==3);
     assert.ok(!rows.some(p=>p.id==='food-chabana-kitaoji-horikawa'));
     assert.equal(rows.some(p=>p.id==='food-pizzeria-otto-utano'),[2,5].includes(mealDay));
     assert.ok(rows.some(p=>p.id==='food-brownie-higashino')&&rows.some(p=>p.id==='food-maha-sagaarashiyama'));
     assert.equal(rows.some(p=>p.id==='food-torisei-yodo'),mealDay!==1);
+    assert.equal(rows.some(p=>p.id==='food-yakiya-tanbaguchi'),mealDay!==1);
     assert.ok(rows.some(p=>p.id==='food-cafe-manoir-saiin')); // 個店の平日ランチのみ。
     for(const p of rows){
       const chosen=matchingMeal(p,f);
