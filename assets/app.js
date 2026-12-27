@@ -5,6 +5,7 @@ import {prices} from '../data/prices.js';
 import {walks} from '../data/tips.js';
 import {$,icon,link,select,esc} from './ui.js';
 import {setup,display} from './map.js';
+import {addWinterMark} from './season.js';
 import {routeFlow} from './route-flow.js';
 import {setupSheet,opensSheet,showMapSheet} from './panel-sheet.js';
 import {explore,toDoor} from './explore.js';
@@ -367,6 +368,7 @@ panel.addEventListener('input',e=>{
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const refreshBudget=dialogs(all,state,passes,refs);
 setupSheet();setup();render(false);
+addWinterMark(document.querySelector('.wordmark'));
 
 // Keep open facility records accurate across a time boundary.
 const availabilityKey=()=>today()+all.filter(p=>p.window).map(p=>unavailable(p)).join('|');
