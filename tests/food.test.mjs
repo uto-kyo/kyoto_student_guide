@@ -1,3 +1,4 @@
+import {shops51} from '../data/food-51.js';
 import {shops50} from '../data/food-50.js';
 import {shops49} from '../data/food-49.js';
 import {shops48} from '../data/food-48.js';
@@ -46,10 +47,10 @@ test('食事台帳の同住所・同座標は別店舗を確認した施設だ�
   assert.deepEqual(duplicates(p=>norm(p.name)),[]);
   assert.deepEqual(duplicates(p=>norm(p.address)),[['food-hana-nijo','food-odu-bivi-nijo','food-takabashi-bivi-nijo'],['food-ogiso','food-otoya']]);
   const shared=[['food-ars','food-veritas']];
-  assert.deepEqual(duplicates(p=>[p.lat,p.lng].join(',')),[...shared,['food-gyukaku-gojo','food-marugame-aeon-gojo']]);
+  assert.deepEqual(duplicates(p=>[p.lat,p.lng].join(',')),[...shared,['food-maru-rakuhoku','food-meat-hiro-rakuhoku'],['food-gyukaku-gojo','food-marugame-aeon-gojo']]);
   assert.deepEqual(duplicates(p=>p.osmId||p.id),shared);
   assert.deepEqual(meals.filter(p=>!p.osmId).map(p=>p.id).sort(),
-    ['food-coco-ichijoji','food-coco-kita','food-coco-shimogamo','food-dorf','food-earth-kita','food-fucho','food-fujiyoshi-kitashirakawa','food-gonta-shishigatani','food-gonzo','food-kanbaikan','food-karky','food-katsukura-ginkakuji','food-kitchen-nakao','food-kutsurogi','food-kyoya','food-meien','food-minagawa-kitashirakawa','food-nakanaka-ichijoji','food-purukogi','food-roku','food-sansan-jodoji','food-seikatei','ortus','saiz-hyaku','saiz-kawa','saiz-kita','saiz-shijo',...shops23.map(p=>p.id),...shops24.map(p=>p.id),...shops25.map(p=>p.id),...shops26.map(p=>p.id),...shops27.map(p=>p.id),...shops28.map(p=>p.id),...shops29.map(p=>p.id),...shops30.map(p=>p.id),...shops31.map(p=>p.id),...shops32.map(p=>p.id),...shops33.map(p=>p.id),...shops34.map(p=>p.id),...shops35.map(p=>p.id),...shops36.map(p=>p.id),...shops37.map(p=>p.id),...shops38.map(p=>p.id),...shops39.map(p=>p.id),...shops40.map(p=>p.id),...shops41.map(p=>p.id),...shops42.map(p=>p.id),...shops43.map(p=>p.id),...shops44.map(p=>p.id),...shops45.map(p=>p.id),...shops46.map(p=>p.id),...shops47.map(p=>p.id),...shops48.map(p=>p.id),...shops49.map(p=>p.id),...shops50.map(p=>p.id)].sort());
+    ['food-coco-ichijoji','food-coco-kita','food-coco-shimogamo','food-dorf','food-earth-kita','food-fucho','food-fujiyoshi-kitashirakawa','food-gonta-shishigatani','food-gonzo','food-kanbaikan','food-karky','food-katsukura-ginkakuji','food-kitchen-nakao','food-kutsurogi','food-kyoya','food-meien','food-minagawa-kitashirakawa','food-nakanaka-ichijoji','food-purukogi','food-roku','food-sansan-jodoji','food-seikatei','ortus','saiz-hyaku','saiz-kawa','saiz-kita','saiz-shijo',...shops23.map(p=>p.id),...shops24.map(p=>p.id),...shops25.map(p=>p.id),...shops26.map(p=>p.id),...shops27.map(p=>p.id),...shops28.map(p=>p.id),...shops29.map(p=>p.id),...shops30.map(p=>p.id),...shops31.map(p=>p.id),...shops32.map(p=>p.id),...shops33.map(p=>p.id),...shops34.map(p=>p.id),...shops35.map(p=>p.id),...shops36.map(p=>p.id),...shops37.map(p=>p.id),...shops38.map(p=>p.id),...shops39.map(p=>p.id),...shops40.map(p=>p.id),...shops41.map(p=>p.id),...shops42.map(p=>p.id),...shops43.map(p=>p.id),...shops44.map(p=>p.id),...shops45.map(p=>p.id),...shops46.map(p=>p.id),...shops47.map(p=>p.id),...shops48.map(p=>p.id),...shops49.map(p=>p.id),...shops50.map(p=>p.id),...shops51.map(p=>p.id)].sort());
 });
 test('全食事の価格根拠と予算・合計への算入を照合',()=>{
   for(const p of all.filter(p=>p.category==='食事')){
@@ -160,10 +161,10 @@ test('食事の資格の相互排他、予算境界、組合員の別商品と�
   }
 });
 test('店舗の一食価格だけで上限を判定し、参考・条件付き価格を除外',()=>{
-  assert.equal(find({}).length,409);
+  assert.equal(find({}).length,421);
   assert.deepEqual(find({budget:'500'}).map(p=>p.id),['food-nakau-kita','food-nakau-kyoto','food-marugame-kyoto','food-maru-city','food-hotto-sai','food-hotto-nana','food-marugame-aeon-gojo','food-nakau-nishikyogoku','food-nomidokoro-ai','food-nakau-ryudai-fukakusa']);
-  assert.equal(find({budget:'800'}).length,115+openHamac+openFucho);
-  assert.equal(find({budget:'1000'}).length,242+openHamac+openFucho);
+  assert.equal(find({budget:'800'}).length,117+openHamac+openFucho);
+  assert.equal(find({budget:'1000'}).length,249+openHamac+openFucho);
   assert.equal(find({budget:'unknown'}).length,94);
   assert.equal(find({budget:'800',genre:'弁当'}).length,8);
   assert.equal(find({budget:'500',genre:'丼'}).length,4);
@@ -202,8 +203,8 @@ test('期間外でも白飯の増量は有効。ざるの価格はかけ・ぶ�
 });
 test('500〜800円の実額と注文締切。店数、商品数、800円以下の店舗数を別に確認',()=>{
   const items=find({}).flatMap(p=>p.items||[]).filter(i=>i.regular!=null);
-  assert.equal(items.length,436);
-  assert.equal(items.filter(i=>i.regular>=500&&i.regular<=800).length,176);
+  assert.equal(items.length,448);
+  assert.equal(items.filter(i=>i.regular>=500&&i.regular<=800).length,178);
   const cost=(id,day,time)=>total(matchingMeal(shop(id),{mealDay:day,mealTime:time}),{round:0});
   assert.equal(cost('akky',3,'14:29'),700);
   assert.equal(cost('akky',3,'14:30'),null);
@@ -238,7 +239,7 @@ test('同一条件の通常ラーメンを比較し、別商品の学割を差�
 });
 test('参考額は希望時の予算検索に限定し、最低額・旧価格は除く',()=>{
   const meals=find({});
-  for(const [budget,count] of [['500',20],['800',135+openHamac+openFucho],['1000',263+openHamac+openFucho],['unknown',94]]){
+  for(const [budget,count] of [['500',20],['800',137+openHamac+openFucho],['1000',270+openHamac+openFucho],['unknown',94]]){
     assert.equal(find({budget,includeReference:true}).length,count);
   }
   assert.equal(find({find:'松屋',budget:'500',includeReference:true}).length,3);
@@ -247,7 +248,7 @@ test('参考額は希望時の予算検索に限定し、最低額・旧価格�
   assert.equal(find({budget:'500',genre:'丼',includeReference:true}).length,14);
   assert.equal(find({find:'サイゼリヤ',budget:'500',includeReference:true}).length,0);
   assert.equal(find({find:'ハイカラ',budget:'800',includeReference:true}).length,0);
-  assert.deepEqual(['verified','reference','past','conditional','unknown','outside'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[313+openHamac+openFucho,25,23,18,28,2-openHamac-openFucho]);
+  assert.deepEqual(['verified','reference','past','conditional','unknown','outside'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[325+openHamac+openFucho,25,23,18,28,2-openHamac-openFucho]);
   for(const p of meals.filter(p=>p.reference||p.historical)){
     assert.equal(budgetPrice(p),null);
     const mock={...p,price:480,regular:480,surcharge:0,meal:true};
@@ -274,8 +275,8 @@ test('同じ店舗でも注文商品・学割条件を分ける',()=>{
 });
 test('範囲・料理・商品名を同じ一食に適用する',()=>{
   const range={budget:'500to800'};
-  assert.equal(find(range).length,112+openHamac+openFucho);
-  assert.equal(find({...range,includeReference:true}).length,122+openHamac+openFucho);
+  assert.equal(find(range).length,114+openHamac+openFucho);
+  assert.equal(find({...range,includeReference:true}).length,124+openHamac+openFucho);
   assert.equal(find({...range,find:'のり弁当'}).length,3); // しゃけのり弁当は範囲内
   assert.equal(find({...range,find:'釜玉うどん'}).length,2); // 明太釜玉うどん
   assert.equal(find({...range,find:'ぶっかけ'}).length,1);
@@ -420,7 +421,7 @@ test('吉田・北白川の食事と別支店の値段・時間帯を区別す�
 
 test('二条・千本丸太町と出町柳の14店を加えた当時の店舗群を維持',()=>{
   assert.deepEqual(shops36.map(p=>mealPrice(selectMeal(all.find(a=>a.id===p.id),'meal'))),[600,1150,850,1000,1150,800,800,600,900,990,1000,820,550,1300]);
-  assert.equal(all.filter(p=>p.category==='食事').length,409);
+  assert.equal(all.filter(p=>p.category==='食事').length,421);
   assert.ok(find({find:'千本丸太町'}).some(p=>p.id==='food-kawano-senbon'));
   assert.ok(find({find:'出町柳',budget:'800'}).some(p=>p.id==='food-inoue-gyoza-demachi'));
 });
@@ -512,4 +513,15 @@ test('South and northern adds distinguish lunch pricing and named meal sets',()=
  assert.equal(mealPrice(matchingMeal(a,{mealDay:2,mealTime:'13:00'})),1200);
  assert.equal(mealPrice(matchingMeal(a,{mealDay:2,mealTime:'18:00'})),null);
  assert.equal(all.find(p=>p.id==='food-machigatta-kyoto').items[0].regular,650);
+});
+
+test('Verified campus and western corridor batch distinguishes normal price and physical premises',()=>{
+ assert.equal(shops51.length,12);
+ const spot=id=>all.find(p=>p.id===id);
+ assert.equal(spot('food-yoshoku-kobo-omiya').items[0].regular,715);
+ assert.equal(spot('food-meat-hiro-rakuhoku').items[0].regular,1167);
+ assert.match(spot('food-meat-hiro-rakuhoku').address,/B1/);
+ assert.match(spot('food-maru-rakuhoku').address,/2階/);
+ assert.match(spot('food-meat-hiro-rakuhoku').position,/館内/);
+ assert.equal(spot('food-samjhana-takano').items[0].regular,1000);
 });
