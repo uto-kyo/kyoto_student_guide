@@ -1,3 +1,4 @@
+import {costEligible,costRoutes} from '../assets/dialogs.js';
 import {shops72} from '../data/food-72.js';
 import {shops73} from '../data/food-73.js';
 import {shops74} from '../data/food-74.js';
@@ -1262,4 +1263,15 @@ test('New Kyoto stores distinguish checked meal totals from common reference pri
 
 test('Kyoto daily meals and the limited reference amount retain their separate treatment',()=>{
  assert.deepEqual(shops140.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[490,490,490,490,490,490,490,490,490,490,490,490,490,823,390,390,693,693,693,530,900,null]);
+});
+
+test('運賃起点未登録でも確認済みの食事額は単体の予算比較に含める',()=>{
+ const p=all.find(p=>p.id==='food-ponzuji-fukakusa');
+ const a=matchingMeal(p,{});
+ assert.equal(costEligible(p),true);
+ assert.deepEqual(costRoutes(p,{}),[]);
+ assert.equal(total(a,{round:0}),600);
+ assert.equal(total(a,costRoutes(p,{})[0]),null);
+ assert.equal(total({...a,reference:true},{round:0}),null);
+ assert.equal(total({...a,price:null},{round:0}),null);
 });

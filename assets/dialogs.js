@@ -15,9 +15,11 @@ export function costSelection(place){
   const plan={...readPlan('costMeal'),audience};
   return selectMeal({...qualify(place,audience),plan},$('mealItem')?.value,audience);
 }
+export const costEligible=p=>p.category!=='駐輪場'&&(p.category==='食事'||hasFareAnchor(p));
+export const costRoutes=(p,passes)=>hasFareAnchor(p)?fareChoices(p.area,passes):[];
 function budget(all,state,passes,routes){
   const plan=state.place?.plan||($('spots')?{...readPlan('meal'),audience:$('audience').value}:{});
-  const eligible=all.filter(p=>p.category!=='駐輪場'&&hasFareAnchor(p));
+  const eligible=all.filter(costEligible);
   const start=eligible.find(p=>p.id===state.place?.id);
   $('body').innerHTML=`<p>1人分の利用料金と松ヶ崎からの往復費用を足します。定期券の入力額を適用します。</p>
     <div class="grid cost-filter-grid">
@@ -54,7 +56,7 @@ function budget(all,state,passes,routes){
     const rows=eligible.filter(p=>(!area||p.area===area)&&(!selectedPurpose||purpose(p)===selectedPurpose)
       &&(!genre||p.category==='食事'&&types(p).includes(genre))).map(original=>{
       const p=matchingMeal(original,f);
-      if(included&&!fareByArea.has(p.area))fareByArea.set(p.area,fareChoices(p.area,passes));
+      if(included&&!fareByArea.has(p.area))fareByArea.set(p.area,costRoutes(p,passes));
       const choices=fareByArea.get(p.area)||[];
       const route=included?(choices.find(r=>r.id===routes.get(p.id))||choices.find(r=>r.base)||choices[0]):{round:0};
       const sum=total(p,route,p.category==='食事'?'price':'regular',included?$('extraFee').valueAsNumber:0);
@@ -116,7 +118,7 @@ function budget(all,state,passes,routes){
       $('terms').insertAdjacentHTML('beforeend','<label>利用開始日時（日本時間）<input type="datetime-local" id="booking" value="'+useTime()+'"></label><small>30分すべてが対象時間に入る場合に計算。最終開始は18:30。過去の日時は当時の試算です。</small>');
     }
     $('budgets').innerHTML=ps.map(p=>{
-      const choices=fareChoices(p.area,passes);
+      const choices=costRoutes(p,passes);
       fares.set(p.id,choices);
       const saved=p.category==='食事'&&choices.find(r=>r.id===routes.get(p.id));
       return `<article class="rule"><h3>${p.name}</h3>
@@ -139,7 +141,9 @@ function budget(all,state,passes,routes){
       const extra=$('extraFee').valueAsNumber;
       const at=$('booking')?.value;
       const reason=unavailable(p,at);
-      const sum=total(p,r,kind,extra,at);
+      const included=$('costBasis').value==='trip';
+      $('via-'+p.id).closest('label').hidden=!included||!fares.get(p.id).length;
+      const sum=total(p,included?r:{round:0},kind,included?extra:0,at);
       const {kind:origin,label,value}=priceInfo(p);
       if(origin==='outside'){
         $('result-'+p.id).innerHTML='<small>'+esc(label)+'</small><b class="money">合計　対象外</b>';
@@ -150,10 +154,10 @@ function budget(all,state,passes,routes){
         selected?.regular===null&&selected.student!=null?'<small>学生限定です。対象の場合のみ「学割を試算」を選択してください。</small>':
         '<small>'+label+' '+value+'　支店の一食価格が未確認のため合計しません。</small>';
       if(p.category==='食事'&&!priced){
-        $('result-'+p.id).innerHTML=note+'<small>往復 '+money(r?.round)+'</small><b class="money">合計　未確認</b>';
+        $('result-'+p.id).innerHTML=note+(included?'<small>往復 '+money(r?.round)+'</small>':'')+'<b class="money">合計　未確認</b>';
         continue;
       }
-      $('result-'+p.id).innerHTML=note+`<small>${reason?reason+' ・ 料金を適用できません':'利用 '+money(p[kind])+' ＋ 往復 '+money(r?.round)+' ＋ 必須 '+money(p.surcharge)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null)}</small>
+      $('result-'+p.id).innerHTML=note+`<small>${reason?reason+' ・ 料金を適用できません':'利用 '+money(p[kind])+' ＋ 必須 '+money(p.surcharge)+(included?' ＋ 往復 '+money(r?.round)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null):'')}</small>
         <b class="money">合計　${reason?'対象外':money(sum)}</b>`;
     }
   }
