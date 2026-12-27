@@ -1,3 +1,4 @@
+import {shops48} from '../data/food-48.js';
 import {shops47} from '../data/food-47.js';
 import {shops46} from '../data/food-46.js';
 import {shops45} from '../data/food-45.js';
@@ -192,7 +193,7 @@ for(const p of places){
     check(p.foodType?.length&&p.foodType.every(g=>genres.includes(g)),p.id);
     if(p.positionSource){
       url(p.positionSource);text(p,['position']);
-      check(!p.osmId&&(p.areaOnly?['food-meien','food-kyoya','food-kanbaikan','food-gonzo','food-earth-kita','food-fucho','food-coco-shimogamo','food-coco-ichijoji','food-coco-kita','food-karky','food-purukogi','food-roku','food-dorf']:['food-kutsurogi','food-seikatei','food-gonta-shishigatani','food-kitchen-nakao','food-fujiyoshi-kitashirakawa','food-sansan-jodoji','food-katsukura-ginkakuji','food-nakanaka-ichijoji','food-minagawa-kitashirakawa',...shops23.map(p=>p.id),...shops24.map(p=>p.id),...shops25.map(p=>p.id),...shops26.map(p=>p.id),...shops27.map(p=>p.id),...shops28.map(p=>p.id),...shops29.map(p=>p.id),...shops30.map(p=>p.id),...shops31.map(p=>p.id),...shops32.map(p=>p.id),...shops33.map(p=>p.id),...shops34.map(p=>p.id),...shops35.map(p=>p.id),...shops36.map(p=>p.id),...shops37.map(p=>p.id),...shops38.map(p=>p.id),...shops39.map(p=>p.id),...shops40.map(p=>p.id),...shops41.map(p=>p.id),...shops42.map(p=>p.id),...shops43.map(p=>p.id),...shops44.map(p=>p.id),...shops45.map(p=>p.id),...shops46.map(p=>p.id),...shops47.map(p=>p.id)]).includes(p.id),p.id);
+      check(!p.osmId&&(p.areaOnly?['food-meien','food-kyoya','food-kanbaikan','food-gonzo','food-earth-kita','food-fucho','food-coco-shimogamo','food-coco-ichijoji','food-coco-kita','food-karky','food-purukogi','food-roku','food-dorf']:['food-kutsurogi','food-seikatei','food-gonta-shishigatani','food-kitchen-nakao','food-fujiyoshi-kitashirakawa','food-sansan-jodoji','food-katsukura-ginkakuji','food-nakanaka-ichijoji','food-minagawa-kitashirakawa',...shops23.map(p=>p.id),...shops24.map(p=>p.id),...shops25.map(p=>p.id),...shops26.map(p=>p.id),...shops27.map(p=>p.id),...shops28.map(p=>p.id),...shops29.map(p=>p.id),...shops30.map(p=>p.id),...shops31.map(p=>p.id),...shops32.map(p=>p.id),...shops33.map(p=>p.id),...shops34.map(p=>p.id),...shops35.map(p=>p.id),...shops36.map(p=>p.id),...shops37.map(p=>p.id),...shops38.map(p=>p.id),...shops39.map(p=>p.id),...shops40.map(p=>p.id),...shops41.map(p=>p.id),...shops42.map(p=>p.id),...shops43.map(p=>p.id),...shops44.map(p=>p.id),...shops45.map(p=>p.id),...shops46.map(p=>p.id),...shops47.map(p=>p.id),...shops48.map(p=>p.id)]).includes(p.id),p.id);
     }else check(/^[nw][1-9]\d*$/.test(p.osmId),p.id);
     date(p.located);
     if(q.uncertainDays){
