@@ -66,6 +66,7 @@ import {transit136} from './food-136.js';
 import {transit137} from './food-137.js';
 import {transit138} from './food-138.js';
 import {transit139} from './food-139.js';
+import {transit140} from './food-140.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -135,7 +136,7 @@ export const services={
   kyotoBusWest5:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西5号系統',stops:['国道沓掛口','桂坂口'],source:city+'busdia/hyperdia/34340001.htm',aliases:['西5号系統','市バス西5']},
   16:bus(16,['地下鉄十条駅前','十条油小路']),
   kyotoBusWest3:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西3号系統',stops:['洛西バスターミナル','境谷大橋'],source:city+'busdia/hyperdia/79920005.htm',aliases:['西3号系統','市バス西3']},
-  13:bus(13,['吉祥院長田町','久世橋西詰','久世殿城町','久世大藪町']),
+  13:bus(13,['吉祥院長田町','吉祥院西ノ茶屋町','久世橋西詰','久世殿城町','久世大藪町']),
   42:bus(42,['吉祥院前田町','吉祥院天満宮前','吉祥院池田町','久世橋西詰','中久世']),
   43:bus(43,['石原団地前','吉祥院前田町']),
   kyotoBusNorth1:cityBus('京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
@@ -178,7 +179,8 @@ export const services={
   1:bus(1,['玄琢下','紫野泉堂町','山ノ前町','佛教大学前','北大路バスターミナル','出町柳駅前']),
   4:bus(4,['松ヶ崎駅前','河原町今出川','河原町正面','北園町','一本松','府立医大病院前','荒神口','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
   5:bus(5,['京都駅前','岡崎公園 美術館・平安神宮前','銀閣寺道','北白川別当町','上終町・瓜生山学園 京都芸術大学前','一乗寺木ノ本町','東山三条','東天王町','浄土寺','修学院道','修学院離宮道']),
-  33:bus(33,['公会堂前','葛野大路八条','西京極小学校前','桂大橋','三ノ宮']),
+  33:bus(33,['公会堂前','葛野大路八条','西京極小学校前','桂大橋','樫原','三ノ宮']),
+  69:bus(69,['梅津石灘町','樫原']),
   80:bus(80,['太秦天神川駅前','西京極運動公園前']),
   32:bus(32,['四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前','銀閣寺前']),
   9:bus(9,['京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内']),
@@ -508,3 +510,4 @@ for (const row of transit136) at(...row);
 for (const row of transit137) at(...row);
 for (const row of transit138) at(...row);
 for (const row of transit139) at(...row);
+for (const row of transit140) at(...row);
