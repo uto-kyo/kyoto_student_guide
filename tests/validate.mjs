@@ -286,7 +286,10 @@ for(const s of stations){
   const cell=cells.includes(Math.floor(100*s.lat)+'-'+Math.floor(100*s.lng)+'.json');
   if(s.localMap===false){
     check(!cell,s.id+' は地図収録区画');
-    check(sources['eiden_'+s.id]?.[1]?.startsWith('https://eizandensha.co.jp/guide/station/'),s.id+' の代替となる公式駅案内');
+    const officialFallback=s.id==='uzumasa-tenjingawa'
+      ? sources.uzumasaTenjingawa?.[1]==='https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0139.htm'
+      : sources['eiden_'+s.id]?.[1]?.startsWith('https://eizandensha.co.jp/guide/station/');
+    check(officialFallback,s.id+' の代替となる公式駅案内');
   }else check(cell,s.id);
 }
 for(const file of cells){

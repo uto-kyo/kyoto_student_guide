@@ -51,7 +51,7 @@ test('全駅で未観測の混雑に評価点を付けない',()=>{
 });
 test('全駅の調査状況に未登録・未確認を含める',()=>{
   assert.deepEqual(coverage.map(c=>c.id),stations.map(s=>s.id));
-  assert.equal(coverage.filter(c=>!c.exits).length,24);
+  assert.equal(coverage.filter(c=>!c.exits).length,25);
   assert.equal(coverage.flatMap(c=>c.missing).length,4);
   assert.equal(coverage.flatMap(c=>c.prices).length,places.filter(p=>prices[p.id].price==null).length);
   assert.equal(coverage.reduce((n,c)=>n+c.paths,0),footpaths.length);
