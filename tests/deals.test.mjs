@@ -32,10 +32,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,64);
- assert.equal(records.length,79);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,24);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,64);
+ assert.equal(expansion.stores.length,69);
+ assert.equal(records.length,84);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,28);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,69);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -61,7 +61,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  const visible=()=>records.filter(r=>!r.hidden);
  const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
  assert.equal(el['filter-form'].hidden,false);
- assert.equal(visible().length,73);
+ assert.equal(visible().length,78);
  set('filter-area','matsugasaki');
  assert.ok(visible().some(r=>r.data.id==='life-matsugasaki'));
  assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'));
@@ -75,7 +75,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.equal(visible().length,0);
  assert.equal(el['no-results'].hidden,false);
  el['empty-clear'].events.click();
- assert.equal(visible().length,73);
+ assert.equal(visible().length,78);
  assert.equal(el['no-results'].hidden,true);
  set('filter-kind','age');
  assert.deepEqual(visible().map(r=>r.data.id),['deal-demachiza']);
@@ -83,7 +83,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  set('filter-review',true);
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
  el['filter-clear'].events.click();
- assert.equal(visible().length,73);
+ assert.equal(visible().length,78);
  el['filter-query'].value='マクドナルド　百万遍'; el['filter-query'].events.input();
  assert.deepEqual(visible().map(r=>r.data.id),['deal-mcd-26537']);
  el['filter-query'].value='まくどなるど　百万遍'; el['filter-query'].events.input();
@@ -91,7 +91,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  el['filter-query'].value='https://'; el['filter-query'].events.input();
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
- assert.equal(visible().length,73);
+ assert.equal(visible().length,78);
 });
 
 test('JST date window excludes expired and future coupons without affecting undated records',()=>{
@@ -104,7 +104,7 @@ test('JST date window excludes expired and future coupons without affecting unda
   ms=Date.parse(instant);
   runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
   assert.equal(records.filter(r=>r.dataset.visibleThrough&&!r.hidden).length,n,instant);
-  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,73,instant);
+  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,78,instant);
  }
  assert.match(page,/data-visible-through="2026-12-31" hidden>/);
 });
@@ -126,3 +126,5 @@ test('facility benefits distinguish enrollment from student ID only',()=>{
  assert.match(museum.body,/在籍する学生は観覧無料/);
  assert.match(museum.body,/KYO-DENT登録は不要/);
 });
+
+test('Daikoku coupon is a source notice, not a verified branch discount',()=>{ const r=records.find(r=>r.data.id==='deal-daikoku-coupon'); assert.equal(r.dataset.kind,'coupon'); assert.match(r.body,/100円/); assert.match(r.body,/明記されていません/); assert.doesNotMatch(r.body,/伏見桃山|東福寺/); assert.ok(!groups.some(g=>g.body.includes('deal-daikoku-coupon'))); });
