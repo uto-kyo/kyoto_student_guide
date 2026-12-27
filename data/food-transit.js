@@ -62,6 +62,7 @@ import {transit132} from './food-132.js';
 import {transit133} from './food-133.js';
 import {transit134} from './food-134.js';
 import {transit135} from './food-135.js';
+import {transit136} from './food-136.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -163,7 +164,7 @@ export const services={
   keihanKeishin:rail('京阪電気鉄道','京阪京津線',['御陵','京阪山科','四宮','追分'],'https://www.keihan.co.jp/traffic/station/502/info.html',['京津線']),
   keihan:rail('京阪電気鉄道','鴨東線',['三条','神宮丸太町','出町柳'],
     'https://www.keihan.co.jp/traffic/station/noriba/',['京阪電車','京阪鴨東線']),
-  keihanMain:rail('京阪電気鉄道','京阪本線',['三条','清水五条','神宮丸太町','七条','東福寺','伏見稲荷','龍谷大前深草','藤森','墨染','丹波橋','伏見桃山','中書島','淀'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
+  keihanMain:rail('京阪電気鉄道','京阪本線',['三条','祇園四条','清水五条','神宮丸太町','七条','東福寺','伏見稲荷','龍谷大前深草','藤森','墨染','丹波橋','伏見桃山','中書島','淀'],'https://www.keihan.co.jp/traffic/station/',['京阪電車']),
   kintetsuKyoto:rail('近畿日本鉄道','近鉄京都線',['京都','東寺','十条','伏見','向島'],'https://www.kintetsu.co.jp/station/',['近鉄']),
   jrNara:rail('JR西日本','JR奈良線',['京都','東福寺','JR藤森'],'https://eki.jr-odekake.net/top?id=0621616',['奈良線','JR奈良線']),
   jrBiwako:rail('JR西日本','JR琵琶湖線',['京都','山科','大津'],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['琵琶湖線','JR東海道本線']),
@@ -499,3 +500,4 @@ for (const row of transit132) at(...row);
 for (const row of transit133) at(...row);
 for (const row of transit134) at(...row);
 for (const row of transit135) at(...row);
+for (const row of transit136) at(...row);
