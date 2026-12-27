@@ -63,6 +63,7 @@ import {transit133} from './food-133.js';
 import {transit134} from './food-134.js';
 import {transit135} from './food-135.js';
 import {transit136} from './food-136.js';
+import {transit137} from './food-137.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -137,7 +138,7 @@ export const services={
   43:bus(43,['石原団地前','吉祥院前田町']),
   kyotoBusNorth1:cityBus('京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
   kyotoBusSpecial13:cityBus('京都市バス 特13号系統',['吉祥院車道町','東土川橋'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
-  19:bus(19,['京都駅前','市民防災センター前','国道赤池','国道大手筋']),
+  19:bus(19,['京都駅前','市民防災センター前','国道赤池','下鳥羽城ノ越町','国道大手筋']),
   20:bus(20,['下三栖','横大路車庫前','菱川']),
   81:bus(81,['下三栖','横大路車庫前']),
   29:bus(29,['国道三ノ宮','国道中山']),
@@ -502,3 +503,4 @@ for (const row of transit133) at(...row);
 for (const row of transit134) at(...row);
 for (const row of transit135) at(...row);
 for (const row of transit136) at(...row);
+for (const row of transit137) at(...row);
