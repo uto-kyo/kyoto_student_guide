@@ -18,7 +18,7 @@ test('鞍馬方面5駅は公式の駅順・運賃・昼間標準時分で到達�
    assert.ok(byId[id].lat>35.05&&byId[id].lng>135.76&&xy[id].length===2);
    assert.ok(only.note.includes('宝ケ池での乗換は不要'));
  }
- assert.equal(routes.length,55);
+ assert.equal(routes.length,56);
  assert.deepEqual(newStops.filter(([id])=>byId[id].localMap===false).map(([id])=>id),['iwakura','kino','seika']);
  assert.deepEqual(lines.find(l=>l.id==='R').ids.slice(-5),newStops.map(x=>x[0]));
 });

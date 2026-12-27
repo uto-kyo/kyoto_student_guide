@@ -28,8 +28,8 @@ test('注意情報は条件に依存し、方向の異なる混雑を転用し�
   assert.equal(crowdNote(bus,{time:'720'}).status,'混雑未確認');
   assert.equal(crowdNote(rail,{time:'480'}).status,'混雑未確認');
 });
-test('55経路に拡張後も、既存と重ならない手前駅案に絞る',()=>{
-  assert.equal(routes.length,55);
+test('56経路に拡張後も、既存と重ならない手前駅案に絞る',()=>{
+  assert.equal(routes.length,56);
   const k=explore('kyoto');
   assert.ok(k.some(r=>r.title.includes('烏丸御池')&&r.cost===260));
   assert.ok(k.every(r=>!r.title.startsWith('地下鉄で四条')));

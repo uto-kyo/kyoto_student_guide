@@ -4,7 +4,7 @@ import {routes} from '../data/routes.js';
 import {prices} from '../data/prices.js';
 import {options,total,expired} from '../assets/model.js';
 const kawara=options('kawara');
-const find=(id,passes={})=>options(id.split('-')[0],passes).find(r=>r.id===id);
+const find=(id,passes={})=>options(routes.find(r=>r.id===id)?.end,passes).find(r=>r.id===id);
 test('四条地下道と阪急で乗車・構内・待ちを区別',()=>{
   const r=find('kawara-shijo'),h=find('kawara-base');
   assert.deepEqual([h.cost,h.round,h.minutes,h.wait,h.inside],[430,860,32,8,8]);

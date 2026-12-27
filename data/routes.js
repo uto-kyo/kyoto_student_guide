@@ -7,6 +7,13 @@ function subway(end) {
   if(end==='kokusaikaikan')return {end,path:['matsu',end],title:'烏丸線・国際会館行で1駅',fare:byId[end].fare,ride:byId[end].ride,transfer:0,mode:'rail',
     refs:['fare','time','kokusaikaikan','matsuNorthTimetable'],checked:byId[end].checked,outside:0,meters:0,scheduleKey:'railNorth',
     note:'松ヶ崎2番線から国際会館方面へ。公式標準2分。初乗り時刻は平日・土休日の6〜21時台を収録し、範囲外の待ち時間は参考値です。'};
+  if(end==='nishioji-oike'){
+    const south=K.ids.slice(K.ids.indexOf('matsu'),K.ids.indexOf('oike')+1);
+    const west=T.ids.slice(T.ids.indexOf(end),T.ids.indexOf('oike')).reverse();
+    return {end,path:[...south,...west],title:'烏丸御池で東西線・太秦天神川方面へ乗換',fare:byId[end].fare,ride:byId[end].ride,
+      transfer:1,mode:'rail',refs:['fare','time','nishiojiOike'],checked:byId[end].checked,outside:0,meters:0,
+      note:'烏丸線12分＋東西線6分。乗車18分に待ち時間・烏丸御池構内の移動は含みません。'};
+  }
   const start=K.ids.indexOf('matsu');
   const eastWest = T.ids.includes(end) && end!=='oike';
   const connection = eastWest ? ['oike',end] : [];

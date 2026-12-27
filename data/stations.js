@@ -4,6 +4,7 @@ export const eidenFromDemachiFare = Object.freeze({mototanaka:220,chayama:220,ic
 // 運賃表の出町柳行、所要は公式駅案内の昼間標準。値は片道、同じ鞍馬行に乗車。
 export const eidenNorth=Object.freeze({"takaragaike":{"fare":280,"ride":9},"hachiman":{"fare":280,"ride":11},"iwakura":{"fare":280,"ride":13},"kino":{"fare":350,"ride":15},"seika":{"fare":350,"ride":17}});
 export const sources = {
+  nishiojiOike: ['京都市交通局・西大路御池駅・出口と時刻表','https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0138.htm'],
   matsuNorthTimetable: ['京都市交通局・松ヶ崎2番線（国際会館方面）の時刻表','https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/021201.htm'],
   kokusaikaikan: ['京都市交通局・国際会館駅','https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0211.htm'],
   fare: ['地下鉄運賃（松ヶ崎を選択）','https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html'],
@@ -49,6 +50,7 @@ const records = [
   ['shijo','四条・烏丸','しじょう からすま','K09 / HK85',35.002469,135.7596526,260,14],
   ['gojo','五条','ごじょう','K10',34.9953,135.7595,290,16],
   ['kyoto','京都駅','きょうと','K11',34.9861909,135.7600629,290,18],
+  ['nishioji-oike','西大路御池','にしおおじおいけ 西ノ京','T16',35.011114,135.731609,290,18,'2026-12-27'],
   ['nijo','二条','にじょう','T15',35.0118,135.742,290,16],
   ['castle','二条城前','にじょうじょうまえ','T14',35.011,135.7501,260,14],
   ['city','京都市役所前','きょうとしやくしょまえ','T12',35.011,135.7688,260,14],
@@ -74,12 +76,13 @@ export const stations = records.map(([id,name,kana,code,lat,lng,fare,ride,statio
 export const byId = Object.fromEntries(stations.map(s=>[s.id,s]));
 export const lines = [
   {id:'K',name:'烏丸線',color:'#339447',ids:['kokusaikaikan','matsu','kitayama','kita','kura','ima','maru','oike','shijo','gojo','kyoto']},
-  {id:'T',name:'東西線',color:'#d84c31',ids:['nijo','castle','oike','city','sanjo','east']},
+  {id:'T',name:'東西線',color:'#d84c31',ids:['nishioji-oike','nijo','castle','oike','city','sanjo','east']},
   {id:'H',name:'阪急',color:'#86254c',ids:['sai','shijo','kawara']},
   {id:'E',name:'京阪',color:'#007d8a',ids:['demachi','sanjo','gion','seven']},
   {id:'R',name:'叡山電鉄',color:'#5b7c2d',ids:['demachi','mototanaka','chayama','ichijoji','shugakuin','takaragaike','hachiman','iwakura','kino','seika']},
 ];
 export const around = {
+  'nishioji-oike':['烏丸御池で太秦天神川方面（東西線1番線）に乗換。普通大人片道290円、標準乗車18分。待ち時間と乗換移動は別。','fare','time','nishiojiOike'],
   kokusaikaikan:['松ヶ崎から烏丸線の国際会館行で1駅。普通大人片道220円、標準2分（待ち時間を除く）。出口は公式駅案内を参照。','fare','time','kokusaikaikan'],
   takaragaike:['出町柳から鞍馬方面へ乗車。標準9分、普通大人片道280円。','eidenNorthFare','eidenNorthTime','eiden_takaragaike'],
   hachiman:['出町柳から鞍馬方面へ乗車。標準11分、普通大人片道280円。','eidenNorthFare','eidenNorthTime','eiden_hachiman'],

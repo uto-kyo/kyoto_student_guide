@@ -285,7 +285,7 @@ function atlas(){
     const [x,y]=project(s.id);
     const active=s.id===state.station,origin=s.id==='matsu';
     const dir=({
-      matsu:focus?'w':'n',kitayama:'n',sai:'n',castle:'s',nijo:'n',city:'n',kawara:'s',
+      matsu:focus?'w':'n',kitayama:'n',sai:'n',castle:'s',nijo:'n','nishioji-oike':'s',city:'n',kawara:'s',
       demachi:'e',seven:'e',gion:'e',sanjo:'e',east:'n',ima:'w',
       mototanaka:'e',chayama:'e',ichijoji:'e',shugakuin:'e',kokusaikaikan:'w',takaragaike:'w',hachiman:'w',iwakura:'s',kino:'s',seika:'s'
     })[s.id]||'w';
