@@ -141,6 +141,7 @@ import {transit211} from './food-211.js';
 import {transit212} from './food-212.js';
 import {transit213} from './food-213.js';
 import {transit214} from './food-214.js';
+import {transit215} from './food-215.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -202,6 +203,7 @@ const bus=(number,stops)=>({
   aliases:['市バス'+number,'市バス'+number+'系統',number+'系統']
 });
 export const services={
+  cityBusToku37:cityBus('京都市バス特37号系統',['北大路バスターミナル','柊野'],city+'busdia/keitou/kto/03703.htm',['市バス特37','特37号系統']),
   kyotoBusSouth1:cityBus('京都市バス南1号系統',['上鳥羽塔ノ森','竹田駅西口','東土川橋'],city+'busdia/hyperdia/84210001.htm',['市バス南1','南1号系統']),
   kyotoBusSouth3:cityBus('京都市バス南3号系統',['竹田駅西口','パルスプラザ前','油小路丹波橋・アクト京都前','国道下鳥羽','京阪中書島・伏見港公園'],city+'busdia/hyperdia/88330004.htm',['市バス南3','南3号系統']),
   keihanKyotoNakayama:{mode:'bus',operator:'京阪京都交通',line:'大原野線 13B号系統',stops:['桂駅東口','中山','長峰'],source:'https://www.keihankyotokotsu.jp/news/pdf/mq1yAhbyzwr9aifr.pdf#page=23',aliases:['京阪京都交通13B']},
@@ -238,7 +240,7 @@ export const services={
     ['国際会館','松ヶ崎','北山','北大路','鞍馬口','今出川','丸太町','烏丸御池','四条','五条','京都','九条','十条','くいな橋','竹田'],
     subway+'line02.htm',['京都市営地下鉄烏丸線']),
   tozai:rail('京都市交通局','地下鉄東西線',['六地蔵','石田','醍醐','小野','椥辻','東野','山科','御陵','蹴上','東山','京都市役所前','二条城前','二条','西大路御池','太秦天神川'],subway+'line01.htm',['京都市営地下鉄東西線']),
-  eizanKurama:rail('叡山電鉄','叡山電鉄鞍馬線',['宝ケ池','八幡前','岩倉','京都精華大前'],'https://eizandensha.co.jp/guide/station/hachiman-mae.html',['叡電','叡山電車']),
+  eizanKurama:rail('叡山電鉄','叡山電鉄鞍馬線',['宝ケ池','八幡前','岩倉','京都精華大前','市原','貴船口'],'https://eizandensha.co.jp/guide/station/hachiman-mae.html',['叡電','叡山電車']),
   eizan:rail('叡山電鉄','叡山本線',['出町柳','元田中','茶山・京都芸術大学','一乗寺','修学院','宝ケ池','八瀬比叡山口'],
     'https://eizandensha.co.jp/guide/station/mototanaka.html',['叡電','叡山電車']),
   randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','撮影所前','常盤','鳴滝','宇多野','龍安寺','等持院・立命館大学衣笠キャンパス前','北野白梅町'],
@@ -271,7 +273,7 @@ export const services={
   203:bus(203,['出町柳駅前','百万遍','上七軒','京大農学部前','北白川','銀閣寺道','錦林車庫前','岡崎道','東山二条・岡崎公園口','熊野神社前']),
   204:bus(204,['伊織町','府立大学前','高木町','建勲神社前','北大路バスターミナル','植物園前','下鴨東本町','高野橋東詰','丸太町京阪前','文化庁前・府庁前','洛北高校前','丸太町智恵光院','丸太町七本松']),
   205:bus(205,['北大路バスターミナル','北大路堀川','金閣寺道','わら天神前','衣笠校前','大将軍','西大路五条','西大路七条','西大路花屋町','七条千本']),
-  206:bus(206,['北大路バスターミナル','大徳寺前','千本北大路','千本鞍馬口','千本今出川','千本中立売','千本出水','千本丸太町','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前','清水道'])
+  206:bus(206,['北大路バスターミナル','大徳寺前','船岡山','千本北大路','千本鞍馬口','千本今出川','千本中立売','千本出水','千本丸太町','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前','清水道'])
 };
 
 // 同じ乗降地点を共有しても、徒歩分数は店ごとにだけ指定する。
@@ -655,4 +657,4 @@ for (const row of transit196) at(...row);
 for (const row of transit197) at(...row);
 for (const row of transit198) at(...row);
 for (const row of transit199) at(...row);
-for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208,...transit209,...transit210,...transit211,...transit212,...transit213,...transit214]) at(...row);
+for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208,...transit209,...transit210,...transit211,...transit212,...transit213,...transit214,...transit215]) at(...row);

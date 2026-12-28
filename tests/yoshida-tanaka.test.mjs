@@ -80,8 +80,9 @@ test('提供時間ありの条件は商品に適用。未確認、施設のみ�
     const gangaLunch=today()!=='2027-01-01';
     assert.equal(rows.some(p=>p.id==='food-ganga-tambabashi'),gangaLunch);
     assert.ok(rows.some(p=>p.id==='food-hide-hanare-oike'));
+    assert.ok(rows.some(p=>p.id==='food-kokon-fujiya-kibune'));
     assert.equal(rows.some(p=>p.id==='food-iyasaka-senbon-imadegawa'),iyasakaRegular);
-    assert.equal(rows.length,[34,39,39,39,40][mealDay-1]+Number([1,2,3,5].includes(mealDay))+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3)+Number(mealDay!==1)+Number(mealDay!==4)+Number(zenRegular)+3+Number(mealDay!==1)+Number(iyasakaRegular)+1+Number(sakaiYokojiRegular)+Number(gangaLunch)+1);
+    assert.equal(rows.length,[34,39,39,39,40][mealDay-1]+Number([1,2,3,5].includes(mealDay))+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3)+Number(mealDay!==1)+Number(mealDay!==4)+Number(zenRegular)+3+Number(mealDay!==1)+Number(iyasakaRegular)+1+Number(sakaiYokojiRegular)+Number(gangaLunch)+2);
     assert.equal(rows.some(p=>p.id==='food-nuu-kuinabashi'),mealDay!==1);
     assert.ok(rows.some(p=>p.id==='food-kawama-shokudo-kiyomizu'));
     assert.ok(rows.some(p=>p.id==='food-hotheart-nishiojioike')); // Branch menu confirms the weekday 680 yen curry.

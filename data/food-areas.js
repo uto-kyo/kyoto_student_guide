@@ -1,5 +1,6 @@
 // 飲食一覧で検索できる地理的な区画。路線グラフの駅や運賃には登録しない。
 export const foodOnlyAreas=Object.freeze({
+  'foodarea-eizan-kurama':Object.freeze({label:'静市・貴船（叡山電鉄鞍馬線沿線）'}),
   'foodarea-mukaijima':Object.freeze({label:'向島'}),
   'foodarea-yokoji':Object.freeze({label:'横大路・羽束師・下鳥羽南'}),
   'foodarea-yodo':Object.freeze({label:'淀・納所'}),
