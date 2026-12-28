@@ -438,6 +438,13 @@
       "benefit": "学生ランチ 890円（税込）",
       "conditions": "北山店の店内・昼の学生向けランチ。学生証の提示が必要。カレー1種・プレーンナン・サラダ・ドリンク。通常のカレーライスランチは同じ890円で別内容。Aランチ950円に対する同一商品の値引きではありません。学校種別・併用・終了日の記載はありません。",
       "url": "https://tabelog.com/kyoto/A2601/A260503/26042142/dtlmenu/lunch/"
+    },
+    "ushimaketa-student": {
+      "label": "南欧食堂 うしまけた",
+      "kind": "student",
+      "benefit": "学生向け お食事の大盛サービス",
+      "conditions": "2026年3月の店内ランチメニューに記載。通常のおすすめランチは税込850円。現金値引きではありません。大盛の対象品、学生証の提示要否、学校種別、併用、終了日はメニューに記載なし。昼営業は平日、臨時休は店舗案内を確認。",
+      "url": "https://tblg.k-img.com/restaurant/images/Rvw/346975/640x640_rect_0f2ebdf54ce0d373e1dff3a27ea5b3f0.jpg"
     }
   },
   "stores": [
@@ -1459,6 +1466,15 @@
       "area": "matsugasaki",
       "place": "地下鉄 北山駅4番出口から徒歩2分",
       "url": "https://tabelog.com/kyoto/A2601/A260503/26042142/dtlmenu/lunch/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "deal-ushimaketa-student",
+      "brand": "ushimaketa-student",
+      "name": "南欧食堂 うしまけた",
+      "area": "matsugasaki",
+      "place": "地下鉄 松ヶ崎駅1番出口から徒歩約7分",
+      "url": "https://tabelog.com/kyoto/A2601/A260503/26006384/",
       "checked": "2026-12-29"
     }
   ]
