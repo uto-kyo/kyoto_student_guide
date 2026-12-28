@@ -110,6 +110,7 @@ import {transit180} from './food-180.js';
 import {transit181} from './food-181.js';
 import {transit182} from './food-182.js';
 import {transit183} from './food-183.js';
+import {transit184} from './food-184.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -233,7 +234,7 @@ export const services={
   33:bus(33,['公会堂前','葛野大路八条','西京極小学校前','桂大橋','樫原','三ノ宮',"小畑川公園北口"]),
   69:bus(69,['梅津石灘町','平田町','樫原']),
   80:bus(80,['太秦天神川駅前','西京極運動公園前']),
-  32:bus(32,['四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前','銀閣寺前']),
+  32:bus(32,['中ノ橋五条','四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前','銀閣寺前']),
   9:bus(9,['京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内','東高縄町']),
   201:bus(201,['東山三条','熊野神社前','近衛通','今出川浄福寺','千本今出川','千本丸太町']),
   202:bus(202,['太子道','東山三条','熊野神社前','今熊野','泉涌寺道','東福寺','九条河原町','九条車庫前','九条近鉄前','羅城門','西大路七条','西大路八条']),
@@ -607,3 +608,4 @@ for (const row of transit180) at(...row);
 for (const row of transit181) at(...row);
 for (const row of transit182) at(...row);
 for (const row of transit183) at(...row);
+for (const row of transit184) at(...row);
