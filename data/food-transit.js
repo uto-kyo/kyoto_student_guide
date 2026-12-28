@@ -109,6 +109,7 @@ import {transit179} from './food-179.js';
 import {transit180} from './food-180.js';
 import {transit181} from './food-181.js';
 import {transit182} from './food-182.js';
+import {transit183} from './food-183.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -184,7 +185,8 @@ export const services={
   13:bus(13,['吉祥院長田町','吉祥院西ノ茶屋町','久世橋西詰','久世殿城町','久世大藪町']),
   42:bus(42,['吉祥院高畑町','吉祥院前田町','吉祥院天満宮前','吉祥院池田町','久世橋西詰','中久世']),
   84:bus(84,['京都駅八条口','吉祥院壱ノ段町','太秦天神川駅']),
-  43:bus(43,['石原団地前','吉祥院前田町']),
+  46:bus(46,['大宮交通公園前','牛若']),
+  43:bus(43,['石原団地前','吉祥院前田町','吉祥院堂ノ後町']),
   kyotoBusNorth1:cityBus('京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
   kyotoBusSpecial13:cityBus('京都市バス 特13号系統',['吉祥院車道町','東土川橋','国道東土川'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
   18:bus(18,['四条大宮','城南宮']),
@@ -604,3 +606,4 @@ for (const row of transit179) at(...row);
 for (const row of transit180) at(...row);
 for (const row of transit181) at(...row);
 for (const row of transit182) at(...row);
+for (const row of transit183) at(...row);
