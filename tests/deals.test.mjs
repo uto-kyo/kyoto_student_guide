@@ -32,10 +32,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,97);
- assert.equal(records.length,101);
+ assert.equal(expansion.stores.length,98);
+ assert.equal(records.length,102);
  assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,48);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,97);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,98);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south','higashiyama']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -219,3 +219,18 @@ test('new student offers keep student and admission conditions explicit',()=>{
  assert.match(b['kyoto-zoo-campus'].conditions,/会員証と学生証/);
  assert.match(b['nijo-castle-campus'].conditions,/本丸.*事前予約必須/);
  });
+
+test('Tokutoku Rakusai future paper coupon appears only on its JST redemption dates',()=>{
+ const card=records.find(r=>r.data.id==='deal-tokutoku-rakusai-paper-202701');
+ assert.equal(card.dataset.visibleFrom,'2027-01-09');
+ assert.equal(card.dataset.visibleThrough,'2027-01-31');
+ assert.match(card.body,/税込700円以上/);
+ const ids=['deal-list','filter-form','filter-area','filter-kind','filter-review','filter-query','deal-count','no-results','filter-clear','empty-clear'];
+ const el=Object.fromEntries(ids.map(id=>[id,{value:'',hidden:true,checked:false,addEventListener(){}}]));
+ el['deal-list'].querySelectorAll=selector=>selector==="article.deal-card"?records:groups; el['filter-area'].options=[];
+ let ms; const Clock=class extends Date {static now(){return ms;}};
+ for(const [iso,expected] of [['2027-01-08T14:59:59.999Z',false],['2027-01-08T15:00:00Z',true],['2027-01-31T14:59:59.999Z',true],['2027-01-31T15:00:00Z',false]]){
+  ms=Date.parse(iso);runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
+  assert.equal(!card.hidden,expected,iso);
+ }
+});

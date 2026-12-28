@@ -316,6 +316,13 @@
       "benefit": "KYO-DENT：入城100円／一般入城800円",
       "conditions": "大学コンソーシアム京都加盟大学・短大の学生がアプリ会員証と学生証を提示し、当日券売所で購入。対象者は二の丸・本丸御殿観覧料も無料（本丸は別途ウェブ事前予約必須）。ライトアップ・特別企画事業等は対象外。展示収蔵館は別料金。",
       "url": "https://nijo-jocastle.city.kyoto.lg.jp/admission/fee/"
+    },
+    "tokutoku-rakusai-paper-202701": {
+      "label": "得得うどん",
+      "kind": "coupon",
+      "benefit": "紙券をお持ちの方：税込700円以上の飲食で選べる1品が無料",
+      "conditions": "利用期間は2027年1月9日〜31日（日本時間）。2026年12月21日から数量限定で配布、洛西店の残数は未確認。注文時に紙券を提示、1人1回・1会計1枚、他のサービス券と併用不可。ドリンク1杯・ちくわ天・得とり唐天2個・お子様ランチ注文時のガチャコインから1つ。税込670円の食事だけでは対象外。",
+      "url": "https://kazokutei.co.jp/blogs/tokutoku-udon-%E5%BE%97%E5%BE%97%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/%E5%BE%97%E5%BE%97%E3%81%86%E3%81%A9%E3%82%93-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%A4%A7%E6%84%9F%E8%AC%9D%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3%E5%88%B8%E9%85%8D%E5%B8%83%E4%B8%AD"
     }
   },
   "stores": [
@@ -1147,6 +1154,17 @@
       "place": "地下鉄二条城前駅",
       "url": "https://nijo-jocastle.city.kyoto.lg.jp/admission/fee/",
       "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-tokutoku-rakusai-paper-202701",
+      "brand": "tokutoku-rakusai-paper-202701",
+      "name": "得得うどん 京都洛西店",
+      "area": "west",
+      "place": "国道中山（市バス29号系統ほか）から徒歩約2分",
+      "url": "https://store.srsholdings.com/detail/kyouto-rakusai/",
+      "checked": "2026-12-28",
+      "visibleFrom": "2027-01-09",
+      "visibleThrough": "2027-01-31"
     }
   ]
 }

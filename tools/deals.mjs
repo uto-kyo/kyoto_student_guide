@@ -229,7 +229,7 @@ function parseExpansionData(rawText, existingIds) {
     if (!isPlainObject(store)) {
       throw new Error(`${ctx} must be a plain JSON object.`);
     }
-    const optional = ["checked","visibleThrough"].filter(key=>Object.hasOwn(store,key));
+    const optional = ["checked","visibleFrom","visibleThrough"].filter(key=>Object.hasOwn(store,key));
     assertExactKeys(store, [...STORE_KEYS,...optional], ctx);
 
     const id = assertNonEmptyString(store.id, `${ctx}.id`);
@@ -263,8 +263,9 @@ function parseExpansionData(rawText, existingIds) {
 
     const observed = Object.hasOwn(store,"checked") ? assertIsoDate(store.checked,ctx+".checked") : checked;
     const visibleThrough = Object.hasOwn(store,"visibleThrough") ? assertIsoDate(store.visibleThrough,ctx+".visibleThrough") : null;
-    if (visibleThrough && (!Object.hasOwn(store,"checked") || visibleThrough < observed)) throw new Error("Invalid bounded offer: "+id);
-    stores.push({ id, brandKey, name, area, place, url, observed, visibleThrough });
+    const visibleFrom = Object.hasOwn(store,"visibleFrom") ? assertIsoDate(store.visibleFrom,ctx+".visibleFrom") : observed;
+    if ((Object.hasOwn(store,"visibleFrom") && !visibleThrough) || (visibleThrough && (!Object.hasOwn(store,"checked") || visibleFrom < observed || visibleThrough < visibleFrom))) throw new Error("Invalid bounded offer: "+id);
+    stores.push({ id, brandKey, name, area, place, url, observed, visibleFrom, visibleThrough });
   }
 
   return { checked, brands, stores };
@@ -272,7 +273,7 @@ function parseExpansionData(rawText, existingIds) {
 
 function renderCard(store, brand, checked) {
   const badge = BADGE_LABELS.get(brand.kind);
-  const bound = store.visibleThrough ? " data-visible-from=\"" + store.observed + "\" data-visible-through=\"" + store.visibleThrough + "\" hidden" : "";
+  const bound = store.visibleThrough ? " data-visible-from=\"" + store.visibleFrom + "\" data-visible-through=\"" + store.visibleThrough + "\" hidden" : "";
   return [
     `<article class="deal-card" id="${escapeHtml(store.id)}" data-area="${escapeHtml(store.area)}" data-kind="${escapeHtml(brand.kind)}"${bound}>`,
     ...(!brand.chainLabel ? [`  <h2>${escapeHtml(store.name)}</h2>`, `  <p class="deal-area">${escapeHtml(store.place)}</p>`] : []),
