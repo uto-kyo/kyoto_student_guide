@@ -1,3 +1,5 @@
+import {accessFor,transitDetail} from '../assets/food-transit.js';
+import {foodNotes as renderFoodNotes} from '../assets/food.js';
 import {facilityNameRank as searchRank} from '../assets/food.js';
 import {mealControls as renderMealControls} from '../assets/food.js';
 import {costEligible,costRoutes} from '../assets/dialogs.js';
@@ -1539,4 +1541,18 @@ test('Katsuragawa ordinary noodle menu has the branch-confirmed cost',()=>{
 
 test('Kyoto Family Himawari retains the verified official menu cost',()=>{
  assert.deepEqual(shops176.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[979]);
+});
+
+test('shopping centre detail shows station access versus indoor precision',()=>{
+ const moto=all.find(p=>p.id==='food-motonokura-aeon-katsuragawa'), hi=all.find(p=>p.id==='food-himawari-kyoto-west');
+ assert.match(moto.access,/JR桂川駅直結.*館内移動/);
+ assert.doesNotMatch(moto.access,/徒歩0分|徒歩分数は未確認/);
+ assert.equal(moto.walk,null);
+ assert.equal(accessFor(moto).walk,'');
+ assert.match(transitDetail(moto),/JR桂川駅直結.*館内移動/);
+ assert.doesNotMatch(transitDetail(moto),/徒歩0分/);
+ assert.match(renderFoodNotes(hi),/京都ファミリーの施設代表点。店は3F/);
+ assert.match(hi.position,/京都ファミリーの施設代表点。店は3F/);
+ assert.doesNotMatch(hi.position,/地図上の店の代表点/);
+ assert.match(hi.access,/西院駅.*10分/);
 });
