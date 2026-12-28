@@ -94,7 +94,7 @@ export function unavailable(p,at=useTime()){
   if(p.category==='食事'||p.meal){
     // 曜日だけの検索では具体的な訪問日は未指定。照合済みの休業期間中は通常週の額を使わない。
     const c=p.closure,date=at?.slice(0,10);
-    if(c&&c.from<=date&&date<=c.through)return c.through+'まで休業';
+    if(c&&c.from<=date&&(!c.through||date<=c.through))return c.through?c.through+'まで休業':'臨時休業中（再開日未発表）';
     const item=p.items?.find(i=>i.key===p.selected)??p.items?.[0];
     const exception=item?.serviceException;
     if(exception&&exception.from<=date&&date<=exception.through)return exception.reason;

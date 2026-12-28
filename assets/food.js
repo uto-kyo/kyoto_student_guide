@@ -183,7 +183,7 @@ export function foodNotes(p,date=today()){
   const links=[];
   if(p.accessPolicy)links.push(link(p.accessPolicy,'学外の方の利用時間'));
   if(p.facilitySource)links.push(link(p.facilitySource,'施設の利用対象者'));
-  if(p.closure)links.push(link(p.closure.source,(p.closure.label||'大学の営業案内')+'（'+p.closure.from+'〜'+p.closure.through+' 休業）'));
+  if(p.closure)links.push(link(p.closure.source,(p.closure.label||'大学の営業案内')+'（'+p.closure.from+(p.closure.through?'〜'+p.closure.through+' 休業':'以降、再開日未発表')+'）'));
   const source=p.evidence;
   if(source?.source)links.push(link(source.source,source.alternate?'店舗掲載額':evidenceKinds[source.kind]));
   if(source?.alternate)links.push(link(source.alternate,'別の掲載額'));

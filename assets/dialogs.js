@@ -99,7 +99,7 @@ function budget(all,state,passes,routes){
     const first=ps[0];
     if(first.closure){
       const {from,through}=first.closure;
-      $('terms').insertAdjacentHTML('beforeend','<small>'+esc(from)+'〜'+esc(through)+' 休業。休業中は通常の昼食代を合計しません。</small>');
+      $('terms').insertAdjacentHTML('beforeend','<small>'+esc(from)+(through?'〜'+esc(through)+' 休業。':'確認時点で臨時休業中（再開日未発表）。')+'休業中は通常料金を試算しません。</small>');
     }
     $('mealSettings').hidden=first.category!=='食事';
     if(first.items){

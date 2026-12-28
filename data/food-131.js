@@ -14,7 +14,8 @@ const rows=[
 ["sukiya-hyakumanben", "demachi", "すき家 百万遍店", "丼", 35.0292630729604, 135.7791267288, "京都市左京区田中門前町28-20 ドムス百万遍", "https://maps.sukiya.jp/jp/detail/316.html", "https://www.sukiya.jp/menu/in/gyudon/100100/index.html", "公式の店舗営業時間を確認。通常店内。", "牛丼（並）", 480, 203, "百万遍", null, "本部公式通常税込。深夜料・店別価格差は別。市バスは京都市交通局の百万遍。", "https://maps.sukiya.jp/jp/detail/316.html", "運営会社の通常税込"]
 ];
 export const shops131=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes,conditions,positionSource])=>({
-  id:'food-'+key,area,name,category:'食事',type:genre,foodType:[genre],lat,lng,located:checked,address,source,hours,
+  id:'food-'+key,area,name,category:'食事',type:genre,foodType:[genre],lat,lng,located:checked,address,source,hours:key==='ohsho-otesuji-momoyama'?'当面の間、臨時休業。再開日は未発表で、通常営業時間は適用されません。':hours,
+  ...(key==='ohsho-otesuji-momoyama'?{closure:{from:'2026-12-28',label:'公式臨時休業情報（確認日）',source}}:{}),
   positionSource,position:key==='elfa-cafe'?'運営法人が掲載する敷地の代表点。入口の実測ではありません。':address.includes('イオンモール')||address.includes('京都高島屋T8')?'施設の代表点。店舗の正確な館内位置は各店舗案内を参照。':'店舗住所と照合した地図上の店の代表点。入口の実測ではありません。',
   access:stop+(service==='kyotoBusSouth1'?'（市バス南1号系統）':service==='kyotoBusSouth3'?'（市バス南3号系統）':service==='kyotoBusNorth1'?'（市バス北1号系統）':service==='kyotoBusSpecial13'?'（市バス特13号系統）':service==='kita8'?'（市バス北8号系統）':service==='keihanKyotoTsukahara'||service==='keihanKyotoShimizu'?'（京阪京都交通バス）':service==='keihanYamashina29'||service==='keihanYamashina20'?'（京阪バス）':service==='kyotoBusWest6'?'（市バス西6号系統）':service==='kyotoBusWest3'?'（市バス西3号系統）':service==='kyotoBusWest5'?'（市バス西5号系統）':typeof service==='number'?'（市バス'+service+'号系統）':'駅')+(minutes==null?'。徒歩分数は未確認。':'から徒歩約'+minutes+'分（店舗掲載）。'),walk:null,
 }));
