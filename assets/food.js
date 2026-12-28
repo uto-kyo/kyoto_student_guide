@@ -17,7 +17,8 @@ export function mealControls(prefix,f={}){
   for(const d of [1,2,3,4,5,6,0])days['d'+d]=week[d]+'曜日';
   return `<div class="grid">${select(prefix+'Day','利用曜日',days,'d'+f.mealDay)}
     <label>予定時刻（日本時間）<input type="time" id="${prefix}Time" value="${esc(f.mealTime)}"></label></div>
-    ${select(prefix+'Affiliation','京大食堂の施設利用',{'':'所属未指定',kyoto:'京都大学関係者',visitor:'他大学生・学外の方'},f.affiliation)}
+    <details id="${prefix}AffiliationDisclosure"${f.affiliation?' open':''}><summary>京大食堂の利用条件（任意）</summary>
+    ${select(prefix+'Affiliation','京大食堂の施設利用',{'':'所属未指定',kyoto:'京都大学関係者',visitor:'他大学生・学外の方'},f.affiliation)}</details>
     <small>時刻が空欄なら時間限定の価格も表示。通常営業の表示は商品の提供を保証しません。終了時刻は対象外。祝日・臨時休業は要確認。京大生協の加入と大学への所属は別です。</small>`;
 }
 export function readPlan(prefix){

@@ -1,3 +1,4 @@
+import {mealControls as renderMealControls} from '../assets/food.js';
 import {costEligible,costRoutes} from '../assets/dialogs.js';
 import {shops72} from '../data/food-72.js';
 import {shops73} from '../data/food-73.js';
@@ -1304,4 +1305,12 @@ test('Kyoto daily meals and the limited reference amount retain their separate t
 
 test('Kyoto daily meals and the limited reference amount retain their separate treatment',()=>{
  assert.deepEqual(shops146.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[869,869,869,869,450,450,520,520,520,520,520,null,null,null,990,702,1000,780,880,null]);
+});
+
+test('京大食堂の所属指定は両入口で任意に折りたたみ、既選択時だけ展開する',()=>{
+ for(const prefix of ['meal','costMeal']){
+  assert.match(renderMealControls(prefix),new RegExp('<details id="'+prefix+'AffiliationDisclosure"><summary>'));
+  assert.match(renderMealControls(prefix,{affiliation:'visitor'}),new RegExp('<details id="'+prefix+'AffiliationDisclosure" open>'));
+  assert.match(renderMealControls(prefix,{affiliation:'visitor'}),/<option value="visitor" selected>/);
+ }
 });
