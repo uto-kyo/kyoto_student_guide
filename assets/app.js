@@ -10,7 +10,7 @@ import {routeFlow} from './route-flow.js';
 import {setupSheet,opensSheet,showMapSheet} from './panel-sheet.js';
 import {explore,toDoor} from './explore.js';
 import {options,money,today,unavailable,score,crowdNote,total,routeModeName} from './model.js';
-import {matches,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice,readPlan,serviceLabel} from './food.js';
+import {matches,facilityNameRank,foodFilters,foodNotes,types,mealPrice,priceLabel,mealDetail,matchingMeal,budgetPrice,readPlan,serviceLabel} from './food.js';
 import {dialogs,costSelection} from './dialogs.js';
 import {accessSummary,transitDetail,comparisonNote,hasFareAnchor,foodContext,foodAreaLabel} from './food-transit.js';
 
@@ -162,7 +162,7 @@ function areaView(s){
 }
 const placePrice=p=>unavailable(p)||(p.discount?'最大'+p.discount+'%引':money(p.price));
 const shopKeys=['find','scope','budget','genre','perk','category','sort','discount','audience'];
-let shops={};
+let shops={}, shopListReturn=null;
 function placesView(){
   return `<label class="search">${icon('search')}<input id="find" type="search" value="${esc(shops.find)}" placeholder="店名・路線・駅・停留所・料理" aria-label="店名・路線・系統・駅・停留所・料理で検索"></label>
     <div class="grid">${select('scope','検索範囲',{near:'この駅の周辺',all:'全駅の食事'},shops.scope)}
@@ -202,7 +202,8 @@ function filterShops(updateMap=true){
   const food=f.category==='食事'||f.scope==='all'||f.genre||f.perk||f.budget;
   $('scoreNote').hidden=!!food||f.sort!=='score';
   const list=all.filter(p=>matches(p,f,state.station)).map(p=>matchingMeal(p,f)).sort((a,b)=>
-    f.sort==='name'?a.name.localeCompare(b.name,'ja'):f.sort==='price'?amount(a)-amount(b):(score(b)??-1)-(score(a)??-1));
+    facilityNameRank(b,f.find)-facilityNameRank(a,f.find)||
+    (f.sort==='name'?a.name.localeCompare(b.name,'ja'):f.sort==='price'?amount(a)-amount(b):(score(b)??-1)-(score(a)??-1)));
   state.spots=list.filter(p=>p.area===state.station);
   $('found').textContent=list.length+'件'+(f.scope==='all'?' ・ 全掲載エリア':'')+
     (f.timedOnly?' ・ 提供時間あり':'')+
@@ -344,7 +345,15 @@ document.addEventListener('click',e=>{
     $('category').value='食事';$('sort').value='price';filterShops();$('budget').focus();
   }
   if(b.id==='resetShops'){shops={};render(true)}
-  if(d.tab)open(state.station,d.tab,null,null,d.tab!=='route'||!!state.focus);
+  if(d.tab){
+    const previous=d.tab==='places'&&b.matches('.back')&&shopListReturn?.place===state.place?.id?shopListReturn:null;
+    shopListReturn=null;
+    open(previous?.station||state.station,d.tab,null,null,d.tab!=='route'||!!state.focus);
+    if(previous){
+      panel.scrollTop=previous.top;
+      [...$('spots').querySelectorAll('[data-place]')].find(row=>row.dataset.place===previous.place)?.focus({preventScroll:true});
+    }
+  }
   if(d.route){
     const r=options(state.station,passes,timing()).find(r=>r.id===d.route);
     open(state.station,'route',r,null,false);
@@ -363,6 +372,8 @@ document.addEventListener('click',e=>{
   if(d.place){
     const place=all.find(p=>p.id===d.place);
     const fromCost=b.closest('#budgets');
+    if(b.closest('#spots'))shopListReturn={station:state.station,top:panel.scrollTop,place:place.id};
+    else if(!fromCost)shopListReturn=null;
     const p=fromCost?costSelection(place):$('spots')&&!b.closest('#modal')?matchingMeal(place,shops):place;
     if(fromCost){previewShop(p,b,{fromCost:true});return;}
     if(isPhone()&&b.closest('#canvas')){previewShop(p,b);return;}

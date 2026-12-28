@@ -1,3 +1,4 @@
+import {facilityNameRank as searchRank} from '../assets/food.js';
 import {mealControls as renderMealControls} from '../assets/food.js';
 import {costEligible,costRoutes} from '../assets/dialogs.js';
 import {shops72} from '../data/food-72.js';
@@ -1318,4 +1319,13 @@ test('京大食堂の所属指定は両入口で任意に折りたたみ、既�
 
 test('Kyoto daily meals and the limited reference amount retain their separate treatment',()=>{
  assert.deepEqual(shops147.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[850,980,1000,979,979,480,690,759,650,null,null,660]);
+});
+
+test('京大の略称は施設名を上位にし、曖昧部分一致を候補からは消さない',()=>{
+ const rune=all.find(p=>p.id==='food-ku-650118');
+ const coco=all.find(p=>p.id==='food-coco-oe-nakayama');
+ for(const term of ['京大','京都大','京都大学'])assert.equal(searchRank(rune,term),3);
+ assert.equal(searchRank(coco,'京大'),0);
+ assert.equal(searchRank(coco,coco.name),3);
+ assert.equal(searchRank(coco,'5'),0);
 });

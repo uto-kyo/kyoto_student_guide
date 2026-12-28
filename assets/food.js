@@ -85,10 +85,12 @@ export function priceLabel(p){
 export function mealDetail(p,access=''){
   const label=priceLabel(p);
   const here=p.area==='matsu'&&accessFor(p)?.stop==='松ヶ崎駅',sum=here?total(p,fareChoices(p.area)[0]):null;
-  return '<p class="between">'+esc(p.unit)+label+'</p>'+access+
+  const campus=p.facility?.affiliation==='kyoto'&&p.accessPolicy
+    ?'<p class="tip">京大関係者以外は11:30〜13:00の利用をお控えください。一般の価格は未確認。 '+link(p.accessPolicy,'施設の利用案内')+'</p>':'';
+  return '<p class="between">'+esc(p.unit)+label+'</p>'+campus+access+
     (here?'<p class="tip">松ヶ崎から徒歩往復 0円　合計 '+money(sum)+
       (sum==null?'（一食価格を確認後に計算）':'（追加料金なし）')+'</p>':'')+
-    (p.evidence?'<p>一般の一食価格は未確認。予算・合計の対象外です。</p>':'')+
+    (p.evidence&&!campus?'<p>一般の一食価格は未確認。予算・合計の対象外です。</p>':'')+
     (p.items?(p.applied==='kyotoCoop'?'<h3>組合員向け掲載例</h3>':p.pricingPolicy?'<h3>通常メニュー（税込）</h3>':'<h3>支店のメニュー（税込）</h3>')+p.items.map(i=>
       '<p>'+esc(i.unit)+'　'+(i.unconfirmed?'価格未確認':i.regular==null?'':money(i.regular))+
       (i.service?'<small>時間限定 '+serviceLabel(i)+'</small>':'')+
@@ -105,6 +107,17 @@ export function benefits(p,date=today()){
   return from&&(date<from||date>until)?active.filter(k=>k!=='学割'):active;
 }
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/é/g,'e').replace(/\s/g,'');
+const kyotoAlias=/^(?:京大|京都大|京都大学)$/;
+const kyotoNamed=/^(?:京大|京都大学|京都大)(?=生協|食堂|カフェ|\s|$)/;
+export function facilityNameRank(p,query){
+  const q=normalize(query||'');
+  if(!q || /^\d/.test(q))return 0;
+  const name=normalize(p.name);
+  if(name===q || (kyotoAlias.test(q)&&kyotoNamed.test(p.name)))return 3;
+  if(name.startsWith(q))return 2;
+  if(kyotoAlias.test(q))return 0;
+  return name.includes(q)?1:0;
+}
 function inBudget(price,budget){
   return price!=null&&(budget==='500to800'?price>=500&&price<=800:price<=Number(budget));
 }
@@ -149,6 +162,7 @@ export function matches(place,f,station){
   if(f.discount==='cheap'&&p.type!=='格安候補'&&!(mealPrice(p)!=null&&mealPrice(p)<=1000))return false;
   if(food&&/^\d{1,3}$/.test(normalize(f.find||'')))return normalize(p.name).match(/\d+/g)?.includes(normalize(f.find))||matchesAccess(p,f.find);
   if(food&&/^(?:京都市交通局)?(?:京都市バス|市バス|京都バス)高野$/.test(normalize(f.find||'')))return matchesAccess(p,f.find);
+  if(kyotoAlias.test(normalize(f.find||''))&&kyotoNamed.test(p.name))return true;
   return normalize([p.name,foodAreaLabel(p.area),p.address,p.access,p.type,p.conditions,p.unit,extra?.upgrade,...types(p),...b].join(' ')).includes(normalize(f.find||''))||
     (food&&matchesAccess(p,f.find));
 }
