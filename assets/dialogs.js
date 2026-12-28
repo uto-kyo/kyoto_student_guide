@@ -26,7 +26,7 @@ function budget(all,state,passes,routes){
     ${select('costPurpose','何がしたい？',{'':'すべて',meal:'食事',cafe:'カフェ・甘味',play:'遊び・鑑賞',other:'買い物・その他'})}
     ${select('costGenre','何が食べたい？',{'':'すべて',...Object.fromEntries(genres.map(x=>[x,x]))})}
     ${select('costBudget','1人の予算上限',{'':'上限なし',500:'500円',800:'800円',1000:'1,000円',1500:'1,500円',2000:'2,000円',3000:'3,000円'},'')}
-    ${select('costBasis','予算に含める費用',{use:'利用料＋必須料金のみ',trip:'松ヶ崎からの往復＋利用料＋必須料金＋追加額'},'trip')}
+    ${select('costBasis','予算に含める費用',{use:'利用料のみ',trip:'交通費込み'},'trip')}
     ${select('costArea','駅で絞り込む',{'':'全駅',...Object.fromEntries(stations.filter(s=>eligible.some(p=>p.area===s.id)).map(s=>[s.id,s.name]))})}
     <button type="button" class="quiet" id="costReset">絞り込みを解除</button></div>
     <p class="small">往復込みの一覧は通常経路（保存済みの食事経路と定期券を反映）の概算です。利用料のみでは往復と任意の追加額を含めません。条件付き料金は詳細で確認できます。</p>
@@ -51,6 +51,7 @@ function budget(all,state,passes,routes){
     const max=Number($('costBudget').value)||Infinity;
     const area=$('costArea').value;
     const included=$('costBasis').value==='trip';
+    $('heading').textContent='費用比較（交通費'+(included?'込み':'なし')+'）';
     const f={...readPlan('costMeal'),audience:$('costAudience').value,genre};
     const fareByArea=new Map();
     const rows=eligible.filter(p=>(!area||p.area===area)&&(!selectedPurpose||purpose(p)===selectedPurpose)
@@ -142,6 +143,7 @@ function budget(all,state,passes,routes){
       const at=$('booking')?.value;
       const reason=unavailable(p,at);
       const included=$('costBasis').value==='trip';
+      const costScope=included?'交通費込み':'交通費なし';
       $('via-'+p.id).closest('label').hidden=!included||!fares.get(p.id).length;
       const sum=total(p,included?r:{round:0},kind,included?extra:0,at);
       const {kind:origin,label,value}=priceInfo(p);
@@ -154,11 +156,11 @@ function budget(all,state,passes,routes){
         selected?.regular===null&&selected.student!=null?'<small>学生限定です。対象の場合のみ「学割を試算」を選択してください。</small>':
         '<small>'+label+' '+value+'　支店の一食価格が未確認のため合計しません。</small>';
       if(p.category==='食事'&&!priced){
-        $('result-'+p.id).innerHTML=note+(included?'<small>往復 '+money(r?.round)+'</small>':'')+'<b class="money">合計　未確認</b>';
+        $('result-'+p.id).innerHTML=note+(included?'<small>往復 '+money(r?.round)+'</small>':'')+'<b class="money">合計　未確認</b><small>'+costScope+'</small>';
         continue;
       }
       $('result-'+p.id).innerHTML=note+`<small>${reason?reason+' ・ 料金を適用できません':'利用 '+money(p[kind])+' ＋ 必須 '+money(p.surcharge)+(included?' ＋ 往復 '+money(r?.round)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null):'')}</small>
-        <b class="money">合計　${reason?'対象外':money(sum)}</b>`;
+        <b class="money">合計　${reason?'対象外':money(sum)}</b><small>${costScope}</small>`;
     }
   }
   $('body').oninput=e=>{
@@ -232,7 +234,7 @@ export function dialogs(all,state,passes,refs){
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
-    if(b.dataset.place||b.dataset.station)modal.close();
+    if((b.dataset.place&&!b.closest('#budgets'))||b.dataset.station)modal.close();
     const id=b.dataset.dialog;
     if(!id)return;
     $('heading').textContent={coverage:'全駅の調査状況',cost:'交通費込みの費用比較',post:'情報を投稿',crowd:'混雑を避けるには'}[id];

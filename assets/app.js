@@ -303,10 +303,11 @@ window.addEventListener('popstate',e=>{
 shopPeek.addEventListener('cancel',e=>{e.preventDefault();closeShopPeek();});
 shopPeek.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeShopPeek();}});
 $('shopPeekBack').onclick=()=>closeShopPeek();
-function previewShop(p,opener){
+function previewShop(p,opener,{fromCost=false}={}){
   const token=Date.now()+':'+(++nextPeek);
   peek={token,opener};
   $('shopPeekTitle').textContent=p.name;
+  $('shopPeekBack').textContent=fromCost?'費用比較に戻る':'地図に戻る';
   const body=$('shopPeekBody');
   body.innerHTML=placeView(p,forPlace(p.id));
   for(const node of body.querySelectorAll('.back, h2, [data-path], [data-dialog]'))node.remove();
@@ -314,6 +315,7 @@ function previewShop(p,opener){
   detailButton.type='button';detailButton.className='outline wide';
   detailButton.textContent='この店への経路・費用を開く';
   detailButton.onclick=()=>closeShopPeek(()=>{
+    if(fromCost)$('modal').close();
     open(foodContext(p,state.station),'places',null,p);
   });
   body.append(detailButton);body.scrollTop=0;
@@ -362,6 +364,7 @@ document.addEventListener('click',e=>{
     const place=all.find(p=>p.id===d.place);
     const fromCost=b.closest('#budgets');
     const p=fromCost?costSelection(place):$('spots')&&!b.closest('#modal')?matchingMeal(place,shops):place;
+    if(fromCost){previewShop(p,b,{fromCost:true});return;}
     if(isPhone()&&b.closest('#canvas')){previewShop(p,b);return;}
     if(b.closest('#modal')){
       if(state.place?.id!==p.id)shops={};
