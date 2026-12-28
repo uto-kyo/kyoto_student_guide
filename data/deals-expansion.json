@@ -367,6 +367,20 @@
       "benefit": "スポッチャの高校生・大学生・専門学生限定料金",
       "conditions": "受付時に学生証を提示。会員割引・一部割引券・無料券・団体予約・子供会プランとは併用不可。入場時刻、曜日、繁忙期や待ち時間で条件が変わります。伏見店の料金表を確認。",
       "url": "https://www.round1.co.jp/service/spo-cha/gakusei/"
+    },
+    "school-history-kyodent": {
+      "label": "京都市学校歴史博物館",
+      "kind": "student",
+      "benefit": "KYO-DENT：通常入館150円（大学生以上300円）",
+      "conditions": "大学コンソーシアム京都加盟の大学・短大の学生がKYO-DENTに個人登録し、受付で携帯会員証と学生証の両方を提示。企画展・特別展の料金は個別案内を確認。地下鉄・バス1日券の240円とは別。水曜休館（祝日なら翌平日）、年末年始12月28日〜1月4日は休館。",
+      "url": "https://www.edu.city.kyoto.jp/rekihaku/guide/index.html"
+    },
+    "crafts-museum-kyodent": {
+      "label": "京都伝統産業ミュージアム",
+      "kind": "student",
+      "benefit": "KYO-DENT：入館100円（一般・大学生500円）",
+      "conditions": "大学コンソーシアム京都加盟の大学・短大の学生がKYO-DENTに個人登録し、受付で携帯会員証と学生証の両方を提示。対象は入館。体験料金や、岡崎周辺施設の当日観覧券による100円引きとは別。2026年12月29日〜2027年1月3日休館、1月4日10:00再開（日本時間）。臨時休館は施設のカレンダーを確認。",
+      "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000111091.html"
     }
   },
   "stores": [
@@ -1289,6 +1303,24 @@
       "area": "south",
       "place": "市バス 伏見警察署前から徒歩約7分",
       "url": "https://www.round1.co.jp/shop/tenpo/kyoto-kyotofushimi.html",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-school-history-kyodent",
+      "brand": "school-history-kyodent",
+      "name": "京都市学校歴史博物館",
+      "area": "center",
+      "place": "阪急 京都河原町駅から徒歩約10分",
+      "url": "https://www.edu.city.kyoto.jp/rekihaku/guide/index.html",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-crafts-museum-kyodent",
+      "brand": "crafts-museum-kyodent",
+      "name": "京都伝統産業ミュージアム",
+      "area": "higashiyama",
+      "place": "みやこめっせ地下1階・地下鉄 東山駅1番出口から徒歩約10分",
+      "url": "https://kmtc.jp/access/",
       "checked": "2026-12-28"
     }
   ]

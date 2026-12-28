@@ -32,10 +32,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,107);
- assert.equal(records.length,111);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,57);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,107);
+ assert.equal(expansion.stores.length,109);
+ assert.equal(records.length,113);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,59);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,109);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south','higashiyama']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -61,9 +61,9 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  const visible=()=>records.filter(r=>!r.hidden);
  const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
  assert.equal(el['filter-form'].hidden,false);
- assert.equal(visible().length,104);
+ assert.equal(visible().length,106);
  set('filter-area','higashiyama');
- assert.deepEqual(visible().map(r=>r.data.id).sort(),['deal-kyocera-collections','deal-kyoto-zoo-campus','deal-sen-oku-kyoto']);
+ assert.deepEqual(visible().map(r=>r.data.id).sort(),['deal-crafts-museum-kyodent','deal-kyocera-collections','deal-kyoto-zoo-campus','deal-sen-oku-kyoto']);
  set('filter-area','matsugasaki');
  assert.ok(visible().some(r=>r.data.id==='life-matsugasaki'));
  assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'));
@@ -77,7 +77,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.equal(visible().length,0);
  assert.equal(el['no-results'].hidden,false);
  el['empty-clear'].events.click();
- assert.equal(visible().length,104);
+ assert.equal(visible().length,106);
  assert.equal(el['no-results'].hidden,true);
  set('filter-kind','age');
  assert.deepEqual(visible().map(r=>r.data.id),['deal-demachiza']);
@@ -85,7 +85,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  set('filter-review',true);
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
  el['filter-clear'].events.click();
- assert.equal(visible().length,104);
+ assert.equal(visible().length,106);
  el['filter-query'].value='マクドナルド　百万遍'; el['filter-query'].events.input();
  assert.deepEqual(visible().map(r=>r.data.id),['deal-mcd-26537']);
  el['filter-query'].value='まくどなるど　百万遍'; el['filter-query'].events.input();
@@ -93,7 +93,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  el['filter-query'].value='https://'; el['filter-query'].events.input();
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
- assert.equal(visible().length,104);
+ assert.equal(visible().length,106);
 });
 
 test('JST date window excludes expired and future coupons without affecting undated records',()=>{
@@ -106,7 +106,7 @@ test('JST date window excludes expired and future coupons without affecting unda
   ms=Date.parse(instant);
   runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
   assert.equal(records.filter(r=>r.dataset.visibleThrough&&!r.hidden).length,n,instant);
-  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,104,instant);
+  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,106,instant);
  }
  assert.match(page,/data-visible-through="2026-12-31" hidden>/);
 });
@@ -249,4 +249,22 @@ test('New leisure student offers preserve branch identity, price basis and perio
  assert.match(entry('parque-kamigamo-futsal').body,/1,000円引き.*6,500円.*TACPO.*併用不可/s);
  assert.match(entry('round1-fushimi-spocha').body,/高校生・大学生・専門学生.*学生証.*併用不可/s);
  assert.ok(!r.querySelectorAll().includes(entry('round1-fushimi-spocha')));
+});
+
+test('Two KYO-DENT museum admissions stay separate from regular fees, transport and experiences',()=>{
+ const school=records.find(r=>r.data.id==='deal-school-history-kyodent');
+ const craft=records.find(r=>r.data.id==='deal-crafts-museum-kyodent');
+ assert.equal(school.dataset.kind,'student');
+ assert.equal(craft.dataset.kind,'student');
+ assert.equal(school.dataset.area,'center');
+ assert.equal(craft.dataset.area,'higashiyama');
+ for(const card of [school,craft]){
+  assert.match(card.body,/大学コンソーシアム京都加盟の大学・短大/);
+  assert.match(card.body,/携帯会員証と学生証の両方/);
+  assert.equal(card.dataset.visibleThrough,undefined);
+ }
+ assert.match(school.body,/150円.*300円/s);
+ assert.match(school.body,/企画展・特別展.*1日券の240円とは別.*12月28日〜1月4日/s);
+ assert.match(craft.body,/入館100円.*一般・大学生500円/s);
+ assert.match(craft.body,/東山駅1番出口.*体験料金.*100円引きとは別.*1月4日10:00再開/s);
 });
