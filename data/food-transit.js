@@ -153,6 +153,7 @@ import {transit223} from './food-223.js';
 import {transit224} from './food-224.js';
 import {transit225} from './food-225.js';
 import {transit226} from './food-226.js';
+import {transit227} from './food-227.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -282,7 +283,7 @@ export const services={
   9:bus(9,['西本願寺前','京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内','東高縄町']),
   201:bus(201,['東山三条','熊野神社前','近衛通','今出川浄福寺','千本今出川','千本丸太町']),
   202:bus(202,['太子道','東山三条','熊野神社前','今熊野','泉涌寺道','東福寺','九条河原町','九条車庫前','九条近鉄前','羅城門','西大路七条','西大路八条']),
-  203:bus(203,['出町柳駅前','百万遍','上七軒','京大農学部前','北白川','銀閣寺道','錦林車庫前','岡崎道','東山二条・岡崎公園口','熊野神社前']),
+  203:bus(203,['岡崎神社前','出町柳駅前','百万遍','上七軒','京大農学部前','北白川','銀閣寺道','錦林車庫前','岡崎道','東山二条・岡崎公園口','熊野神社前']),
   204:bus(204,['伊織町','府立大学前','高木町','建勲神社前','北大路バスターミナル','植物園前','下鴨東本町','高野橋東詰','丸太町京阪前','文化庁前・府庁前','洛北高校前','丸太町智恵光院','丸太町七本松']),
   205:bus(205,['北大路バスターミナル','北大路堀川','金閣寺道','わら天神前','衣笠校前','大将軍','西大路五条','西大路七条','西大路花屋町','七条千本']),
   206:bus(206,['北大路バスターミナル','大徳寺前','船岡山','千本北大路','千本鞍馬口','千本今出川','千本中立売','千本出水','千本丸太町','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前','清水道'])
@@ -669,4 +670,4 @@ for (const row of transit196) at(...row);
 for (const row of transit197) at(...row);
 for (const row of transit198) at(...row);
 for (const row of transit199) at(...row);
-for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208,...transit209,...transit210,...transit211,...transit212,...transit213,...transit214,...transit215,...transit216,...transit217,...transit218,...transit219,...transit220,...transit221,...transit222,...transit223,...transit224,...transit225,...transit226]) at(...row);
+for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208,...transit209,...transit210,...transit211,...transit212,...transit213,...transit214,...transit215,...transit216,...transit217,...transit218,...transit219,...transit220,...transit221,...transit222,...transit223,...transit224,...transit225,...transit226,...transit227]) at(...row);
