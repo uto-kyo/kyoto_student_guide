@@ -55,7 +55,7 @@ export function budgetPrice(p,includeReference=false){
   const verified=mealPrice(p);
   if(verified!=null)return verified;
   const ref=p.reference;
-  return includeReference&&ref&&!ref.minimum&&!p.historical&&!unavailable(p)?ref.amount:null;
+  return includeReference&&ref&&!ref.minimum&&!ref.budgetExcluded&&!p.historical&&!unavailable(p)?ref.amount:null;
 }
 export function priceInfo(p){
   if(p.category==='食事'&&unavailable(p))return {kind:'outside',label:unavailable(p),value:''};
