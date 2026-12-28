@@ -410,6 +410,20 @@
       "benefit": "学生ランチ 890円（税込）",
       "conditions": "京都市役所前店の店内・昼の学生向けメニュー。カレー1種・プレーンナン・サラダ・ドリンク。通常のカレーライスランチは同価格で別内容、Aランチは950円。学生証の提示要否・対象の学校種別・終了日の記載はありません。",
       "url": "https://www.hotpepper.jp/strJ003984463/lunch/"
+    },
+    "dekitaizo-student": {
+      "label": "麺ショップ この味出来太蔵",
+      "kind": "student",
+      "benefit": "麺類の大盛が並料金",
+      "conditions": "当店の麺類は注文時に学生証を提示すると、並の料金で大盛に変更できます。通常価格からの値引き、ご飯の大盛、他店への適用とは別。対象の学校種別・併用・終了日の記載なし。",
+      "url": "https://tabelog.com/kyoto/A2601/A260202/26037688/"
+    },
+    "emifuku-demachi-student": {
+      "label": "京お好み焼き 笑福",
+      "kind": "student",
+      "benefit": "学生限定7品コース 1人3,500円（税込）",
+      "conditions": "4名以上、来店前日23時までに予約、現金払い。学生証の提示を求められる場合あり。飲み放題120分（L.O.90分）、セットのみ・飲み放題のみは不可、鉄板料理はセルフ。過剰な飲み残しは別料金。終了日の記載なし。通常の単品食事とは別。",
+      "url": "https://www.hotpepper.jp/strJ001213981/course_cnod07/"
     }
   },
   "stores": [
@@ -1395,6 +1409,24 @@
       "area": "center",
       "place": "京都市役所前駅3番出口から徒歩約5分",
       "url": "https://www.hotpepper.jp/strJ003984463/lunch/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "deal-dekitaizo-student",
+      "brand": "dekitaizo-student",
+      "name": "麺ショップ この味出来太蔵",
+      "area": "west",
+      "place": "西陣・上京区多門町434",
+      "url": "https://tabelog.com/kyoto/A2601/A260202/26037688/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "deal-emifuku-demachi-student",
+      "brand": "emifuku-demachi-student",
+      "name": "京お好み焼き 笑福",
+      "area": "hyakumanben",
+      "place": "出町柳駅から徒歩2分",
+      "url": "https://www.hotpepper.jp/strJ001213981/course_cnod07/",
       "checked": "2026-12-29"
     }
   ]
