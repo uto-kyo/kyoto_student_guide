@@ -18,6 +18,7 @@ export const foodOnlyAreas=Object.freeze({
   'foodarea-katsura':Object.freeze({label:'桂・樫原'}),
   'foodarea-kamikatsura':Object.freeze({label:'上桂・桂徳大寺'}),
   'foodarea-umezu':Object.freeze({label:'梅津段町・四条通'}),
+  'foodarea-arashiyama-town':Object.freeze({label:'嵐山・渡月橋周辺'}),
   'foodarea-matsuo':Object.freeze({label:'松尾・嵐山内田町'}),
   'foodarea-akaike':Object.freeze({label:'伏見・国道赤池'}),
   'foodarea-uzumasa-west':Object.freeze({label:'太秦・広隆寺・帷子ノ辻'}),

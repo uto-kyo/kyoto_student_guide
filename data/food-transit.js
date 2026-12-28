@@ -106,6 +106,7 @@ import {transit176} from './food-176.js';
 import {transit177} from './food-177.js';
 import {transit178} from './food-178.js';
 import {transit179} from './food-179.js';
+import {transit180} from './food-180.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -207,7 +208,7 @@ export const services={
     'https://eizandensha.co.jp/guide/station/mototanaka.html',['叡電','叡山電車']),
   randen:rail('京福電気鉄道','嵐電北野線',['帷子ノ辻','撮影所前','常盤','鳴滝','宇多野','龍安寺','等持院・立命館大学衣笠キャンパス前','北野白梅町'],
     'https://www.keifuku.co.jp/randen_timetable.php',['京福北野線']),
-  randenMain:rail('京福電気鉄道','嵐電嵐山本線',['四条大宮','西大路三条','山ノ内','太秦広隆寺','帷子ノ辻','有栖川','車折神社'],'https://www.keifuku.co.jp/randen_timetable.php',['京福嵐山本線']),
+  randenMain:rail('京福電気鉄道','嵐電嵐山本線',['四条大宮','西大路三条','山ノ内','太秦広隆寺','帷子ノ辻','有栖川','車折神社','嵐山'],'https://www.keifuku.co.jp/randen_timetable.php',['京福嵐山本線']),
   hankyuArashi:rail('阪急電鉄','阪急嵐山線',['桂','上桂','松尾大社','嵐山'],'https://www.hankyu.co.jp/station/kamikatsura.html',['阪急電車','嵐山線']),
   hankyu:rail('阪急電鉄','京都本線',['洛西口','桂','西京極','西院','大宮','烏丸','京都河原町'],
     'https://www.hankyu.co.jp/station/kyoto/index.html',['阪急京都線','阪急京都本線']),
@@ -235,7 +236,7 @@ export const services={
   203:bus(203,['出町柳駅前','百万遍','上七軒','京大農学部前','北白川','銀閣寺道','錦林車庫前','岡崎道','東山二条・岡崎公園口','熊野神社前']),
   204:bus(204,['伊織町','府立大学前','高木町','建勲神社前','北大路バスターミナル','植物園前','下鴨東本町','高野橋東詰','丸太町京阪前','文化庁前・府庁前','洛北高校前','丸太町智恵光院','丸太町七本松']),
   205:bus(205,['北大路バスターミナル','金閣寺道','わら天神前','衣笠校前','大将軍','西大路五条','西大路七条','西大路花屋町','七条千本']),
-  206:bus(206,['北大路バスターミナル','大徳寺前','千本北大路','千本鞍馬口','千本今出川','千本中立売','千本出水','千本丸太町','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前'])
+  206:bus(206,['北大路バスターミナル','大徳寺前','千本北大路','千本鞍馬口','千本今出川','千本中立売','千本出水','千本丸太町','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前','清水道'])
 };
 
 // 同じ乗降地点を共有しても、徒歩分数は店ごとにだけ指定する。
@@ -598,3 +599,4 @@ for (const row of transit177) at(...row);
 for (const row of transit178) at(...row);
 
 for (const row of transit179) at(...row);
+for (const row of transit180) at(...row);
