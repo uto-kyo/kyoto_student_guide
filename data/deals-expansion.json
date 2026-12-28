@@ -323,6 +323,50 @@
       "benefit": "紙券をお持ちの方：税込700円以上の飲食で選べる1品が無料",
       "conditions": "利用期間は2027年1月9日〜31日（日本時間）。2026年12月21日から数量限定で配布、洛西店の残数は未確認。注文時に紙券を提示、1人1回・1会計1枚、他のサービス券と併用不可。ドリンク1杯・ちくわ天・得とり唐天2個・お子様ランチ注文時のガチャコインから1つ。税込670円の食事だけでは対象外。",
       "url": "https://kazokutei.co.jp/blogs/tokutoku-udon-%E5%BE%97%E5%BE%97%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/%E5%BE%97%E5%BE%97%E3%81%86%E3%81%A9%E3%82%93-%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%A4%A7%E6%84%9F%E8%AC%9D%E3%82%AF%E3%83%BC%E3%83%9D%E3%83%B3%E5%88%B8%E9%85%8D%E5%B8%83%E4%B8%AD"
+    },
+    "bg-kawaramachi": {
+      "label": "B-GARAGE",
+      "kind": "student",
+      "benefit": "会員向けダーツ学生パック2,400円（税込）＋別途1ドリンク",
+      "conditions": "月〜木の祝前日を除く18:00から閉店まで、金〜日・祝前日・祝日は22:00から閉店まで。満席時は3時間保障。一般料金・VIPルームとは別。公式料金表に終了日の記載なし。",
+      "url": "https://darts-b-garage.jp/shop/b1383/"
+    },
+    "parque-kamigamo-karaoke": {
+      "label": "パルケ上賀茂",
+      "kind": "student",
+      "benefit": "カラオケ・ビリヤードの通常料金から学生10%引き",
+      "conditions": "受付で学生証を提示。公式の通常料金欄に基づく。2026年12月26日〜2027年1月6日の特別料金への併用は未確認。卓球は対象として確認されていません。",
+      "url": "https://mkciel.net/kamigamo/karaoke.php"
+    },
+    "parque-kamigamo-futsal": {
+      "label": "パルケ上賀茂",
+      "kind": "student",
+      "benefit": "フットサル会員の学生はコート1面1時間につき1,000円引き",
+      "conditions": "フットサル友の会の会員学生が対象。通常の年会費は6,500円（1年間有効）。TACPO会員とは別。ほかの割引と併用不可。コートの料金・利用条件は公式で確認。",
+      "url": "https://mkciel.net/kamigamo/futsal.php"
+    },
+    "kaikatsu-club": {
+      "label": "快活CLUB",
+      "kind": "student",
+      "benefit": "学割登録済みの会員は席料20%引き",
+      "conditions": "初回は入店時に有効な学生証を提示し学割登録。翌4月1日まで自動適用、4月2日以降は再登録。食品・販売品・Webマネー・ゲストは対象外。一部の席料割引は併用不可。2026年12月26日〜2027年1月3日は休日料金（一部店舗は特別料金）。割引率と時間・部屋ごとの基本料金は別です。",
+      "url": "https://www.kaikatsu.jp/info/detail/student.html",
+      "chainLabel": "快活CLUB"
+    },
+    "round1-bowling": {
+      "label": "ラウンドワン",
+      "kind": "student",
+      "benefit": "大学生・専門学生のボウリング学生料金",
+      "conditions": "受付で学生証を持参し、高校生以上は年齢確認できる公的身分証も用意。貸靴440円（税込）は別、靴下着用。時間帯・会員区分や特別営業期間の料金は支店の料金表を確認。固定価格の割引ではありません。",
+      "url": "https://www.round1.co.jp/shop/ryokin/kyoto-kawaramachi.html",
+      "chainLabel": "ラウンドワン"
+    },
+    "round1-fushimi-spocha": {
+      "label": "ラウンドワンスタジアム 京都伏見店",
+      "kind": "student",
+      "benefit": "スポッチャの高校生・大学生・専門学生限定料金",
+      "conditions": "受付時に学生証を提示。会員割引・一部割引券・無料券・団体予約・子供会プランとは併用不可。入場時刻、曜日、繁忙期や待ち時間で条件が変わります。伏見店の料金表を確認。",
+      "url": "https://www.round1.co.jp/service/spo-cha/gakusei/"
     }
   },
   "stores": [
@@ -1165,6 +1209,87 @@
       "checked": "2026-12-28",
       "visibleFrom": "2027-01-09",
       "visibleThrough": "2027-01-31"
+    },
+    {
+      "id": "deal-bg-kawaramachi",
+      "brand": "bg-kawaramachi",
+      "name": "B-GARAGE 京都河原町本店",
+      "area": "center",
+      "place": "京都河原町駅周辺",
+      "url": "https://darts-b-garage.jp/shop/b1383/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-parque-kamigamo-karaoke",
+      "brand": "parque-kamigamo-karaoke",
+      "name": "パルケ上賀茂（カラオケ・ビリヤード）",
+      "area": "kitaoji",
+      "place": "市バス 西賀茂車庫前から徒歩約10分",
+      "url": "https://mkciel.net/access.php",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-parque-kamigamo-futsal",
+      "brand": "parque-kamigamo-futsal",
+      "name": "パルケ上賀茂（フットサル）",
+      "area": "kitaoji",
+      "place": "市バス 西賀茂車庫前から徒歩約10分",
+      "url": "https://mkciel.net/kamigamo/futsal.php",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-kaikatsu-kawaramachi",
+      "brand": "kaikatsu-club",
+      "name": "京都四条河原町店",
+      "area": "center",
+      "place": "京都河原町駅周辺",
+      "url": "https://www.kaikatsu.jp/shop/detail/20970.html",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-kaikatsu-kawaramachi-2",
+      "brand": "kaikatsu-club",
+      "name": "京都四条河原町2号店",
+      "area": "center",
+      "place": "京都河原町駅周辺",
+      "url": "https://www.kaikatsu.jp/shop/detail/20973.html",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-kaikatsu-saiin",
+      "brand": "kaikatsu-club",
+      "name": "西院駅前店",
+      "area": "west",
+      "place": "阪急 西院駅北口から徒歩約3分",
+      "url": "https://www.kaikatsu.jp/shop/detail/20515.html",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-round1-kawaramachi-bowling",
+      "brand": "round1-bowling",
+      "name": "京都河原町店（ボウリング）",
+      "area": "center",
+      "place": "市バス 河原町三条からすぐ、四条河原町から北へ約100m",
+      "url": "https://www.round1.co.jp/shop/ryokin/kyoto-kawaramachi.html",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-round1-fushimi-bowling",
+      "brand": "round1-bowling",
+      "name": "ラウンドワンスタジアム 京都伏見店（ボウリング）",
+      "area": "south",
+      "place": "市バス 伏見警察署前から徒歩約7分",
+      "url": "https://www.round1.co.jp/shop/ryokin_k/kyoto-kyotofushimi.html",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-round1-fushimi-spocha",
+      "brand": "round1-fushimi-spocha",
+      "name": "ラウンドワンスタジアム 京都伏見店（スポッチャ）",
+      "area": "south",
+      "place": "市バス 伏見警察署前から徒歩約7分",
+      "url": "https://www.round1.co.jp/shop/tenpo/kyoto-kyotofushimi.html",
+      "checked": "2026-12-28"
     }
   ]
 }

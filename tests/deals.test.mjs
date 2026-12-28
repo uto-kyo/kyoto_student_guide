@@ -32,10 +32,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,98);
- assert.equal(records.length,102);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,48);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,98);
+ assert.equal(expansion.stores.length,107);
+ assert.equal(records.length,111);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,57);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,107);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south','higashiyama']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -61,7 +61,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  const visible=()=>records.filter(r=>!r.hidden);
  const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
  assert.equal(el['filter-form'].hidden,false);
- assert.equal(visible().length,95);
+ assert.equal(visible().length,104);
  set('filter-area','higashiyama');
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['deal-kyocera-collections','deal-kyoto-zoo-campus','deal-sen-oku-kyoto']);
  set('filter-area','matsugasaki');
@@ -77,7 +77,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.equal(visible().length,0);
  assert.equal(el['no-results'].hidden,false);
  el['empty-clear'].events.click();
- assert.equal(visible().length,95);
+ assert.equal(visible().length,104);
  assert.equal(el['no-results'].hidden,true);
  set('filter-kind','age');
  assert.deepEqual(visible().map(r=>r.data.id),['deal-demachiza']);
@@ -85,7 +85,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  set('filter-review',true);
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
  el['filter-clear'].events.click();
- assert.equal(visible().length,95);
+ assert.equal(visible().length,104);
  el['filter-query'].value='マクドナルド　百万遍'; el['filter-query'].events.input();
  assert.deepEqual(visible().map(r=>r.data.id),['deal-mcd-26537']);
  el['filter-query'].value='まくどなるど　百万遍'; el['filter-query'].events.input();
@@ -93,7 +93,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  el['filter-query'].value='https://'; el['filter-query'].events.input();
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
- assert.equal(visible().length,95);
+ assert.equal(visible().length,104);
 });
 
 test('JST date window excludes expired and future coupons without affecting undated records',()=>{
@@ -106,7 +106,7 @@ test('JST date window excludes expired and future coupons without affecting unda
   ms=Date.parse(instant);
   runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
   assert.equal(records.filter(r=>r.dataset.visibleThrough&&!r.hidden).length,n,instant);
-  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,95,instant);
+  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,104,instant);
  }
  assert.match(page,/data-visible-through="2026-12-31" hidden>/);
 });
@@ -233,4 +233,20 @@ test('Tokutoku Rakusai future paper coupon appears only on its JST redemption da
   ms=Date.parse(iso);runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
   assert.equal(!card.hidden,expected,iso);
  }
+});
+
+test('New leisure student offers preserve branch identity, price basis and period conditions',()=>{
+ const entry=id=>records.find(r=>r.data.id==='deal-'+id);
+ const g=groups.find(x=>x.body.includes('id="chain-kaikatsu-club"'));
+ const r=groups.find(x=>x.body.includes('id="chain-round1-bowling"'));
+ assert.deepEqual(g.querySelectorAll().map(x=>x.data.id),['deal-kaikatsu-kawaramachi','deal-kaikatsu-kawaramachi-2','deal-kaikatsu-saiin']);
+ assert.deepEqual(r.querySelectorAll().map(x=>x.data.id),['deal-round1-kawaramachi-bowling','deal-round1-fushimi-bowling']);
+ assert.match(g.body,/席料20%引き.*?食品・販売品・Webマネー・ゲスト/s);
+ assert.match(g.body,/4月1日.*4月2日/);
+ assert.match(r.body,/貸靴440円.*特別営業期間/);
+ assert.match(entry('bg-kawaramachi').body,/2,400円.*1ドリンク.*18:00.*22:00.*3時間保障/s);
+ assert.match(entry('parque-kamigamo-karaoke').body,/カラオケ・ビリヤード.*10%引き.*卓球は対象として確認されていません/s);
+ assert.match(entry('parque-kamigamo-futsal').body,/1,000円引き.*6,500円.*TACPO.*併用不可/s);
+ assert.match(entry('round1-fushimi-spocha').body,/高校生・大学生・専門学生.*学生証.*併用不可/s);
+ assert.ok(!r.querySelectorAll().includes(entry('round1-fushimi-spocha')));
 });
