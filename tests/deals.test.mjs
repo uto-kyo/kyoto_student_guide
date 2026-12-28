@@ -32,10 +32,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,111);
- assert.equal(records.length,115);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,61);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,111);
+ assert.equal(expansion.stores.length,113);
+ assert.equal(records.length,117);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,63);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,113);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south','higashiyama']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -61,7 +61,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  const visible=()=>records.filter(r=>!r.hidden);
  const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
  assert.equal(el['filter-form'].hidden,false);
- assert.equal(visible().length,108);
+ assert.equal(visible().length,110);
  set('filter-area','higashiyama');
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['deal-crafts-museum-kyodent','deal-kyocera-collections','deal-kyoto-zoo-campus','deal-sen-oku-kyoto']);
  set('filter-area','matsugasaki');
@@ -77,7 +77,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.equal(visible().length,0);
  assert.equal(el['no-results'].hidden,false);
  el['empty-clear'].events.click();
- assert.equal(visible().length,108);
+ assert.equal(visible().length,110);
  assert.equal(el['no-results'].hidden,true);
  set('filter-kind','age');
  assert.deepEqual(visible().map(r=>r.data.id),['deal-demachiza']);
@@ -85,7 +85,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  set('filter-review',true);
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
  el['filter-clear'].events.click();
- assert.equal(visible().length,108);
+ assert.equal(visible().length,110);
  el['filter-query'].value='マクドナルド　百万遍'; el['filter-query'].events.input();
  assert.deepEqual(visible().map(r=>r.data.id),['deal-mcd-26537']);
  el['filter-query'].value='まくどなるど　百万遍'; el['filter-query'].events.input();
@@ -93,7 +93,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  el['filter-query'].value='https://'; el['filter-query'].events.input();
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
- assert.equal(visible().length,108);
+ assert.equal(visible().length,110);
 });
 
 test('JST date window excludes expired and future coupons without affecting undated records',()=>{
@@ -106,7 +106,7 @@ test('JST date window excludes expired and future coupons without affecting unda
   ms=Date.parse(instant);
   runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
   assert.equal(records.filter(r=>r.dataset.visibleThrough&&!r.hidden).length,n,instant);
-  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,108,instant);
+  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,110,instant);
  }
  assert.match(page,/data-visible-through="2026-12-31" hidden>/);
 });
@@ -274,4 +274,12 @@ test('BIG ECHO confirms only two Kyoto branches under one student offer with sep
  assert.deepEqual(g.querySelectorAll().map(x=>x.data.id),['deal-big-echo-kyoto-karasuma','deal-big-echo-kyoto-ekimae']);
  assert.match(g.body,/学生証.*12月18日〜2027年1月3日.*学割480円／会員560円／一般800円.*1月4日以降.*学割210円／会員210円／一般300円/s);
  assert.match(g.body,/ドリンクバー込み.*別途有料の1ドリンク.*ひとりカラオケ/s);
+});
+
+test('資料館の非会員料金と無料対象、および西院の学生専用ランチを分ける',()=>{
+ const kit=records.find(r=>r.data.id==='deal-kit-museum-student');
+ const sh=records.find(r=>r.data.id==='deal-shorai-saiin-student');
+ for(const row of [kit,sh]) assert.equal(row.dataset.kind,'student');
+ assert.match(kit.body,/一般の通常入館は200円、大学生150円.*学生証を提示すると無料.*1月5日は休館/s);
+ assert.match(sh.body,/950円（税込）.*通常Aランチは税込1,000円.*同じセットの値引きではありません.*五条店への適用は未確認/s);
 });
