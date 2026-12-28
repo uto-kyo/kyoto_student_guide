@@ -74,6 +74,7 @@ import {transit144} from './food-144.js';
 import {transit145} from './food-145.js';
 import {transit146} from './food-146.js';
 import {transit147} from './food-147.js';
+import {transit148} from './food-148.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -140,7 +141,7 @@ export const services={
   keihanKyotoNakayama:{mode:'bus',operator:'京阪京都交通',line:'大原野線 13B号系統',stops:['桂駅東口','中山','長峰'],source:'https://www.keihankyotokotsu.jp/news/pdf/mq1yAhbyzwr9aifr.pdf#page=23',aliases:['京阪京都交通13B']},
   keihanKyotoTsukahara:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1042',aliases:['京阪京都交通バス']},
   keihanKyotoShimizu:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1044',aliases:['京阪京都交通バス']},
-  keihanYamashina29:{mode:'bus',operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','川田'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=4',aliases:['京阪バス29']},
+  keihanYamashina29:{mode:'bus',operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','川田','射庭ノ上町'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=4',aliases:['京阪バス29']},
   kyotoBusWest5:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西5号系統',stops:['国道沓掛口','桂坂口'],source:city+'busdia/hyperdia/34340001.htm',aliases:['西5号系統','市バス西5']},
   16:bus(16,['地下鉄十条駅前','十条油小路']),
   kyotoBusWest3:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西3号系統',stops:['洛西バスターミナル','境谷大橋'],source:city+'busdia/hyperdia/79920005.htm',aliases:['西3号系統','市バス西3']},
@@ -149,6 +150,7 @@ export const services={
   43:bus(43,['石原団地前','吉祥院前田町']),
   kyotoBusNorth1:cityBus('京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
   kyotoBusSpecial13:cityBus('京都市バス 特13号系統',['吉祥院車道町','東土川橋','国道東土川'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
+  18:bus(18,['四条大宮','城南宮']),
   19:bus(19,['京都駅前','市民防災センター前','国道赤池','下鳥羽城ノ越町','国道大手筋']),
   20:bus(20,['下三栖','横大路車庫前','菱川']),
   81:bus(81,['下三栖','横大路車庫前']),
@@ -164,7 +166,7 @@ export const services={
   karasuma:rail('京都市交通局','地下鉄烏丸線',
     ['国際会館','松ヶ崎','北山','北大路','鞍馬口','今出川','丸太町','烏丸御池','四条','五条','京都','九条','十条','くいな橋','竹田'],
     subway+'line02.htm',['京都市営地下鉄烏丸線']),
-  tozai:rail('京都市交通局','地下鉄東西線',['六地蔵','石田','醍醐','小野','椥辻','東野','山科','御陵','東山','京都市役所前','二条城前','二条','西大路御池','太秦天神川'],subway+'line01.htm',['京都市営地下鉄東西線']),
+  tozai:rail('京都市交通局','地下鉄東西線',['六地蔵','石田','醍醐','小野','椥辻','東野','山科','御陵','蹴上','東山','京都市役所前','二条城前','二条','西大路御池','太秦天神川'],subway+'line01.htm',['京都市営地下鉄東西線']),
   eizanKurama:rail('叡山電鉄','叡山電鉄鞍馬線',['宝ケ池','八幡前','岩倉','京都精華大前'],'https://eizandensha.co.jp/guide/station/hachiman-mae.html',['叡電','叡山電車']),
   eizan:rail('叡山電鉄','叡山本線',['出町柳','元田中','茶山・京都芸術大学','一乗寺','修学院','宝ケ池','八瀬比叡山口'],
     'https://eizandensha.co.jp/guide/station/mototanaka.html',['叡電','叡山電車']),
@@ -527,3 +529,4 @@ for (const row of transit144) at(...row);
 for (const row of transit145) at(...row);
 for (const row of transit146) at(...row);
 for (const row of transit147) at(...row);
+for (const row of transit148) at(...row);
