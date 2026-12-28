@@ -288,6 +288,34 @@
       "benefit": "初回90分：学生2,800円／一般3,000円（税込）",
       "conditions": "初心者向け「初ボル」は要予約。登録料と90分の利用料込み、初回レンタル用品無料。水・木16:00〜20:00はキッズスクールのため受付不可。中高生は別料金。学生証の要否・期限は公式の案内に明記なし。通常2時間は学生1,800円／一般2,000円、初回登録料やレンタルとは別。年末年始は公式カレンダーを確認。",
       "url": "https://www.pushthelimit-kyoto.com/wp/?page_id=91"
+    },
+    "jun-marutamachi": {
+      "label": "京都 鶏白湯そば純 丸太町本店",
+      "kind": "student",
+      "benefit": "高菜ごはん・ダイブめし：各商品に学生証提示で無料と公式に案内",
+      "conditions": "公式の各商品画像で学生証提示を確認。麺類注文の要否、SNSその他の追加条件、両方の利用可否、期限は公式ページに明記なし。注文時に店頭確認。京都駅の店舗には適用を推定しません。",
+      "url": "https://chukasoba-jun.com/"
+    },
+    "movix-kyoto-student": {
+      "label": "MOVIX京都",
+      "kind": "student",
+      "benefit": "標準上映：大学生1,600円／一般2,100円",
+      "conditions": "高校生は1,100円。通常の区分別料金で、作品・特別興行・ドルビーシネマ・3D等は別料金。水曜と毎月1日はどなたでも1,400円（12月1日は1,000円）。証明方法は購入時に劇場案内をご確認ください。",
+      "url": "https://www.smt-cinema.com/site/kyoto/service.html"
+    },
+    "kyoto-zoo-campus": {
+      "label": "京都市動物園",
+      "kind": "student",
+      "benefit": "KYO-DENT：通常入園100円／一般750円",
+      "conditions": "大学コンソーシアム京都加盟大学・短大の学生が制度に個人登録し、アプリの会員証と学生証を提示。年間パスポートとは別。月曜休園（祝日の場合は翌平日）、年末年始12月28日〜1月1日は休園。",
+      "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000111091.html"
+    },
+    "nijo-castle-campus": {
+      "label": "元離宮二条城",
+      "kind": "student",
+      "benefit": "KYO-DENT：入城100円／一般入城800円",
+      "conditions": "大学コンソーシアム京都加盟大学・短大の学生がアプリ会員証と学生証を提示し、当日券売所で購入。対象者は二の丸・本丸御殿観覧料も無料（本丸は別途ウェブ事前予約必須）。ライトアップ・特別企画事業等は対象外。展示収蔵館は別料金。",
+      "url": "https://nijo-jocastle.city.kyoto.lg.jp/admission/fee/"
     }
   },
   "stores": [
@@ -1082,6 +1110,42 @@
       "area": "south",
       "place": "京都市南区久世上久世町724-1。市バス久世橋西詰から徒歩約2分（施設紹介）",
       "url": "https://www.pushthelimit-kyoto.com/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-jun-marutamachi",
+      "brand": "jun-marutamachi",
+      "name": "京都 鶏白湯そば純 丸太町本店",
+      "area": "center",
+      "place": "地下鉄丸太町駅から徒歩約3分",
+      "url": "https://chukasoba-jun.com/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-movix-kyoto-student",
+      "brand": "movix-kyoto-student",
+      "name": "MOVIX京都",
+      "area": "center",
+      "place": "阪急京都河原町駅9番出口から徒歩約10分",
+      "url": "https://www.smt-cinema.com/site/kyoto/access.html",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-kyoto-zoo-campus",
+      "brand": "kyoto-zoo-campus",
+      "name": "京都市動物園",
+      "area": "higashiyama",
+      "place": "地下鉄蹴上駅から徒歩約7分、東山駅から徒歩約10分",
+      "url": "https://zoo.city.kyoto.lg.jp/zoo/visitor/passport/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-nijo-castle-campus",
+      "brand": "nijo-castle-campus",
+      "name": "元離宮二条城",
+      "area": "center",
+      "place": "地下鉄二条城前駅",
+      "url": "https://nijo-jocastle.city.kyoto.lg.jp/admission/fee/",
       "checked": "2026-12-28"
     }
   ]
