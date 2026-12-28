@@ -403,6 +403,13 @@
       "benefit": "学生証提示で学生限定ランチ950円（税込）",
       "conditions": "店提供の2026年5月更新メニュー。カレー1種・プレーンナン・ミニライス・サラダ・スープ・ドリンク。通常Aランチは税込1,000円でミニライスなし。同じセットの値引きではありません。通常の昼11:00〜15:00（ラストオーダー14:30）。年末12月31日は昼のみ、1月1・2日は休業、1月3日から通常営業。学割の終了日や他割引併用条件の記載なし。五条店への適用は未確認。",
       "url": "https://tabelog.com/kyoto/A2601/A260401/26039974/dtlmenu/lunch/"
+    },
+    "suba-shiyakusho-student": {
+      "label": "スバビハニ 京都市役所前店",
+      "kind": "student",
+      "benefit": "学生ランチ 890円（税込）",
+      "conditions": "京都市役所前店の店内・昼の学生向けメニュー。カレー1種・プレーンナン・サラダ・ドリンク。通常のカレーライスランチは同価格で別内容、Aランチは950円。学生証の提示要否・対象の学校種別・終了日の記載はありません。",
+      "url": "https://www.hotpepper.jp/strJ003984463/lunch/"
     }
   },
   "stores": [
@@ -1379,6 +1386,15 @@
       "area": "west",
       "place": "阪急 西院駅から約2分（右京区西院巽町40）",
       "url": "https://syorai-kitchen.com/access.html",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "deal-suba-shiyakusho-student",
+      "brand": "suba-shiyakusho-student",
+      "name": "スバビハニ 京都市役所前店",
+      "area": "center",
+      "place": "京都市役所前駅3番出口から徒歩約5分",
+      "url": "https://www.hotpepper.jp/strJ003984463/lunch/",
       "checked": "2026-12-29"
     }
   ]
