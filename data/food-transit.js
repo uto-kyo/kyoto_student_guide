@@ -73,6 +73,7 @@ import {transit143} from './food-143.js';
 import {transit144} from './food-144.js';
 import {transit145} from './food-145.js';
 import {transit146} from './food-146.js';
+import {transit147} from './food-147.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -197,7 +198,7 @@ export const services={
   203:bus(203,['出町柳駅前','百万遍','上七軒','京大農学部前','北白川','銀閣寺道','錦林車庫前','岡崎道','東山二条・岡崎公園口','熊野神社前']),
   204:bus(204,['伊織町','府立大学前','高木町','建勲神社前','北大路バスターミナル','植物園前','下鴨東本町','高野橋東詰','丸太町京阪前','文化庁前・府庁前','洛北高校前','丸太町智恵光院','丸太町七本松']),
   205:bus(205,['北大路バスターミナル','金閣寺道','わら天神前','衣笠校前','大将軍','西大路五条','西大路七条','西大路花屋町','七条千本']),
-  206:bus(206,['北大路バスターミナル','大徳寺前','千本北大路','千本今出川','千本中立売','千本丸太町','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前'])
+  206:bus(206,['北大路バスターミナル','大徳寺前','千本北大路','千本今出川','千本中立売','千本出水','千本丸太町','東山三条','熊野神社前','京大正門前','下鴨東本町','高野橋東詰','植物園前'])
 };
 
 // 同じ乗降地点を共有しても、徒歩分数は店ごとにだけ指定する。
@@ -525,3 +526,4 @@ for (const row of transit143) at(...row);
 for (const row of transit144) at(...row);
 for (const row of transit145) at(...row);
 for (const row of transit146) at(...row);
+for (const row of transit147) at(...row);
