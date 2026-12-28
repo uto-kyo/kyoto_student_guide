@@ -381,6 +381,14 @@
       "benefit": "KYO-DENT：入館100円（一般・大学生500円）",
       "conditions": "大学コンソーシアム京都加盟の大学・短大の学生がKYO-DENTに個人登録し、受付で携帯会員証と学生証の両方を提示。対象は入館。体験料金や、岡崎周辺施設の当日観覧券による100円引きとは別。2026年12月29日〜2027年1月3日休館、1月4日10:00再開（日本時間）。臨時休館は施設のカレンダーを確認。",
       "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000111091.html"
+    },
+    "big-echo-kyoto-student": {
+      "label": "ビッグエコー",
+      "kind": "student",
+      "benefit": "京都駅前の確認済み2店舗でドリンクバー付き学生料金",
+      "conditions": "学割の利用時に学生証の提示を求められる場合があります。学校種別の詳細は店舗に確認。両店舗の公式表では1人30分・開店から18:00まで、2026年12月18日〜2027年1月3日の学割480円／会員560円／一般800円、1月4日以降の月〜金・祝前は学割210円／会員210円／一般300円（いずれも税込）。学生はドリンクバー込み、通常の会員・一般料金は別途有料の1ドリンクが必要。ひとりカラオケの学割、夜間、表にない日、繁忙期はこの金額を当てはめず、各店の最新料金表を確認してください。",
+      "url": "https://big-echo.jp/shop_info/%E4%BA%AC%E9%83%BD%E9%A7%85%E5%89%8D%E7%83%8F%E4%B8%B8%E5%8F%A3%E5%BA%97",
+      "chainLabel": "ビッグエコー"
     }
   },
   "stores": [
@@ -1322,6 +1330,24 @@
       "place": "みやこめっせ地下1階・地下鉄 東山駅1番出口から徒歩約10分",
       "url": "https://kmtc.jp/access/",
       "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-big-echo-kyoto-karasuma",
+      "brand": "big-echo-kyoto-student",
+      "name": "ビッグエコー 京都駅前烏丸口店",
+      "area": "kyoto",
+      "place": "JR京都駅 烏丸口側・東塩小路町544-3（藤吉ビル1・2階）",
+      "url": "https://big-echo.jp/shop_info/%E4%BA%AC%E9%83%BD%E9%A7%85%E5%89%8D%E7%83%8F%E4%B8%B8%E5%8F%A3%E5%BA%97",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "deal-big-echo-kyoto-ekimae",
+      "brand": "big-echo-kyoto-student",
+      "name": "ビッグエコー 京都駅前店",
+      "area": "kyoto",
+      "place": "京都駅1番出口から徒歩約1分・東塩小路町730（大和開発京都駅前ビル）",
+      "url": "https://big-echo.jp/shop_info/%E4%BA%AC%E9%83%BD%E9%A7%85%E5%89%8D%E5%BA%97",
+      "checked": "2026-12-29"
     }
   ]
 }
