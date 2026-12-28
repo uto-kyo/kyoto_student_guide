@@ -70,11 +70,12 @@ test('提供時間ありの条件は商品に適用。未確認、施設のみ�
   assert.equal(matchingMeal(mix,noon).selected,'rice');
   assert.equal(match(mix,{find:'時刻不明'}),false);
   assert.equal(match(mix,{find:'時刻不明',timedOnly:false}),true);
+  const zenRegular=today()<'2026-12-31'||today()>'2027-01-05';
   for(const mealDay of [1,2,3,4,5]){
     const f={...noon,mealDay};
     const rows=meals.filter(p=>match(p,f));
-    assert.equal(rows.length,[34,39,39,39,40][mealDay-1]+Number([1,2,3,5].includes(mealDay))+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3)+Number(mealDay!==1)+Number(mealDay!==4)+1);
-    assert.ok(rows.some(p=>p.id==='food-zen-kyoto-eminence')); // Verified ordinary lunch; the listing notes flag the separate holiday menu.
+    assert.equal(rows.length,[34,39,39,39,40][mealDay-1]+Number([1,2,3,5].includes(mealDay))+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3)+Number(mealDay!==1)+Number(mealDay!==4)+Number(zenRegular));
+    assert.equal(rows.some(p=>p.id==='food-zen-kyoto-eminence'),zenRegular);
     assert.equal(rows.some(p=>p.id==='food-dana-choga-shichiku'),mealDay!==3);
     assert.ok(!rows.some(p=>p.id==='food-chabana-kitaoji-horikawa'));
     assert.equal(rows.some(p=>p.id==='food-pizzeria-otto-utano'),[2,5].includes(mealDay));
@@ -93,4 +94,19 @@ test('提供時間ありの条件は商品に適用。未確認、施設のみ�
   assert.equal(match(campus,{...coop,timedOnly:false}),false);
   assert.equal(match(campus,{...coop,affiliation:'kyoto',timedOnly:false}),true);
   assert.equal(match(campus,{...coop,affiliation:'kyoto'}),false);
+});
+
+test('Zen remains searchable without a budget during its special-menu period',t=>{
+  t.mock.timers.enable({apis:['Date']});
+  const zen=shop('zen-kyoto-eminence');
+  assert.ok(zen);
+  for(const [utc,include] of [
+    ['2026-12-30T03:00:00Z',true],['2026-12-31T03:00:00Z',false],
+    ['2027-01-05T03:00:00Z',false],['2027-01-06T03:00:00Z',true],
+  ]){
+    t.mock.timers.setTime(Date.parse(utc));
+    const f={...noon,find:zen.name};
+    assert.equal(matches(zen,f,'demachi'),include,utc);
+    assert.ok(matches(zen,{...f,budget:'',timedOnly:false},'demachi'),utc);
+  }
 });
