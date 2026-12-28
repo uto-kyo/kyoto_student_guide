@@ -40,6 +40,7 @@ GitHub Pages はリポジトリの静的ファイルをそのまま配信する�
 ```powershell
 node tools/publish.mjs
 node tools/publish.mjs --check
+node tools/check-pages-tree.mjs HEAD
 python -m http.server 8937 --bind 127.0.0.1 --directory ..
 ```
 
@@ -68,6 +69,8 @@ node tests/mobile.cjs http://127.0.0.1:8937/kyoto_student_guide/ ../kyoto-qa/mob
 自動探索は登録済みの乗車区間と徒歩の道順案を、既知の向きに最大3区間つなぐ。検証済みの44経路と別に表示する。自由な乗換・自転車経路・任意地点間の最短経路探索には対応しない。松ヶ崎→四条2番→京都河原町4番→四条河原町ビル前は、接続点が一致する2本の歩道を合算する。停留所から店舗への経路が不明なバス案はこの合算に入れない。
 
 ## 公開と運用
+
+公開前に、push するコミットを指定して `node tools/check-pages-tree.mjs <SHA>` を実行する。Git と tar が必要。Git に記録されたファイルだけを一時展開し、index、静的 import の依存先、配信地図・Leaflet 資産をすべて照合する。通常の `publish.mjs --check` はローカルにしかない生成ファイルも読めるため、公開前の確認はこのコマンドで行う。
 
 開発ブランチで検証し、レビュー済み差分だけを main に反映する。既存のPages設定は変更しない。公開HTMLから published/ の版付きファイルを相対パスで参照する。Leaflet 1.9.4 をライセンスと同梱し、SRI付きで読み込む。OSM由来の地理データを[ODbLで提供](GEO.md)し、画面周辺のファイルを自サイトから読む。公開タイルサーバーへの依存はない。背景取得失敗時も駅検索、出口リスト、徒歩の手順と出典を使える。初回はサイト自体への通信が必要。
 
