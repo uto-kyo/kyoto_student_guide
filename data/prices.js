@@ -418,11 +418,11 @@ export const prices = {
       {"key":"japanese","unit":"和風腹八分目弁当","regular":756,"student":null,"surcharge":0},
       {"key":"western","unit":"洋風腹八分目弁当","regular":756,"student":null,"surcharge":0}
     ]),
-    "checked": "2026-12-27",
+    "checked": "2026-12-28",
     "basis": "支店公式メニュー・税込",
     "perks": [],
     "conditions": "北山店の小ぶりな持ち帰り弁当1個。丼は別料金。",
-    "priceSource": "https://yushokutei.jp/relays/download/33/230/122/0/?file=%2Ffiles%2Flibs%2F1969%2F202511201746201762.pdf#page=1"
+    "priceSource": "https://yushokutei.jp/relays/download/33/230/122/0/?file=%2Ffiles%2Flibs%2F2196%2F202612221552304526.pdf#page=1"
   },
   "food-capcap": {
     "price": null,
