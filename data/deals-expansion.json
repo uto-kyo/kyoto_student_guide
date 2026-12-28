@@ -218,6 +218,20 @@
       "benefit": "学生4名以上のソフトドリンク付き食べ放題：掲載3,000円→2,200円",
       "conditions": "学生限定、4名以上で17:30までの開始枠を要予約。予約時・入店時に提示、席2時間、他券併用不可。深草店の掲載がある間のみ。学生証の細則・終了日・税区分は掲載券に明記なし。通常の一人分の食事とは別。酒付きコースはここでは扱いません。",
       "url": "https://www.hotpepper.jp/strJ001283827/map/"
+    },
+    "jiqoo-next-kawaramachi": {
+      "label": "自遊空間 NEXT京都河原町店",
+      "kind": "student",
+      "benefit": "学割：終日、席料金20%OFF",
+      "conditions": "平日・土日祝が対象。入店時に会員証と学生証を提示し、遠隔スタッフへ『学割で』と申告。Web予約は対象外。席料金のみ対象で、飲食代の割引はありません。公式に終了日の記載なし。年末の特別料金との併用は確認できていません。",
+      "url": "https://jiqoo.jp/shop/9931360/"
+    },
+    "indigo-imadegawa": {
+      "label": "Indigo 今出川店",
+      "kind": "student",
+      "benefit": "学生さんセット 1,050円（税込）",
+      "conditions": "学生限定の別メニューで、通常セットの値引きではありません。学生証の提示を求められる場合あり。気まぐれカレー・サラダ・一品・選べるナン。カレー変更は追加200円。掲載に終了日の記載なし。",
+      "url": "https://www.hotpepper.jp/strJ001280965/food/"
     }
   },
   "stores": [
@@ -922,6 +936,24 @@
       "area": "south",
       "place": "京阪藤森駅西口から徒歩約9分（店舗案内）",
       "url": "https://www.hotpepper.jp/strJ001283827/map/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-jiqoo-next-kawaramachi",
+      "brand": "jiqoo-next-kawaramachi",
+      "name": "自遊空間 NEXT京都河原町店",
+      "area": "center",
+      "place": "中京区裏寺町599 正覚寺赤門ビル3F",
+      "url": "https://jiqoo.jp/shop/9931360/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-indigo-imadegawa",
+      "brand": "indigo-imadegawa",
+      "name": "Indigo 今出川店",
+      "area": "campus",
+      "place": "今出川・同志社周辺",
+      "url": "https://www.hotpepper.jp/strJ001280965/food/",
       "checked": "2026-12-28"
     }
   ]
