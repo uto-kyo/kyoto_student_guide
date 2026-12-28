@@ -115,6 +115,7 @@ import {transit185} from './food-185.js';
 import {transit186} from './food-186.js';
 import {transit187} from './food-187.js';
 import {transit188} from './food-188.js';
+import {transit189} from './food-189.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -617,3 +618,5 @@ for (const row of transit185) at(...row);
 for (const row of transit186) at(...row);
 for (const row of transit187) at(...row);
 for (const row of transit188) at(...row);
+
+for (const row of transit189) at(...row);
