@@ -96,6 +96,7 @@ import {transit166} from './food-166.js';
 import {transit167} from './food-167.js';
 import {transit168} from './food-168.js';
 import {transit169} from './food-169.js';
+import {transit170} from './food-170.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -162,7 +163,8 @@ export const services={
   keihanKyotoNakayama:{mode:'bus',operator:'京阪京都交通',line:'大原野線 13B号系統',stops:['桂駅東口','中山','長峰'],source:'https://www.keihankyotokotsu.jp/news/pdf/mq1yAhbyzwr9aifr.pdf#page=23',aliases:['京阪京都交通13B']},
   keihanKyotoTsukahara:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1042',aliases:['京阪京都交通バス']},
   keihanKyotoShimizu:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1044',aliases:['京阪京都交通バス']},
-  keihanYamashina29:{mode:'bus',operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','上花山久保町','川田','大石神社','射庭ノ上町'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=4',aliases:['京阪バス29']},
+  keihanYamashina29c:{mode:'bus',operator:'京阪バス',line:'山科北部線 29C号系統',stops:['山科駅','西野山団地','栗栖野華ノ木町'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=4',aliases:['京阪バス29C']},
+  keihanYamashina29:{mode:'bus',operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','上花山久保町','川田','大石神社','射庭ノ上町','西野山団地'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=4',aliases:['京阪バス29']},
   kyotoBusWest5:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西5号系統',stops:['国道沓掛口','桂坂口'],source:city+'busdia/hyperdia/34340001.htm',aliases:['西5号系統','市バス西5']},
   16:bus(16,['地下鉄十条駅前','十条油小路']),
   kyotoBusM1:{mode:'bus',operator:'京都市交通局',line:'京都市バス M1号系統',stops:['原谷','立命館大学前','北大路バスターミナル'],source:city+'busdia/keitou/kto/M0010.htm',aliases:['M1号系統','市バスM1']},
@@ -575,3 +577,4 @@ for (const row of transit166) at(...row);
 for (const row of transit167) at(...row);
 for (const row of transit168) at(...row);
 for (const row of transit169) at(...row);
+for (const row of transit170) at(...row);
