@@ -1974,6 +1974,7 @@ test('洛西・横大路・梅津の店内通常額と市バス、曜日別の�
     assert.ok(!available(p,'6','14:30'));
     assert.ok(available(p,'2','17:00'));
   }
+  assert.match(south.access,/81号系統の横大路車庫行き/);
   assert.match(umezu.hours,/年末年始.*未確認/);
   assert.ok(!available(umezu,'1','18:00'));
   assert.ok(available(umezu,'2','22:59'));

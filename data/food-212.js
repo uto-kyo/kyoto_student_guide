@@ -19,7 +19,7 @@ const rows=[
     address:'京都市伏見区横大路芝生33-1',lat:34.92781106,lng:135.74448637,
     source:'https://ys-holdings.co.jp/shop/14494/',store:'https://www.hotpepper.jp/strJ000021486/',
     service:81,stop:'横大路車庫前',minutes:3,accessSource:'https://www.ekiten.jp/shop_1538808/access/',
-    access:'塩小路高倉・京都市立芸術大学前から市バス81号系統で横大路車庫前下車、徒歩約3分。',
+    access:'塩小路高倉・京都市立芸術大学前から市バス81号系統の横大路車庫行きで横大路車庫前下車、徒歩約3分。',
     hours:'毎日11:30〜15:00、平日17:00〜22:30、土日祝16:00〜22:30。各L.O.は閉店30分前。店内禁煙。12/29〜1/3は土日祝の時間帯。ただし12/31は20:00閉店、元日休業。年末年始・GW・お盆はランチメニュー休止。',
     type:'丼',updated:'2026/10/26',windows:[{...lunch,days:[0,1,2,3,4,5,6]},dinner,weekend]
   },
