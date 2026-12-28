@@ -152,6 +152,7 @@ import {transit222} from './food-222.js';
 import {transit223} from './food-223.js';
 import {transit224} from './food-224.js';
 import {transit225} from './food-225.js';
+import {transit226} from './food-226.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -278,7 +279,7 @@ export const services={
   69:bus(69,['梅津石灘町','平田町','樫原']),
   80:bus(80,['四条葛野大路','太秦天神川駅前','西京極運動公園前']),
   32:bus(32,['中ノ橋五条','四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前','銀閣寺前']),
-  9:bus(9,['京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内','東高縄町']),
+  9:bus(9,['西本願寺前','京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内','東高縄町']),
   201:bus(201,['東山三条','熊野神社前','近衛通','今出川浄福寺','千本今出川','千本丸太町']),
   202:bus(202,['太子道','東山三条','熊野神社前','今熊野','泉涌寺道','東福寺','九条河原町','九条車庫前','九条近鉄前','羅城門','西大路七条','西大路八条']),
   203:bus(203,['出町柳駅前','百万遍','上七軒','京大農学部前','北白川','銀閣寺道','錦林車庫前','岡崎道','東山二条・岡崎公園口','熊野神社前']),
@@ -668,4 +669,4 @@ for (const row of transit196) at(...row);
 for (const row of transit197) at(...row);
 for (const row of transit198) at(...row);
 for (const row of transit199) at(...row);
-for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208,...transit209,...transit210,...transit211,...transit212,...transit213,...transit214,...transit215,...transit216,...transit217,...transit218,...transit219,...transit220,...transit221,...transit222,...transit223,...transit224,...transit225]) at(...row);
+for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208,...transit209,...transit210,...transit211,...transit212,...transit213,...transit214,...transit215,...transit216,...transit217,...transit218,...transit219,...transit220,...transit221,...transit222,...transit223,...transit224,...transit225,...transit226]) at(...row);
