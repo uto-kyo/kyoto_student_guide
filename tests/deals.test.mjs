@@ -32,10 +32,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,91);
- assert.equal(records.length,95);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,42);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,91);
+ assert.equal(expansion.stores.length,93);
+ assert.equal(records.length,97);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,44);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,93);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south','higashiyama']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -61,7 +61,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  const visible=()=>records.filter(r=>!r.hidden);
  const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
  assert.equal(el['filter-form'].hidden,false);
- assert.equal(visible().length,89);
+ assert.equal(visible().length,91);
  set('filter-area','higashiyama');
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['deal-kyocera-collections','deal-sen-oku-kyoto']);
  set('filter-area','matsugasaki');
@@ -77,7 +77,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.equal(visible().length,0);
  assert.equal(el['no-results'].hidden,false);
  el['empty-clear'].events.click();
- assert.equal(visible().length,89);
+ assert.equal(visible().length,91);
  assert.equal(el['no-results'].hidden,true);
  set('filter-kind','age');
  assert.deepEqual(visible().map(r=>r.data.id),['deal-demachiza']);
@@ -85,7 +85,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  set('filter-review',true);
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
  el['filter-clear'].events.click();
- assert.equal(visible().length,89);
+ assert.equal(visible().length,91);
  el['filter-query'].value='マクドナルド　百万遍'; el['filter-query'].events.input();
  assert.deepEqual(visible().map(r=>r.data.id),['deal-mcd-26537']);
  el['filter-query'].value='まくどなるど　百万遍'; el['filter-query'].events.input();
@@ -93,7 +93,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  el['filter-query'].value='https://'; el['filter-query'].events.input();
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
- assert.equal(visible().length,89);
+ assert.equal(visible().length,91);
 });
 
 test('JST date window excludes expired and future coupons without affecting undated records',()=>{
@@ -106,7 +106,7 @@ test('JST date window excludes expired and future coupons without affecting unda
   ms=Date.parse(instant);
   runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
   assert.equal(records.filter(r=>r.dataset.visibleThrough&&!r.hidden).length,n,instant);
-  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,89,instant);
+  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,91,instant);
  }
  assert.match(page,/data-visible-through="2026-12-31" hidden>/);
 });
@@ -202,4 +202,11 @@ test('Kyoto Family Kasei is a student-offer card, not an unrestricted or priced 
  assert.match(card.body,/学生証の提示が必須/);
  assert.match(card.body,/併用不可/);
  assert.match(card.body,/購入条件・対象ドリンク・終了日の記載はありません/);
+});
+
+test('Bouldering student prices keep the first-visit rate, rentals and booking distinct',()=>{
+ const rocher=records.find(r=>r.data.id==='deal-rocher-momoyama'),push=records.find(r=>r.data.id==='deal-push-the-limit-kuze');
+ assert.equal(rocher.dataset.kind,'student'); assert.equal(push.dataset.kind,'student');
+ assert.match(rocher.body,/学生|大学生/); assert.match(rocher.body,/貸靴350円は別/); assert.match(rocher.body,/一般2,500円/);
+ assert.match(push.body,/初回90分/); assert.match(push.body,/学生2,800円/); assert.match(push.body,/要予約/); assert.match(push.body,/初回レンタル用品無料/);
 });

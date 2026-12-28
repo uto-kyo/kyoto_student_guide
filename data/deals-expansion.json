@@ -274,6 +274,20 @@
       "benefit": "ドリンク1杯無料",
       "conditions": "学生証の提示が必須。他の割引サービスとの併用不可。公式掲載に購入条件・対象ドリンク・終了日の記載はありません。注文前に店舗でご確認ください。",
       "url": "https://kyotofamily.com/guide/eating/%E6%A8%AA%E6%B5%9C%E4%B8%AD%E8%8F%AF-%E8%8F%AF%E6%98%9F/"
+    },
+    "rocher-momoyama": {
+      "label": "ロシェ・桃山",
+      "kind": "student",
+      "benefit": "初回・一般壁：大学生等1,400円／一般2,500円（税込）",
+      "conditions": "大学生・大学院生・専門学校生が対象。初回は終日利用料込み。貸靴350円は別（持参しない場合は原則必須、靴下持参）、チョーク120円は別。2回目以降は学生も最初の60分800円、学生の最大1,400円。学生証の要否・期限は公式料金表に明記なし。年末年始は公式案内を確認。",
+      "url": "https://bouldering-climbing.kyoto/"
+    },
+    "push-the-limit-kuze": {
+      "label": "PUSH THE LIMIT",
+      "kind": "student",
+      "benefit": "初回90分：学生2,800円／一般3,000円（税込）",
+      "conditions": "初心者向け「初ボル」は要予約。登録料と90分の利用料込み、初回レンタル用品無料。水・木16:00〜20:00はキッズスクールのため受付不可。中高生は別料金。学生証の要否・期限は公式の案内に明記なし。通常2時間は学生1,800円／一般2,000円、初回登録料やレンタルとは別。年末年始は公式カレンダーを確認。",
+      "url": "https://www.pushthelimit-kyoto.com/wp/?page_id=91"
     }
   },
   "stores": [
@@ -1050,6 +1064,24 @@
       "area": "west",
       "place": "京都ファミリー3F フードコート（市バス 四条葛野大路停留所前／阪急西院駅から徒歩10分）",
       "url": "https://kyotofamily.com/guide/eating/%E6%A8%AA%E6%B5%9C%E4%B8%AD%E8%8F%AF-%E8%8F%AF%E6%98%9F/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-rocher-momoyama",
+      "brand": "rocher-momoyama",
+      "name": "京都ボルダリングパーク ロシェ・桃山",
+      "area": "south",
+      "place": "京都市伏見区銀座町3-323。丹波橋・桃山御陵前から徒歩5分（施設公式）",
+      "url": "https://bouldering-climbing.kyoto/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-push-the-limit-kuze",
+      "brand": "push-the-limit-kuze",
+      "name": "ボルダリングジム PUSH THE LIMIT（桂川）",
+      "area": "south",
+      "place": "京都市南区久世上久世町724-1。市バス久世橋西詰から徒歩約2分（施設紹介）",
+      "url": "https://www.pushthelimit-kyoto.com/",
       "checked": "2026-12-28"
     }
   ]
