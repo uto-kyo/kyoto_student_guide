@@ -232,6 +232,41 @@
       "benefit": "学生さんセット 1,050円（税込）",
       "conditions": "学生限定の別メニューで、通常セットの値引きではありません。学生証の提示を求められる場合あり。気まぐれカレー・サラダ・一品・選べるナン。カレー変更は追加200円。掲載に終了日の記載なし。",
       "url": "https://www.hotpepper.jp/strJ001280965/food/"
+    },
+    "kyoto-national-museum-campus": {
+      "label": "京都国立博物館",
+      "kind": "student",
+      "benefit": "名品ギャラリー：加盟校の学生は無料（一般700円・大学生350円）",
+      "conditions": "京都国立博物館キャンパスメンバーズの加盟校（京都工芸繊維大学・京都大学など）の学生は、学生証を提示。非加盟校の大学生には通常の大学生料金を適用。平常展示の開催日が対象。月曜休館（祝休日の場合は原則翌平日）。展示替え・特別展期間や庭園のみ公開の日は別。特別展の学割は各展で異なります。 2026年度の年末年始は12月28日〜1月1日休館。次の平常展示は2027年1月2日〜3月22日。",
+      "url": "https://www.kyohaku.go.jp/jp/support/membership/campus/"
+    },
+    "museum-of-kyoto": {
+      "label": "京都府京都文化博物館",
+      "kind": "student",
+      "benefit": "総合展示：大学生等400円（一般600円）",
+      "conditions": "大学・短大・高専の学生は学生証を提示。研究生・聴講生・科目等履修生は対象外。総合展示の券でフィルムシアターも観覧可。特別展は別料金。月曜休館（祝日なら翌日）。年末年始12月28日〜1月4日は休館。",
+      "url": "https://www.bunpaku.or.jp/info/price/"
+    },
+    "sen-oku-kyoto": {
+      "label": "泉屋博古館 京都",
+      "kind": "student",
+      "benefit": "企画展：学生600円（一般1,000円）／特別展：学生800円（一般1,200円）、税込",
+      "conditions": "受付で学生であることを証明できる書類を提示。18歳以下の無料制度は別。青銅器館の観覧を含みます。料金は展覧会で変わる場合があります。月曜休館（祝日なら翌平日）、夏期・冬期などは休館。",
+      "url": "https://sen-oku.or.jp/kyoto/facility/"
+    },
+    "kyocera-collections": {
+      "label": "京都市京セラ美術館",
+      "kind": "student",
+      "benefit": "KYO-DENT：コレクションルーム100円（一般は市内在住520円・市外730円）",
+      "conditions": "制度加盟校の学生が個人登録し、携帯会員証と学生証を提示。コレクションルームに限り、企画展などには一律適用されません。月曜休館（祝休日は開館）、年末年始12月28日〜1月2日は休館。",
+      "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000111091.html"
+    },
+    "kyoto-manga-museum": {
+      "label": "京都国際マンガミュージアム",
+      "kind": "student",
+      "benefit": "KYO-DENT：通常入館960円（大人1,200円）",
+      "conditions": "制度加盟校の学生が個人登録し、携帯会員証と学生証を受付で提示。特別展は対象外。対象乗車券の2割引とは別制度で、割引の併用不可。水曜休館（祝休日の場合は翌日）、年末年始・メンテナンス休館あり。開館カレンダー要確認。",
+      "url": "https://www.city.kyoto.lg.jp/bunshi/cmsfiles/contents/0000111/111091/yutaishisetsu.pdf"
     }
   },
   "stores": [
@@ -954,6 +989,51 @@
       "area": "campus",
       "place": "今出川・同志社周辺",
       "url": "https://www.hotpepper.jp/strJ001280965/food/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-kyoto-national-museum-campus",
+      "brand": "kyoto-national-museum-campus",
+      "name": "京都国立博物館",
+      "area": "south",
+      "place": "京阪七条駅から徒歩約7分",
+      "url": "https://www.kyohaku.go.jp/jp/visit/info/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-museum-of-kyoto",
+      "brand": "museum-of-kyoto",
+      "name": "京都府京都文化博物館",
+      "area": "center",
+      "place": "地下鉄烏丸御池駅5番出口から徒歩約3分",
+      "url": "https://www.bunpaku.or.jp/access/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-sen-oku-kyoto",
+      "brand": "sen-oku-kyoto",
+      "name": "泉屋博古館 京都",
+      "area": "higashiyama",
+      "place": "市バス東天王町から約200m／地下鉄蹴上駅から徒歩約20分",
+      "url": "https://sen-oku.or.jp/kyoto/facility/access/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-kyocera-collections",
+      "brand": "kyocera-collections",
+      "name": "京都市京セラ美術館",
+      "area": "higashiyama",
+      "place": "地下鉄東山駅から徒歩約8分",
+      "url": "https://kyotocity-kyocera.museum/info",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-kyoto-manga-museum",
+      "brand": "kyoto-manga-museum",
+      "name": "京都国際マンガミュージアム",
+      "area": "center",
+      "place": "地下鉄烏丸御池駅2番出口から徒歩約2分",
+      "url": "https://kyotomm.jp/opentime-cost/",
       "checked": "2026-12-28"
     }
   ]

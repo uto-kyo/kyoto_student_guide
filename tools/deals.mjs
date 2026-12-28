@@ -21,6 +21,7 @@ const VALID_AREAS = new Set([
   "west",
   "campus",
   "south",
+  "higashiyama",
 ]);
 
 const BADGE_LABELS = new Map([
