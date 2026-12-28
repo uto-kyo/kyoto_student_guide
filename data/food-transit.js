@@ -84,6 +84,7 @@ import {transit154} from './food-154.js';
 import {transit155} from './food-155.js';
 import {transit156} from './food-156.js';
 import {transit157} from './food-157.js';
+import {transit158} from './food-158.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -203,7 +204,7 @@ export const services={
   4:bus(4,['松ヶ崎駅前','河原町今出川','河原町正面','北園町','一本松','府立医大病院前','荒神口','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
   5:bus(5,['京都駅前','岡崎公園 美術館・平安神宮前','銀閣寺道','北白川別当町','上終町・瓜生山学園 京都芸術大学前','一乗寺木ノ本町','東山三条','東天王町','浄土寺','修学院道','修学院離宮道',"北白川校前"]),
   33:bus(33,['公会堂前','葛野大路八条','西京極小学校前','桂大橋','樫原','三ノ宮',"小畑川公園北口"]),
-  69:bus(69,['梅津石灘町','樫原']),
+  69:bus(69,['梅津石灘町','平田町','樫原']),
   80:bus(80,['太秦天神川駅前','西京極運動公園前']),
   32:bus(32,['四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前','銀閣寺前']),
   9:bus(9,['京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内','東高縄町']),
@@ -551,3 +552,4 @@ for (const row of transit154) at(...row);
 for (const row of transit155) at(...row);
 for (const row of transit156) at(...row);
 for (const row of transit157) at(...row);
+for (const row of transit158) at(...row);
