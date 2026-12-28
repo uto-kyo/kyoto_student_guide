@@ -1,0 +1,5 @@
+import {confirmed} from '../../../published/9509478bea479e8e9d0d/data/food-04.js';
+const checked='2026-12-28', id='food-isokichi-shijo', store='https://www.teng.co.jp/shopsearch/shops/kyoto/kyoto-shi-shimogyo-ku/grandfoodhall-kyoto-shijodori.html', menu='https://www.hotpepper.jp/strJ000661202/lunch/', map='https://tabelog.com/kyoto/A2601/A260201/26037837/dtlmap/', rail='https://www.hankyu.co.jp/station/karasuma.html';
+export const shops191=[{id,area:'shijo',name:'湊や磯吉食堂／てんぐ大ホール 京都四条通店',category:'食事',type:'定食',foodType:['定食'],lat:35.003939387871796,lng:135.76480724034818,located:checked,address:'京都市下京区立売東町20-1 ステラ四條B1F',source:store,positionSource:map,position:'同店舗の地図上の代表点。昼夜の看板は別だが同じ店舗。',access:'阪急京都本線 烏丸駅から徒歩約3分（店舗掲載）。',accessSource:map,walk:null,hours:'通常11:00から湊や磯吉食堂、15:00からてんぐ大ホールも営業。年末年始は12月31日・1月1日休業。',closure:{from:'2026-12-31',through:'2027-01-01',label:'年末年始休業',source:store}}];
+export const prices191={[id]:{...confirmed(menu,'2026年10月更新の店舗ランチ価格。ご飯・みそ汁付き。磯吉セットは100円追加、夜のてんぐメニューとは別。',[['meal','鶏もも肉の岩塩焼き定食（昼・店内）',1000,'定食']],checked),basis:'店舗が公開した通常ランチ・税込。'}};
+export const transit191=[['hankyu','烏丸',id,3,rail]];
