@@ -267,6 +267,13 @@
       "benefit": "KYO-DENT：通常入館960円（大人1,200円）",
       "conditions": "制度加盟校の学生が個人登録し、携帯会員証と学生証を受付で提示。特別展は対象外。対象乗車券の2割引とは別制度で、割引の併用不可。水曜休館（祝休日の場合は翌日）、年末年始・メンテナンス休館あり。開館カレンダー要確認。",
       "url": "https://www.city.kyoto.lg.jp/bunshi/cmsfiles/contents/0000111/111091/yutaishisetsu.pdf"
+    },
+    "kasei-kyoto-family": {
+      "label": "横浜中華 華星",
+      "kind": "student",
+      "benefit": "ドリンク1杯無料",
+      "conditions": "学生証の提示が必須。他の割引サービスとの併用不可。公式掲載に購入条件・対象ドリンク・終了日の記載はありません。注文前に店舗でご確認ください。",
+      "url": "https://kyotofamily.com/guide/eating/%E6%A8%AA%E6%B5%9C%E4%B8%AD%E8%8F%AF-%E8%8F%AF%E6%98%9F/"
     }
   },
   "stores": [
@@ -1034,6 +1041,15 @@
       "area": "center",
       "place": "地下鉄烏丸御池駅2番出口から徒歩約2分",
       "url": "https://kyotomm.jp/opentime-cost/",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "deal-kasei-kyoto-family",
+      "brand": "kasei-kyoto-family",
+      "name": "横浜中華 華星 京都ファミリー店",
+      "area": "west",
+      "place": "京都ファミリー3F フードコート（市バス 四条葛野大路停留所前／阪急西院駅から徒歩10分）",
+      "url": "https://kyotofamily.com/guide/eating/%E6%A8%AA%E6%B5%9C%E4%B8%AD%E8%8F%AF-%E8%8F%AF%E6%98%9F/",
       "checked": "2026-12-28"
     }
   ]
