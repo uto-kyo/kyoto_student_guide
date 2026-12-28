@@ -1,0 +1,5 @@
+import {confirmed} from './food-04.js';
+const checked='2026-12-28', id='food-hotheart-nishiojioike', shop='https://www.kyoto-hotheart.jp/cafe/shops/oike/', menu='https://www.kyoto-hotheart.jp/cafe/wp-content/uploads/2015/03/6c9aadd0ec504fcb8621bf9f0c268789.pdf', map='https://tabelog.com/kyoto/A2601/A260401/26015392/dtlmap/', rail='https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0138.htm';
+export const shops192=[{id,area:'nishioji-oike',name:'喫茶ほっとはあと 御池店',category:'食事',type:'カレー',foodType:['カレー','洋食'],lat:35.01111558785662,lng:135.73146573044403,located:checked,address:'京都市中京区西ノ京東中合町48',source:shop,positionSource:map,position:'御池店の地図上の代表点。京都府庁店とは別。',access:'地下鉄東西線 西大路御池駅3番出口すぐ。',accessSource:rail,walk:null,hours:'通常9:00〜18:00、日曜・祝日休。カレー11:00〜17:45、パスタ11:00〜14:00。'}];
+export const prices192={[id]:{...confirmed(menu,'御池店の公式PDF掲示額。ヨーグルト付き、単品の通常店内価格。ドリンク同時注文の値引きと府庁店のランチボックスは別。祝日休。',[['meal','チキンカレー（ヨーグルト付き・店内）',680,'カレー',[{days:[1,2,3,4,5,6],opens:660,closes:1065}]]],checked),basis:'御池店公式の店内メニューPDF・税込。'}};
+export const transit192=[['tozai','西大路御池',id,null,rail,'3番出口']];
