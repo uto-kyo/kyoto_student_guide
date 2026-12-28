@@ -32,10 +32,10 @@ test('Pages navigation, original headings and self-contained deal cards',()=>{
  assert.doesNotMatch(page,/<script\b[^>]*\bsrc=|<iframe\b|<img\b|innerHTML|DEAL_CARDS/i);
  assert.equal(new Set(records.map(r=>r.data.id)).size,records.length);
  const expansion=JSON.parse(get('data/deals-expansion.json'));
- assert.equal(expansion.stores.length,116);
- assert.equal(records.length,120);
- assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,66);
- assert.equal(new Set(expansion.stores.map(s=>s.url)).size,116);
+ assert.equal(expansion.stores.length,118);
+ assert.equal(records.length,122);
+ assert.equal(expansion.stores.filter(s=>expansion.brands[s.brand].kind==='student').length,68);
+ assert.equal(new Set(expansion.stores.map(s=>s.url)).size,118);
  const areas=new Set(['kitaoji','matsugasaki','ichijoji','takano','hyakumanben','kyoto','center','west','campus','south','higashiyama']);
  for(const {data,body,dataset} of records){
   assert.equal(data.class,'deal-card');
@@ -61,7 +61,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  const visible=()=>records.filter(r=>!r.hidden);
  const set=(id,value)=>{el[id][id==='filter-review'?'checked':'value']=value;el[id].events.change();};
  assert.equal(el['filter-form'].hidden,false);
- assert.equal(visible().length,113);
+ assert.equal(visible().length,115);
  set('filter-area','higashiyama');
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['deal-crafts-museum-kyodent','deal-kyocera-collections','deal-kyoto-zoo-campus','deal-sen-oku-kyoto']);
  set('filter-area','matsugasaki');
@@ -69,6 +69,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'));
  set('filter-kind','student');
  assert.ok(visible().some(r=>r.data.id==='kairikiya-kitayama'));
+  assert.ok(visible().some(r=>r.data.id==='deal-suba-kitayama-student'));
  assert.ok(visible().every(r=>r.dataset.area==='matsugasaki'&&r.dataset.kind==='student'));
  set('filter-kind','age');
  assert.equal(visible().length,0);
@@ -77,7 +78,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  assert.equal(visible().length,0);
  assert.equal(el['no-results'].hidden,false);
  el['empty-clear'].events.click();
- assert.equal(visible().length,113);
+ assert.equal(visible().length,115);
  assert.equal(el['no-results'].hidden,true);
  set('filter-kind','age');
  assert.deepEqual(visible().map(r=>r.data.id),['deal-demachiza']);
@@ -85,7 +86,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  set('filter-review',true);
  assert.deepEqual(visible().map(r=>r.data.id).sort(),['roman-hyakumanben','vivace']);
  el['filter-clear'].events.click();
- assert.equal(visible().length,113);
+ assert.equal(visible().length,115);
  el['filter-query'].value='マクドナルド　百万遍'; el['filter-query'].events.input();
  assert.deepEqual(visible().map(r=>r.data.id),['deal-mcd-26537']);
  el['filter-query'].value='まくどなるど　百万遍'; el['filter-query'].events.input();
@@ -93,7 +94,7 @@ test('area, offer type, and unverified filters combine, reset, and show empty st
  el['filter-query'].value='https://'; el['filter-query'].events.input();
  assert.equal(visible().length,0);
  el['empty-clear'].events.click();
- assert.equal(visible().length,113);
+ assert.equal(visible().length,115);
 });
 
 test('JST date window excludes expired and future coupons without affecting undated records',()=>{
@@ -106,7 +107,7 @@ test('JST date window excludes expired and future coupons without affecting unda
   ms=Date.parse(instant);
   runInNewContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],{Date:Clock,document:{getElementById:id=>el[id]}});
   assert.equal(records.filter(r=>r.dataset.visibleThrough&&!r.hidden).length,n,instant);
-  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,113,instant);
+  assert.equal(records.filter(r=>!r.dataset.visibleThrough&&!r.hidden).length,115,instant);
  }
  assert.match(page,/data-visible-through="2026-12-31" hidden>/);
 });
@@ -303,4 +304,16 @@ test('Nishijin noodle upgrade and Demachiyanagi group menu keep their different 
  assert.match(group.body,/1人3,500円（税込）/);
  assert.match(group.body,/4名以上、来店前日23時までに予約、現金払い/);
  assert.match(group.body,/通常の単品食事とは別/);
+});
+
+test('北山店の学生ランチと上賀茂の麺大盛無料は別の特典',()=>{
+  const expansion=JSON.parse(get('data/deals-expansion.json'));
+  const a=expansion.brands['kokeshi-misonobashi-student'],b=expansion.brands['suba-kitayama-student'];
+  assert.equal(a.kind,'student');
+  assert.match(a.conditions,/並900円／大1,000円/);
+  assert.match(a.conditions,/学生証の提示要否.*記載はありません/);
+  assert.match(b.benefit,/890円/);
+  assert.match(b.conditions,/学生証の提示が必要/);
+  assert.match(b.conditions,/カレーライスランチは同じ890円で別内容/);
+  assert.ok(['deal-kokeshi-misonobashi-student','deal-suba-kitayama-student'].every(id=>records.find(r=>r.data.id===id)?.dataset.kind==='student'));
 });
