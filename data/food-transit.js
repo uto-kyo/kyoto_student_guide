@@ -151,6 +151,7 @@ import {transit221} from './food-221.js';
 import {transit222} from './food-222.js';
 import {transit223} from './food-223.js';
 import {transit224} from './food-224.js';
+import {transit225} from './food-225.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -233,7 +234,8 @@ export const services={
   kyotoBusSpecial13:cityBus('京都市バス 特13号系統',['吉祥院車道町','東土川橋','国道東土川'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
   18:bus(18,['四条大宮','城南宮']),
   19:bus(19,['京都駅前','市民防災センター前','国道赤池','下鳥羽城ノ越町','国道大手筋']),
-  20:bus(20,['下三栖','横大路車庫前','菱川']),
+  20:bus(20,['下三栖','横大路車庫前','菱川','樋爪口']),
+  keihanYodo26:{mode:'bus',operator:'京都京阪バス',line:'淀京都線 26系統',stops:['京阪淀駅','横大路','京都駅八条口'],source:'https://www.navitime.co.jp/diagram/bus/00101605/00025993/0/',aliases:['京都京阪バス26','京阪バス26系統']},
   81:bus(81,['下三栖','横大路車庫前']),
   29:bus(29,['国道三ノ宮','国道中山']),
   28:bus(28,['西大路四条（阪急・嵐電西院駅）','梅宮大社前','内田町']),
@@ -666,4 +668,4 @@ for (const row of transit196) at(...row);
 for (const row of transit197) at(...row);
 for (const row of transit198) at(...row);
 for (const row of transit199) at(...row);
-for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208,...transit209,...transit210,...transit211,...transit212,...transit213,...transit214,...transit215,...transit216,...transit217,...transit218,...transit219,...transit220,...transit221,...transit222,...transit223,...transit224]) at(...row);
+for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208,...transit209,...transit210,...transit211,...transit212,...transit213,...transit214,...transit215,...transit216,...transit217,...transit218,...transit219,...transit220,...transit221,...transit222,...transit223,...transit224,...transit225]) at(...row);
