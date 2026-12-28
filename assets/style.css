@@ -311,7 +311,6 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
  header nav button,header nav button:last-child{font-size:12px;min-width:44px;padding-inline:3px;line-height:1.2;white-space:nowrap}
  header nav .student-deals-nav{font-size:12px;min-width:44px}
  header nav .student-deals-nav span{font-size:11px}
- #atlas.phone-atlas .collision-muted:not(:focus-visible) span{visibility:hidden}
  #atlas.phone-atlas.low-detail .districts,#atlas.phone-atlas.low-detail .street-tag{display:none}
  #canvas #legend:not([hidden]){display:flex;max-width:calc(100% - 16px);overflow-x:auto;white-space:nowrap}
  #legend span{flex:none}
@@ -323,7 +322,14 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
  header nav button,header nav button:last-child,header nav .student-deals-nav{flex-direction:row;gap:3px}
 }
 
-#atlasBrowse{display:none}
+#atlas .collision-muted:not(:focus-visible) span{visibility:hidden}
+#atlas .collision-muted:not(:focus-visible){pointer-events:none}
+#atlas .stop{z-index:2}
+#atlas:not(.compact) .stop{pointer-events:none}
+#atlas .offset-label span:before{content:none}
+#atlas .station-leaders{fill:none;stroke:#718578;stroke-width:1;pointer-events:none}
+#atlas .stop:not(.start,.finish):hover span{padding:2px 4px}
+#atlas.compact .stop:not(.start,.finish):hover span{padding:1px 2px}
 #atlasCatalog{padding:12px 16px;overflow:auto}
 .atlas-lines,.atlas-stations{display:flex;gap:6px;flex-wrap:wrap}
 .atlas-lines button,.atlas-stations button,#atlasShowLine{border:1px solid var(--rule);border-radius:4px}
@@ -399,7 +405,7 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
 #legendToggle{display:none}
 #legend .legend-items{display:flex;gap:inherit}
 @media(min-width:881px){
- #canvas:has(#paper:not([hidden])) #paper{top:50px}
+ #canvas:has(#paper:not([hidden])) #paper{top:var(--chart-top,50px);bottom:var(--chart-bottom,0px)}
  #canvas:has(#paper:not([hidden])) .scale{top:3px;right:18px;flex-direction:row}
  #canvas:has(#paper:not([hidden])) .scale button+button{border-top:0;border-left:1px solid var(--rule)}
  #canvas:has(#paper:not([hidden])) .layers{top:3px}

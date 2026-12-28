@@ -352,44 +352,70 @@ function local(){
   }
   if(phone)updateDiscoveryTabStops(w,h,mobileTop(),1,0,0);
 }
-function diagramLabels(layer,priority,w,h,zoomLevel){
+function diagramLabels(layer,priority,w,h,phone){
   const overlap=(a,b)=>a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2;
   const cl=layer.getBoundingClientRect();
-  const rect=span=>{
-    const b=span.getBoundingClientRect();
+  const rect=el=>{
+    const b=el.getBoundingClientRect();
     return {left:b.left-cl.left,top:b.top-cl.top,right:b.right-cl.left,bottom:b.bottom-cl.top};
   };
-  const controls=[...canvas.querySelectorAll('.layers,.scale,#legend')]
-    .filter(n=>!n.hidden&&getComputedStyle(n).display!=='none').map(rect);
   const stationDots=[...layer.querySelectorAll('.node')].map(n=>{
     const b=rect(n),x=(b.left+b.right)/2,y=(b.top+b.bottom)/2;
-    return {id:n.dataset.station,box:{left:x-4,right:x+4,top:y-4,bottom:y+4}};
+    return {id:n.dataset.station,x,y,box:{left:x-5,right:x+5,top:y-5,bottom:y+5}};
   });
+  const byStation=new Map(stationDots.map(n=>[n.id,n]));
   const order=[...layer.querySelectorAll('.stop')].sort((a,b)=>
     (priority.get(b.dataset.station)||0)-(priority.get(a.dataset.station)||0));
-  const shown=[];
+  const shown=[], leaders=[];
+  const cardinal=['n','s','w','e'];
+  // Try close placements first, then give crowded line names a little more
+  // room without moving their station dots or dropping any selected stops.
+  const offsets=[[0,0]];
+  for(const d of [14,26,40,56,72]){
+    offsets.push([0,-d],[0,d],[-d,0],[d,0],[-d,-d],[d,-d],[-d,d],[d,d]);
+  }
   for(const stop of order){
     const id=stop.dataset.station, rank=priority.get(id)||0;
-    const span=stop.firstElementChild;
-    const direction=['n','s','w','e'].find(d=>stop.classList.contains(d));
-    const directions=rank?[direction,...['n','s','w','e'].filter(d=>d!==direction)]:[direction];
-    let chosen=null,best=null,bestCost=Infinity;
-    for(const dir of directions){
-      stop.classList.remove('n','s','w','e');stop.classList.add(dir);
-      const box=rect(span);
-      const outside=Math.max(0,2-box.left)+Math.max(0,box.right-w+2)+Math.max(0,2-box.top)+Math.max(0,box.bottom-h+2);
-      const avoidControls=zoomLevel<1.5?controls:[];
-      const dots=rank?0:stationDots.filter(n=>n.id!==id&&overlap(box,n.box)).length;
-      const cost=outside*5+20*shown.filter(b=>overlap(box,b)).length+15*avoidControls.filter(b=>overlap(box,b)).length+10*dots;
-      if(cost<bestCost){best={dir,box};bestCost=cost;}
-      if(cost===0){chosen={dir,box};break;}
+    const span=stop.firstElementChild, anchor=byStation.get(id);
+    const direction=cardinal.find(d=>stop.classList.contains(d));
+    const directions=rank||!phone?[direction,...cardinal.filter(d=>d!==direction)]:[direction];
+    const bases=directions.map(dir=>{
+      stop.classList.remove(...cardinal);stop.classList.add(dir);
+      return {dir,box:rect(span)};
+    });
+    let chosen=null;
+    for(const [dx,dy] of rank||!phone?offsets:[[0,0]]){
+      for(const {dir,box:b} of bases){
+        const box={left:b.left+dx,right:b.right+dx,top:b.top+dy,bottom:b.bottom+dy};
+        if(box.left<2||box.top<2||box.right>w-2||box.bottom>h-2||
+            shown.some(other=>overlap(box,other))||
+            stationDots.some(n=>n.id!==id&&overlap(box,n.box)))continue;
+        chosen={dir,box,dx,dy};break;
+      }
+      if(chosen)break;
     }
-    if(rank&&!chosen)chosen=best;
-    if(chosen){
-      stop.classList.remove('n','s','w','e');stop.classList.add(chosen.dir);
-      shown.push(chosen.box);
-    }else stop.classList.add('collision-muted');
+    if(!chosen){
+      stop.classList.add('collision-muted');
+      continue;
+    }
+    stop.classList.remove(...cardinal);stop.classList.add(chosen.dir);
+    if(chosen.dx||chosen.dy){
+      stop.classList.add('offset-label');
+      stop.style.marginLeft=chosen.dx+'px';
+      stop.style.marginTop='calc('+getComputedStyle(stop).marginTop+' + '+chosen.dy+'px)';
+      const b=chosen.box;
+      const x=Math.max(b.left,Math.min(anchor.x,b.right)),y=Math.max(b.top,Math.min(anchor.y,b.bottom));
+      if(Math.hypot(x-anchor.x,y-anchor.y)>8)
+        leaders.push('<path d="M'+anchor.x+' '+anchor.y+'L'+x+' '+y+'"/>');
+    }
+    shown.push(chosen.box);
   }
+  // Context labels are secondary to stations; retain the artwork and remove
+  // only decorative text whose actual rendered box crosses a station name.
+  for(const label of layer.querySelectorAll('svg text')){
+    if(shown.some(box=>overlap(rect(label),box)))label.style.visibility='hidden';
+  }
+  layer.querySelector('svg').insertAdjacentHTML('beforeend','<g class="station-leaders">'+leaders.join('')+'</g>');
 }
 function transferStations(route){
   const ids=route?.path;
@@ -409,8 +435,7 @@ function selectors(){
     (line?'<button type="button" id="atlasShowLine">'+esc(line.name)+'を地図で表示</button>':'')+
     '<div class="atlas-stations" aria-label="駅を選ぶ">'+list.map(st=>'<button type="button" data-station="'+esc(st.id)+'">'+esc(st.name)+'</button>').join('')+'</div>';
 }
-function setPaperInsets(phone){
-  if(!phone){paper.style.removeProperty('--chart-top');paper.style.removeProperty('--chart-bottom');return;}
+function setPaperInsets(){
   const a=canvas.getBoundingClientRect();
   const top=mobileTop();
   const legend=$('legend'), l=legend.getBoundingClientRect();
@@ -423,7 +448,7 @@ function atlas(){
   const r=state.route||state.preview,tip=r?.via;
   $('legendItems').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
   $('legendItems').tabIndex=phone?0:-1;
-  setPaperInsets(phone);
+  setPaperInsets();
   const w=paper.clientWidth*zoom,h=paper.clientHeight*zoom;
   const compact=w<680;
   const focus=(phone?document.querySelector('main').dataset.sheet==='detail':h<325)&&r;
@@ -487,14 +512,12 @@ function atlas(){
   layer.style.width=w+'px';layer.style.height=h+'px';
   layer.innerHTML='<svg width="'+w+'" height="'+h+'" aria-hidden="true">'+drawing+'</svg>'+nodes.join('');
   $('mapnote').textContent=byId[state.station].localMap===false?'模式図・縮尺なし／この駅周辺の地図は未収録':'模式図・縮尺なし';
-  if(phone){
-    const priority=new Map((highlighted?.ids||[]).map(id=>[id,1]));
-    for(const id of transferStations(r))priority.set(id,2);
-    if(tip)priority.set(tip,2);
-    priority.set('matsu',4);
-    priority.set(state.station,4);
-    diagramLabels(layer,priority,w,h,zoom);
-  }
+  const priority=new Map((highlighted?.ids||[]).map(id=>[id,1]));
+  for(const id of transferStations(r))priority.set(id,2);
+  if(tip)priority.set(tip,2);
+  priority.set('matsu',4);
+  priority.set(state.station,4);
+  diagramLabels(layer,priority,w,h,phone);
 }
 function fit(){
   if(!state)return;
@@ -585,10 +608,17 @@ export function setup(){
     if(street&&map)map.setZoom(map.getZoom()+delta);
     else{
       if(street){street=false;zoom=1}
+      const firstZoom=zoom===1;
+      const width=paper.clientWidth,height=paper.clientHeight;
       const ratio=(x,d)=>(x+d/2)/zoom;
-      const x=ratio(paper.scrollLeft,canvas.clientWidth),y=ratio(paper.scrollTop,canvas.clientHeight);
+      const x=ratio(paper.scrollLeft,width),y=ratio(paper.scrollTop,height);
       zoom=Math.max(1,Math.min(3,zoom+.5*delta));fit();
-      paper.scrollTo(x*zoom-canvas.clientWidth/2,y*zoom-canvas.clientHeight/2);
+      const selected=firstZoom&&lines.find(l=>l.id===highlightedLine);
+      if(selected&&zoom>1){
+        const nodes=selected.ids.map(id=>paper.querySelector('.node[data-station="'+id+'"]')).filter(Boolean);
+        const xs=nodes.map(n=>parseFloat(n.style.left)),ys=nodes.map(n=>parseFloat(n.style.top));
+        paper.scrollTo((Math.min(...xs)+Math.max(...xs)-width)/2,(Math.min(...ys)+Math.max(...ys)-height)/2);
+      }else paper.scrollTo(x*zoom-width/2,y*zoom-height/2);
     }
   });
   for(const id of ['leaf-js','leaf-css'])$(id).addEventListener('load',fit);
