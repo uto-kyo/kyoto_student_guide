@@ -164,7 +164,7 @@ import assert from 'node:assert/strict';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
 import {benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal,matchingMeal} from '../assets/food.js';
-import {total,options,fareChoices,today,unavailable} from '../assets/model.js';
+import {total,options,fareChoices,today,unavailable,useTime} from '../assets/model.js';
 const openSoba=Number(today()<'2027-01-01'||today()>'2027-01-04')+Number(today()<'2027-01-01'||today()>'2027-01-02');
 const openFucho=Number(today()<'2026-12-29'||today()>'2027-01-03');
 const openOnn=Number(today()<'2026-12-26'||today()>'2026-12-31');
@@ -1570,4 +1570,21 @@ test('Eminence ordinary meal notes distinguish the late December exception',()=>
  assert.equal(transit.service.mode,'bus');
  assert.equal(transit.walk,'');
  assert.match(renderFoodNotes(p),/ホテル施設の代表点/);
+});
+
+test('the Zen holiday menu excludes only its regular item on inclusive JST dates',()=>{
+  const p=all.find(x=>x.id==='food-zen-kyoto-eminence');
+  assert.equal(p.price,790);
+  assert.equal(p.closure,undefined);
+  for(const [utc,local,expected] of [
+    ['2026-12-30T14:59:00Z','2026-12-30T23:59',790],
+    ['2026-12-30T15:00:00Z','2026-12-31T00:00',null],
+    ['2027-01-05T14:59:00Z','2027-01-05T23:59',null],
+    ['2027-01-05T15:00:00Z','2027-01-06T00:00',790],
+  ]){
+    const time=useTime(new Date(utc));
+    assert.equal(time,local);
+    assert.equal(total(p,{round:0},'price',0,time),expected);
+    assert.equal(Boolean(unavailable(p,time)),expected===null);
+  }
 });

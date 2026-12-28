@@ -14,6 +14,9 @@ export const shops177=rows.map(([key,area,name,genre,lat,lng,address,source,pric
 function branchPrice(key,priceSource,conditions,meal,yen,genre,windows){
   const record=confirmed(priceSource,conditions,[['meal',meal,yen,genre,windows??undefined]],checked);
   if(timingUnconfirmed.has(key)) record.items[0].serviceUnknown=true;
+  if(key==='zen-kyoto-eminence') record.items[0].serviceException={
+    from:'2026-12-31',through:'2027-01-05',reason:'年末年始の特別メニュー期間（通常価格の提供未確認）'
+  };
   return record;
 }
 
