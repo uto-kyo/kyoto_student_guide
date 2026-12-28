@@ -98,6 +98,7 @@ import {transit168} from './food-168.js';
 import {transit169} from './food-169.js';
 import {transit170} from './food-170.js';
 import {transit171} from './food-171.js';
+import {transit172} from './food-172.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -171,7 +172,7 @@ export const services={
   kyotoBusM1:{mode:'bus',operator:'京都市交通局',line:'京都市バス M1号系統',stops:['原谷','立命館大学前','北大路バスターミナル'],source:city+'busdia/keitou/kto/M0010.htm',aliases:['M1号系統','市バスM1']},
   kyotoBusWest3:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西3号系統',stops:['洛西バスターミナル','境谷大橋'],source:city+'busdia/hyperdia/79920005.htm',aliases:['西3号系統','市バス西3']},
   13:bus(13,['吉祥院長田町','吉祥院西ノ茶屋町','久世橋西詰','久世殿城町','久世大藪町']),
-  42:bus(42,['吉祥院前田町','吉祥院天満宮前','吉祥院池田町','久世橋西詰','中久世']),
+  42:bus(42,['吉祥院高畑町','吉祥院前田町','吉祥院天満宮前','吉祥院池田町','久世橋西詰','中久世']),
   84:bus(84,['京都駅八条口','吉祥院壱ノ段町','太秦天神川駅']),
   43:bus(43,['石原団地前','吉祥院前田町']),
   kyotoBusNorth1:cityBus('京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
@@ -580,3 +581,4 @@ for (const row of transit168) at(...row);
 for (const row of transit169) at(...row);
 for (const row of transit170) at(...row);
 for (const row of transit171) at(...row);
+for (const row of transit172) at(...row);
