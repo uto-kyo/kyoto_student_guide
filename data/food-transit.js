@@ -134,6 +134,7 @@ import {transit204} from './food-204.js';
 import {transit205} from './food-205.js';
 import {transit206} from './food-206.js';
 import {transit207} from './food-207.js';
+import {transit208} from './food-208.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -196,7 +197,7 @@ const bus=(number,stops)=>({
 });
 export const services={
   kyotoBusSouth1:cityBus('京都市バス南1号系統',['上鳥羽塔ノ森','竹田駅西口','東土川橋'],city+'busdia/hyperdia/84210001.htm',['市バス南1','南1号系統']),
-  kyotoBusSouth3:cityBus('京都市バス南3号系統',['竹田駅西口','油小路丹波橋・アクト京都前','国道下鳥羽','京阪中書島・伏見港公園'],city+'busdia/hyperdia/88330004.htm',['市バス南3','南3号系統']),
+  kyotoBusSouth3:cityBus('京都市バス南3号系統',['竹田駅西口','パルスプラザ前','油小路丹波橋・アクト京都前','国道下鳥羽','京阪中書島・伏見港公園'],city+'busdia/hyperdia/88330004.htm',['市バス南3','南3号系統']),
   keihanKyotoNakayama:{mode:'bus',operator:'京阪京都交通',line:'大原野線 13B号系統',stops:['桂駅東口','中山','長峰'],source:'https://www.keihankyotokotsu.jp/news/pdf/mq1yAhbyzwr9aifr.pdf#page=23',aliases:['京阪京都交通13B']},
   keihanKyotoTsukahara:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1042',aliases:['京阪京都交通バス']},
   keihanKyotoShimizu:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1044',aliases:['京阪京都交通バス']},
@@ -648,4 +649,4 @@ for (const row of transit196) at(...row);
 for (const row of transit197) at(...row);
 for (const row of transit198) at(...row);
 for (const row of transit199) at(...row);
-for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207]) at(...row);
+for (const row of [...transit200,...transit201,...transit202,...transit203,...transit204,...transit205,...transit206,...transit207,...transit208]) at(...row);
