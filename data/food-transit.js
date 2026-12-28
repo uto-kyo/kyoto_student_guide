@@ -83,6 +83,7 @@ import {transit153} from './food-153.js';
 import {transit154} from './food-154.js';
 import {transit155} from './food-155.js';
 import {transit156} from './food-156.js';
+import {transit157} from './food-157.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -149,7 +150,7 @@ export const services={
   keihanKyotoNakayama:{mode:'bus',operator:'京阪京都交通',line:'大原野線 13B号系統',stops:['桂駅東口','中山','長峰'],source:'https://www.keihankyotokotsu.jp/news/pdf/mq1yAhbyzwr9aifr.pdf#page=23',aliases:['京阪京都交通13B']},
   keihanKyotoTsukahara:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1042',aliases:['京阪京都交通バス']},
   keihanKyotoShimizu:{mode:'bus',operator:'京阪京都交通',line:'園篠線 1・2号系統',stops:['洛西シミズ病院前','国道塚原'],source:'https://www.keihankyotokotsu.jp/bustimetable/timetable.php?no=1&stop_cd=1044',aliases:['京阪京都交通バス']},
-  keihanYamashina29:{mode:'bus',operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','川田','射庭ノ上町'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=4',aliases:['京阪バス29']},
+  keihanYamashina29:{mode:'bus',operator:'京阪バス',line:'山科北部線 29・29C号系統',stops:['山科駅','上花山久保町','川田','大石神社','射庭ノ上町'],source:'https://www.keihanbus.jp/assets/pdf/local/fare_yamashina20260329.pdf#page=4',aliases:['京阪バス29']},
   kyotoBusWest5:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西5号系統',stops:['国道沓掛口','桂坂口'],source:city+'busdia/hyperdia/34340001.htm',aliases:['西5号系統','市バス西5']},
   16:bus(16,['地下鉄十条駅前','十条油小路']),
   kyotoBusM1:{mode:'bus',operator:'京都市交通局',line:'京都市バス M1号系統',stops:['原谷','立命館大学前','北大路バスターミナル'],source:city+'busdia/keitou/kto/M0010.htm',aliases:['M1号系統','市バスM1']},
@@ -166,7 +167,7 @@ export const services={
   81:bus(81,['下三栖','横大路車庫前']),
   29:bus(29,['国道三ノ宮','国道中山']),
   28:bus(28,['西大路四条（阪急・嵐電西院駅）','梅宮大社前','内田町']),
-  kyotoBusWest6:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西6号系統',stops:['桂駅西口','京大桂キャンパス前'],source:city+'busdia/keitou/kto/W0060.htm',aliases:['西6号系統','市バス西6']},
+  kyotoBusWest6:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西6号系統',stops:['桂駅西口','京大桂キャンパス前','桂坂センター前'],source:city+'busdia/keitou/kto/W0060.htm',aliases:['西6号系統','市バス西6']},
   26:bus(26,['御室仁和寺','妙心寺北門前']),
   12:bus(12,['大徳寺前','立命館大学前','天神公園前']),
   50:bus(50,['堀川中立売','大宮中立売','智恵光院中立売']),
@@ -549,3 +550,4 @@ for (const row of transit153) at(...row);
 for (const row of transit154) at(...row);
 for (const row of transit155) at(...row);
 for (const row of transit156) at(...row);
+for (const row of transit157) at(...row);
