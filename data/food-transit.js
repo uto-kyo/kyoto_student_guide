@@ -76,6 +76,7 @@ import {transit146} from './food-146.js';
 import {transit147} from './food-147.js';
 import {transit148} from './food-148.js';
 import {transit149} from './food-149.js';
+import {transit150} from './food-150.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -158,7 +159,7 @@ export const services={
   29:bus(29,['国道三ノ宮','国道中山']),
   28:bus(28,['西大路四条（阪急・嵐電西院駅）','梅宮大社前','内田町']),
   kyotoBusWest6:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西6号系統',stops:['桂駅西口','京大桂キャンパス前'],source:city+'busdia/keitou/kto/W0060.htm',aliases:['西6号系統','市バス西6']},
-  12:bus(12,['大徳寺前','立命館大学前']),
+  12:bus(12,['大徳寺前','立命館大学前','天神公園前']),
   50:bus(50,['堀川中立売','大宮中立売','智恵光院中立売']),
   kita8:{mode:'bus',operator:'京都市交通局',line:'京都市バス 北8号系統',busCode:'北8',stops:['松ヶ崎駅前','松ヶ崎大黒天','下緑町','紫野泉堂町'],source:city+'busdia/keitou/kto/N0080.htm',aliases:['北8','北8号','市バス北8']},
   91:bus(91,['広沢御所ノ内町','嵯峨瀬戸川町']),
@@ -195,7 +196,7 @@ export const services={
   69:bus(69,['梅津石灘町','樫原']),
   80:bus(80,['太秦天神川駅前','西京極運動公園前']),
   32:bus(32,['四条河原町','東山二条・岡崎公園口','岡崎公園 動物園前','銀閣寺前']),
-  9:bus(9,['京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内']),
+  9:bus(9,['京都駅前','加茂川中学前','堀川中立売','堀川下長者町','堀川今出川','堀川丸太町','下鳥田町','上堀川','上賀茂御薗橋','大宮田尻町','神光院前','堀川鞍馬口','堀川寺ノ内','東高縄町']),
   201:bus(201,['東山三条','熊野神社前','近衛通','今出川浄福寺','千本今出川','千本丸太町']),
   202:bus(202,['太子道','東山三条','熊野神社前','今熊野','泉涌寺道','東福寺','九条河原町','九条車庫前','九条近鉄前','羅城門','西大路七条','西大路八条']),
   203:bus(203,['出町柳駅前','百万遍','上七軒','京大農学部前','北白川','銀閣寺道','錦林車庫前','岡崎道','東山二条・岡崎公園口','熊野神社前']),
@@ -532,3 +533,4 @@ for (const row of transit146) at(...row);
 for (const row of transit147) at(...row);
 for (const row of transit148) at(...row);
 for (const row of transit149) at(...row);
+for (const row of transit150) at(...row);
