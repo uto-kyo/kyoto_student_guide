@@ -393,3 +393,23 @@ input,textarea,select{padding:10px 12px;border:1px solid #8b9da5;font-size:16px;
 @media(max-width:620px){
  #shopPeek{position:fixed;top:auto;bottom:0;margin:0 auto;width:100%;max-height:78dvh;border-radius:14px 14px 0 0}
 }
+
+
+/* Keep the control strip out of the desktop diagram's drawing surface. */
+#legendToggle{display:none}
+#legend .legend-items{display:flex;gap:inherit}
+@media(min-width:881px){
+ #canvas:has(#paper:not([hidden])) #paper{top:50px}
+ #canvas:has(#paper:not([hidden])) .scale{top:3px;right:18px;flex-direction:row}
+ #canvas:has(#paper:not([hidden])) .scale button+button{border-top:0;border-left:1px solid var(--rule)}
+ #canvas:has(#paper:not([hidden])) .layers{top:3px}
+}
+@media(max-width:620px){
+ main[data-sheet=map] #canvas #legend:not([hidden]){
+  display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+  max-width:min(340px,calc(100% - 16px)); overflow:hidden; white-space:normal;
+ }
+ main[data-sheet=map] #legendToggle{display:block;min-height:24px;padding:1px 8px;font-size:12px}
+ main[data-sheet=map] #legendToggle[aria-expanded=false]+.legend-items{display:none}
+ main[data-sheet=map] #legend .legend-items{flex-wrap:wrap;gap:2px 10px;max-height:90px;overflow-y:auto;overflow-x:hidden}
+}

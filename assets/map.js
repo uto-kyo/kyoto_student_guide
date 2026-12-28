@@ -421,8 +421,8 @@ function setPaperInsets(phone){
 function atlas(){
   const phone=mobileMap();
   const r=state.route||state.preview,tip=r?.via;
-  $('legend').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
-  $('legend').tabIndex=phone?0:-1;
+  $('legendItems').innerHTML=lines.map(l=>'<span><b style="background:'+l.color+'"></b>'+l.name+'</span>').join('')+(tip?'<span>徒歩は周辺地図へ</span>':'');
+  $('legendItems').tabIndex=phone?0:-1;
   setPaperInsets(phone);
   const w=paper.clientWidth*zoom,h=paper.clientHeight*zoom;
   const compact=w<680;
@@ -566,6 +566,13 @@ export function setup(){
       catalog.close();highlightedLine=catalogLine;street=false;zoom=1;fit();
       paper.focus({preventScroll:true});
     }
+  };
+  $('legendToggle').onclick=()=>{
+    const toggle=$('legendToggle');
+    const left=paper.scrollLeft, top=paper.scrollTop;
+    toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+    atlas();
+    paper.scrollTo(left,top);
   };
   $('diagram').onclick=()=>{
     opensSheet(false);
