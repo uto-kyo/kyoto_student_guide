@@ -82,6 +82,7 @@ import {transit152} from './food-152.js';
 import {transit153} from './food-153.js';
 import {transit154} from './food-154.js';
 import {transit155} from './food-155.js';
+import {transit156} from './food-156.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -155,6 +156,7 @@ export const services={
   kyotoBusWest3:{mode:'bus',operator:'京都市交通局',line:'京都市バス 西3号系統',stops:['洛西バスターミナル','境谷大橋'],source:city+'busdia/hyperdia/79920005.htm',aliases:['西3号系統','市バス西3']},
   13:bus(13,['吉祥院長田町','吉祥院西ノ茶屋町','久世橋西詰','久世殿城町','久世大藪町']),
   42:bus(42,['吉祥院前田町','吉祥院天満宮前','吉祥院池田町','久世橋西詰','中久世']),
+  84:bus(84,['京都駅八条口','吉祥院壱ノ段町','太秦天神川駅']),
   43:bus(43,['石原団地前','吉祥院前田町']),
   kyotoBusNorth1:cityBus('京都市バス北1号系統',['鷹峯源光庵前','玄琢下','北大路バスターミナル'],city+'busdia/hyperdia/03010002.htm',['市バス北1','北1号系統']),
   kyotoBusSpecial13:cityBus('京都市バス 特13号系統',['吉祥院車道町','東土川橋','国道東土川'],city+'busdia/hyperdia/22720002.htm',['市バス特13','特13号系統']),
@@ -546,3 +548,4 @@ for (const row of transit152) at(...row);
 for (const row of transit153) at(...row);
 for (const row of transit154) at(...row);
 for (const row of transit155) at(...row);
+for (const row of transit156) at(...row);
