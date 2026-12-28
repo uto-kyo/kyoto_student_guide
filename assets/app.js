@@ -7,6 +7,7 @@ import {$,icon,link,select,esc} from './ui.js';
 import {setup,display} from './map.js';
 import {addWinterMark} from './season.js';
 import {routeFlow} from './route-flow.js';
+import {holidayTransitNotice} from './holiday-transit.js';
 import {setupSheet,opensSheet,showMapSheet} from './panel-sheet.js';
 import {explore,toDoor} from './explore.js';
 import {options,money,today,unavailable,score,crowdNote,total,routeModeName} from './model.js';
@@ -263,6 +264,7 @@ function render(street){
     '<button class="quiet" data-dialog="post">'+icon('plus')+s.name+'の情報を投稿</button>';
   if(state.tab==='route'){
     panel.insertAdjacentHTML('afterbegin','<section id="routeFlow" aria-label="経路の流れ"></section>');
+    panel.insertAdjacentHTML('afterbegin',holidayTransitNotice());
   }
   if($('rows'))comparisons();else updateRouteFlow();
   if($('spots'))filterShops();else display(state,street);
