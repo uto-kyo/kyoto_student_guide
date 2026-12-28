@@ -111,6 +111,7 @@ import {transit181} from './food-181.js';
 import {transit182} from './food-182.js';
 import {transit183} from './food-183.js';
 import {transit184} from './food-184.js';
+import {transit185} from './food-185.js';
 import {transit71} from './food-71.js';
 import {transit70} from './food-70.js';
 import {transit69} from './food-69.js';
@@ -229,7 +230,7 @@ export const services={
   jrSagano:rail('JR西日本','JR嵯峨野線',['梅小路京都西','丹波口','二条','円町','花園','嵯峨嵐山',"太秦"],'https://www.jr-odekake.net/station/pdf/ubn.pdf',['JR山陰本線','嵯峨野線']),
   3:bus(3,['梅津段町','四条大宮']),
   1:bus(1,['玄琢下','紫野泉堂町','山ノ前町','佛教大学前','北大路バスターミナル','出町柳駅前']),
-  4:bus(4,['松ヶ崎駅前','河原町今出川','河原町正面','北園町','一本松','府立医大病院前','荒神口','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
+  4:bus(4,['野々神町','松ヶ崎駅前','河原町今出川','河原町正面','北園町','一本松','府立医大病院前','荒神口','洛北高校前','下鴨神社前','深泥池','上賀茂神社前','西賀茂車庫前']),
   5:bus(5,['京都駅前','岡崎公園 美術館・平安神宮前','銀閣寺道','北白川別当町','上終町・瓜生山学園 京都芸術大学前','一乗寺木ノ本町','東山三条','東天王町','浄土寺','修学院道','修学院離宮道',"北白川校前"]),
   33:bus(33,['公会堂前','葛野大路八条','西京極小学校前','桂大橋','樫原','三ノ宮',"小畑川公園北口"]),
   69:bus(69,['梅津石灘町','平田町','樫原']),
@@ -609,3 +610,4 @@ for (const row of transit181) at(...row);
 for (const row of transit182) at(...row);
 for (const row of transit183) at(...row);
 for (const row of transit184) at(...row);
+for (const row of transit185) at(...row);
