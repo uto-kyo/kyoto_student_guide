@@ -59,7 +59,7 @@ function suggestions(){
 function doorTimes(p,f=state.trail){
   if(!f||p.area==='matsu')return '';
   const rows=toDoor(p.area,f,passes,filter);
-  return '<h3>松ヶ崎から店舗付近まで</h3>'+rows.map(r=>'<p><b>'+r.title+'</b><br>片道 '+money(r.cost)+' ・ 計約'+r.minutes+'分（地上'+r.meters+'m、設定した待ち時間込みで'+r.walk+'分）<br>往復＋掲載料金 '+(unavailable(p)||money(total(p,r)))+'</p>').join('')+
+  return '<h3>松ヶ崎から店舗付近まで</h3>'+rows.map(r=>'<p><b>'+r.title+'</b><br>片道 '+money(r.cost)+' ・ 計約'+r.minutes+'分（地上'+r.meters+'m、設定した待ち時間込みで'+r.walk+'分）<br>往復＋掲載料金'+(p.priceEstimate?'（試算）':'')+' '+(unavailable(p)||money(total(p,r)))+'</p>').join('')+
     '<small>選択中の歩速・信号待ちを使用。駅構内は出口まで2分の仮定。店舗内の移動は含みません。公式案内の起点と異なる場合があります。</small>';
 }
 function filters(){

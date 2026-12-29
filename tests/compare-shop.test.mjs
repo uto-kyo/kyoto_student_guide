@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
-import {costEligible} from '../assets/dialogs.js';
+import {costEligible,costAmount} from '../assets/dialogs.js';
 import {foodTransit} from '../data/food-transit.js';
 import {shopJourney,journeyLabel,canPin,costShopView} from '../assets/cost-shop.js';
 
@@ -65,4 +65,15 @@ test('全候補で店舗詳細を生成。徒歩時間の欠落を0分とせず�
     if(p.areaOnly)assert.doesNotMatch(html,/id="shopMap"/,p.id);
     if(p.category==='食事'&&foodTransit[p.id]?.minutes==null)assert.equal(shopJourney(p).minutes,null,p.id);
   }
+});
+
+test('費用比較では下限や購入例を試算と明記し、席料の扱いを区別する',()=>{
+  for(const p of Object.values(prices).filter(p=>p.priceEstimate)){
+    assert.match(costAmount(p,p.price),/試算/);
+    assert.ok(p.priceCaption);
+    assert.equal(costAmount(p,null),'料金未確認・対象外');
+  }
+  assert.equal(costAmount(prices['food-purukogi'],1300),'1,300円');
+  assert.match(prices['food-jokigen-oike'].coverNote,/396円は含みません/);
+  assert.match(prices['food-tobariya-kyotoeki'].coverNote,/300円を含みます/);
 });

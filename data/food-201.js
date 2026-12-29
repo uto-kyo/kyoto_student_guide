@@ -28,5 +28,5 @@ export const shops201=[
     }
   }
 ];
-export const prices201={"food-nakamuraya-cafe-iwakura":confirmed("https://image.jimcdn.com/app/cms/image/transf/dimension%3D1920x400%3Aformat%3Dpng/path/s1b21cc6c8d8ed08d/image/i629cd1e73393d1b9/version/1773106279/image.png",'公式岩倉店の通常ランチ・店内税込。持ち帰りは別料金のため店内550円を適用しない。ビーフカレーやトッピング追加とは別。',[['meal','オリジナルカレー（店内・ランチ）',550,'カレー']],'2026-12-29')};
+export const prices201={"food-nakamuraya-cafe-iwakura":confirmed("https://image.jimcdn.com/app/cms/image/transf/dimension%3D1920x400%3Aformat%3Dpng/path/s1b21cc6c8d8ed08d/image/i629cd1e73393d1b9/version/1773106279/image.png",'公式岩倉店の通常ランチ・店内税込。持ち帰りは別料金のため店内550円を適用しない。ビーフカレーやトッピング追加とは別。',[['meal','オリジナルカレー（店内・ランチ）',550,'カレー',[{days:[0,1,2,3,4,5,6],opens:660,closes:900}]]],'2026-12-29')};
 export const transit201=[["eizanKurama","岩倉","food-nakamuraya-cafe-iwakura",5,"https://job-gear.net/acoopkyotochuo2/AD0617041538/MDkyujin_d.htm?P=1&from=whatsnew"]];

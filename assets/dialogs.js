@@ -18,6 +18,10 @@ export function costSelection(place){
 }
 export const costEligible=p=>p.category!=='駐輪場'&&(p.category==='食事'||hasFareAnchor(p));
 export const costRoutes=(p,passes)=>hasFareAnchor(p)?fareChoices(p.area,passes):[];
+export function costAmount(p,sum){
+  if(sum===null)return '料金未確認・対象外';
+  return p.priceEstimate?'<small>試算</small>'+money(sum):money(sum);
+}
 function budget(all,state,passes,routes,previewShop,timing){
   const plan=state.place?.plan||($('spots')?{...readPlan('meal'),audience:$('audience').value}:{});
   const eligible=all.filter(costEligible);
@@ -37,7 +41,7 @@ function budget(all,state,passes,routes,previewShop,timing){
     <div id="mealSettings">${select('costAudience','食事の利用資格',qualifications,plan.audience||state.place?.applied)}
     ${mealControls('costMeal',plan)}</div>
     <div id="costDetail"><div id="terms"></div></div><label>自分で追加する料金（1人・円）<input id="extraFee" type="number" min="0" step="1" value="0"></label>
-    <div id="budgets"></div><small>店舗価格・必須料金・交通費がそろわない場合や期限切れの記録は合計しません。期間限定の掲載例は対象日だけ有効です。</small>`;
+    <div id="budgets"></div><small>「試算」は掲載例や下限額を使うため、実際の支払額が予算を超える場合があります。期間限定の掲載例は対象日だけ有効です。</small>`;
   let ps;
   const fares=new Map();
   const regularChoices=new Map();
@@ -75,8 +79,10 @@ function budget(all,state,passes,routes,previewShop,timing){
     const visible=filtered.slice(0,shown),time=timing();
     $('costResults').innerHTML=visible.length?visible.map(({p,sum})=>
       '<div class="cost-card"><button type="button" class="row" data-cost-target="'+esc(p.id)+'" aria-haspopup="dialog"><span class="main">'+esc(p.name)+'<small>'+
-      esc(p.unit)+'</small><small>'+esc(journeyLabel(p,routes.get(p.id),time))+'</small><small class="action">'+detailLabel(p)+'を見る ›</small></span><span class="money">'+
-      (sum===null?'料金未確認・対象外':money(sum))+'</span></button>'+
+      esc(p.unit)+'</small>'+
+      (p.priceEstimate&&sum!==null?'<small class="action">'+esc(p.priceCaption)+(p.coverNote?' ・ '+esc(p.coverNote):'')+'</small>':'')+
+      '<small>'+esc(journeyLabel(p,routes.get(p.id),time))+'</small><small class="action">'+detailLabel(p)+'を見る ›</small></span><span class="money">'+
+      costAmount(p,sum)+'</span></button>'+
       '<button type="button" class="quiet" data-breakdown="'+esc(p.id)+'" aria-label="'+esc(p.name)+'の内訳・条件を変更">内訳・条件を変更</button></div>').join('')+
       (shown<filtered.length?'<button type="button" class="quiet" id="costMore">さらに表示</button>':''):
       '<p>条件に合う候補はありません。上限を上げるか、絞り込みを解除してください。</p>';
@@ -167,15 +173,15 @@ function budget(all,state,passes,routes,previewShop,timing){
         continue;
       }
       const priced=origin==='verified'||origin==='qualified';
-      const note=p.category!=='食事'?'':priced?'<small>'+label+' ・ '+esc(p.unit)+'</small>':
+      const note=p.category!=='食事'?'':priced?'<small>'+esc(label)+' ・ '+esc(p.unit)+'</small>'+(p.coverNote?'<small>'+esc(p.coverNote)+'</small>':''):
         selected?.regular===null&&selected.student!=null?'<small>学生限定です。対象の場合のみ「学割を試算」を選択してください。</small>':
         '<small>'+label+' '+value+'　支店の一食価格が未確認のため合計しません。</small>';
       if(p.category==='食事'&&!priced){
         $('result-'+p.id).innerHTML=note+(included?'<small>往復 '+money(r?.round)+'</small>':'')+'<b class="money">合計　未確認</b><small>'+costScope+'</small>';
         continue;
       }
-      $('result-'+p.id).innerHTML=note+`<small>${reason?reason+' ・ 料金を適用できません':'利用 '+money(p[kind])+' ＋ 必須 '+money(p.surcharge)+(included?' ＋ 往復 '+money(r?.round)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null):'')}</small>
-        <b class="money">合計　${reason?'対象外':money(sum)}</b><small>${costScope}</small>`;
+      $('result-'+p.id).innerHTML=note+`<small>${reason?reason+' ・ 料金を適用できません':(p.priceEstimate?'食事の目安 ':'利用 ')+money(p[kind])+(p.priceEstimate&&!p.surcharge?'':' ＋ 必須 '+money(p.surcharge))+(included?' ＋ 往復 '+money(r?.round)+' ＋ 追加 '+money(Number.isInteger(extra)&&extra>=0?extra:null):'')}</small>
+        <b class="money">${p.priceEstimate?"試算":"合計"}　${reason?'対象外':money(sum)}</b><small>${costScope}</small>`;
     }
   }
   $('body').oninput=e=>{

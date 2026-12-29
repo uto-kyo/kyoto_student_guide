@@ -68,7 +68,7 @@ export function priceInfo(p){
   if(verified!=null){
     const item=selected||p.items?.[0];
     if(p.opening&&!item?.service)return {kind:'verified',label:p.priceCaption+' ・ 提供時刻未確認',value:money(verified)};
-    if(item?.serviceUnknown)return {kind:'verified',label:'支店確認済み ・ 提供日時未確認',value:money(verified)};
+    if(item?.serviceUnknown)return {kind:'verified',label:(p.priceCaption||'支店確認済み')+' ・ 提供日時未確認',value:money(verified)};
     const hours=serviceLabel(item);
     return {kind:'verified',label:(p.priceCaption||'支店確認済み')+(hours?' ・ 時間限定 '+hours:''),value:money(verified)};
   }
@@ -79,7 +79,7 @@ export function priceInfo(p){
 export function priceLabel(p){
   const {kind,label,value}=priceInfo(p);
   const caption=kind==='verified'&&label.includes(' ・ 時間限定 ')?esc(label.split(' ・ 時間限定 ')[0])+'<br>時間限定':
-    esc(label).replace(' ・ 提供時刻未確認','<br>提供時刻未確認').replace('支店確認済み ・ 提供日時未確認','支店確認済み<br>提供日時未確認');
+    esc(label).replace(' ・ 提供時刻未確認','<br>提供時刻未確認').replace(' ・ 提供日時未確認','<br>提供日時未確認');
   return `<span class="mealPrice ${kind}"><small>${caption}</small>${value}</span>`;
 }
 export function mealDetail(p,access=''){
@@ -88,10 +88,10 @@ export function mealDetail(p,access=''){
   const campus=p.facility?.affiliation==='kyoto'&&p.accessPolicy
     ?'<p class="tip">京大関係者以外は11:30〜13:00の利用をお控えください。一般の価格は未確認。 '+link(p.accessPolicy,'施設の利用案内')+'</p>':'';
   return '<p class="between">'+esc(p.unit)+label+'</p>'+campus+access+
-    (here?'<p class="tip">松ヶ崎から徒歩往復 0円　合計 '+money(sum)+
-      (sum==null?'（一食価格を確認後に計算）':'（追加料金なし）')+'</p>':'')+
+    (here?'<p class="tip">松ヶ崎から徒歩往復 0円　'+(p.priceEstimate?'試算 ':'合計 ')+money(sum)+
+      (sum==null?'（一食価格を確認後に計算）':p.priceEstimate?'':'（追加料金なし）')+'</p>':'')+
     (p.evidence&&!campus?'<p>一般の一食価格は未確認。予算・合計の対象外です。</p>':'')+
-    (p.items?(p.applied==='kyotoCoop'?'<h3>組合員向け掲載例</h3>':p.pricingPolicy?'<h3>通常メニュー（税込）</h3>':'<h3>支店のメニュー（税込）</h3>')+p.items.map(i=>
+    (p.items?(p.applied==='kyotoCoop'?'<h3>組合員向け掲載例</h3>':p.priceEstimate?'<h3>食事代の目安</h3>':p.pricingPolicy?'<h3>通常メニュー（税込）</h3>':'<h3>支店のメニュー（税込）</h3>')+p.items.map(i=>
       '<p>'+esc(i.unit)+'　'+(i.unconfirmed?'価格未確認':i.regular==null?'':money(i.regular))+
       (i.service?'<small>時間限定 '+serviceLabel(i)+'</small>':'')+
       (i.serviceUnknown?'<small>提供曜日・時間未確認</small>':'')+
@@ -191,7 +191,7 @@ export function foodNotes(p,date=today()){
   if(source?.alternate)links.push(link(source.alternate,'別の掲載額'));
   if(p.positionSource)links.push(link(p.positionSource,'位置の出典'));
   if(p.menuRecord)links.push(link(p.menuRecord.source,'併記メニュー更新日 '+p.menuRecord.asOf));
-  if(p.priceSource&&p.priceSource!==p.source)links.push(link(p.priceSource,p.pricingPolicy?'公式メニュー':'支店メニュー'));
+  if(p.priceSource&&p.priceSource!==p.source)links.push(link(p.priceSource,p.priceEstimate?'価格の出典':p.pricingPolicy?'公式メニュー':'支店メニュー'));
   if(p.pricingPolicy)links.push(link(p.pricingPolicy,'全国統一の根拠'),link(p.exceptions,'価格・取扱いの例外店'));
   if(p.eatInSource)links.push(link(p.eatInSource,'店内利用の条件'));
   if(p.benefitSource&&p.benefitSource!==p.source&&p.benefitSource!==ref?.source)links.push(link(p.benefitSource,'特典の条件'));

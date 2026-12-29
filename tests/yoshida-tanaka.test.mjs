@@ -83,7 +83,10 @@ test('提供時間ありの条件は商品に適用。未確認、施設のみ�
     assert.ok(rows.some(p=>p.id==='food-hide-hanare-oike'));
     assert.ok(rows.some(p=>p.id==='food-kokon-fujiya-kibune'));
     assert.equal(rows.some(p=>p.id==='food-iyasaka-senbon-imadegawa'),iyasakaRegular);
-    assert.equal(rows.length,[34,39,39,39,40][mealDay-1]+Number([1,2,3,5].includes(mealDay))+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3)+Number(mealDay!==1)+Number(mealDay!==4)+Number(zenRegular)+3+Number(iyasakaRegular)+1+Number(gangaLunch)+5+Number(![2,3].includes(mealDay))+Number(mealDay!==3&&(today()<'2027-01-01'||today()>'2027-01-03'))+6+Number([1,5].includes(mealDay)&&(today()<'2026-12-26'||today()>'2027-01-14'))+1);
+    const iwakuraOpen=today()<'2027-01-01'||today()>'2027-01-03';
+    assert.ok(rows.some(p=>p.id==='food-lighthouse-wakuwaku-suzaku'));
+    assert.equal(rows.some(p=>p.id==='food-nakamuraya-cafe-iwakura'),iwakuraOpen);
+    assert.equal(rows.length,1+Number(iwakuraOpen)+[34,39,39,39,40][mealDay-1]+Number([1,2,3,5].includes(mealDay))+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3)+Number(mealDay!==1)+Number(mealDay!==4)+Number(zenRegular)+3+Number(iyasakaRegular)+1+Number(gangaLunch)+5+Number(![2,3].includes(mealDay))+Number(mealDay!==3&&(today()<'2027-01-01'||today()>'2027-01-03'))+6+Number([1,5].includes(mealDay)&&(today()<'2026-12-26'||today()>'2027-01-14'))+1);
     assert.ok(rows.some(p=>p.id==='food-yoshi-demachi'));
     assert.ok(rows.some(p=>p.id==='food-kitada-kumano'));
     assert.ok(rows.some(p=>p.id==='food-yashima-udon-higashiyama'));

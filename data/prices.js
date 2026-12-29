@@ -640,6 +640,32 @@ for(const [id,p] of Object.entries(prices)){
   if(p.meal&&p.priceSource===pork&&!p.pricingPolicy)
     prices[id]={...p,...porkPolicy,checked:'2026-12-29',priceCaption:'全国統一・店内'};
 }
+// 一般価格の下限・購入例・税込換算は、店舗の確定価格と区別する。
+const mealEstimates=[
+  ['昼の席料は要確認',['jokigen-oike'],'席料396円は含みません。'],
+  ['席料込みの試算',['tobariya-kyotoeki'],'席料300円を含みます。昼の適用は要確認。'],
+  ['全国下限・店舗差あり',['mcd-aeon-katsuragawa','mcd-rakusai-newtown','mcd-yokoji']],
+  ['税込試算・端数差あり',['bikaen-momo']],
+  ['購入・注文例',['lily-demachi','genkiya-sanjo','kyoto-korokke-yoshida','tawaraya-konyamachi','nomidokoro-ai']],
+  ['実食例・税込要確認',['yoshizo-avanti','nakanoya-ryoanji','menya-jryamashina','menza-tambabashi']],
+  ['購入例・税込要確認',['petit-chambord-shugakuin','moulin-sumizome']],
+  ['2025年の取材例',['asahi-bento-yamashina']],
+  ['店頭メニューの掲載例',['deli-tamago-kpu']],
+  ['表示額・税込要確認',['kazato-tofukuji','kirakira-lighthouse','lighthouse-wakuwaku-suzaku',
+    'matuchan-mukaijima','kiramekinotori-honten','kirameki-yokoji']],
+  ['標準額・店舗差あり',['rairaitei-jujo','rairaitei-katsuragawa']],
+];
+for(const [priceCaption,keys,coverNote] of mealEstimates){
+  for(const key of keys){
+    const id='food-'+key;
+    prices[id]={...prices[id],priceCaption,priceEstimate:true,...(coverNote?{coverNote}:{})};
+  }
+}
+// 投稿されたメニュー写真だけでは店舗公式の現行価格とは断定できない。
+for(const [id,p] of Object.entries(prices)){
+  if(p.meal&&p.priceSource?.startsWith('https://tblg.k-img.com/'))
+    prices[id]={...p,priceCaption:'掲載写真・現行額要確認',priceEstimate:true,basis:'メニュー写真の掲載例（税込額は店頭で要確認）'};
+}
 export const terms = {
   ohsho:{product:'餃子の王将・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'容器1個込み・割引なし',kinds:{price:'通常・非会員'}},
   nakau:{product:'なか卯・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'深夜加算なし',kinds:{price:'通常・非会員'}},

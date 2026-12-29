@@ -215,7 +215,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
-import {benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal,matchingMeal} from '../assets/food.js';
+import {mealDetail,benefits,matches,mealPrice,budgetPrice,priceInfo,selectMeal,matchingMeal} from '../assets/food.js';
 import {total,options,fareChoices,today,unavailable,useTime} from '../assets/model.js';
 const openSoba=Number(today()<'2027-01-01'||today()>'2027-01-04')+Number(today()<'2027-01-01'||today()>'2027-01-02');
 const openFucho=Number(today()<'2026-12-29'||today()>'2027-01-03');
@@ -2316,4 +2316,39 @@ test('天丼元亀の代表は丼、800円の麺は別の一食。松屋の共�
  assert.equal(matsuya.reference.amount,480);
  assert.equal(budgetPrice(matsuya),null);
  assert.equal(total(matsuya,{round:0}),null);
+});
+
+test('食事の掲載例は確認済み価格と区別し、通常の単品主食も予算内で選べる',()=>{
+  for(const [key,amount,caption] of [
+    ['jokigen-oike',980,'昼の席料は要確認'],['tobariya-kyotoeki',1200,'席料込みの試算'],
+    ['mcd-aeon-katsuragawa',190,'全国下限'],['bikaen-momo',431,'税込試算'],
+    ['kirameki-yokoji',870,'税込要確認'],['kirintei-fukakusa',700,'掲載写真'],
+    ['lighthouse-wakuwaku-suzaku',500,'税込要確認'],['asahi-bento-yamashina',500,'2025年'],
+  ]){
+    const p=shop(key);
+    assert.equal(budgetPrice(p),amount);
+    assert.ok(priceInfo(p).label.includes(caption),key);
+    assert.doesNotMatch(priceInfo(p).label,/支店確認済み/);
+    assert.match(mealDetail(p),/食事代の目安/);
+    assert.doesNotMatch(mealDetail(p),/支店のメニュー（税/);
+  }
+  assert.match(priceInfo(shop('kirintei-fukakusa')).label,/提供日時未確認/);
+  assert.match(shop('nomidokoro-ai').basis,/店内注文例/);
+  assert.match(priceInfo(shop('nakau-kita')).label,/支店確認済み/);
+  assert.equal(mealPrice(shop('purukogi')),1300);
+});
+
+test('昼のメニューを提供時間外の価格比較に使わない',()=>{
+  for(const [id,start,end,price] of [
+    ['lighthouse-wakuwaku-suzaku','11:45','14:00',500],
+    ['cocon-kyoto','11:00','14:00',1280],
+    ['nakamuraya-cafe-iwakura','11:00','15:00',550],
+  ]){
+    const cost=(mealTime,mealDay=2)=>mealPrice(matchingMeal(shop(id),{mealDay,mealTime}));
+    assert.equal(cost('10:59'),null);
+    const closed=id==='nakamuraya-cafe-iwakura'&&today()>='2027-01-01'&&today()<='2027-01-03';
+    assert.equal(cost(start),closed?null:price);
+    assert.equal(cost(end),null);
+    if(id==='lighthouse-wakuwaku-suzaku')assert.equal(cost('12:00',6),null);
+  }
 });
