@@ -643,3 +643,38 @@ export function setup(){
     fit();
   }).observe(canvas);
 }
+
+// Draw an independent, non-interactive location preview. Keep the main map,
+// its selection and its zoom untouched while the comparison stays open.
+export function shopMap(p){
+  const box=$('shopMap');
+  if(!box||p.areaOnly)return;
+  const lib=$('leaf-js');
+  const draw=()=>{
+    if(!box.isConnected||!box.clientWidth||!window.L)return;
+    const size=L.point(box.clientWidth,box.clientHeight),zoom=17;
+    const crs=L.CRS.EPSG3857,origin=crs.latLngToPoint(L.latLng(p.lat,p.lng),zoom).subtract(size.divideBy(2));
+    const view={
+      getZoom:()=>zoom,getSize:()=>size,
+      getBounds:()=>L.latLngBounds(crs.pointToLatLng(origin,zoom),crs.pointToLatLng(origin.add(size),zoom)),
+      latLngToContainerPoint:coords=>crs.latLngToPoint(L.latLng(coords),zoom).subtract(origin)
+    };
+    const tile=document.createElement('canvas');
+    const {loading,failed,hasFeatures}=background(view,tile,draw);
+    if(loading)return;
+    if(failed||!hasFeatures){box.hidden=true;return;}
+    box.replaceChildren(tile);
+    const credit=document.createElement('a');
+    credit.href='https://www.openstreetmap.org/copyright';
+    credit.target='_blank';credit.rel='noopener noreferrer';
+    credit.textContent='© OpenStreetMap contributors';
+    box.append(credit);
+  };
+  if(window.L)draw();
+  else if(lib.dataset.failed)box.hidden=true;
+  else{
+    lib.addEventListener('load',draw,{once:true});
+    lib.addEventListener('error',()=>{box.hidden=true;},{once:true});
+    if(!lib.hasAttribute('src'))initialize();
+  }
+}

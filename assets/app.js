@@ -4,7 +4,8 @@ import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
 import {walks} from '../data/tips.js';
 import {$,icon,link,select,esc} from './ui.js';
-import {setup,display} from './map.js';
+import {costShopView} from './cost-shop.js';
+import {setup,display,shopMap} from './map.js';
 import {addWinterMark} from './season.js';
 import {routeFlow} from './route-flow.js';
 import {holidayTransitNotice} from './holiday-transit.js';
@@ -289,9 +290,10 @@ $('canvas').addEventListener('dblclick',e=>{
 },true);
 function hideShopPeek(){
   if(!peek)return;
-  const {opener,after}=peek;
+  const {opener,after,top}=peek;
   peek=null;peekClosing=false;
   if(shopPeek.open)shopPeek.close();
+  if(top!=null)$('modal').scrollTop=top;
   if(after)after();else if(opener.isConnected)opener.focus({preventScroll:true});
 }
 function closeShopPeek(after=null){
@@ -306,24 +308,33 @@ window.addEventListener('popstate',e=>{
 shopPeek.addEventListener('cancel',e=>{e.preventDefault();closeShopPeek();});
 shopPeek.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeShopPeek();}});
 $('shopPeekBack').onclick=()=>closeShopPeek();
-function previewShop(p,opener,{fromCost=false}={}){
+function previewShop(p,opener,{fromCost=false,via}={}){
   const token=Date.now()+':'+(++nextPeek);
-  peek={token,opener};
+  peek={token,opener,top:fromCost?$('modal').scrollTop:null};
   $('shopPeekTitle').textContent=p.name;
   $('shopPeekBack').textContent=fromCost?'費用比較に戻る':'地図に戻る';
   const body=$('shopPeekBody');
-  body.innerHTML=placeView(p,forPlace(p.id));
-  for(const node of body.querySelectorAll('.back, h2, [data-path], [data-dialog]'))node.remove();
-  const detailButton=document.createElement('button');
-  detailButton.type='button';detailButton.className='outline wide';
-  detailButton.textContent='この店への経路・費用を開く';
-  detailButton.onclick=()=>closeShopPeek(()=>{
-    if(fromCost)$('modal').close();
-    open(foodContext(p,state.station),'places',null,p);
-  });
-  body.append(detailButton);body.scrollTop=0;
+  if(fromCost){
+    body.innerHTML=costShopView(p,via,timing(),refs);
+    if($('showMenu'))$('showMenu').onclick=()=>{
+      $('costMenu').focus({preventScroll:true});
+      $('costMenu').scrollIntoView({block:'start'});
+    };
+  }else{
+    body.innerHTML=placeView(p,forPlace(p.id));
+    for(const node of body.querySelectorAll('.back, h2, [data-path], [data-dialog]'))node.remove();
+    const detailButton=document.createElement('button');
+    detailButton.type='button';detailButton.className='outline wide';
+    detailButton.textContent='この店への経路・費用を開く';
+    detailButton.onclick=()=>closeShopPeek(()=>{
+      open(foodContext(p,state.station),'places',null,p);
+    });
+    body.append(detailButton);
+  }
   try{history.pushState({...history.state,kyotoShopPeek:token},'');}catch{}
   shopPeek.showModal();
+  body.scrollTop=0;
+  if(fromCost)shopMap(p);
   $('shopPeekBack').focus({preventScroll:true});
 }
 $('choose').onclick=()=>{$('query').value='';search();$('picker').showModal();$('query').focus()};
@@ -373,11 +384,11 @@ document.addEventListener('click',e=>{
   }
   if(d.place){
     const place=all.find(p=>p.id===d.place);
-    const fromCost=b.closest('#budgets');
+    const fromCost=b.closest('#budgets,#costOpen');
     if(b.closest('#spots'))shopListReturn={station:state.station,top:panel.scrollTop,place:place.id};
     else if(!fromCost)shopListReturn=null;
     const p=fromCost?costSelection(place):$('spots')&&!b.closest('#modal')?matchingMeal(place,shops):place;
-    if(fromCost){previewShop(p,b,{fromCost:true});return;}
+    if(fromCost){previewShop(p,b,{fromCost:true,via:$('via-'+p.id)?.value});return;}
     if(isPhone()&&b.closest('#canvas')){previewShop(p,b);return;}
     if(b.closest('#modal')){
       if(state.place?.id!==p.id)shops={};
@@ -428,7 +439,7 @@ panel.addEventListener('input',e=>{
   }
 });
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-const refreshBudget=dialogs(all,state,passes,refs);
+const refreshBudget=dialogs(all,state,passes,refs,previewShop,timing);
 setupSheet();setup();render(false);
 addWinterMark(document.querySelector('.wordmark'));
 

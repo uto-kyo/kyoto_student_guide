@@ -31,7 +31,10 @@ async function readCell(key){
   if(!r.ok)throw Error('Map file');
   return r.json();
 }
-function load(key,a,b,redraw){
+// Both the main map and the comparison preview may await the same cell.
+const waiting=new Map();
+function load(key,a,b){
+  waiting.set(key,new Set());
   cells.set(key,'loading');
   readCell(key)
     .then(rows=>cells.set(key,rows.map(([id,kind,name,data])=>{
@@ -42,7 +45,11 @@ function load(key,a,b,redraw){
         left=Math.min(left,lng);right=Math.max(right,lng);
       }
       return {id,kind,name,data,top,bottom,left,right};
-    }))).catch(()=>cells.set(key,'failed')).finally(redraw);
+    }))).catch(()=>cells.set(key,'failed')).finally(()=>{
+      const listeners=waiting.get(key);
+      waiting.delete(key);
+      for(const redraw of listeners)redraw();
+    });
 }
 export function retry(){for(const [key,value] of cells)if(value==='failed')cells.delete(key)}
 export function background(map,el,redraw){
@@ -62,10 +69,10 @@ export function background(map,el,redraw){
     for(let b=Math.floor(west*100);b<=Math.floor(east*100);b++){
       const key=a+'-'+b;
       visible.add(key);
-      if(!cells.has(key))load(key,a,b,redraw);
+      if(!cells.has(key))load(key,a,b);
       const cell=cells.get(key);
       if(cell==='failed'){failed=true;continue}
-      if(cell==='loading'){loading=true;continue}
+      if(cell==='loading'){waiting.get(key).add(redraw);loading=true;continue}
       for(const g of cell){
         if(seen.has(g.id)||g.left>east||g.right<west||g.top<south||g.bottom>north)continue;
         seen.add(g.id);
@@ -96,7 +103,7 @@ export function background(map,el,redraw){
   // Always keep the current viewport, evict older off-screen data only when cache grows.
   for(const [key,value] of cells){
     if(cells.size<=24)break;
-    if(!visible.has(key)&&value!=='loading')cells.delete(key);
+    if(!visible.has(key)&&!waiting.has(key))cells.delete(key);
   }
   ctx.lineJoin=ctx.lineCap='round';
   for(const [kind,color,width] of layers){
@@ -108,5 +115,5 @@ export function background(map,el,redraw){
       if(width||kind==='building'&&z>=16.4)ctx.stroke(shape);
     }
   }
-  return {roads:roads.sort((a,b)=>b.rank-a.rank),loading,failed};
+  return {hasFeatures:seen.size>0,roads:roads.sort((a,b)=>b.rank-a.rank),loading,failed};
 }

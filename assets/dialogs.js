@@ -1,5 +1,6 @@
+import {journeyLabel} from './cost-shop.js';
 import {coverageView} from './coverage.js';
-import {accessSummary,comparisonNote,hasFareAnchor} from './food-transit.js';
+import {accessFor,accessSummary,comparisonNote,hasFareAnchor} from './food-transit.js';
 import {stations,byId,checked} from '../data/stations.js';
 import {guidance,observations} from '../data/observations.js';
 import {terms} from '../data/prices.js';
@@ -17,11 +18,12 @@ export function costSelection(place){
 }
 export const costEligible=p=>p.category!=='駐輪場'&&(p.category==='食事'||hasFareAnchor(p));
 export const costRoutes=(p,passes)=>hasFareAnchor(p)?fareChoices(p.area,passes):[];
-function budget(all,state,passes,routes){
+function budget(all,state,passes,routes,previewShop,timing){
   const plan=state.place?.plan||($('spots')?{...readPlan('meal'),audience:$('audience').value}:{});
   const eligible=all.filter(costEligible);
   const start=eligible.find(p=>p.id===state.place?.id);
   $('body').innerHTML=`<p>1人分の利用料金と松ヶ崎からの往復費用を足します。定期券の入力額を適用します。</p>
+    <label>店名・施設名で検索<input id="costFind" type="search" placeholder="例　プルコギ"></label>
     <div class="grid cost-filter-grid">
     ${select('costPurpose','何がしたい？',{'':'すべて',meal:'食事',cafe:'カフェ・甘味',play:'遊び・鑑賞',other:'買い物・その他'})}
     ${select('costGenre','何が食べたい？',{'':'すべて',...Object.fromEntries(genres.map(x=>[x,x]))})}
@@ -31,7 +33,7 @@ function budget(all,state,passes,routes){
     <button type="button" class="quiet" id="costReset">絞り込みを解除</button></div>
     <p class="small">往復込みの一覧は通常経路（保存済みの食事経路と定期券を反映）の概算です。利用料のみでは往復と任意の追加額を含めません。条件付き料金は詳細で確認できます。</p>
     <p id="costCount" role="status"></p><div id="costResults"></div>
-    <details id="costLegacy"><summary>店舗を直接選んで内訳を見る</summary><div id="costChoices"></div></details>
+    <details id="costLegacy"><summary>店舗を直接選んで内訳を見る</summary><div id="costChoices"></div><div id="costOpen"></div></details>
     <div id="mealSettings">${select('costAudience','食事の利用資格',qualifications,plan.audience||state.place?.applied)}
     ${mealControls('costMeal',plan)}</div>
     <div id="costDetail"><div id="terms"></div></div><label>自分で追加する料金（1人・円）<input id="extraFee" type="number" min="0" step="1" value="0"></label>
@@ -45,7 +47,10 @@ function budget(all,state,passes,routes){
     return p.window||p.group==='jankara'||/映画|娯楽|カラオケ|鑑賞|遊び|レジャー/.test([p.category,p.type,p.unit].join(' '))?'play':'other';
   };
   let shown=20, focusedItem;
+  const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+  const detailLabel=p=>p.category==='食事'?'場所・メニュー':'場所・施設詳細';
   function listing(){
+    const query=normalize($('costFind').value);
     const selectedPurpose=$('costPurpose').value;
     const genre=$('costGenre').value;
     const max=Number($('costBudget').value)||Infinity;
@@ -54,7 +59,7 @@ function budget(all,state,passes,routes){
     $('heading').textContent='費用比較（交通費'+(included?'込み':'なし')+'）';
     const f={...readPlan('costMeal'),audience:$('costAudience').value,genre};
     const fareByArea=new Map();
-    const rows=eligible.filter(p=>(!area||p.area===area)&&(!selectedPurpose||purpose(p)===selectedPurpose)
+    const rows=eligible.filter(p=>(!query||normalize(p.name).includes(query))&&(!area||p.area===area)&&(!selectedPurpose||purpose(p)===selectedPurpose)
       &&(!genre||p.category==='食事'&&types(p).includes(genre))).map(original=>{
       const p=matchingMeal(original,f);
       if(included&&!fareByArea.has(p.area))fareByArea.set(p.area,costRoutes(p,passes));
@@ -67,15 +72,23 @@ function budget(all,state,passes,routes){
     const filtered=rows.filter(x=>max===Infinity||x.sum!==null&&x.sum<=max)
       .sort((a,b)=>(a.sum??Infinity)-(b.sum??Infinity)||a.p.name.localeCompare(b.p.name,'ja'));
     $('costCount').textContent=filtered.length+'件'+(unknown?'（価格・条件未確認または対象日時外 '+unknown+'件'+(max!==Infinity?'は予算判定から除外':'')+'）':'');
-    $('costResults').innerHTML=filtered.length?filtered.slice(0,shown).map(({p,sum})=>
-      '<button type="button" class="row" data-cost-target="'+esc(p.group||p.id)+'" data-cost-item="'+esc(p.selected)+'"><span class="main">'+esc(p.name)+'<small>'+
-      esc([byId[p.area]?.name,p.unit].filter(Boolean).join(' ・ '))+'</small></span><span class="money">'+
-      (sum===null?'料金未確認・対象外':money(sum))+'</span></button>').join('')+
+    const visible=filtered.slice(0,shown),time=timing();
+    $('costResults').innerHTML=visible.length?visible.map(({p,sum})=>
+      '<div class="cost-card"><button type="button" class="row" data-cost-target="'+esc(p.id)+'" aria-haspopup="dialog"><span class="main">'+esc(p.name)+'<small>'+
+      esc(p.unit)+'</small><small>'+esc(journeyLabel(p,routes.get(p.id),time))+'</small><small class="action">'+detailLabel(p)+'を見る ›</small></span><span class="money">'+
+      (sum===null?'料金未確認・対象外':money(sum))+'</span></button>'+
+      '<button type="button" class="quiet" data-breakdown="'+esc(p.id)+'" aria-label="'+esc(p.name)+'の内訳・条件を変更">内訳・条件を変更</button></div>').join('')+
       (shown<filtered.length?'<button type="button" class="quiet" id="costMore">さらに表示</button>':''):
       '<p>条件に合う候補はありません。上限を上げるか、絞り込みを解除してください。</p>';
     $('costMore')?.addEventListener('click',()=>{shown+=20;listing();});
-    $('costResults').querySelectorAll('[data-cost-target]').forEach(b=>b.onclick=()=>{
-      $('target').value=b.dataset.costTarget;focusedItem=b.dataset.costItem;populate();$('costDetail').scrollIntoView({block:'start'});
+    // Preserve the selected comparison, even for another branch in the same group.
+    $('costResults').querySelectorAll('.cost-card').forEach((card,i)=>{
+      const {p}=visible[i],button=card.querySelector('[data-cost-target]');
+      button.onclick=()=>previewShop(p,button,{fromCost:true,via:$('via-'+p.id)?.value||routes.get(p.id)});
+      card.querySelector('[data-breakdown]').onclick=()=>{
+        $('target').value=p.group||p.id;focusedItem=p.selected;populate();
+        $('costDetail').scrollIntoView({block:'start'});
+      };
     });
   }
   function updateChoices(initial){
@@ -90,10 +103,12 @@ function budget(all,state,passes,routes){
   function populate(){
     const key=$('target').value,t=terms[key];
     const audience=$('costAudience').value;
+    $('costOpen').replaceChildren();
     if(!key){
       ps=[];$('terms').innerHTML='';$('budgets').innerHTML='';return;
     }
     ps=eligible.filter(p=>p.group===key||p.id===key).map(p=>qualify(p,audience));
+    $('costOpen').innerHTML=ps.map(p=>'<button type="button" class="quiet" data-place="'+esc(p.id)+'" aria-haspopup="dialog">'+esc(p.name)+'の'+detailLabel(p)+' ›</button>').join('');
     $('terms').innerHTML=t?`<p class="tip">${[t.product,t.day,t.slot,t.duration,t.party,t.period].join(' ・ ')}</p>${select('kind','料金区分',t.kinds)}`:
       '<p class="tip">'+(ps[0].items?'':ps[0].unit+' ・ ')+ps[0].conditions+'</p>';
     const first=ps[0];
@@ -124,9 +139,9 @@ function budget(all,state,passes,routes){
       const saved=p.category==='食事'&&choices.find(r=>r.id===routes.get(p.id));
       return `<article class="rule"><h3>${p.name}</h3>
         ${p.category==='食事'?'<small>'+esc(accessSummary(p)||p.access)+'</small><small>'+esc(comparisonNote(p))+'</small>':''}
-        ${select('via-'+p.id,'往復交通費',Object.fromEntries(choices.map(r=>[r.id,r.title+' ｜ '+money(r.round)])),(saved||choices.find(r=>r.base))?.id)}
+        ${select('via-'+p.id,'往復交通費',Object.fromEntries(choices.map(r=>[r.id,(r.id==='local'&&accessFor(p)&&accessFor(p).stop!=='松ヶ崎駅'?'松ヶ崎基準（別途乗車分を除く）':r.title)+' ｜ '+money(r.round)])),(saved||choices.find(r=>r.base))?.id)}
         <div id="result-${p.id}"></div>
-        <button class="quiet" data-place="${p.id}">施設の条件・出典を見る</button></article>`;
+        <button class="quiet" data-place="${p.id}">${detailLabel(p)}・出典を見る</button></article>`;
     }).join('');
     calculate();
   }
@@ -168,12 +183,13 @@ function budget(all,state,passes,routes){
     if(id==='costArea')updateChoices();
     else if(['target','costAudience'].includes(id)){if(id==='target')focusedItem=null;populate();}
     else calculate();
-    if(['costArea','costAudience','costPurpose','costGenre','costBudget','costBasis','extraFee'].includes(id)||id.startsWith('costMeal')){
+    if(id.startsWith('via-')&&ps[0]?.category==='食事')listing();
+    if(['costFind','costArea','costAudience','costPurpose','costGenre','costBudget','costBasis','extraFee'].includes(id)||id.startsWith('costMeal')){
       shown=20;listing();
     }
   };
   $('costReset').onclick=()=>{
-    for(const id of ['costPurpose','costGenre','costBudget','costArea'])$(id).value='';
+    for(const id of ['costFind','costPurpose','costGenre','costBudget','costArea'])$(id).value='';
     $('costBasis').value='trip';shown=20;updateChoices();listing();
   };
   updateChoices(start&&(start.group||start.id));
@@ -225,7 +241,7 @@ function submission(state){
     catch{$('status').innerHTML='<textarea readonly aria-label="下書き">'+esc(text)+'</textarea>'}
   };
 }
-export function dialogs(all,state,passes,refs){
+export function dialogs(all,state,passes,refs,previewShop,timing){
   const modal=$('modal');
   // 金額は保存せず、現在の定期券条件で経路IDから再計算する。
   const routes=new Map();
@@ -234,7 +250,7 @@ export function dialogs(all,state,passes,refs){
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;
-    if((b.dataset.place&&!b.closest('#budgets'))||b.dataset.station)modal.close();
+    if((b.dataset.place&&!b.closest('#budgets,#costOpen'))||b.dataset.station)modal.close();
     const id=b.dataset.dialog;
     if(!id)return;
     $('heading').textContent={coverage:'全駅の調査状況',cost:'交通費込みの費用比較',post:'情報を投稿',crowd:'混雑を避けるには'}[id];
@@ -243,7 +259,7 @@ export function dialogs(all,state,passes,refs){
       $('picker').close();
       $('body').innerHTML=coverageView();
     }
-    if(id==='cost')recalculate=budget(all,state,passes,routes);
+    if(id==='cost')recalculate=budget(all,state,passes,routes,previewShop,timing);
     if(id==='post')submission(state);
     if(id==='crowd')$('body').innerHTML=`<p class="small">${checked} 確認 ・ 公開情報に基づく傾向。現在の混雑状況は未計測です。</p>
       ${guidance.map(([name,note,k])=>'<article class="rule"><h3>'+name+'</h3>'+note+refs([k])+'</article>').join('')}
