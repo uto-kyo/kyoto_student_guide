@@ -667,6 +667,26 @@ for(const [key,note] of [
     ...(key==='tempura-goen-maru'?{unit:'丼物（種類は要確認）',conditions:note,opening:items[0].service}:{}),
     ...(key==='umamiryuu-nishikyogoku'?{opening:items[0].service}:{})};
 }
+for(const key of ['asotora-fushimi','cafe-manoir-saiin','wanon-yamanouchi','ito-fukakusa',
+  'orange-house-fukakusa','iwawo-arashiyama','cafelounge-rin-terrsa']){
+  const id='food-'+key;
+  prices[id]={...prices[id],checked:'2026-12-30'};
+}
+// 支店の一食額が決まらない掲載例は予算にも合計にも使わない。
+for(const [key,kind,note] of [
+  ['daimonji-jodoji','shop','この料理の税込額は未確認です。'],
+  ['mogura-yoshida','shop','店内税率での換算例。別の掲載額と異なります。'],
+  ['hoanhoan-sagano','article','取材記事の金額です。現行額は店舗に要確認です。'],
+  ['kenko-plus-mukaijima','shop','配食用の税込額です。火・金曜の店頭販売に同じ価格が適用されるか未確認です。'],
+  ['anne-ebisugawa','shop','季節や仕入れで変わる昼の例です。税込額は要確認です。'],
+  ['charming-kamishichiken','article','昼の実食例です。現在の販売額は店舗に要確認です。'],
+  ['satonoya-mototanaka','shop','昼の税込額は未確認です。13:30は最終入店時刻です。']
+]){
+  const id='food-'+key;
+  const {items,priceSource,meal,...p}=prices[id];
+  const evidence={kind,note,source:priceSource,amount:p.price,genre:items[0].genre,asOf:'2026-12-30'};
+  prices[id]={...p,price:null,regular:null,surcharge:null,checked:'2026-12-30',evidence};
+}
 const mealEstimates=[
   ['定量ランチ・1人利用は要確認',['tajima-donki','tajima-shijo']],
   ['取材額・税込要確認',['inoue-gyoza-demachi','shinpachi-karasuma']],

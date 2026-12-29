@@ -136,13 +136,13 @@ const rows=[
     "京都市左京区田中里ノ前町11",
     "https://satonoya.com/access/",
     "https://satonoya.com/ranch/",
-    "昼限定ランチ。年末年始・休業は店舗公式の新着情報を確認。",
+    "昼11:00〜14:00（最終入店13:30）。不定休・早仕舞いあり。",
     "カルビランチ（肉150g）",
     1090,
     "eizan",
     "元田中",
     null,
-    "昼限定の150g。ごはん・味噌汁・自家製キムチ付き。店トップの税込記載と照合。",
+    "昼限定の150g。ごはん・味噌汁・自家製キムチ付き。1人1食、予約不可、現金のみ。ランチの税込額は店頭確認。",
     "https://map.yahoo.co.jp/v3/place/-tJI7UT1Qgg"
   ],
   [
@@ -213,6 +213,7 @@ export const prices23=Object.fromEntries(rows.map(([key,area,name,genre,lat,lng,
   ['food-'+key,{...confirmed(priceSource,conditions,[['meal',meal,yen,genre,window?[{days:window[0],opens:window[1],closes:window[2]}]:undefined]],checked),
     ...(key==='matsutaro-shichiku'?{basis:'店舗別公式メニューの税抜表示を店内10%で税込換算'}:{})
   }]));
+prices23['food-satonoya-mototanaka'].basis='公式昼限定メニュー・税込要確認';
 prices23['food-tokidokiyasumi-omiyatadiri'].basis='過去の掲載例・現在のランチ提供と税込額は要確認';
 prices23['food-tokidokiyasumi-omiyatadiri'].items[0].serviceUnknown=true;
 export const transit23=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes])=>[service,stop,'food-'+key,minutes,source]);
