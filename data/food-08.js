@@ -12,7 +12,7 @@ const sukiyaRef={genre:'丼',amount:480,source:'https://www.sukiya.jp/menu/in/gy
 const yoshinoyaRef={genre:'丼',amount:498,source:'https://www.yoshinoya.com/menu/gyudon/gyu-don/'};
 const hokkahokkaRef={genre:'弁当',amount:530,source:'https://store.hokkahokka-tei.jp/menu'};
 const nakauRef={genre:'丼',amount:480,source:'https://www.nakau.co.jp/jp/menu/category/1.html'};
-const matsuyaRef={genre:'丼',amount:460,source:'https://www.matsuyafoods.co.jp/matsuya/menu/gyumeshi/gyu_hp_090803.html'};
+const matsuyaRef={genre:'丼',amount:480,source:'https://www.matsuyafoods.co.jp/matsuya/menu/gyumeshi/gyumeshi_hp_261013.html'};
 
 // Batch 1: 松ヶ崎・一乗寺・修学院・北白川
 add('sukiya-kitashirakawa','demachi','すき家 北白川店',['n1715351781',35.036458,135.7914844],
@@ -87,8 +87,8 @@ add('hokkahokka-misono','kita','ほっかほっか亭 御薗橋大宮店',['n197
 add('matsuya-ritsumei','ima','松屋 立命館大前店（松のや併設）',['n1719172733',35.0329948,135.7311944],
   '京都市北区平野宮西町117-3','嵐電北野白梅町駅から徒歩約8分、立命館大学衣笠キャンパス近く','24時間営業',
   'https://pkg.navitime.co.jp/matsuyafoods/spot/detail?code=0000001817',['丼','定食'],
-  '牛めし 並盛','公式共通の税込額。立命館大前店の店頭実価格・深夜加算は要確認。',
-  {basis:'公式共通メニュー・税込',reference:matsuyaRef});
+  '牛めし 並盛','公式共通の通常税込額。年末年始の改定期間（12月31日15時〜1月4日8時）は共通価格510円。店頭価格・深夜料金は要確認。',
+  {basis:'公式共通メニュー・税込',checked:'2026-12-29',reference:matsuyaRef,menuRecord:{source:'https://www.matsuyafoods-holdings.co.jp/2026/12/25/14696/',asOf:'2026-12-25'}});
 
 add('ohsho-kinkakuji','kita','餃子の王将 金閣寺店',['n2091851981',35.0343153,135.7400724],
   '京都市北区衣笠天神森町27','市バス「わら天神前」停から徒歩約3分','月水木日11:00〜23:00（L.O.22:30）、金土〜23:30、火〜22:30',

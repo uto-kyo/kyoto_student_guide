@@ -409,7 +409,7 @@ test('期間外でも白飯の増量は有効。ざるの価格はかけ・ぶ�
 test('500〜800円の実額と注文締切。店数、商品数、800円以下の店舗数を別に確認',()=>{
   const baseline=f=>find(f).filter(p=>!newBaselineIds.has(p.id));
   const items=baseline({}).flatMap(p=>p.items||[]).filter(i=>i.regular!=null);
-  assert.equal(items.length,999);
+  assert.equal(items.length,1000);
   assert.equal(items.filter(i=>i.regular>=500&&i.regular<=800).length,362);
   const cost=(id,day,time)=>total(matchingMeal(shop(id),{mealDay:day,mealTime:time}),{round:0});
   assert.equal(cost('akky',3,'14:29'),700);
@@ -765,10 +765,12 @@ test('西ノ京・上七軒・修学院の食事と必須ドリンクを込み�
 });
 
 test('北山・千本丸太町・西七条に価格改定と時間を分けた実店舗を追加',()=>{
-  assert.deepEqual(shops53.map(p=>mealPrice(selectMeal(all.find(a=>a.id===p.id),'meal'))),[700,1200,646,490,460,550,680,1300,1200,780,1100]);
+  assert.deepEqual(shops53.map(p=>mealPrice(selectMeal(all.find(a=>a.id===p.id),'meal'))),[700,1200,646,490,460,590,680,1300,1200,780,1100]);
   assert.ok(find({find:'丸太町智恵光院',budget:'800'}).some(p=>p.id==='food-shibahan-marutamachi'));
   const chicken=shop('kfc-rakuhoku');
-  assert.equal(mealPrice(matchingMeal(chicken,{mealDay:1,mealTime:'14:55'})),550);
+  assert.equal(chicken.unit,'オリジナルチキンバーガーコンビ（昼）');
+  assert.match(priceInfo(chicken).label,/公式共通・店舗差あり/);
+  assert.equal(mealPrice(matchingMeal(chicken,{mealDay:1,mealTime:'14:55'})),590);
   assert.equal(mealPrice(matchingMeal(chicken,{mealDay:1,mealTime:'15:00'})),null);
   assert.equal(mealPrice(matchingMeal(shop('coco-horikawa-marutamachi'),{mealDay:2,mealTime:'22:00'})),null);
 });
@@ -1160,7 +1162,7 @@ test('下京5店は通常価格、日替例、年末年始と昼数量限定を�
 });
 
 test('御所南の4店は店・食事・交通を照合し、他支店やおかず単品と区別',()=>{
-  assert.deepEqual(shops100.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[1100,1200,1200,1280]);
+  assert.deepEqual(shops100.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[1100,1200,1600,1280]);
   assert.ok(shops100.every(p=>foodTransit[p.id].stop==='丸太町'));
   assert.match(shop('tacotiger-goshominami').conditions,/三国店/);
   assert.match(shop('kungfu-ebisugawa').conditions,/合算/);
@@ -1220,7 +1222,7 @@ test('北大路・古川町・岡崎の来店条件と通常食を追加',()=>{
 });
 
 test('市内3エリアの食事一人前と南3号の停車条件を確認',()=>{
-  assert.deepEqual(shops110.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[390,390,390,690,780,550,550]);
+  assert.deepEqual(shops110.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[390,390,390,750,780,550,550]);
   assert.match(shops110[0].access,/国道下鳥羽（市バス南3号系統）/);
   assert.match(shops110[3].access,/油小路丹波橋・アクト京都前/);
 });
@@ -1386,7 +1388,7 @@ test('Twenty-two new neighborhood and campus-area meals are source-linked',()=>{
 });
 
 test('New Kyoto stores distinguish checked meal totals from common reference prices',()=>{
- assert.deepEqual(shops139.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[780,750,780,750,780,780,940,940,902,840,1000,680,880,1078,560,null,890,null,750,790,760,900]);
+ assert.deepEqual(shops139.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[780,750,780,750,750,780,940,940,902,840,1000,680,880,1078,560,null,890,null,750,790,760,900]);
 });
 
 test('Kyoto daily meals and the limited reference amount retain their separate treatment',()=>{
@@ -1848,7 +1850,7 @@ test('winter local meals retain separate channels, station access and the Iine c
 
 test('Bookhome admits general visitors and the Muucho cafe never implies a weekly opening',()=>{
  const p=shops195.map(shop=>all.find(q=>q.id===shop.id));
- assert.deepEqual(p.map(q=>budgetPrice(q)),[720,700]);
+ assert.deepEqual(p.map(q=>budgetPrice(q)),[720,1300]);
  assert.match(p[0].conditions,/入場料・会員登録は不要/);
  assert.match(p[0].position,/施設代表点/);
  assert.match(p[1].hours,/毎週の営業ではない/);
@@ -2279,4 +2281,39 @@ test('李朝園 京都二条店はスープ付きのピビンパ丼一食を比�
  assert.ok(!matches(bowl,{scope:'all',budget:'550'}));
  assert.ok(matches(bowl,{scope:'all',budget:'600'}));
  assert.equal(total(bowl,{round:0}),600);
+});
+
+test('喫茶のドリンク必須額とくら寿司の持ち帰り価格帯を比較と絞り込みでそろえる',()=>{
+ const muucho=all.find(p=>p.id==='food-kissa-muucho-teramachi');
+ const an=all.find(p=>p.id==='food-cafean-goshominami');
+ for(const [p,yen,limit] of [[muucho,1300,750],[an,1600,1600]]){
+  assert.match(p.conditions,/1人1ドリンク/);
+  assert.equal(total(p,{round:0}),yen);
+  assert.equal(matches(p,{scope:'all',budget:String(limit-1)}),false);
+  assert.equal(matches(p,{scope:'all',budget:String(limit)}),true);
+ }
+ assert.deepEqual(muucho.items.map(({key})=>total(selectMeal(muucho,key),{round:0})),[1300,1000,750]);
+ assert.equal(matches(muucho,{scope:'all',budget:'999',find:'ホットサンド'}),false);
+ for(const key of ['kura-yamashina','kura-kyoto-kuze','kura-daigo','kura-fushimi-morimachi']){
+  const p=all.find(s=>s.id==='food-'+key);
+  assert.equal(total(p,{round:0}),750);
+  assert.equal(p.priceSource,'https://www.kurasushi.co.jp/takeout/');
+  assert.equal(matches(p,{scope:'all',budget:'749'}),false);
+  assert.equal(matches(p,{scope:'all',budget:'750'}),true);
+ }
+});
+
+test('天丼元亀の代表は丼、800円の麺は別の一食。松屋の共通価格は参考のまま',()=>{
+ const moto=all.find(p=>p.id==='food-motokame');
+ assert.equal(moto.unit,'野菜天丼');
+ assert.equal(total(moto,{round:0}),1100);
+ assert.ok(!matches(moto,{scope:'all',budget:'800',genre:'丼'}));
+ for(const genre of ['うどん','そば']){
+  const option=matchingMeal(moto,{budget:'800',genre});
+  assert.equal(total(option,{round:0}),800);
+ }
+ const matsuya=all.find(p=>p.id==='food-matsuya-ritsumei');
+ assert.equal(matsuya.reference.amount,480);
+ assert.equal(budgetPrice(matsuya),null);
+ assert.equal(total(matsuya,{round:0}),null);
 });

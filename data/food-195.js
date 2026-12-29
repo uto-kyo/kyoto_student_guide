@@ -38,12 +38,20 @@ const rows=[
     "https://www.hankyu.co.jp/station/kawaramachi.html",
     "阪急京都河原町駅から徒歩約1分（現地取材）。",
     "水曜のみ不定期、開催日12:00〜17:00の案内。毎週の営業ではないため、店のInstagram（@kissa.muucho）で日付を確認。",
-    "ホットサンド（店内、カフェ営業日）",
-    700,
-    "2026年の取材で確認した税込通常額。喫茶営業のみ。テルヌーラ通常営業・ドリンクとは別。同じ場所の店を二重登録しない。",
+    "ホットサンド＋ホットコーヒー（喫茶営業日）",
+    1300,
+    "1人1ドリンク制。ハムとチーズのホットサンド700円とホットコーヒー600円の注文例。ミルクは300円、バタートーストは450円。食事にはミニサラダ付き。喫茶営業日のみ。",
     "間借り先を照合した場所の代表点。"
   ]
 ];
 export const shops195=rows.map(([key,area,name,lat,lng,address,source,priceSource,positionSource,line,station,minutes,accessSource,access,hours,unit,regular,conditions,position])=>({id:'food-'+key,area,name,category:'食事',type:'軽食',foodType:['軽食'],lat,lng,located:checked,address,source,positionSource,position,access,accessSource,walk:null,hours}));
-export const prices195=Object.fromEntries(rows.map(([key,area,name,lat,lng,address,source,priceSource,positionSource,line,station,minutes,accessSource,access,hours,unit,regular,conditions])=>['food-'+key,confirmed(priceSource,conditions,[['meal',unit,regular,'軽食']],checked)]));
+export const prices195=Object.fromEntries(rows.map(([key,area,name,lat,lng,address,source,priceSource,positionSource,line,station,minutes,accessSource,access,hours,unit,regular,conditions])=>[
+  'food-'+key,key==='kissa-muucho-teramachi'?{
+    ...confirmed(priceSource,conditions,[
+      ['meal',unit,regular,'軽食'],
+      ['milk','ホットサンド＋ミルク',1000,'軽食'],
+      ['toast','バタートースト＋ミルク',750,'軽食']
+    ],'2026-12-29'),basis:'店頭メニュー写真と注文例・税込'
+  }:confirmed(priceSource,conditions,[['meal',unit,regular,'軽食']],checked)
+]));
 export const transit195=rows.map(([key,area,name,lat,lng,address,source,priceSource,positionSource,line,station,minutes,accessSource])=>[line,station,'food-'+key,minutes,accessSource]);

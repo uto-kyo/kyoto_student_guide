@@ -28,8 +28,8 @@ const chinese=confirmed(meien+'menu',
 for(const item of chinese.items)if(!item.service)item.serviceUnknown=true;
 export const prices12={
   'food-meien':{...chinese,menuRecord:{source:'https://www.hotpepper.jp/strJ004576358/food/',asOf:'2026-04-20'}},
-  'food-kyoya':{...confirmed('https://kyoya-kyoto.owst.jp/foods',
+  'food-kyoya':{...confirmed(kyoya+'food/',
     '通常のうどん一人前。セットの小うどんや大盛りは含みません。注文締切の記載が異なるため19:00以降は試算対象外です。',
-    [['kake','かけうどん',910,'うどん',hours],['zaru','ざるうどん',960,'うどん',hours]],checked),
+    [['kake','かけうどん',910,'うどん',hours],['zaru','ざるうどん',960,'うどん',hours]],'2026-12-29'),
     menuRecord:{source:kyoya+'food/',asOf:'2026-07-27'}}
 };

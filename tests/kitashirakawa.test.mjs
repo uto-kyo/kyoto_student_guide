@@ -41,7 +41,7 @@ test('町域の中心と店舗住所を区別し、価格資料の日付と照�
   for(const [p,date,code,minutes] of [[meien,'2026-04-20','26103012009',3],[kyoya,'2026-07-27','26103012010',2]]){
     assert.equal(places.filter(q=>p.id===q.id).length,1);
     assert.equal(prices[p.id],prices12[p.id]);
-    assert.equal(p.checked,'2026-12-26');
+    assert.equal(p.checked,p===kyoya?'2026-12-29':'2026-12-26');
     assert.equal(p.menuRecord.asOf,date);
     assert.ok(foodNotes(p).includes(date)&&foodNotes(p).includes(p.menuRecord.source));
     assert.ok(p.areaOnly&&!p.osmId&&p.positionSource.endsWith('/'+code+'.html'));
