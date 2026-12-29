@@ -2,7 +2,7 @@ import {confirmed} from './food-04.js';
 const checked='2026-12-28';
 const timingUnconfirmed=new Set(['yakinikushin-katsura','azuma-kashihara','rosen-kashihara']);
 const rows=[
-["yakinikushin-katsura","foodarea-katsura","焼肉処 真 桂店","ラーメン",34.978019817865615,135.6937074501362,"京都市西京区御陵南荒木町7-12","https://yakinikushin-katsura.owst.jp/","https://yakinikushin-katsura.owst.jp/lunches","店は通常11:30開店、木曜休。年末年始と単品の提供時間は店へ確認。","とんこつ塩ラーメン（自家製チャーシュー）",750,"hankyu","桂",15,"同店公式の通常単品。昼から注文できるグランドメニューに掲載、焼肉コースや割引条件とは別。阪急桂駅から徒歩15分は店公式。","https://tabelog.com/kyoto/A2601/A260401/26029446/dtlmap/","店舗公式通常税込",null],
+["yakinikushin-katsura","foodarea-katsura","焼肉処 真 桂店","焼肉",34.978019817865615,135.6937074501362,"京都市西京区御陵南荒木町7-12","https://yakinikushin-katsura.owst.jp/","https://yakinikushin-katsura.owst.jp/lunches","店は通常11:30開店、木曜休。年末年始とランチの提供時間は店へ確認。","中落ちカルビランチ（90g）",980,"hankyu","桂",15,"サラダ、一品、スープ、ごはん付き。ごはんとスープはおかわり無料。ランチの提供日時は未確認。阪急桂駅から徒歩15分は店公式。","https://tabelog.com/kyoto/A2601/A260401/26029446/dtlmap/","店舗公式通常税込",null],
 ["azuma-kashihara","foodarea-katsura","生そばあずま 樫原店","そば",34.96928140787121,135.69383442004786,"京都市西京区樫原里ノ垣外町20-1","https://www.shop-west.jp/store/114.html","https://www.shop-west.jp/data/seasonal/281/6b0fd9e04910a.pdf#page=7","通常11:00〜21:30（LO21:00）、水曜休を基本に12月第5週は29日休。臨時例外は店公式。","かけ蕎麦（店内）",715,69,"樫原",null,"支店公式から直接リンクした2026年10月のグランドメニュー。数量追加やセット、季節価格と区別。市バス69樫原は https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu380.htm 、徒歩分は未確認。","https://tabelog.com/kyoto/A2601/A260401/26032612/dtlmap/","支店公式通常税込",null],
 ["rosen-kashihara","foodarea-katsura","瀘川（ロセン）","中華",34.973274977868506,135.69332747008855,"京都市西京区樫原平田町14-30","https://tabelog.com/kyoto/A2601/A260401/26002466/","https://map.yahoo.co.jp/v3/place/ZVzvBmcUBpg","昼営業日・年末年始は店へ確認。","唐揚げランチ（2026年7月実食参考）",840,69,"平田町",null,"同じ店の2026年7月実食。税込表記と現在額が未確認のため予算に入れない。市バス69は https://www2.city.kyoto.lg.jp/kotsu/busdia/hyperdia/menu683.htm 。","https://tabelog.com/kyoto/A2601/A260401/26002466/dtlmap/","実食参考・現在税込未確認",null]
 ];
@@ -13,7 +13,7 @@ export const shops158=rows.map(([key,area,name,genre,lat,lng,address,source,pric
 }));
 
 function branchPrice(key,priceSource,conditions,meal,yen,genre,windows){
-  const record=confirmed(priceSource,conditions,[['meal',meal,yen,genre,windows??undefined]],checked);
+  const record=confirmed(priceSource,conditions,[['meal',meal,yen,genre,windows??undefined]],key==='yakinikushin-katsura'?'2026-12-29':checked);
   if(timingUnconfirmed.has(key)) record.items[0].serviceUnknown=true;
   return record;
 }
