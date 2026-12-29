@@ -9,7 +9,7 @@ const town=(lat,lng,positionSource)=>({
 const abr=name=>encodeURI('https://qchizu.jp/data/addresses/pages/京都府/京都市左京区/'+name+'/');
 export const shops17=[
   {...town(35.062126,135.792204,abr('上高野車地町')),
-    id:'food-purukogi',name:'焼肉レストラン プルコギ',pinName:'プルコギ',type:'焼肉・ご飯もの',foodType:['中華','丼'],
+    id:'food-purukogi',name:'焼肉レストラン プルコギ',pinName:'プルコギ',type:'焼肉定食',foodType:['焼肉','定食'],
     address:'京都市左京区上高野車地町128 佳北マンション',source:'https://purukogi.owst.jp/',
     access:'叡山電鉄 叡山本線・鞍馬線 宝ケ池駅から徒歩約5分。地下鉄烏丸線 国際会館駅5番出口から徒歩約12分。',
     opening:[{days:[2,3,4,5,6,0],opens:690,closes:1350}],
@@ -28,9 +28,10 @@ export const shops17=[
 
 export const prices17={
   'food-purukogi':{...confirmed('https://purukogi.owst.jp/foods',
-    '通常メニューの単品価格。昼の提供時刻・単品だけで注文できるかは未確認。ランチ定食は別価格。お通し代なし。学割未確認。',
-    [['rice','チャーハン（単品）',530,'中華'],['kuppa','クッパ（単品）',580,'丼']],checked),
-    priceCaption:'店内単品',basis:'公式税込価格・資料の改定日未確認'},
+    '店内の焼肉定食。提供曜日・時間とランチでの取り扱いは未確認。学割未確認。',
+    // 3品とも「焼肉」「定食」の両方に該当するため、商品別のジャンル制限は付けない。
+    [['nakaochi','中落ちカルビ定食',1300],['karubi','カルビ定食',1520],['yakiniku','焼肉定食',1680]],'2026-12-29'),
+    priceCaption:'店内定食',basis:'公式税込価格・資料の改定日未確認'},
   'food-roku':{price:null,regular:null,surcharge:null,perks:[],unit:'季節のごはん',checked,basis:'店舗公式・価格未確認',
     conditions:'旬のおかず、ごはん、味噌汁。献立は当日の黒板で確認。弁当は要相談。価格・提供時刻・学割未確認。'},
   'food-dorf':{...confirmed('https://dorf-web.net/coffeerestaurantdorf/',

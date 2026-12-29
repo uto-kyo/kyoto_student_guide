@@ -2,7 +2,7 @@ import {today,unavailable,money,total,fareChoices} from './model.js';
 import {esc,link,select} from './ui.js';
 import {accessFor,matchesAccess,foodAreaLabel} from './food-transit.js';
 
-export const genres=['定食','丼','ラーメン','うどん','中華','カレー','弁当','軽食','学食','食べ放題','洋食','パン','惣菜','お好み焼き','そば'];
+export const genres=['定食','焼肉','丼','ラーメン','うどん','中華','カレー','弁当','軽食','学食','食べ放題','洋食','パン','惣菜','お好み焼き','そば'];
 export const qualifications={'':'通常価格のみ',student:'学割を試算（条件要確認）',kyotoCoop:'京都大学生協の組合員（証明あり）'};
 const week='日月火水木金土';
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
@@ -129,7 +129,9 @@ export function matchingMeal(p,f){
   if(other)return {...p,unit:other[0],evidence:{...p.evidence,amount:other[1],genre:other[2],
     more:[[p.unit,p.evidence.amount,p.evidence.genre],...p.evidence.more.filter(row=>row!==other)]}};
   if(!p.items)return p;
+  // 「カルビ定食」を「中落ちカルビ定食」の価格で判定しない。
   const matching=query?p.items.filter(i=>normalize(i.unit).includes(query)):[];
+  matching.sort((a,b)=>Number(normalize(b.unit)===query)-Number(normalize(a.unit)===query));
   const candidates=(matching.length?matching:p.items).filter(i=>!f.genre||!i.genre||i.genre===f.genre||f.genre==='学食');
   if(f.audience==='student')candidates.sort((a,b)=>Number(b.student!=null)-Number(a.student!=null));
   const eligible=f.perk==='大盛無料'?candidates.filter(i=>i.upgrade):candidates;

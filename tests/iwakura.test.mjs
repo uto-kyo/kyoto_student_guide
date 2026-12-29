@@ -5,16 +5,16 @@ import {foodTransit,services} from '../data/food-transit.js';
 import {matches,matchingMeal,mealPrice,budgetPrice} from '../assets/food.js';
 import {total} from '../assets/model.js';
 
-const [rice,roku,dorf]=shops17.map(p=>({...p,...prices17[p.id]}));
+const [purukogi,roku,dorf]=shops17.map(p=>({...p,...prices17[p.id]}));
 const noon={scope:'all',mealDay:4,mealTime:'12:00'};
 const hit=(p,f)=>matches(p,{...noon,...f},'matsu');
-test('上高野の単品は700円以下。営業時間を商品の提供時間にしない',()=>{
-  const f={budget:'700'};
-  for(const [find,yen] of [['チャーハン',530],['クッパ',580]]){
-    assert.ok(hit(rice,{find,...f}));
-    assert.equal(mealPrice(matchingMeal(rice,{...noon,find})),yen);
-    for(const extra of [{mealDay:1},{mealTime:'11:29'},{mealTime:'22:30'},{timedOnly:true},{perk:'student'},{budget:'500'}])
-      assert.equal(hit(rice,{find,...f,...extra}),false);
+test('プルコギは定食名の完全一致を優先し、営業時間を提供時間にしない',()=>{
+  for(const [find,yen] of [['中落ちカルビ定食',1300],['カルビ定食',1520],['焼肉定食',1680]]){
+    const f={find,budget:String(yen)};
+    assert.ok(hit(purukogi,f));
+    assert.equal(mealPrice(matchingMeal(purukogi,{...noon,find})),yen);
+    for(const extra of [{mealDay:1},{mealTime:'11:29'},{mealTime:'22:30'},{timedOnly:true},{perk:'student'},{budget:'1000'}])
+      assert.equal(hit(purukogi,{...f,...extra}),false);
   }
 });
 test('麓は価格不明。参考額を含めても予算・合計に入れない',()=>{
@@ -31,7 +31,7 @@ test('ドルフの昼食は通常の月火木金土、14時終了。700円以下
   assert.equal(mealPrice(dorf),1400);
 });
 test('町域ピンから徒歩経路を作らず、降車地点名と路線で検索できる',()=>{
-  for(const [p,stop,minutes,route] of [[rice,'宝ケ池',5,'叡山本線'],[roku,'修学院道',8,'京都市バス 5号系統'],[dorf,'国際会館',null,'地下鉄烏丸線']]){
+  for(const [p,stop,minutes,route] of [[purukogi,'宝ケ池',5,'叡山本線'],[roku,'修学院道',8,'京都市バス 5号系統'],[dorf,'国際会館',null,'地下鉄烏丸線']]){
     const t=foodTransit[p.id];
     assert.deepEqual([t.stop,t.minutes,services[t.service].line],[stop,minutes,route]);
     assert.ok(services[t.service].stops.includes(stop));
