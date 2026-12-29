@@ -57,6 +57,17 @@ export function budgetPrice(p,includeReference=false){
   const ref=p.reference;
   return includeReference&&ref&&!ref.minimum&&!ref.budgetExcluded&&!p.historical&&!unavailable(p)?ref.amount:null;
 }
+// 税抜価格・一般利用加算・セットの内訳から求めた額。価格台帳の数値はそのまま使う。
+const calculations=new Map([
+
+  ['food-matsutaro-shichiku','店内税込の計算額'],
+  ['food-tsunagu-demachi','店内税込の計算額'],
+  ['food-spring-fushimi-inari','店内税込の計算額'],
+  ['food-machigatta-kyoto','セットの計算額'],
+]);
+export function calculationLabel(p){
+  return p.id==='food-fucho'?p.priceCaption:calculations.get(p.id);
+}
 export function priceInfo(p){
   if(p.category==='食事'&&unavailable(p))return {kind:'outside',label:unavailable(p),value:''};
   if(p.applied)return {kind:'qualified',label:p.applied==='student'?'学割・条件付き試算':'京大生協・組合員例',value:money(mealPrice(p))};
@@ -67,10 +78,11 @@ export function priceInfo(p){
   const verified=mealPrice(p);
   if(verified!=null){
     const item=selected||p.items?.[0];
-    if(p.opening&&!item?.service)return {kind:'verified',label:p.priceCaption+' ・ 提供時刻未確認',value:money(verified)};
-    if(item?.serviceUnknown)return {kind:'verified',label:(p.priceCaption||'支店確認済み')+' ・ 提供日時未確認',value:money(verified)};
+    const caption=calculationLabel(p)||p.priceCaption||'支店確認済み';
+    if(p.opening&&!item?.service)return {kind:'verified',label:caption+' ・ 提供時刻未確認',value:money(verified)};
+    if(item?.serviceUnknown)return {kind:'verified',label:caption+' ・ 提供日時未確認',value:money(verified)};
     const hours=serviceLabel(item);
-    return {kind:'verified',label:(p.priceCaption||'支店確認済み')+(hours?' ・ 時間限定 '+hours:''),value:money(verified)};
+    return {kind:'verified',label:caption+(hours?' ・ 時間限定 '+hours:''),value:money(verified)};
   }
   if(p.reference)return {kind:'reference',label:'チェーン共通参考',value:money(p.reference.amount)+(p.reference.minimum?'〜':'')};
   if(p.historical)return {kind:'past',label:'過去の掲載',value:money(p.historical.amount)};
@@ -91,7 +103,7 @@ export function mealDetail(p,access=''){
     (here?'<p class="tip">松ヶ崎から徒歩往復 0円　'+(p.priceEstimate?'試算 ':'合計 ')+money(sum)+
       (sum==null?'（一食価格を確認後に計算）':p.priceEstimate?'':'（追加料金なし）')+'</p>':'')+
     (p.evidence&&!campus?'<p>一般の一食価格は未確認。予算・合計の対象外です。</p>':'')+
-    (p.items?(p.applied==='kyotoCoop'?'<h3>組合員向け掲載例</h3>':p.priceEstimate?'<h3>食事代の目安</h3>':p.pricingPolicy?'<h3>通常メニュー（税込）</h3>':'<h3>支店のメニュー（税込）</h3>')+p.items.map(i=>
+    (p.items?(p.applied==='kyotoCoop'?'<h3>組合員向け掲載例</h3>':calculationLabel(p)?'<h3>'+calculationLabel(p)+'</h3>':p.priceEstimate?'<h3>食事代の目安</h3>':p.pricingPolicy?'<h3>通常メニュー（税込）</h3>':'<h3>支店のメニュー（税込）</h3>')+p.items.map(i=>
       '<p>'+esc(i.unit)+'　'+(i.unconfirmed?'価格未確認':i.regular==null?'':money(i.regular))+
       (i.service?'<small>時間限定 '+serviceLabel(i)+'</small>':'')+
       (i.serviceUnknown?'<small>提供曜日・時間未確認</small>':'')+

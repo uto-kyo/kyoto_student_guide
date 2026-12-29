@@ -49,13 +49,13 @@ const rows=[
     "京都市北区大宮東総門口町38-7 1F",
     "https://kushiage-sakana-tokidokiyasumi.owst.jp/map",
     "https://www.hotpepper.jp/strJ003884000/food/",
-    "ランチの実施曜日・最新の営業時間は店舗案内を確認。",
+    "通常は平日17時、土日祝14時開店。ランチの実施は事前に店舗確認。",
     "串揚げランチ",
     989,
     9,
     "大宮田尻町",
     1,
-    "店舗掲載の店内ランチ。串揚げ7種、ごはん、あら汁などを含む。"
+    "串揚げ7種・ごはん・あら汁などの掲載例。公式ランチ欄に現行メニューの記載がなく、提供の有無と価格は要確認。"
   ],
   [
     "onomiyasu-nishijin",
@@ -213,4 +213,6 @@ export const prices23=Object.fromEntries(rows.map(([key,area,name,genre,lat,lng,
   ['food-'+key,{...confirmed(priceSource,conditions,[['meal',meal,yen,genre,window?[{days:window[0],opens:window[1],closes:window[2]}]:undefined]],checked),
     ...(key==='matsutaro-shichiku'?{basis:'店舗別公式メニューの税抜表示を店内10%で税込換算'}:{})
   }]));
+prices23['food-tokidokiyasumi-omiyatadiri'].basis='過去の掲載例・現在のランチ提供と税込額は要確認';
+prices23['food-tokidokiyasumi-omiyatadiri'].items[0].serviceUnknown=true;
 export const transit23=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes])=>[service,stop,'food-'+key,minutes,source]);

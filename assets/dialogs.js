@@ -6,7 +6,7 @@ import {guidance,observations} from '../data/observations.js';
 import {terms} from '../data/prices.js';
 import {kinds,prompts,issue} from '../data/submission.js';
 import {$,select,esc} from './ui.js';
-import {priceInfo,selectMeal,qualify,qualifications,mealControls,readPlan,genres,types,matchingMeal} from './food.js';
+import {calculationLabel,priceInfo,selectMeal,qualify,qualifications,mealControls,readPlan,genres,types,matchingMeal} from './food.js';
 import {today,fareChoices,total,unavailable,useTime,money} from './model.js';
 
 // 試算から店舗に戻るときも、選択した商品・資格・日時を同時に渡す。
@@ -20,6 +20,7 @@ export const costEligible=p=>p.category!=='駐輪場'&&(p.category==='食事'||h
 export const costRoutes=(p,passes)=>hasFareAnchor(p)?fareChoices(p.area,passes):[];
 export function costAmount(p,sum){
   if(sum===null)return '料金未確認・対象外';
+  if(calculationLabel(p))return '<small>計算額</small>'+money(sum);
   return p.priceEstimate?'<small>試算</small>'+money(sum):money(sum);
 }
 // 深夜加算の時間帯と支店の営業時間は別。通常額の対象でない注文には付けない。

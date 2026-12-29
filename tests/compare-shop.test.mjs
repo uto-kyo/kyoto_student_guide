@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {places} from '../data/places.js';
 import {prices} from '../data/prices.js';
+import {priceInfo} from '../assets/food.js';
 import {costEligible,costAmount} from '../assets/dialogs.js';
 import {foodTransit} from '../data/food-transit.js';
 import {shopJourney,journeyLabel,canPin,costShopView} from '../assets/cost-shop.js';
@@ -65,6 +66,23 @@ test('全候補で店舗詳細を生成。徒歩時間の欠落を0分とせず�
     if(p.areaOnly)assert.doesNotMatch(html,/id="shopMap"/,p.id);
     if(p.category==='食事'&&foodTransit[p.id]?.minutes==null)assert.equal(shopJourney(p).minutes,null,p.id);
   }
+});
+
+test('公式の内訳から計算した金額と、現行額が未確認の掲載例を区別する',()=>{
+  for(const [key,amount] of [['fucho',528],['matsutaro-shichiku',660],['tsunagu-demachi',990],
+    ['spring-fushimi-inari',660],['machigatta-kyoto',650]]){
+    const id='food-'+key,p={...shop(id),...prices[id]};
+    assert.equal(p.price,amount);
+    assert.match(costAmount(p,amount),/計算額/);
+    if(priceInfo(p).kind!=='outside')assert.match(priceInfo(p).label,/計算額/);
+    assert.equal(costAmount(p,null),'料金未確認・対象外');
+  }
+  for(const key of ['ramen-ten-higashino','manpuku-uzumasa','torisei-fushimi']){
+    const p=prices['food-'+key];
+    assert.match(p.priceCaption,/要確認/);
+    assert.match(costAmount(p,p.price),/試算/);
+  }
+  assert.equal(costAmount(prices['food-maguro-garage-fushimi'],1200),'1,200円');
 });
 
 test('費用比較では下限や購入例を試算と明記し、席料の扱いを区別する',()=>{
