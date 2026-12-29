@@ -641,6 +641,10 @@ for(const id of ['food-daimin-fushimi-azumacho','food-horimaru-horikawa','food-j
 }
 const mealEstimates=[
   ['定量ランチ・1人利用は要確認',['tajima-donki','tajima-shijo']],
+  ['取材額・税込要確認',['inoue-gyoza-demachi','shinpachi-karasuma']],
+  ['実食額・公式と差あり',['yukou-honten-oike']],
+  ['購入例・税込要確認',['takei-rakusaiguchi','jyuunibunya-momo','mugyu-honten-enmachi','aburasobada-katsuragawa']],
+  ['掲載額・現行額要確認',['fuji-otesuji','kamukura-gion']],
   ['昼の掲載額・税込要確認',['kakutani-shogoin']],
   ['取材額・公式と差あり',['stand-shinkyogoku']],
   ['表示額・税込要確認',['teimikaku-ap-daigo','tsubaki-nishino','urara-ywca','tourbillon-saiin',
