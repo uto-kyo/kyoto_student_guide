@@ -1,16 +1,19 @@
 import {confirmed} from './food-04.js';
 
 const checked='2026-12-29';
+const hideLunch=[{days:[1,2,3,4,5,6],opens:660,closes:810}];
 const shopRows=[
   {
-    id:'food-hide-hanare-oike',area:'oike',name:'豚しゃぶ英 京都離れ店',type:'そば',
+    id:'food-hide-hanare-oike',area:'oike',name:'豚しゃぶ英 京都離れ店',type:'定食',
     address:'京都市中京区役行者町367 Jりんとうビル1F',lat:35.0093274,lng:135.7577979,
     source:'https://shabushabu-hide.com/store_list/kyoto-hanare/',walk:3,line:'karasuma',stop:'烏丸御池',
     hours:'月〜土11:00〜14:00（L.O.13:30）。日曜は通常ランチなし。客席禁煙、喫煙専用室あり。年末年始の昼営業は未確認。',
     access:'地下鉄烏丸線・東西線 烏丸御池駅4番出口から徒歩約3分。',
     menu:'https://shabushabu-hide.com/store_list/kyoto-hanare/menu/',
-    items:[['meal','ざるそば（店内・ランチ）',700,'そば',[{days:[1,2,3,4,5,6],opens:660,closes:810}]]],
-    note:'京都離れ店の公式昼メニューの通常税込。単品そばで大盛り（0.5玉）無料。夜の鍋料理や本店は別。'
+    items:[['tendon','天丼かけそば定食（昼）',1000,'定食',hideLunch],
+      ['meal','ざるそば（店内・ランチ）',700,'そば',hideLunch],
+      ['shabu','特選しゃぶしゃぶ定食（昼）',1500,'定食',hideLunch]],
+    note:'京都離れ店の公式昼メニューで一番人気の天丼かけそば定食。ざるそばは単品注文可、0.5玉の大盛り無料。夜の鍋料理や本店は別。'
   },
   {
     id:'food-ganga-tambabashi',area:'foodarea-tambabashi',name:'Ganga 丹波橋店（ガンガ）',type:'カレー',
@@ -47,7 +50,7 @@ const shopRows=[
   },
 ];
 export const shops213=shopRows.map(({line,stop,menu,items,note,unknown,exception,...p})=>({
-  category:'食事',...p,foodType:[p.type],located:checked,
+  category:'食事',...p,foodType:[...new Set(items.map(i=>i[3]))],located:checked,
   positionSource:p.positionSource??p.source,accessSource:p.accessSource??p.source,
   position:'店舗別の掲載地図に示された代表点。入口の実測ではありません。',
 }));

@@ -210,7 +210,7 @@ import {prices20} from './food-20.js';
 import {prices19} from './food-19.js';
 import {prices18} from './food-18.js';
 import {prices17} from './food-17.js';
-import {prices16} from './food-16.js';
+import {prices16,pork,porkPolicy} from './food-16.js';
 import {prices15} from './food-15.js';
 import {prices14} from './food-14.js';
 import {prices13} from './food-13.js';
@@ -635,6 +635,11 @@ export const prices = {
   },
   ...newPrices,...offers,...prices05,...prices06,...prices07,...prices08,...prices09,...prices10,...prices11,...prices12,...prices13,...prices14,...prices15,...prices16,...prices17,...prices18,...prices19,...prices20,...prices21,...prices22,...prices23,...prices24,...prices25,...prices26,...prices27,...prices28,...prices29,...prices30,...prices31,...prices32,...prices33,...prices34,...prices35,...prices36,...prices37,...prices38,...prices39,...prices40,...prices41,...prices42,...prices43,...prices44,...prices45,...prices46,...prices47,...prices48,...prices49,...prices50,...prices51,...prices52,...prices53,...prices54,...prices55,...prices56,...prices57,...prices58,...prices59,...prices60,...prices61,...prices62,...prices63,...prices64,...prices65,...prices66,...prices67,...prices68,...prices69,...prices70,...prices71,...prices72,...prices73,...prices74,...prices75,...prices76,...prices77,...prices78,...prices79,...prices80,...prices81,...prices82,...prices83,...prices84,...prices85,...prices86,...prices87,...prices88,...prices89,...prices90,...prices91,...prices92,...prices93,...prices94,...prices95,...prices96,...prices97,...prices98,...prices99,...prices100,...prices101,...prices102,...prices103,...prices104,...prices105,...prices106,...prices107,...prices108,...prices109,...prices110,...prices111,...prices112,...prices113,...prices114,...prices115,...prices116,...prices117,...prices118,...prices119,...prices120,...prices121,...prices122,...prices123,...prices124,...prices125,...prices126,...prices127,...prices128,...prices129,...prices130,...prices131,...prices132,...prices133,...prices134,...prices135,...prices136,...prices137,...prices138,...prices139,...prices140,...prices141,...prices142,...prices143,...prices144,...prices145,...prices146,...prices147,...prices148,...prices149,...prices150,...prices151,...prices152,...prices153,...prices154,...prices155,...prices156,...prices157,...prices158,...prices159,...prices160,...prices161,...prices162,...prices163,...prices164,...prices165,...prices166,...prices167,...prices168,...prices169,...prices170,...prices171,...prices172,...prices173,...prices174,...prices175,...prices176,...prices177,...prices178,...prices179,...prices180,...prices181,...prices182,...prices183,...prices184,...prices185,...prices186,...prices187,...prices188,...prices189,...prices190,...prices191,...prices192,...prices193,...prices194,...prices195,...prices196,...prices197,...prices198,...prices199,...prices200,...prices201,...prices202,...prices203,...prices204,...prices205,...prices206,...prices207,...prices208,...prices209,...prices210,...prices211,...prices212,...prices213,...prices214,...prices215,...prices216,...prices217,...prices218,...prices219,...prices220,...prices221,...prices222,...prices223,...prices224,...prices225,...prices226,...prices227,...prices228
 };
+// 2024年8月に地域別価格を廃止。通常のポークカレー各店に同じ改定資料と例外店一覧を添える。
+for(const [id,p] of Object.entries(prices)){
+  if(p.meal&&p.priceSource===pork&&!p.pricingPolicy)
+    prices[id]={...p,...porkPolicy,checked:'2026-12-29',priceCaption:'全国統一・店内'};
+}
 export const terms = {
   ohsho:{product:'餃子の王将・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'容器1個込み・割引なし',kinds:{price:'通常・非会員'}},
   nakau:{product:'なか卯・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'深夜加算なし',kinds:{price:'通常・非会員'}},

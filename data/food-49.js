@@ -2,7 +2,7 @@ import {confirmed} from './food-04.js';
 const checked='2026-12-27';
 const rows=[
 ["mr-gyoza-rashomon","foodarea-toji","ミスター・ギョーザ","ラーメン",34.979556777879885,135.74155176011823,"京都市南区唐橋高田町42","https://mr-gyo-za.com/","https://mr-gyo-za.com/about","通常11:30〜20:30。木曜休。餃子売切時は早仕舞い。","醤油ラーメン",715,202,"羅城門",null,"店内一杯の公式表示価格。持ち帰り餃子の価格と区別。","https://tabelog.com/kyoto/A2601/A260604/26000028/dtlmap/"],
-["kyoto-raken-toji","kyoto","京都ラーメン研究所","中華",34.98420751787974,135.75039446015896,"京都市南区西九条横町17","https://www.kyoto-raken.jp/shopdetail.html","https://tabelog.com/kyoto/A2601/A260604/26002850/dtlmenu/","店内 昼11:30〜15:00。夜は店舗告知を参照。","チャーハン（スープ付き）",700,"karasuma","京都",7,"通常サイズの店内税込。徒歩7分は京都駅八条口から。ミニ価格、別商品の学割価格と区別。","https://tabelog.com/kyoto/A2601/A260604/26002850/dtlmap/"],
+["kyoto-raken-toji","kyoto","京都ラーメン研究所","ラーメン",34.98420751787974,135.75039446015896,"京都市南区西九条横町17","https://www.kyoto-raken.jp/shopdetail.html","https://www.kyoto-raken.jp/oshinagaki.html","店内 昼11:30〜15:00。夜は店舗告知を参照。","しょうゆとんこつラーメン",990,"karasuma","京都",7,"公式おしながきの掲載額。2027年1月2日に一部価格改定の告知あり。旧掲載の950円と異なり、適用日と税区分は未確認。通常予算・合計の対象外。徒歩7分は京都駅八条口から。","https://tabelog.com/kyoto/A2601/A260604/26002850/dtlmap/"],
 ["hiro-toji","kyoto","中華そば 尋","ラーメン",34.984309837880545,135.75315279015808,"京都市南区西九条池ノ内町56","https://tabelog.com/kyoto/A2601/A260101/26044758/","https://kyotopi.jp/articles/chukasobahiro","通常7:00〜15:00（L.O.14:45）。不定休。","中華そば",890,"karasuma","京都",null,"2026年現地取材および12月の同店購入報告。ご飯無料条件は券売機で確認。徒歩は京都駅八条口側。","https://tabelog.com/kyoto/A2601/A260101/26044758/dtlmap/"],
 ["nanatsuya-umekoji","foodarea-umekoji","純とんこつラーメン ななつ屋","ラーメン",34.989299637873295,135.7403185802175,"京都市下京区朱雀北ノ口町40","https://tabelog.com/kyoto/A2601/A260203/26044457/","https://tabelog.com/kyoto/A2601/A260203/26044457/dtlrvwlst/B534065575/","昼11:00〜14:30、夜17:00〜21:30。水曜休。","純とんこつラーメン",900,"jrSagano","梅小路京都西",null,"2026年の同店舗実注文額。","https://tabelog.com/kyoto/A2601/A260203/26044457/dtlmap/"],
 ["goma-umekoji","foodarea-umekoji","古民家まぜそば・らーめん ごま","ラーメン",34.9900320378747,135.74619408022076,"京都市下京区西酢屋町3","https://tabelog.com/kyoto/A2601/A260101/26044066/","https://kyotopi.jp/articles/ramen-goma","朝7:00〜11:00。昼11:30〜14:30は別メニュー。月曜＋不定休。","朝ラーメン（並）",540,"jrSagano","梅小路京都西",null,"2026年8月の現地取材。掲載額は朝の一杯。","https://tabelog.com/kyoto/A2601/A260101/26044066/dtlmap/",null,[{"days":[0,2,3,4,5,6],"opens":420,"closes":660}]],
@@ -19,5 +19,10 @@ export const shops49=rows.map(([key,area,name,genre,lat,lng,address,source,price
 }));
 const actualMeals=new Set(['hiro-toji','nanatsuya-umekoji','goma-umekoji','fuego-shichiku','ichibanboshi-okazaki']);
 export const prices49=Object.fromEntries(rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes,conditions,positionSource,basis,windows])=>
-  ['food-'+key,{...confirmed(priceSource,conditions,[['meal',meal,yen,genre,windows??undefined]],checked),...(basis?{basis}:actualMeals.has(key)?{basis:'同店舗の2026年取材・実注文額（税込）'}:{})}]));
+  ['food-'+key,key==='kyoto-raken-toji'?{
+    checked:'2026-12-29',unit:meal,conditions,basis:'公式メニューと旧掲載額に相違',perks:[],
+    price:null,regular:null,surcharge:null,
+    evidence:{kind:'conflict',amount:yen,genre,asOf:'2026-12-29',source:priceSource,
+      alternate:'https://tabelog.com/kyoto/A2601/A260604/26002850/dtlmenu/'}
+  }:{...confirmed(priceSource,conditions,[['meal',meal,yen,genre,windows??undefined]],checked),...(basis?{basis}:actualMeals.has(key)?{basis:'同店舗の2026年取材・実注文額（税込）'}:{})}]));
 export const transit49=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes])=>[service,stop,'food-'+key,minutes,source]);

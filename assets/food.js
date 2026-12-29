@@ -2,7 +2,7 @@ import {today,unavailable,money,total,fareChoices} from './model.js';
 import {esc,link,select} from './ui.js';
 import {accessFor,matchesAccess,foodAreaLabel} from './food-transit.js';
 
-export const genres=['定食','焼肉','丼','ラーメン','うどん','中華','カレー','弁当','軽食','学食','食べ放題','洋食','パン','惣菜','お好み焼き','そば'];
+export const genres=['定食','焼肉','寿司','丼','ラーメン','うどん','中華','カレー','弁当','軽食','学食','食べ放題','洋食','パン','惣菜','お好み焼き','そば'];
 export const qualifications={'':'通常価格のみ',student:'学割を試算（条件要確認）',kyotoCoop:'京都大学生協の組合員（証明あり）'};
 const week='日月火水木金土';
 const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');

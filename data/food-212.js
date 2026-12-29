@@ -12,7 +12,7 @@ const rows=[
     service:29,stop:'国道中山',minutes:null,accessSource:'https://map.yahoo.co.jp/v3/place/KHKH6bbXcaQ',
     access:'京都外大前から市バス29号系統で国道中山下車。徒歩約2分は京阪京都交通の同名停留所からの目安。市バスからの徒歩分数は未確認。',
     hours:'平日17:00〜22:30、土日祝11:30〜15:00・16:00〜22:30。各L.O.は閉店30分前。店内禁煙。12/29〜1/3は土日祝の時間帯。ただし12/31は20:00閉店、元日休業。',
-    type:'丼',updated:'2026/10/06',windows:[lunch,dinner,weekend]
+    type:'焼肉',updated:'2026/10/06',windows:[lunch,dinner,weekend]
   },
   {
     id:'food-sakai-yokoji',area:'foodarea-yokoji',name:'炭火焼肉屋さかい 京都伏見横大路店',
@@ -21,7 +21,7 @@ const rows=[
     service:81,stop:'横大路車庫前',minutes:3,accessSource:'https://www.ekiten.jp/shop_1538808/access/',
     access:'塩小路高倉・京都市立芸術大学前から市バス81号系統の横大路車庫行きで横大路車庫前下車、徒歩約3分。',
     hours:'毎日11:30〜15:00、平日17:00〜22:30、土日祝16:00〜22:30。各L.O.は閉店30分前。店内禁煙。12/29〜1/3は土日祝の時間帯。ただし12/31は20:00閉店、元日休業。年末年始・GW・お盆はランチメニュー休止。',
-    type:'丼',updated:'2026/10/26',windows:[{...lunch,days:[0,1,2,3,4,5,6]},dinner,weekend]
+    type:'焼肉',updated:'2026/10/26',windows:[{...lunch,days:[0,1,2,3,4,5,6]},dinner,weekend]
   },
   {
     id:'food-tsukihanato-umezu',area:'foodarea-umezu',name:'月花と、、、',
@@ -38,11 +38,11 @@ export const shops212=rows.map(({store,service,stop,minutes,updated,windows,...s
   return {...shop,source:shop.source??store,accessSource:shop.accessSource??store,
     category:'食事',type,foodType:[type],located:checked,walk:null,
     positionSource:store,position:'店舗別掲載地図の代表点。入口の実測ではありません。',
-    ...(type==='丼'?{closure:{from:'2027-01-01',through:'2027-01-01',label:shop.name+'の元日休業',source:shop.source}}:{})};
+    ...(type==='焼肉'?{closure:{from:'2027-01-01',through:'2027-01-01',label:shop.name+'の元日休業',source:shop.source}}:{})};
 });
 export const prices212=Object.fromEntries(rows.map(({id,store,type,updated,windows})=>{
-  const meal=type==='丼'?['ビビンバ（店内・スープ付き）',649,'丼']:['豚玉（店内・単品）',858,'お好み焼き'];
-  const note=type==='丼'?'通常サイズ。ハーフや石焼ビビンバランチとは別。祝日・年末年始は営業時間と提供内容を要確認。':'通常のお好み焼き1枚。追加具材は別料金。掲載から期間があり、来店前に最新額を要確認。';
+  const meal=type==='焼肉'?['カルビとライス中（店内・注文例）',803+385,'焼肉']:['豚玉（店内・単品）',858,'お好み焼き'];
+  const note=type==='焼肉'?'カルビ1人前803円とライス中385円を別々に注文した例。ランチ定食とは別。祝日・年末年始は営業時間と提供内容を要確認。':'通常のお好み焼き1枚。追加具材は別料金。掲載から期間があり、来店前に最新額を要確認。';
   return [id,confirmed(store+'food/',updated+'更新の店舗掲載メニュー。店内通常税込、クーポン・持ち帰りは対象外。'+note,
     [['meal',...meal,windows]],checked)];
 }));

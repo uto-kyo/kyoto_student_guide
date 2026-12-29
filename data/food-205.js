@@ -11,6 +11,6 @@ export const shops205=[
 ];
 export const prices205={
  [donguri]:confirmed('https://www.kyoto-donguri.co.jp/menu/okonomi-yaki_h.html','新堀川店掲載の通常店内税込。夕方17時から、他支店・持ち帰り・クーポンは別。',[['meal','定番ソース焼そば（通常・店内）',858,'お好み焼き',[{days:[0,1,2,3,4,5,6],opens:1020,closes:1410}]]],checked),
- [taka]:confirmed('https://takabashi.com/menu/260520_shijo.pdf','四条河原町店公式PDFの全品税込表。焼飯の並単品とラーメンの並単品。ラーメン注文時の焼飯半セット、持ち帰り、学割は別。',[['meal','焼飯 並（通常・店内単品）',690,'中華'],['ramen','たかばしラーメン 並（通常・店内単品）',880,'ラーメン']],checked)
+ [taka]:confirmed('https://takabashi.com/menu/260520_shijo.pdf','四条河原町店公式PDFの全品税込表。焼飯の並単品とラーメンの並単品。ラーメン注文時の焼飯半セット、持ち帰り、学割は別。',[['ramen','たかばしラーメン 並（通常・店内単品）',880,'ラーメン'],['meal','焼飯 並（通常・店内単品）',690,'中華']],checked)
 };
 export const transit205=[['kyotoBusSouth3','油小路丹波橋・アクト京都前',donguri,null,bus],['hankyu','京都河原町',taka,4,takaAccess]];

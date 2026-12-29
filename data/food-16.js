@@ -34,8 +34,11 @@ export const shops16=[
     hours:'弁当店の通常営業は月〜金 11:00〜17:00、土日祝休み。カフェのランチ時間とは別。'+notice}
 ];
 
-const pork='https://www.ichibanya.co.jp/menu/detail.html?id=1293';
+export const pork='https://www.ichibanya.co.jp/menu/detail.html?id=1293';
 const policy='https://www.ichibanya.co.jp/comp/whatsnew/docs/3caa0e6c63e4f4b398f00656c8a147bb928efdf0.pdf';
+export const porkPolicy={
+  pricingPolicy:policy,exceptions:'https://www.ichibanya.co.jp/menu/menubook.html'
+};
 const note='一般価格。学割未確認。商品別の提供時刻は未確認。'+notice;
 export const prices16=Object.fromEntries(shops16.map(p=>[p.id,p.id==='food-karky'?{
   ...confirmed(karky,'店頭持ち帰りのみ。売り切れ次第終了。2026年12月1日改定。店内で弁当を食べる場合はドリンク注文が必要。土日祝休み。'+note,
@@ -45,5 +48,5 @@ export const prices16=Object.fromEntries(shops16.map(p=>[p.id,p.id==='food-karky
   ...confirmed(pork,'店内の通常サイズ。追加トッピングなし。全国統一の基本価格を適用。'+note,
     [['pork','ポークカレー（店内）',646,'カレー']],checked),
   priceCaption:'全国統一・店内',basis:'公式税込価格・全国統一と例外店一覧を照合',
-  pricingPolicy:policy,exceptions:'https://www.ichibanya.co.jp/menu/menubook.html'
+  ...porkPolicy
 }]));
