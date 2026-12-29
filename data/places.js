@@ -938,7 +938,7 @@ export const places = [
     "name": "但馬屋 ドン・キホーテ河原町店",
     "address": "京都市中京区塩屋町321 ドン・キホーテ四条河原町店7F",
     "access": "京都河原町駅徒歩3分（公式）",
-    "hours": "11:00〜16:00、16:00〜22:00（L.O.21:00）",
+    "hours": "11:00〜16:00、16:00〜23:00（L.O.21:45）",
     "walk": 3,
     "source": "https://tajimaya-donkikawaramachi.manzo.club/student-discount-course/",
     "category": "食事",
@@ -946,9 +946,9 @@ export const places = [
     "lng": 135.7690182,
     "osmId": "n12625841018",
     "located": "2026-12-13",
-    "type": "学生コース",
+    "type": "しゃぶしゃぶ",
     "foodType": [
-      "食べ放題"
+      "定食"
     ]
   },
   {
@@ -966,9 +966,9 @@ export const places = [
     "osmId": "w273065518",
     "located": "2026-12-13",
     "accessSource": "https://www.kyoto-kawaramachigarden.com/access/",
-    "type": "学生コース",
+    "type": "しゃぶしゃぶ",
     "foodType": [
-      "食べ放題"
+      "定食"
     ]
   },
   {

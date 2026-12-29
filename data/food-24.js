@@ -146,15 +146,17 @@ const rows=[
     135.776926,
     "京都市左京区下鴨高木町46-1 じょい下鴨1F",
     "https://jinjyu.com/store",
-    "https://r.gnavi.co.jp/5x3v44pm0000/lunch/",
-    "昼12:00〜15:00。営業日と夜営業は店舗最新情報を確認。",
+    "https://jinjyu.com/menu",
+    "昼12:00〜15:00、夜18:00〜22:00。火曜は昼のみ、水曜休。",
     "麺 or 飯ランチ（担々麺・既定選択）",
     1300,
     204,
     "高木町",
     null,
-    "店の公式メニューと店舗掲載の価格を照合。海鮮や大盛り等の追加料金は別。",
-    "https://map.yahoo.co.jp/v3/place/i9uIbKn7_WI"
+    "担々麺とデザートのランチは税込1,300円。海鮮あんかけ焼きそばは1,500円。",
+    "https://map.yahoo.co.jp/v3/place/i9uIbKn7_WI",
+    "店公式ランチ・税込",
+    [{"days":[0,1,2,4,5,6],"opens":720,"closes":900}]
   ],
   [
     "touhichi-shugakuin",

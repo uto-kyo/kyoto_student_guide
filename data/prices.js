@@ -222,7 +222,7 @@ import {prices08} from './food-08.js';
 import {prices07} from './food-07.js';
 import {prices06} from './food-06.js';
 import {prices05,kairiki} from './food-05.js';
-import {offers,toast} from './food-04.js';
+import {offers,toast,confirmed} from './food-04.js';
 import {newPrices,mallUdon} from './food-03.js';
 // 同一支店で出典・確認日・提供条件を共有する一食例。先頭の通常商品を既存の比較用に展開する。
 function menu(items){
@@ -596,29 +596,19 @@ export const prices = {
   },
   "food-shin-oike": toast('03m_260626',650,'カフェ'),
   "food-tajima-donki": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [
-      "学割"
-    ],
-    "unit": "豚しゃぶ・豚すき焼き",
-    "conditions": "学割コースは税込1人3,168円。学生2名以上、グループ同一プラン、90分、ソフトドリンクバー込み。予約期限は当日17時。学生証を持参し、提供枠を予約時に確認。1人利用の試算は対象外。",
+    ...confirmed('https://tajimaya-donkikawaramachi.manzo.club/launch/',
+      '定量ランチは1人1品、60分。最低利用人数と最終入店時刻は店舗に要確認。野菜・ご飯・麺・アイス付き。肉は定量。2027年1月1〜3日は定量ランチ休止。別の学割コースは税込1人3,168円。学生2名以上、グループ同一プラン、90分、ソフトドリンクバー込み。予約期限は当日17時。学生証を持参し、提供枠を予約時に確認。学割コースは1人利用の試算対象外。',
+      [['meal','豚ロース150g定量ランチ（しゃぶしゃぶ・すき焼き）',1485,'定食',
+        [{days:[0,1,2,3,4,5,6],opens:660,closes:960}]]],'2026-12-29'),
+    "perks": ["学割"],
     "benefitSource": "https://tajimaya-donkikawaramachi.manzo.club/student-discount-course/"
   },
   "food-tajima-shijo": {
-    "price": null,
-    "regular": null,
-    "surcharge": null,
-    "checked": "2026-12-13",
-    "basis": "店舗公式案内",
-    "perks": [
-      "学割"
-    ],
-    "unit": "豚しゃぶ・豚すき焼き",
-    "conditions": "学割コースは税込1人3,168円。学生2名以上、グループ同一プラン、90分、ソフトドリンクバー込み。予約期限は当日17時。学生証を持参し、提供枠を予約時に確認。1人利用の試算は対象外。",
+    ...confirmed('https://tajimaya-shijokawaramachi.manzo.club/launch/',
+      '定量ランチは1人1品、60分。最低利用人数と最終入店時刻は店舗に要確認。野菜・ご飯・麺・アイス付き。肉は定量。2027年1月1〜3日は定量ランチ休止。別の学割コースは税込1人3,168円。学生2名以上、グループ同一プラン、90分、ソフトドリンクバー込み。予約期限は当日17時。学生証を持参し、提供枠を予約時に確認。学割コースは1人利用の試算対象外。',
+      [['meal','豚ロース150g定量ランチ（しゃぶしゃぶ・すき焼き）',1485,'定食',
+        [{days:[0,1,2,3,4,5,6],opens:660,closes:960}]]],'2026-12-29'),
+    "perks": ["学割"],
     "benefitSource": "https://tajimaya-shijokawaramachi.manzo.club/student-discount-course/"
   },
   "food-marugame-kyoto": {
@@ -641,7 +631,18 @@ for(const [id,p] of Object.entries(prices)){
     prices[id]={...p,...porkPolicy,checked:'2026-12-29',priceCaption:'全国統一・店内'};
 }
 // 一般価格の下限・購入例・税込換算は、店舗の確定価格と区別する。
+// 正月は定量ランチのみ休止。通常営業や別の学割コースには適用しない。
+for(const id of ['food-tajima-shijo','food-tajima-donki']){
+  const p=prices[id];
+  p.items[0].serviceException={from:'2027-01-01',through:'2027-01-03',reason:'正月は定量ランチ休止',source:p.priceSource};
+}
+for(const id of ['food-daimin-fushimi-azumacho','food-horimaru-horikawa','food-jinjyu-shimogamo']){
+  prices[id]={...prices[id],checked:'2026-12-29'};
+}
 const mealEstimates=[
+  ['定量ランチ・1人利用は要確認',['tajima-donki','tajima-shijo']],
+  ['昼の掲載額・税込要確認',['kakutani-shogoin']],
+  ['取材額・公式と差あり',['stand-shinkyogoku']],
   ['表示額・税込要確認',['teimikaku-ap-daigo','tsubaki-nishino','urara-ywca','tourbillon-saiin',
     'yukou-kiyomizu','merry-arisugawa','kyoyama-furukawa','ramenfuji-honten']],
   ['共通額・店舗適用要確認',['kinta-nagitsuji','kinta-akaike','machikadoya-gojo','meshiya-nishikyogoku',
