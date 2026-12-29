@@ -642,6 +642,9 @@ for(const [id,p] of Object.entries(prices)){
 }
 // 一般価格の下限・購入例・税込換算は、店舗の確定価格と区別する。
 const mealEstimates=[
+  ['表示額・税込要確認',['ankh-sumizome','nishimura-furukawa']],
+  ['税込・席料等要確認',['ajoshi-katsuragojo']],
+  ['日替わりの掲載例',['kiraku-mibu-sai']],
   ['共通額・店頭要確認',['gohanya-kisshoin','gohanya-yamashina','earth-doshisha','earth-enmachi','earth-ichijoji','earth-nakadachiuri']],
   ['昼の席料は要確認',['jokigen-oike'],'席料396円は含みません。'],
   ['席料込みの試算',['tobariya-kyotoeki'],'席料300円を含みます。昼の適用は要確認。'],
@@ -723,6 +726,14 @@ prices['food-gusto-kyoto-jujodori']={...prices['food-gusto-kyoto-jujodori'],stan
 for(const key of ['gusto-nishikyogoku','gusto-takaragaike','gusto-sagano','gusto-tokiwa','gusto-kyoto-jujodori',
   'hokusai-katsura','hokusai-nishioji','yebisu-enmachi','yebisu-yamashina-honten',
   'katsuya-kamikatsura','katsuya-kitayama','katsuya-kyoto-daigo']){
+  const id='food-'+key;
+  prices[id]={...prices[id],checked:'2026-12-29'};
+}
+// 支店別の取扱商品と税込表記を確認。位置の照合日は変更しない。
+for(const key of ['maru-city','marugame-kyoto','marugame-aeon-gojo','marugame-aeon-katsuragawa',
+  'marugame-aeon-kitaoji','marugame-fushimi-shimotoba','marugame-kisshoin','marugame-kyoto-family',
+  'marugame-kyotohigashi','marugame-rakusai','saintmarc-aeon-gojo','saintmarc-momo','saintmarc-rakunan',
+  'saintmarc-kawaramachi-sanjo','sakaetei-nishijin','yoshoku-kobo-omiya']){
   const id='food-'+key;
   prices[id]={...prices[id],checked:'2026-12-29'};
 }

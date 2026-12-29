@@ -53,12 +53,14 @@ test('価格不明・資料間の相違・過去メニューは商品名検索�
   assert.ok(foodNotes(p).includes(p.evidence.alternate));
   assert.equal(find(p,'天津飯',{budget:'500to800',includeReference:true}),false);
 });
-test('洛北の590円は共通参考を選んだ場合だけ予算検索に含め、合計には含めない',()=>{
-  const p=shop('maru-rakuhoku');
-  assert.equal(budgetPrice(p,true),590);
+test('洛北は支店メニューで並590円を確認、通常時に予算と合計を照合',()=>{
+  const p={...shop('maru-rakuhoku'),closure:null};
+  assert.equal(p.reference,undefined);
+  assert.equal(budgetPrice(p),590);
   for(const budget of ['589','590','500to800']){
-    assert.equal(find(p,'きつねうどん',{budget}),false);
-    assert.equal(find(p,'きつねうどん',{budget,includeReference:true}),budget!=='589');
+    for(const includeReference of [true,false]){
+      assert.equal(find(p,'きつねうどん',{budget,includeReference}),budget!=='589');
+    }
   }
-  assert.equal(total(p,{round:0}),null);
+  assert.equal(total(p,{round:0}),590);
 });

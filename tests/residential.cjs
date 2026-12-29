@@ -17,7 +17,7 @@ const cases=[
   ['gontaro-okazaki','岡崎公園 動物園前','支店確認済み','かけうどん','1,000円','建物の代表点'],
   ['minamoto','２０４系統植物園前','価格未確認','衣笠丼'],
   ['shiomi-tonton','ヤキメシ','資料間で相違','資料更新日 2026-05-15','770円','800円'],
-  ['maru-rakuhoku','高野橋東詰','チェーン共通参考','590円','施設まで徒歩約1分・館内は別'],
+  ['maru-rakuhoku','高野橋東詰','支店確認済み','590円','施設まで徒歩約1分・館内は別'],
   ['hiryu','フライングドラゴン','過去の掲載','資料更新日 2025-02-17','税込980円から','旨辛！つけめん']
 ];
 async function run(){
@@ -47,7 +47,7 @@ async function run(){
         await row.click();
         const panel=await page.innerText('#panel');
         const added=['kanbaikan','earth-kita','gonzo','rinya','fucho'].includes(key);
-        for(const term of [label,...terms,'資料照合日 '+(added?'2026-12-27':'2026-12-26')])assert.ok(panel.includes(term),key+' '+term);
+        for(const term of [label,...terms,'資料照合日 '+(['kyoya','maru-rakuhoku'].includes(key)?'2026-12-29':added?'2026-12-27':'2026-12-26')])assert.ok(panel.includes(term),key+' '+term);
         if(key==='hiryu')assert.doesNotMatch(panel,/2026-12-13|支店確認済み/);
         if(key==='shiomi-tonton')assert.equal(await page.locator('#panel a[href*="hitosara.com"]').count(),1);
         if(failure==='normal'){
@@ -76,7 +76,9 @@ async function run(){
         await page.locator('#panel .mealPrice').first().scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(out,'residential-'+failure+'-'+key+'.png')});
         await page.click('#panel [data-dialog=cost]');
-        if(key==='rinya'){
+        if(key==='maru-rakuhoku'){
+          assert.match(await page.innerText('#budgets'),/利用 590円/);
+        }else if(key==='rinya'){
           await page.selectOption('#costMealDay','d1');
           await page.fill('#costMealTime','12:00');
           assert.match(await page.innerText('#budgets'),/提供曜日・時間未確認/);
