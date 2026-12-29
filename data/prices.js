@@ -639,6 +639,34 @@ for(const id of ['food-tajima-shijo','food-tajima-donki']){
 for(const id of ['food-daimin-fushimi-azumacho','food-horimaru-horikawa','food-jinjyu-shimogamo']){
   prices[id]={...prices[id],checked:'2026-12-29'};
 }
+// 店の公式サイトから案内された料理表と、予約サイトに店が掲載した料金を区別する。
+for(const key of ['yosaku-fujinomori','koko-shimogamo','primavera-kitano','juju-kamikatsura','annapurna-jujo','kiran-konoe']){
+  const id='food-'+key;
+  const basis=key==='yosaku-fujinomori'?'与作公式サイトからの料理表（楽天ぐるなび）・税込':'店舗提供メニュー（ホットペッパーグルメ）・税込';
+  prices[id]={...prices[id],checked:'2026-12-29',basis};
+}
+// 比較に使えない掲載額も、店・商品・資料と保留理由をたどれるように残す。
+const taxPending='この料理の税込額は未確認です。';
+for(const [key,note] of [
+  ['shorai-gojo','昼11:00〜L.O.14:30。'+taxPending],['menbo-shijo',taxPending],['mendoraku-dai',taxPending],
+  ['kinyasu-maru','平日昼11:00〜L.O.13:40。'+taxPending],['horin-kuinabashi','通常水〜日11:30〜14:30。'+taxPending],['chishokufu-enmachi','昼11:30〜L.O.14:15。水曜休。'+taxPending],
+  ['roman-fujinomori','15:00〜17:00は準備中。'+taxPending],['kanade-maru','昼11:00〜15:00。木曜休。'+taxPending],
+  ['umamiryuu-nishikyogoku','税込額、席料、飲み物の注文が必要かは要確認です。'],
+  ['raizanken-misasagi','税率変更前の掲載額です。'],
+  ['hachi-nishinoyama','豚焼きそば単品の税込額。入店年齢や深夜の条件は店舗に要確認です。'],
+  ['tempura-goen-maru','店舗の丼物の税込額です。えび天丼への適用は未確認です。']
+]){
+  const id='food-'+key;
+  const {items,priceSource,reference,meal,...p}=prices[id];
+  const source=priceSource||reference.source;
+  const old=key==='raizanken-misasagi';
+  const evidence={kind:old?'archive':'shop',amount:p.price??reference.amount,source,
+    asOf:old?'2013-12-08':'2026-12-29',genre:items?.[0].genre||reference?.genre,note};
+  prices[id]={...p,checked:'2026-12-29',price:null,regular:null,surcharge:null,evidence,
+    basis:source.includes('hotpepper.jp')?'店舗掲載（ホットペッパーグルメ）・参考':'店舗掲載（楽天ぐるなび）・参考',
+    ...(key==='tempura-goen-maru'?{unit:'丼物（種類は要確認）',conditions:note,opening:items[0].service}:{}),
+    ...(key==='umamiryuu-nishikyogoku'?{opening:items[0].service}:{})};
+}
 const mealEstimates=[
   ['定量ランチ・1人利用は要確認',['tajima-donki','tajima-shijo']],
   ['取材額・税込要確認',['inoue-gyoza-demachi','shinpachi-karasuma']],
