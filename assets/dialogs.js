@@ -22,6 +22,19 @@ export function costAmount(p,sum){
   if(sum===null)return '料金未確認・対象外';
   return p.priceEstimate?'<small>試算</small>'+money(sum):money(sum);
 }
+// 深夜加算の時間帯と支店の営業時間は別。通常額の対象でない注文には付けない。
+function nightOrderNote(p){
+  if(!p.standardPriceWindow||!p.meal||p.closure||p.reference)return '';
+  const {mealTime,mealDay}=p.plan||{};
+  const at=mealTime?Number(mealTime.slice(0,2))*60+Number(mealTime.slice(3)):null;
+  if(at!==null&&at>=300&&at<1320)return '';
+  // 中京区河原町三条店の公式店舗案内は11時〜23時（L.O.）。料金計算は変えない。
+  if(p.source==='https://tenpo.ichibanya.co.jp/map/2490/'&&at!==null&&(at<660||at>=1380))return '';
+  if(p.opening&&!p.opening.some(w=>
+    (mealDay==null||mealDay===''||w.days.includes(Number(mealDay)))&&
+    (at===null?w.opens<300||w.closes>1320:w.opens<=at&&at<w.closes)))return '';
+  return '<small class="action">22時〜翌5時の店頭注文は深夜加算あり（営業時のみ）</small>';
+}
 function budget(all,state,passes,routes,previewShop,timing){
   const plan=state.place?.plan||($('spots')?{...readPlan('meal'),audience:$('audience').value}:{});
   const eligible=all.filter(costEligible);
@@ -81,6 +94,7 @@ function budget(all,state,passes,routes,previewShop,timing){
       '<div class="cost-card"><button type="button" class="row" data-cost-target="'+esc(p.id)+'" aria-haspopup="dialog"><span class="main">'+esc(p.name)+'<small>'+
       esc(p.unit)+'</small>'+
       (p.priceEstimate&&sum!==null?'<small class="action">'+esc(p.priceCaption)+(p.coverNote?' ・ '+esc(p.coverNote):'')+'</small>':'')+
+      nightOrderNote(p)+
       '<small>'+esc(journeyLabel(p,routes.get(p.id),time))+'</small><small class="action">'+detailLabel(p)+'を見る ›</small></span><span class="money">'+
       costAmount(p,sum)+'</span></button>'+
       '<button type="button" class="quiet" data-breakdown="'+esc(p.id)+'" aria-label="'+esc(p.name)+'の内訳・条件を変更">内訳・条件を変更</button></div>').join('')+
