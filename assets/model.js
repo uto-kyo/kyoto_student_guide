@@ -74,11 +74,13 @@ export function mealRestriction(p){
   const facility=p.facility;
   const item=p.items?.find(i=>i.key===p.selected)??p.items?.[0];
   if(item?.serviceUnknown&&(mealTime||(mealDay!=null&&mealDay!=='')))return '提供曜日・時間未確認';
-  if(!facility&&!item?.service&&!p.opening)return '';
+  if(!facility&&!item?.service&&!p.opening&&!p.standardPriceWindow)return '';
   const day=mealDay==null||mealDay===''?null:Number(mealDay);
   if(mealTime&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(mealTime))return '利用時刻を確認';
   const at=mealTime?Number(mealTime.slice(0,2))*60+Number(mealTime.slice(3)):null;
   const fits=w=>at===null||w.opens<=at&&at<w.closes;
+  if(p.standardPriceWindow&&!fits(p.standardPriceWindow))
+    return at<300||at>=1320?'深夜加算のため通常価格の対象外':'通常営業時間外';
   const days=day===null?[0,1,2,3,4,5,6]:[day];
   if(p.opening&&!days.some(d=>p.opening.some(w=>w.days.includes(d)&&fits(w))))return '通常営業時間外';
   if(p.uncertainDays?.includes(day))return '週により休業・営業日要確認';
@@ -94,8 +96,10 @@ export function unavailable(p,at=useTime()){
   if(p.category==='食事'||p.meal){
     // 曜日だけの検索では具体的な訪問日は未指定。照合済みの休業期間中は通常週の額を使わない。
     const c=p.closure,date=at?.slice(0,10);
+    if(c?.asOfOnly&&date>c.from)return c.from+'に臨時休業を確認（再開は要確認）';
     if(c&&c.from<=date&&(!c.through||date<=c.through))return c.through?c.through+'まで休業':'臨時休業中（再開日未発表）';
     const item=p.items?.find(i=>i.key===p.selected)??p.items?.[0];
+    if(item?.priceThrough&&date>item.priceThrough)return '掲載期間終了（現在価格は要確認）';
     const exception=item?.serviceException;
     if(exception&&exception.from<=date&&date<=exception.through)return exception.reason;
     return mealRestriction(p);

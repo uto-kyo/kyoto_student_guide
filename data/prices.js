@@ -666,6 +666,50 @@ for(const [id,p] of Object.entries(prices)){
   if(p.meal&&p.priceSource?.startsWith('https://tblg.k-img.com/'))
     prices[id]={...p,priceCaption:'掲載写真・現行額要確認',priceEstimate:true,basis:'メニュー写真の掲載例（税込額は店頭で要確認）'};
 }
+// 公式の通常価格が適用される時間帯。商品の提供時刻・営業時間とは区別する。
+// 松屋・松のやは各店舗の備考欄で深夜加算を照合した店だけを指定。
+const matsuyaNight=new Set([
+  'matsuya-katsura','matsuya-kisshoin','matsuya-onmaeoike','matsuya-rokujizo',
+  'matsuya-saiin','matsuya-shijo-omiya','matsuya-toji','matsuya-yamashina',
+  'matsunoya-katsuragawa','matsunoya-minami-ic','matsunoya-nagitsuji',
+  'matsuya-hyaku','matsuya-shijo','matsuya-ritsumei',
+].map(key=>'food-'+key));
+for(const [id,p] of Object.entries(prices)){
+  const nakau=p.priceSource==='https://www.nakau.co.jp/jp/menu/category/1.html';
+  const sukiya=p.priceSource==='https://www.sukiya.jp/menu/in/gyudon/100100/index.html';
+  const coco=p.priceSource==='https://www.ichibanya.co.jp/menu/detail.html?id=1293';
+  const matsuya=matsuyaNight.has(id);
+  if(!nakau&&!sukiya&&!coco&&!matsuya)continue;
+  const rate=matsuya?'約7％':'7％';
+  const note='22時〜翌5時の店頭注文は深夜料金'+rate+'を加算するため通常額の比較対象外。'
+    +(nakau?'なか卯のモバイルオーダーは加算なし。':'');
+  // 四条壬生店は7時、上記の松のや3店は9時開店。
+  const opens=id==='food-nakau-shijo-mibu'?420:id.startsWith('food-matsunoya-')?540:300;
+  prices[id]={...p,standardPriceWindow:{opens,closes:1320},
+    conditions:p.conditions+((coco&&p.conditions.includes('深夜'))||p.reference?'':note),
+    ...(!coco&&p.meal?{priceCaption:'標準額・店舗差あり',priceEstimate:true}:{})};
+}
+// 通常ランチの休止は店自体の休業ではない。日付は日本時間、最終日を含む。
+const satoBreak={from:'2026-12-28',through:'2027-01-05',reason:'年末年始は平日ランチの提供休止（1/6再開）',
+  source:'https://cdn.shopify.com/s/files/1/0619/9155/1031/files/sfs_store_sato_notice_261123.pdf?v=1795168966'};
+const chojiroBreak={from:'2026-12-26',through:'2027-01-03',reason:'年末年始は平日ランチの提供休止（1/4再開）',
+  source:'https://chojiro.com/cdn/shop/files/CHOJIRO_2026NewYearHolidaySeason_SalesSystem-3.pdf'};
+function setLunchBreak(keys,serviceException,closes){
+  for(const key of keys){
+    const id='food-'+key,p=prices[id];
+    const [{serviceUnknown,...item}]=p.items;
+    const service=item.service??[{days:[1,2,3,4,5],opens:660,closes}];
+    prices[id]={...p,conditions:p.conditions+serviceException.from+'〜'+serviceException.through+'は通常ランチ休止。',
+      items:[{...item,service,serviceException}]};
+  }
+}
+setLunchBreak(['sato-daigo-ishida','sato-kamitoba','sato-nagitsuji','sato-narabigaoka','sato-oishibashi',
+  'sato-saga','sato-shimotoba','sato-hirano','sato-takeda','sato-yamashina'],satoBreak,900);
+setLunchBreak(['chojiro-takaragaike','chojiro-kitayama-shichiku','chojiro-sotokan','chojiro-nishikyogoku'],chojiroBreak,870);
+const osando=prices['food-osando-tokiwa'];
+prices['food-osando-tokiwa']={...osando,items:[{...osando.items[0],priceThrough:'2027-01-09',serviceException:{
+  from:'2026-12-30',through:'2027-01-04',reason:'年末年始は日替わり弁当の販売休止（1/5再開）',source:osando.priceSource,
+}}]};
 export const terms = {
   ohsho:{product:'餃子の王将・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'容器1個込み・割引なし',kinds:{price:'通常・非会員'}},
   nakau:{product:'なか卯・持ち帰り',day:'通常営業の平日',slot:'12時受け取り',duration:'1食',party:'1人',period:'深夜加算なし',kinds:{price:'通常・非会員'}},

@@ -185,11 +185,13 @@ export function foodNotes(p,date=today()){
   const links=[];
   if(p.accessPolicy)links.push(link(p.accessPolicy,'学外の方の利用時間'));
   if(p.facilitySource)links.push(link(p.facilitySource,'施設の利用対象者'));
-  if(p.closure)links.push(link(p.closure.source,(p.closure.label||'大学の営業案内')+'（'+p.closure.from+(p.closure.through?'〜'+p.closure.through+' 休業':'以降、再開日未発表')+'）'));
+  if(p.closure)links.push(link(p.closure.source,(p.closure.label||'大学の営業案内')+'（'+p.closure.from+(p.closure.through?'〜'+p.closure.through+' 休業':p.closure.asOfOnly?'確認・再開は要確認':'以降、再開日未発表')+'）'));
   const source=p.evidence;
   if(source?.source)links.push(link(source.source,source.alternate?'店舗掲載額':evidenceKinds[source.kind]));
   if(source?.alternate)links.push(link(source.alternate,'別の掲載額'));
   if(p.positionSource)links.push(link(p.positionSource,'位置の出典'));
+  const pause=p.items?.find(i=>i.serviceException)?.serviceException;
+  if(pause?.source&&pause.source!==p.priceSource)links.push(link(pause.source,'提供休止の公式案内'));
   if(p.menuRecord)links.push(link(p.menuRecord.source,'併記メニュー更新日 '+p.menuRecord.asOf));
   if(p.priceSource&&p.priceSource!==p.source)links.push(link(p.priceSource,p.priceEstimate?'価格の出典':p.pricingPolicy?'公式メニュー':'支店メニュー'));
   if(p.pricingPolicy)links.push(link(p.pricingPolicy,'全国統一の根拠'),link(p.exceptions,'価格・取扱いの例外店'));

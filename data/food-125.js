@@ -1,6 +1,5 @@
 import {confirmed} from './food-04.js';
 const checked='2026-12-28';
-const closure={'sato-daigo-ishida':{from:'2026-12-28',through:'2027-01-05',label:'平日限定昼メニューの提供休止（店の休業ではありません）',source:'https://www.gohangacha.com/news/2026-11-30-washoku-sato-year-end-orders/'}};
 const rows=[
 ["fukafukaya-fujinomori", "foodarea-fukakusa", "ふかふか家", "定食", 34.955009907904895, 135.7711692098495, "京都市伏見区深草直違橋2-435-3", "https://fukakusa-flower.com/fukafukaya", "https://tabelog.com/kyoto/A2601/A260601/26021303/dtlrvwlst/B537825664/", "日替わり昼。営業・予約・売切れは店舗の案内を確認。", "野菜たっぷりの日替わりランチ", 950, "keihanMain", "藤森", null, "2026年10月の店頭実食、値上げ後の通常額。旧メニューの700〜800円やケーキセットと区別。税込の明記なし。", "https://tabelog.com/kyoto/A2601/A260601/26021303/dtlmap/", "2026年10月の店頭価格（税込明記なし）"],
 ["eesan-imadegawa", "ima", "タイ料理 イーサン", "定食", 35.02918550785387, 135.7588368406074, "京都市上京区今出川町325", "https://tabelog.com/kyoto/A2601/A260202/26000208/", "https://tabelog.com/kyoto/A2601/A260202/26000208/dtlmenu/lunch/", "昼のセット提供。詳細は店掲載。", "牛肉入り汁そば・米麺セット（サラダとチャーハン付き）", 1100, "karasuma", "今出川", 1, "通常の米麺セット。単品でおかずやドリンクのみの価格、ビュッフェ料金とは別。", "https://tabelog.com/kyoto/A2601/A260202/26000208/dtlmap/", "個店の通常昼メニュー（税込明記なし）"],
@@ -11,7 +10,7 @@ const rows=[
 ];
 export const shops125=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes,conditions,positionSource])=>({
   id:'food-'+key,area,name,category:'食事',type:genre,foodType:[genre],lat,lng,located:checked,address,source,hours,
-  ...(closure[key]?{closure:closure[key]}:{}),positionSource,position:key==='elfa-cafe'?'運営法人が掲載する敷地の代表点。入口の実測ではありません。':address.includes('イオンモール')||address.includes('京都高島屋T8')?'施設の代表点。店舗の正確な館内位置は各店舗案内を参照。':'店舗住所と照合した地図上の店の代表点。入口の実測ではありません。',
+  positionSource,position:key==='elfa-cafe'?'運営法人が掲載する敷地の代表点。入口の実測ではありません。':address.includes('イオンモール')||address.includes('京都高島屋T8')?'施設の代表点。店舗の正確な館内位置は各店舗案内を参照。':'店舗住所と照合した地図上の店の代表点。入口の実測ではありません。',
   access:stop+(service==='kyotoBusSouth3'?'（市バス南3号系統）':service==='kyotoBusNorth1'?'（市バス北1号系統）':service==='kyotoBusSpecial13'?'（市バス特13号系統）':service==='kita8'?'（市バス北8号系統）':service==='keihanKyotoTsukahara'||service==='keihanKyotoShimizu'?'（京阪京都交通バス）':service==='keihanYamashina29'||service==='keihanYamashina20'?'（京阪バス）':service==='kyotoBusWest6'?'（市バス西6号系統）':service==='kyotoBusWest3'?'（市バス西3号系統）':service==='kyotoBusWest5'?'（市バス西5号系統）':typeof service==='number'?'（市バス'+service+'号系統）':'駅')+(minutes==null?'。徒歩分数は未確認。':'から徒歩約'+minutes+'分（店舗掲載）。'),walk:null,
 }));
 
