@@ -642,6 +642,7 @@ for(const [id,p] of Object.entries(prices)){
 }
 // 一般価格の下限・購入例・税込換算は、店舗の確定価格と区別する。
 const mealEstimates=[
+  ['共通額・店頭要確認',['gohanya-kisshoin','gohanya-yamashina','earth-doshisha','earth-enmachi','earth-ichijoji','earth-nakadachiuri']],
   ['昼の席料は要確認',['jokigen-oike'],'席料396円は含みません。'],
   ['席料込みの試算',['tobariya-kyotoeki'],'席料300円を含みます。昼の適用は要確認。'],
   ['全国下限・店舗差あり',['mcd-aeon-katsuragawa','mcd-rakusai-newtown','mcd-yokoji']],
@@ -712,6 +713,19 @@ function setLunchBreak(keys,serviceException,closes){
 setLunchBreak(['sato-daigo-ishida','sato-kamitoba','sato-nagitsuji','sato-narabigaoka','sato-oishibashi',
   'sato-saga','sato-shimotoba','sato-hirano','sato-takeda','sato-yamashina'],satoBreak,900);
 setLunchBreak(['chojiro-takaragaike','chojiro-kitayama-shichiku','chojiro-sotokan','chojiro-nishikyogoku'],chojiroBreak,870);
+// 店舗が案内するB・E両版の平日ランチ。十条通店のグランドメニューは休止対象外。
+setLunchBreak(['gusto-nishikyogoku','gusto-takaragaike','gusto-sagano','gusto-tokiwa'],{
+  from:'2026-12-29',through:'2027-01-03',reason:'年末年始はランチ販売休止',
+  source:'https://www.skylark.co.jp/gusto/menu/'
+},1020);
+prices['food-gusto-kyoto-jujodori']={...prices['food-gusto-kyoto-jujodori'],standardPriceWindow:{opens:630,closes:1320}};
+// 営業日・位置情報とは独立したメニューの確認日。
+for(const key of ['gusto-nishikyogoku','gusto-takaragaike','gusto-sagano','gusto-tokiwa','gusto-kyoto-jujodori',
+  'hokusai-katsura','hokusai-nishioji','yebisu-enmachi','yebisu-yamashina-honten',
+  'katsuya-kamikatsura','katsuya-kitayama','katsuya-kyoto-daigo']){
+  const id='food-'+key;
+  prices[id]={...prices[id],checked:'2026-12-29'};
+}
 const osando=prices['food-osando-tokiwa'];
 prices['food-osando-tokiwa']={...osando,items:[{...osando.items[0],priceThrough:'2027-01-09',serviceException:{
   from:'2026-12-30',through:'2027-01-04',reason:'年末年始は日替わり弁当の販売休止（1/5再開）',source:osando.priceSource,
