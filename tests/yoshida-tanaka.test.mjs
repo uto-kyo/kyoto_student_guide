@@ -112,7 +112,13 @@ test('提供時間ありの条件は商品に適用。未確認、施設のみ�
       assert.ok(!rows.some(p=>p.id==='food-'+key),key);
     }
     assert.ok(rows.some(p=>p.id==='food-annapurna-jujo'));
-    assert.equal(rows.length,1-Number(mealDay===2)+Number(otesuji)+Number(daimin)+Number(kobo)+Number(kiraku)+Number(kisshoin)+Number(yamashina)+1-Number(manpukuStopped)+Number(annapurnaConfirmed)+1+Number(fukusenrouOpen)+1+Number(iwakuraOpen)+[34,39,39,39,40][mealDay-1]+Number([1,2,3,5].includes(mealDay))+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(today()<'2026-12-29'||today()>'2027-01-03')+Number(mealDay!==3)+Number(mealDay!==1)+Number(mealDay!==4)+Number(zenRegular)+2+Number(osandoRegular)+Number(iyasakaRegular)+1+Number(gangaLunch)+5+Number(![2,3].includes(mealDay))+Number(mealDay!==3&&(today()<'2027-01-01'||today()>'2027-01-03'))+6+Number([1,5].includes(mealDay)&&(today()<'2026-12-26'||today()>'2027-01-14'))+1);
+    const cocoOpen=today()<'2026-12-28'||today()>'2027-01-04';
+    assert.ok(rows.some(p=>p.id==='food-shimotaya-yamashina'));
+    assert.equal(rows.some(p=>p.id==='food-coco-kokocafe-fushimi'),cocoOpen);
+    const fuchoOpen=today()<'2026-12-29'||today()>'2027-01-03';
+    assert.equal(rows.some(p=>p.id==='food-fucho'),fuchoOpen);
+    assert.ok(!rows.some(p=>p.id==='food-elfa-cafe'));
+    assert.equal(rows.length,2+Number(cocoOpen)-Number(mealDay===2)+Number(otesuji)+Number(daimin)+Number(kobo)+Number(kiraku)+Number(kisshoin)+Number(yamashina)+1-Number(manpukuStopped)+Number(annapurnaConfirmed)+1+Number(fukusenrouOpen)+1+Number(iwakuraOpen)+[34,39,39,39,40][mealDay-1]+Number([1,2,3,5].includes(mealDay))+Number(today()<'2026-12-25'||today()>'2027-01-06')+Number(fuchoOpen)+Number(mealDay!==3)+Number(mealDay!==1)+Number(mealDay!==4)+Number(zenRegular)+2+Number(osandoRegular)+Number(iyasakaRegular)+1+Number(gangaLunch)+5+Number(![2,3].includes(mealDay))+Number(mealDay!==3&&(today()<'2027-01-01'||today()>'2027-01-03'))+6+Number([1,5].includes(mealDay)&&(today()<'2026-12-26'||today()>'2027-01-14'))+1);
     assert.ok(rows.some(p=>p.id==='food-yoshi-demachi'));
     assert.ok(rows.some(p=>p.id==='food-kitada-kumano'));
     assert.ok(rows.some(p=>p.id==='food-yashima-udon-higashiyama'));

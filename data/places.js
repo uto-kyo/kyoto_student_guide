@@ -251,7 +251,8 @@ export const places = [
     "access": "KIT HOUSE 1F",
     "source": "https://kit.u-coop.net/shop_info/shop/",
     "walk": null,
-    "hours": "通常期 月〜金 10:45〜20:00"
+    "hours": "通常期 月〜金 10:45〜20:00。2026/12/26〜2027/1/6は生協休業。",
+    "closure": {"from":"2026-12-26","through":"2027-01-06","label":"生協年末年始休業","source":"https://kit.u-coop.net/2026/12/post-127.html"}
   },
   {
     "id": "kitshop",

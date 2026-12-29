@@ -1,0 +1,25 @@
+import {confirmed} from '../../../published/29ee0d02a9cc3dfefbcf/data/food-04.js';
+const checked='2026-12-28';
+const timingUnconfirmed=new Set(['yakiniku-hiro-yamashina','honoonoike-yamashina','tonton-nishikanegasaki','kamadoya-yamashina-shinjujo']);
+const rows=[
+["yakiniku-hiro-yamashina","yamashina","京の焼肉処 弘 山科駅前店","カレー",34.990129857897024,135.81648770017247,"京都市山科区竹鼻竹ノ街道町35-44","https://yakiniku-hiro.com/shop/yamashina.php","https://yakiniku-hiro.com/shop/yamashina.php","11:30〜22:00（L.O.21:30）。石焼カレーは昼メニュー、注文終了時刻・臨時休みは店舗確認。","石焼カレーランチ（トッピングなし・サラダ・キムチ付き）",850,"tozai","山科",2,"当該支店の公式税込850円から。追加ホルモン250円、ハラミとホルモン400円を加えない基本の一食。","https://tabelog.com/kyoto/A2601/A260603/26039825/dtlmap/","支店公式の基本税込（トッピング別）",null],
+["honoonoike-yamashina","yamashina","シチューの店 炎の池","洋食",34.98954663709192,135.81615167900506,"京都市山科区竹鼻竹ノ街道町43","https://honoonoike.owst.jp/","https://www.hotpepper.jp/strJ000108571/food/","通常11:00〜21:30、火曜休。臨時変更は公式を確認。","スパゲッティミートソース（店内単品）",900,"tozai","山科",null,"支店の公表する通常単品税込。サラダ・ライス・飲み物付きコースの価格とは別。","https://tabelog.com/kyoto/A2601/A260603/26002424/dtlmap/","店舗公式の通常税込",null],
+["mimatsu-nagitsuji","nagitsuji","美松寿司","うどん",34.97201099790797,135.81472416999068,"京都市山科区椥辻草海道町38-24","https://mimatsusushi.com/access/","https://mimatsusushi.com/menu_post/01/","昼11:00〜14:00、木曜定休。臨時変更は店案内。","きざみきつねうどん（昼・店内）",770,"tozai","椥辻",1,"公式の通常昼、税込。夏季限定品や14時までの丼セット980円とは別。","https://tabelog.com/kyoto/A2601/A260603/26008932/dtlmap/","当該店の公式昼税込",[{"days":[0,1,2,3,5,6],"opens":660,"closes":840}]],
+["tonton-nishikanegasaki","nagitsuji","元祖豚丼屋TONTON 山科西金ヶ崎店","丼",34.968518077907106,135.80502702996222,"京都市山科区勧修寺西金ケ崎213","https://www.butadon-tonton.jp/shoplist","https://movielovers7.hatenablog.com/entry/2026/10/29/000200","月曜休（祝日や年末年始は公式を確認）。","元祖豚バラ丼（並・店内）",968,"keihanYamashina29","西野山団地",null,"2026年10月22日の当該店の店頭メニュー画像と実食で税込968円。小盛638円、開業時858円や550円、配送価格は通常並と区別。","https://tabelog.com/kyoto/A2601/A260603/26040625/dtlmap/","当該店の2026年10月店頭税込",null],
+["kamadoya-yamashina-shinjujo","nagitsuji","本家かまどや 山科新十条店","弁当",34.972294,135.804871,"京都市山科区栗栖野華ノ木町22-1 森田ビル1F101号","https://www.honkekamadoya.co.jp/shop/%E5%B1%B1%E7%A7%91%E6%96%B0%E5%8D%81%E6%9D%A1%E5%BA%97/","https://www.honkekamadoya.co.jp/menu/%E3%81%AE%E3%82%8A%E5%BC%81%E5%BD%93/","営業日時・臨時休業は支店公式参照。","のりタルタル弁当（店頭持ち帰り）",490,"keihanYamashina29c","栗栖野華ノ木町",null,"運営の通常税込490円と当該支店の2026年10月公開メニュー情報が一致。宅配料金や通常のり弁460円とは区別。京阪バス29C停車を運行元資料で確認。","https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%AC%E9%83%BD%E5%B8%82%E5%B1%B1%E7%A7%91%E5%8C%BA%E6%A0%97%E6%A0%96%E9%87%8E%E8%8F%AF%E3%83%8E%E6%9C%A8%E7%94%BA22-1","公式通常持ち帰り税込・支店掲載とも一致",null]
+];
+export const shops170=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes,conditions,positionSource])=>({
+  id:'food-'+key,area,name,category:'食事',type:genre,foodType:[genre],lat,lng,located:checked,address,source,hours,
+  positionSource,position:key==='kacchan-haradani'?'店舗名が付いた地図の表示中心付近。正確な入口ではありません。':key==='elfa-cafe'?'運営法人が掲載する敷地の代表点。入口の実測ではありません。':address.includes('ラクセーヌ専門店')||address.includes('イオンモール北大路')||address.includes('京都ポルタ')||address.includes('BiVi二条')||address.includes('京都アバンティ')||address.includes('悠々館')||address.includes('ミュー阪急桂')||address.includes('イズミヤ堀川丸太町')||address.includes('イオンモールKYOTO')||address.includes('イオン京都洛南')||address.includes('MOMOテラス')||address.includes('ラクト山科')||address.includes('イオンタウン')||address.includes('イオンモール')||address.includes('京都高島屋T8')?'施設の代表点。店舗の正確な館内位置は各店舗案内を参照。':'店舗住所と照合した地図上の店の代表点。入口の実測ではありません。',
+  access:stop+(service==='kyotoBusM1'?'（市バスM1号系統）':service==='kyotoBusSouth1'?'（市バス南1号系統）':service==='kyotoBusSouth3'?'（市バス南3号系統）':service==='kyotoBusNorth1'?'（市バス北1号系統）':service==='kyotoBusSpecial13'?'（市バス特13号系統）':service==='kita8'?'（市バス北8号系統）':service==='keihanKyotoNakayama'||service==='keihanKyotoTsukahara'||service==='keihanKyotoShimizu'?'（京阪京都交通バス）':service==='keihanYamashina29c'||service==='keihanYamashina29'||service==='keihanYamashina20'?'（京阪バス）':service==='kyotoBusWest6'?'（市バス西6号系統）':service==='kyotoBusWest3'?'（市バス西3号系統）':service==='kyotoBusWest5'?'（市バス西5号系統）':typeof service==='number'?'（市バス'+service+'号系統）':'駅')+(minutes==null?'。徒歩分数は未確認。':'から徒歩約'+minutes+'分（店舗掲載）。'),walk:null,
+}));
+
+function branchPrice(key,priceSource,conditions,meal,yen,genre,windows){
+  const record=confirmed(priceSource,conditions,[['meal',meal,yen,genre,windows??undefined]],checked);
+  if(timingUnconfirmed.has(key)) record.items[0].serviceUnknown=true;
+  return record;
+}
+
+export const prices170=Object.fromEntries(rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes,conditions,positionSource,basis,windows])=>
+  ['food-'+key,basis?.includes('未確認')?{checked,price:null,regular:null,surcharge:null,perks:[],unit:meal,conditions,basis,reference:{amount:yen,genre,source:priceSource}}:{...branchPrice(key,priceSource,conditions,meal,yen,genre,windows),...(basis?{basis}:{})}]));
+export const transit170=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes])=>[service,stop,'food-'+key,minutes,source]);

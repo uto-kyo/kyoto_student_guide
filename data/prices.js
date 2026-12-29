@@ -687,6 +687,31 @@ for(const [key,kind,note] of [
   const evidence={kind,note,source:priceSource,amount:p.price,genre:items[0].genre,asOf:'2026-12-30'};
   prices[id]={...p,price:null,regular:null,surcharge:null,checked:'2026-12-30',evidence};
 }
+// 同じ屋号でも改定日は店舗別。桂店の案内は久世本店に適用しない。
+for(const [key,basis] of [
+  ['shimotaya-yamashina','しもたや公式お品書き・税込'],
+  ['katsurai-bivi','BiVi二条店公式メニュー・税込'],
+  ['fukunaga-katsura','まいぷれの桂店掲載・8月1日改定と10月15日更新の税込額'],
+  ['coco-kokocafe-fushimi','まいぷれの店舗掲載・税込'],
+  ['mini-nepal-higashiyama','店舗公式LINE・税込'],
+  ['briant','北山本店公式ランチメニュー・一品料理の税込額']
+]){
+  const id='food-'+key;
+  prices[id]={...prices[id],basis,checked:'2026-12-30'};
+}
+for(const [key,note] of [
+  ['elfa-cafe','12月の店内掲載額で税込区分は未確認です。再開後の価格は店舗に要確認です。'],
+  ['taj-kamikatsura-morishita','昼の持ち帰りのみ。税込区分は未確認です。'],
+  ['su-casa-kangetsukyo','ドリンクなしの健康ランチ。要予約で税込区分は未確認です。']
+]){
+  const id='food-'+key;
+  const {items,meal,reference,priceSource,...p}=prices[id];
+  const cafe=key==='su-casa-kangetsukyo';
+  const evidence={kind:'shop',amount:p.price??reference.amount,genre:items?.[0].genre||reference?.genre,
+    asOf:'2026-12-30',source:cafe?'https://www.gotchachiiroba.com/cont3/4.html':priceSource,note};
+  prices[id]={...p,checked:'2026-12-30',price:null,regular:null,surcharge:null,evidence,
+    ...(cafe?{basis:'運営団体の掲載額・税込要確認',unit:'健康ランチ（要予約）'}:{})};
+}
 const mealEstimates=[
   ['定量ランチ・1人利用は要確認',['tajima-donki','tajima-shijo']],
   ['取材額・税込要確認',['inoue-gyoza-demachi','shinpachi-karasuma']],

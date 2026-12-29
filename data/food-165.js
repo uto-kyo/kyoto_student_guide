@@ -2,7 +2,7 @@ import {confirmed} from './food-04.js';
 const checked='2026-12-28';
 const timingUnconfirmed=new Set(['su-casa-kangetsukyo','tobariya-kyotoeki']);
 const rows=[
-["su-casa-kangetsukyo","foodarea-momoyama","あなたの居場所 SU CASA（ス カサ）","定食",34.9299425,135.7682808,"京都市伏見区桃山町泰長老175-1 シャルム世光104","https://www.gotchachiiroba.com/cont3/4.html","https://fukushi.kyoto-np.co.jp/news-topics/29753/","運営団体の営業案内を確認。取材時は平日12時から昼食を提供、年末・臨時変更あり。","健康ランチ（日替わり・取材時価格）",700,"keihanUji","観月橋",10,"一般利用できる地域のコミュニティーカフェ。2026年8月の京都新聞社会福祉事業団の取材額。最新税込は未確認のため予算外。隣のデイサービスの食費とは別。徒歩約10分は京都市のサロン案内、ピンは同住所の建物中心。","https://lifullhomes-satei.jp/mansion/b-32017397/map/","2026年8月の取材価格（現行税込未確認）",null],
+["su-casa-kangetsukyo","foodarea-momoyama","あなたの居場所 SU CASA（ス カサ）","定食",34.9299425,135.7682808,"京都市伏見区桃山町泰長老175-1 シャルム世光104","https://www.gotchachiiroba.com/cont3/4.html","https://fukushi.kyoto-np.co.jp/news-topics/29753/","月〜金11:00〜15:00、土日祝休。健康ランチは要予約。提供時刻と臨時営業は予約時に確認。","健康ランチ（日替わり・取材時価格）",700,"keihanUji","観月橋",10,"要予約の健康ランチ。運営団体の掲載額はドリンクなし。現行の税込額は未確認のため予算外。隣のデイサービスとは別。徒歩約10分は京都市のサロン案内、ピンは同住所の建物中心。","https://lifullhomes-satei.jp/mansion/b-32017397/map/","2026年8月の取材価格（現行税込未確認）",null],
 ["tobariya-kyotoeki","kyoto","戸張屋 京都駅前店","定食",34.987262,135.755098,"京都市下京区北不動堂町570-7","https://mgfoods.co.jp/tobariya/","https://tabelog.com/kyoto/A2601/A260101/26015295/dtlmenu/lunch/","平日のランチのみ。土日祝は昼定食なし。年末年始や時刻は個店案内を確認。","鶏の唐あげ定食（平日昼・掲載チャージを含む予算額）",1200,"jr","京都",5,"2026年11月更新の店別定食900円税込。店舗に掲載のチャージ300円税込を加えた保守的な表示。昼のチャージ免除は確認できない。追加のドリンク・ご飯増量は別。","https://tabelog.com/kyoto/A2601/A260101/26015295/dtlmap/","店別ランチ税込900円＋公開チャージ300円",null]
 ];
 export const shops165=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes,conditions,positionSource])=>({

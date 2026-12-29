@@ -1,0 +1,80 @@
+import {confirmed} from '../../../published/29ee0d02a9cc3dfefbcf/data/food-04.js';
+const checked='2026-12-28';
+const rows=[
+  {
+    "name": "近江ちゃんぽん亭 三条花見小路店",
+    "source": "https://dreamfoods.co.jp/news/667",
+    "address": "京都市東山区二町目51 バインオークリスビ1F",
+    "lat": 35.00927181787173,
+    "lng": 135.77523524039472,
+    "menu": "近江ちゃんぽん 野菜並盛（店内）",
+    "yen": 900,
+    "stationSource": "https://www.keihan.co.jp/traffic/station/170/info.html",
+    "priceSource": "https://tabelog.com/kyoto/A2601/A260301/26043956/dtlrvwlst/B535770565/",
+    "key": "chanpontei-sanjo-hanamikoji",
+    "area": "sanjo",
+    "genre": "ラーメン",
+    "line": "keihanMain",
+    "stop": "三条",
+    "minutes": 2,
+    "positionSource": "https://tabelog.com/kyoto/A2601/A260301/26043956/dtlmap/",
+    "position": "当該店舗住所の建物代表点。",
+    "access": "京阪本線 三条駅から徒歩約2分（現地ガイド）。地下鉄東西線 三条京阪駅も近く。",
+    "hours": "通常10:00〜23:00（L.O.22:30）。年末年始の個別変更・商品提供時間は店舗案内で確認。",
+    "note": "運営公式の支店別通常税込900円と2026年9月18日の同店購入が一致（https://dreamfoods.co.jp/news/667）。開店限定500円、トッピング、デリバリー、他支店の価格は別。",
+    "date": "2026-09-18",
+    "channel": "in-store"
+  },
+  {
+    "name": "丼丸 京の魚河岸 太秦天神川店",
+    "source": "https://sasafune.co.jp/shop/?_id=24474",
+    "address": "京都市右京区太秦下刑部町14-9 スイートネスハウス102号",
+    "lat": 35.009588697852486,
+    "lng": 135.71543576043987,
+    "menu": "どんまる丼 並盛（持ち帰り）",
+    "yen": 690,
+    "stationSource": "https://www2.city.kyoto.lg.jp/kotsu/tikadia/hyperdia/menu0139.htm",
+    "priceSource": "https://sasafune.co.jp/wp-content/uploads/shop/kyouno202604222.jpg",
+    "key": "donmaru-uzumasa",
+    "area": "uzumasa-tenjingawa",
+    "genre": "丼",
+    "line": "tozai",
+    "stop": "太秦天神川",
+    "minutes": 2,
+    "positionSource": "https://tabelog.com/kyoto/A2601/A260402/26027426/dtlmap/",
+    "position": "当該店舗住所の建物代表点。",
+    "access": "地下鉄東西線 太秦天神川駅から徒歩約2分、嵐電天神川駅から約1分（店舗公式）。",
+    "hours": "通常、平日11:00〜13:45・16:45〜20:30、土日10:45〜14:00・16:45〜20:30。年末年始の営業は店舗確認。",
+    "note": "当該2店の公式共通店頭メニュー（2026年4月更新）、普通の海鮮丼の並盛税込690円。持ち帰りのみを価格登録。大盛、会員割引、宅配、返却容器の任意利用とは別。",
+    "date": "2026-04-15",
+    "channel": "pickup"
+  },
+  {
+    "name": "丼丸 京の魚河岸 丸太町天神通店",
+    "source": "https://sasafune.co.jp/shop/?_id=50112",
+    "address": "京都市中京区西ノ京西鹿垣町63-1 ゴールドクレスト1F",
+    "lat": 35.01880529785278,
+    "lng": 135.7347464005194,
+    "menu": "どんまる丼 並盛（持ち帰り）",
+    "yen": 690,
+    "stationSource": "https://eki.jr-odekake.net/top?id=0610707",
+    "priceSource": "https://sasafune.co.jp/wp-content/uploads/shop/kyouno202604222.jpg",
+    "key": "donmaru-marutamachi-tenjin",
+    "area": "nijo",
+    "genre": "丼",
+    "line": "jrSagano",
+    "stop": "円町",
+    "minutes": 6,
+    "positionSource": "https://tabelog.com/kyoto/A2601/A260203/26042838/dtlmap/",
+    "position": "当該店舗住所の建物代表点。",
+    "access": "JR嵯峨野線 円町駅から徒歩約6分（店舗公式）。",
+    "hours": "通常、平日11:00〜13:45・16:45〜20:30、土日10:45〜14:00・16:45〜20:30。年末年始の営業は店舗確認。",
+    "note": "当該2店の公式共通店頭メニュー（2026年4月更新）、普通の海鮮丼の並盛税込690円。持ち帰りのみを価格登録。大盛、会員割引、宅配、返却容器の任意利用とは別。",
+    "date": "2026-04-15",
+    "channel": "pickup"
+  }
+];
+const id=r=>'food-'+r.key;
+export const shops199=rows.map(r=>({id:id(r),area:r.area,name:r.name,category:'食事',type:r.genre,foodType:[r.genre],lat:r.lat,lng:r.lng,located:checked,address:r.address,source:r.source,positionSource:r.positionSource,position:r.position,access:r.access,accessSource:r.stationSource,walk:null,hours:r.hours}));
+export const prices199=Object.fromEntries(rows.map(r=>[id(r),({...confirmed(r.priceSource,r.note,[['meal',r.menu,r.yen,r.genre]],checked),basis:r.channel==='in-store'?'運営公式の通常額と2026年同支店実食（税込）':'当該店頭メニュー・税込'})]));
+export const transit199=rows.map(r=>[r.line,r.stop,id(r),r.minutes,r.stationSource]);
