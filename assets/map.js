@@ -598,11 +598,11 @@ export function setup(){
     paper.scrollTo(left,top);
   };
   $('diagram').onclick=()=>{
-    opensSheet(false);
+    // Switching map layers must not change the user's visible sheet.
     street=false;zoom=1;fit();
   };
   $('street').onclick=()=>{street=true;retry();fit()};
-  $('reset').onclick=()=>{if(state.walk)$('walkOnly')?.click();$('diagram').click()};
+  $('reset').onclick=()=>{if(state.walk)$('walkOnly')?.click();opensSheet(false);$('diagram').click()};
   document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
     const delta=Number(b.dataset.zoom);
     if(street&&map)map.setZoom(map.getZoom()+delta);
