@@ -13,6 +13,7 @@ const rows=[
 ["watatsune-yanagibaba-oike", "oike", "京味菜 わたつね", "定食", 35.00923036786821, 135.76409337040215, "京都市中京区柳馬場通三条上ル油屋町94 綿常ビル", "https://tabelog.com/kyoto/A2601/A260202/26006054/", "https://www.kyoto-shiyakusho-lunch.net/?p=7304", "昼11:00〜15:00、日・祝休掲載。夕方営業は曜日・店案内を確認。", "出し巻定食（通常の白ご飯）", 1050, "karasuma", "烏丸御池", 6, "2026年の現地取材の税込。季節ごはんへの変更・冬限定牡蠣ごはんは別。全席禁煙。", "https://tabelog.com/kyoto/A2601/A260202/26006054/dtlmap/", "2026年の現地注文税込"]
 ];
 export const shops115=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes,conditions,positionSource])=>({
+  ...(key==='tokutoku-rakusai'?{closure:{from:'2027-01-01',through:'2027-01-01',label:'年末年始休業',source:'https://store.srsholdings.com/detail/kyouto-rakusai/'}}:{}),
   id:'food-'+key,area,name,category:'食事',type:genre,foodType:[genre],lat,lng,located:checked,address,source,hours,
   positionSource,position:address.includes('イオンモール')||address.includes('京都高島屋T8')?'施設の代表点。店舗の正確な館内位置は各店舗案内を参照。':'店舗住所と照合した地図上の店の代表点。入口の実測ではありません。',
   access:stop+(service==='kyotoBusSouth3'?'（市バス南3号系統）':service==='kyotoBusNorth1'?'（市バス北1号系統）':service==='kyotoBusSpecial13'?'（市バス特13号系統）':service==='kita8'?'（市バス北8号系統）':service==='keihanKyotoTsukahara'||service==='keihanKyotoShimizu'?'（京阪京都交通バス）':service==='keihanYamashina29'?'（京阪バス）':service==='kyotoBusWest5'?'（市バス西5号系統）':typeof service==='number'?'（市バス'+service+'号系統）':'駅')+(minutes==null?'。徒歩分数は未確認。':'から徒歩約'+minutes+'分（店舗掲載）。'),walk:null,

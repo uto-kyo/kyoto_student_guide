@@ -642,6 +642,12 @@ for(const [id,p] of Object.entries(prices)){
 }
 // 一般価格の下限・購入例・税込換算は、店舗の確定価格と区別する。
 const mealEstimates=[
+  ['表示額・税込要確認',['teimikaku-ap-daigo','tsubaki-nishino','urara-ywca','tourbillon-saiin',
+    'yukou-kiyomizu','merry-arisugawa','kyoyama-furukawa','ramenfuji-honten']],
+  ['共通額・店舗適用要確認',['kinta-nagitsuji','kinta-akaike','machikadoya-gojo','meshiya-nishikyogoku',
+    'gyukaku-aeon-rakunan','gyukaku-gojo','gyukaku-katsuragawa','gindaco-aeon-katsuragawa']],
+  ['店頭写真・公式と差あり',['kiyo-kyotoeki']],
+  ['席料・注文条件要確認',['dining-you-kameyacho']],
   ['表示額・税込要確認',['ankh-sumizome','nishimura-furukawa']],
   ['税込・席料等要確認',['ajoshi-katsuragojo']],
   ['日替わりの掲載例',['kiraku-mibu-sai']],
@@ -713,6 +719,10 @@ function setLunchBreak(keys,serviceException,closes){
       items:[{...item,service,serviceException}]};
   }
 }
+setLunchBreak(['kinta-nagitsuji','kinta-akaike'],{
+  from:'2026-12-27',through:'2027-01-03',reason:'年末年始はランチ販売休止',
+  source:'https://kinta.co.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e3%83%a1%e3%83%8b%e3%83%a5%e3%83%bc%e3%83%bb%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e4%bc%91%e6%ad%a2%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/'
+},900);
 setLunchBreak(['sato-daigo-ishida','sato-kamitoba','sato-nagitsuji','sato-narabigaoka','sato-oishibashi',
   'sato-saga','sato-shimotoba','sato-hirano','sato-takeda','sato-yamashina'],satoBreak,900);
 setLunchBreak(['chojiro-takaragaike','chojiro-kitayama-shichiku','chojiro-sotokan','chojiro-nishikyogoku'],chojiroBreak,870);
@@ -737,6 +747,14 @@ for(const key of ['maru-city','marugame-kyoto','marugame-aeon-gojo','marugame-ae
   const id='food-'+key;
   prices[id]={...prices[id],checked:'2026-12-29'};
 }
+// 店別の料理・掲示額の確認日。位置情報の照合日はそのまま保持。
+for(const key of ['otoya','ootoya-nishiki','yinke-aeon-kyoto','tetsu-aeon-kyoto','kobara-aeon-kyoto',
+  'kiramekinotori-honten','kirameki-yokoji','cafe-moonmoon','tsubaki-nishino','urara-ywca',
+  'tourbillon-saiin','yukou-kiyomizu','merry-arisugawa','kyoyama-furukawa','ramenfuji-honten']){
+  const id='food-'+key;
+  prices[id]={...prices[id],checked:'2026-12-29'};
+}
+prices['food-otoya'].conditions='北大路店の香味唐揚げ定食は税込980円。おかず単品890円、増量や持ち帰りは別。2026/12/31は11:00〜20:00、2027/1/1〜5は11:00〜21:30。';
 const osando=prices['food-osando-tokiwa'];
 prices['food-osando-tokiwa']={...osando,items:[{...osando.items[0],priceThrough:'2027-01-09',serviceException:{
   from:'2026-12-30',through:'2027-01-04',reason:'年末年始は日替わり弁当の販売休止（1/5再開）',source:osando.priceSource,
