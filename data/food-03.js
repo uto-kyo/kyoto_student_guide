@@ -1,4 +1,5 @@
 // © OpenStreetMap contributors (ODbL). 代表点は入口ではない。照合手順は FOOD.md。
+import {confirmed} from './food-04.js';
 const checked='2026-12-13';
 const coop='https://www.s-coop.net/shop_guide/yoshida_shop/';
 const members='https://www.s-coop.net/service/food/news/view.php?id=1781';
@@ -115,12 +116,19 @@ add('food-sendai','ima','千代飯店',['n5251698221',35.0250706,135.7534577],
     unit:'天津ラーメン',conditions:'2025年7月の訪問記事ではジャージャー麺も700円。現行価格は要確認。',basis:'訪問記事・当時の価格',
     historical:{asOf:'2025-07-23',amount:700,source:'https://kyoto-taketo.com/2025/07/23/cuisine-330/'}
   });
-const james='https://kyoto-kanko.net/2026/01/15/post-29022/';
+// 店別の料理表と地域別掲載の同一店「デミグラスソース（Ｓサイズ）」税込額を突合。
+// https://r.gnavi.co.jp/area/aream3436/kods00100/rs/
 add('food-james','demachi','ジェイムスキッチン',['n4140587023',35.0298689,135.7793544],
-  '京都市左京区田中門前町46 京美華ビル1F','百万遍交差点の北側',null,james,['定食','洋食'],{
-    unit:'ダブルハンバーグ（S 2個）',conditions:'訪問記事ではご飯の大盛・特盛が無料。現在の条件は未確認。割引券を使う前の掲載額。',
-    basis:'訪問記事・当時の価格と増量条件',historical:{asOf:'2026-01-15',amount:1200,source:james}
+  '京都市左京区田中門前町46 京美華ビル1F','百万遍交差点の北側','昼11:30〜14:30（L.O.14:00）、夜17:00〜22:00（L.O.21:30）','https://k413000.gorp.jp/',['定食','洋食'],{
+    ...confirmed('https://r.gnavi.co.jp/k413000/menu1/',
+      '店内はライス・味噌汁・サラダ付き。Sは食べやすいサイズ。標準のMは表示1,100円。追加トッピングは別料金。持ち帰りは味噌汁とサラダが付きません。',
+      [['meal','デミグラスハンバーグ（S・店内）',1040,'定食',[
+        {days:[0,1,2,3,4,5,6],opens:690,closes:840},
+        {days:[0,1,2,3,4,5,6],opens:1020,closes:1290}
+      ]]],'2026-12-30'),
+    basis:'店舗提供メニュー・ぐるなび同店のSサイズ税込額'
   });
+shops.find(p=>p.id==='food-james').closure={from:'2026-12-30',through:'2027-01-04',label:'年末年始休業',source:'https://k413000.gorp.jp/'};
 const sanko='https://yasumesi.com/archives/restaurant/restaurant-32149/';
 add('food-sanko','demachi','三高餅老舗',['n13255268959',35.029145,135.7774199],
   '京都市左京区田中関田町1','出町柳駅の東側。OSMの名称は三高餅食堂',null,sanko,['うどん'],{

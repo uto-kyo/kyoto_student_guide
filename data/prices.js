@@ -712,7 +712,9 @@ for(const [key,note] of [
   prices[id]={...p,checked:'2026-12-30',price:null,regular:null,surcharge:null,evidence,
     ...(cafe?{basis:'運営団体の掲載額・税込要確認',unit:'健康ランチ（要予約）'}:{})};
 }
+prices['food-kisoba-tokiwa-teramachi'].checked='2026-12-30';
 const mealEstimates=[
+  ['昼の来店例・現行額要確認',['sarasa-nishijin']],
   ['定量ランチ・1人利用は要確認',['tajima-donki','tajima-shijo']],
   ['取材額・税込要確認',['inoue-gyoza-demachi','shinpachi-karasuma']],
   ['実食額・公式と差あり',['yukou-honten-oike']],
