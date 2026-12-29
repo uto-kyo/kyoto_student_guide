@@ -35,8 +35,8 @@ export const prices20={
     '店舗掲載の税込定食。夜営業。年末年始・祝日特例・提供状況は店舗へ確認。',
     [['karaage','鶏の唐揚げ定食',890,'定食',dinner],['ginger','やんばる豚の生姜焼き定食',990,'定食',dinner],['goya','やんばる豚のゴーヤーチャンプルー定食',990,'定食',dinner]],checked),
   'food-katsukura-ginkakuji':{
-    ...confirmed(katsukuraPdf,'2026年9月時点の銀閣寺店の公式掲載税込額。持ち帰りのみ。店内料金・配達手数料を含みません。',
+    ...confirmed(katsukuraPdf,'2026年12月版の銀閣寺店公式税込額。持ち帰りのみ。店内料金・配達手数料を含みません。',
       [['loin','ロースかつ弁当90g（持ち帰り）',1300,'弁当']],checked),
-    priceCaption:'銀閣寺店公式・2026年9月時点の持ち帰り価格'
+    priceCaption:'銀閣寺店公式・2026年12月版の持ち帰り価格'
   }
 };

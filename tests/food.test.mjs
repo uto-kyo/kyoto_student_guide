@@ -225,6 +225,9 @@ const openKoeto=Number(today()<'2026-12-30'||today()>'2027-01-06');
 const openIkkei=Number(today()<'2027-01-01'||today()>'2027-01-06');
 const openHamac=Number(today()<'2026-12-25'||today()>'2027-01-06');
 const openTerrsa=Number(today()<'2026-12-28'||today()>'2027-01-04');
+const stopOike=Number(today()>='2027-01-05'&&today()<='2027-01-09');
+const stopPia=Number(today()>='2026-12-29'&&today()<='2027-01-04');
+const stopKamo=(today()>='2026-12-28'&&today()<='2027-01-04')||today()==='2027-01-13';
 const stopChojiro=Number(today()>='2026-12-26'&&today()<='2027-01-03');
 const stopEminence=today()>='2026-12-31'&&today()<='2027-01-05';
 const stopOsando=Number((today()>='2026-12-30'&&today()<='2027-01-04')||today()>'2027-01-09');
@@ -238,6 +241,35 @@ const recent=all.filter(p=>newIds.has(p.id));
 const newBaselineIds=new Set([...newIds,...shops136.map(p=>p.id),...shops137.map(p=>p.id),...shops138.map(p=>p.id),...shops139.map(p=>p.id),...shops140.map(p=>p.id),...shops141.map(p=>p.id),...shops142.map(p=>p.id),...shops143.map(p=>p.id),...shops144.map(p=>p.id),...shops145.map(p=>p.id),...shops146.map(p=>p.id),...shops147.map(p=>p.id),...shops148.map(p=>p.id),...shops149.map(p=>p.id),...shops150.map(p=>p.id),...shops151.map(p=>p.id),...shops152.map(p=>p.id),...shops153.map(p=>p.id),...shops154.map(p=>p.id),...shops155.map(p=>p.id),...shops156.map(p=>p.id),...shops157.map(p=>p.id),...shops158.map(p=>p.id),...shops159.map(p=>p.id),...shops160.map(p=>p.id),...shops161.map(p=>p.id),...shops162.map(p=>p.id),...shops163.map(p=>p.id),...shops164.map(p=>p.id),...shops165.map(p=>p.id),...shops166.map(p=>p.id),...shops167.map(p=>p.id),...shops168.map(p=>p.id),...shops169.map(p=>p.id),...shops170.map(p=>p.id),...shops171.map(p=>p.id),...shops172.map(p=>p.id),...shops173.map(p=>p.id),...shops174.map(p=>p.id),...shops175.map(p=>p.id),...shops176.map(p=>p.id),...shops177.map(p=>p.id),...shops178.map(p=>p.id),...shops179.map(p=>p.id),...shops180.map(p=>p.id),...shops181.map(p=>p.id),...shops182.map(p=>p.id),...shops183.map(p=>p.id),...shops184.map(p=>p.id),...shops185.map(p=>p.id),...shops186.map(p=>p.id),...shops187.map(p=>p.id),...shops188.map(p=>p.id),...shops189.map(p=>p.id),...shops190.map(p=>p.id),...shops191.map(p=>p.id),...shops192.map(p=>p.id),...shops193.map(p=>p.id),...shops194.map(p=>p.id),...shops195.map(p=>p.id),...shops196.map(p=>p.id),...shops197.map(p=>p.id),...shops198.map(p=>p.id),...shops199.map(p=>p.id),...shops200.map(p=>p.id),...shops201.map(p=>p.id),...shops202.map(p=>p.id),...shops203.map(p=>p.id),...shops204.map(p=>p.id),...shops205.map(p=>p.id),...shops206.map(p=>p.id),...shops207.map(p=>p.id),...shops208.map(p=>p.id),...shops209.map(p=>p.id),...shops210.map(p=>p.id),...shops211.map(p=>p.id),...shops212.map(p=>p.id),...shops213.map(p=>p.id),...shops214.map(p=>p.id),...shops215.map(p=>p.id),...shops216.map(p=>p.id),...shops217.map(p=>p.id),...shops218.map(p=>p.id),...shops219.map(p=>p.id),...shops220.map(p=>p.id),...shops221.map(p=>p.id),...shops222.map(p=>p.id),...shops223.map(p=>p.id),...shops224.map(p=>p.id),...shops225.map(p=>p.id),...shops226.map(p=>p.id),...shops227.map(p=>p.id),...shops228.map(p=>p.id)]);
 const find=f=>all.filter(p=>matches(p,{scope:'all',...f},'kawara'));
 const shop=id=>all.find(p=>p.id==='food-'+id);
+test('公式の朝食と休止期間を、通常の食事代や終日営業と区別する',()=>{
+  const at=(key,mealDay,mealTime,date='2027-01-18')=>unavailable({...shop(key),plan:{mealDay,mealTime}},date+'T12:00');
+  for(const [key,day,from,to] of [
+    ['kononeki-shichiku',1,'09:30','11:00'],['sheltering-katsura',1,'08:00','10:00'],
+    ['miyakoyasai-kamo-karasuma',1,'07:00','08:30'],['tonryu-kitashirakawa',1,'11:30','14:30'],
+    ['fukusenrou-kitashirakawa',1,'18:00','21:30'],['ponzuji-fukakusa',1,'18:00','21:00']
+  ]){
+    assert.equal(at(key,day,from),'',key);
+    assert.match(at(key,day,to),/時間外/,key);
+  }
+  assert.equal(mealPrice(shop('tonryu-kitashirakawa')),1000);
+  assert.equal(mealPrice(selectMeal(shop('tonryu-kitashirakawa'),'chuka')),1000);
+  assert.match(at('tonryu-kitashirakawa',2,'12:00'),/時間外/);
+  assert.match(at('kononeki-shichiku',5,'10:00'),/時間外/);
+  assert.match(at('sheltering-katsura',2,'09:00'),/時間外/);
+  for(const d of ['2026-12-28','2026-12-29','2026-12-31','2027-01-04'])
+    assert.match(at('miyakoyasai-kamo-karasuma',1,'08:00',d),/850円.*朝食休止/);
+  assert.match(at('miyakoyasai-kamo-karasuma',3,'08:00','2027-01-13'),/休業/);
+  assert.equal(at('miyakoyasai-kamo-karasuma',2,'08:00','2027-01-05'),'');
+  assert.match(at('pia-hitomachi',1,'12:00','2027-01-04'),/休業/);
+  assert.match(at('pia-hitomachi',1,'15:00'),/時間外/);
+  assert.match(shop('pia-hitomachi').priceCaption,/税込要確認/);
+  assert.match(at('yayoiken-karasuma-oike',5,'12:00','2027-01-08'),/休業/);
+  assert.equal(at('yayoiken-karasuma-oike',0,'12:00','2027-01-10'),'');
+  assert.match(at('annapurna-fukakusa',2,'12:00'),/週により/);
+  assert.match(at('annapurna-fukakusa',1,'14:30'),/時間外/);
+  assert.match(at('nakatani-ichijoji',3,'11:00'),/時間外/);
+  assert.equal(at('nakatani-ichijoji',1,'10:00'),'');
+});
 test('平日昼の一時休止と店全体の臨時休業を分け、特定日後は元の注文時間に戻す',()=>{
   for(const [id,start,end,first,opens,closes] of [
     ['sato-oishibashi','2026-12-28','2027-01-05','2027-01-06','10:00','15:00'],
@@ -407,9 +439,9 @@ test('店舗の一食価格だけで上限を判定し、参考・条件付き�
   const baseline=f=>find(f).filter(p=>!newBaselineIds.has(p.id));
   assert.equal(find({}).length,1500);
   assert.deepEqual(baseline({budget:'500'}).map(p=>p.id),['food-nakau-kita','food-nakau-kyoto','food-marugame-kyoto','food-maru-city','food-hotto-sai','food-hotto-nana','food-marugame-aeon-gojo','food-nakau-nishikyogoku','food-nomidokoro-ai','food-nakau-ryudai-fukakusa','food-mos-kitayama','food-kamadoya-rakuhoku','food-nakau-katabira','food-kyoto-korokke-yoshida','food-genkiya-sanjo','food-nakau-jr-nijo','food-nakau-nijojo','food-kamadoya-shugakuin','food-kamadoya-kamo-kitayama','food-kamadoya-fujinomori','food-sukesan-katsura','food-hotto-katsurakashinara','food-kfc-nishikyogoku','food-hotto-kanshuji','food-nakau-daigo-ono','food-kamadoya-fukakusa','food-yoshinoya-takedakubo','food-sukiya-ryudai','food-yoshinoya-aeon-nagitsuji','food-kamadoya-katsurakaido','food-menza-tambabashi','food-kirakira-lighthouse','food-nakau-katsuraeast','food-matsuya-katsura','food-sugakiya-aeon-katsuragawa','food-marugame-aeon-katsuragawa','food-mcd-aeon-katsuragawa','food-yoshinoya-kuze171','food-nakau-kuzebashidori','food-nakau-enmachi','food-sukiya-enmachi','food-matsuya-onmaeoike','food-nakau-yamashinasanjo','food-roman-racto-yamashina','food-menya-jryamashina','food-asahi-bento-yamashina','food-kazato-tofukuji','food-sukiya-oshikoji','food-matsuya-shijo-omiya','food-nakanoya-ryoanji','food-lighthouse-wakuwaku-suzaku','food-marugame-fushimi-shimotoba','food-marugame-kyotohigashi','food-marugame-aeon-kitaoji','food-kfc-sagano','food-yoshinoya-kyotokujo','food-matsuya-toji','food-mos-toji','food-mcd-rakusai-newtown','food-matuchan-mukaijima','food-yoshinoya-rakusainakayama','food-mcd-yokoji','food-yoshinoya-yamashina-route1','food-sukiya-yamashina-nishino','food-lily-demachi','food-bikaen-momo','food-gokyo-nishijin','food-marugame-kyoto-family','food-torico-hanazono','food-nakau-kawaramachi-maruta','food-sukiya-karasuma-maruta','food-yoshinoya-fushimi-minami','food-yoshinoya-daigo-soto','food-yoshinoya-kyoto-hachijo',...(closedHyakumanben?[]:['food-sukiya-hyakumanben']),'food-yoshizo-avanti','food-deli-tamago-kpu','food-petit-chambord-shugakuin','food-nakau-shichijo-shinmachi']);
-  assert.equal(baseline({budget:'800'}).length,356-stopOsando-closedHyakumanben-Number(today()>='2026-12-28')+openRon+openElfa+openKoeto+openHamac+openFucho+openSoba);
-  assert.equal(baseline({budget:'1000'}).length,712-stopOsando-3*stopChojiro-2*(1-openSatoDaigo)-closedHyakumanben-Number(today()>='2026-12-28')+2*openRon+openSatoDaigo+openElfa+openTerrsa+openKendo+openOnn+openKoeto+openIkkei+openHamac+openFucho+openSoba);
-  assert.equal(baseline({budget:'unknown'}).length,96);
+  assert.equal(baseline({budget:'800'}).length,356-stopPia-stopOsando-closedHyakumanben-Number(today()>='2026-12-28')+openRon+openElfa+openKoeto+openHamac+openFucho+openSoba);
+  assert.equal(baseline({budget:'1000'}).length,713-stopOike-stopPia-stopOsando-3*stopChojiro-2*(1-openSatoDaigo)-closedHyakumanben-Number(today()>='2026-12-28')+2*openRon+openSatoDaigo+openElfa+openTerrsa+openKendo+openOnn+openKoeto+openIkkei+openHamac+openFucho+openSoba);
+  assert.equal(baseline({budget:'unknown'}).length,95);
   assert.equal(baseline({budget:'800',genre:'弁当'}).length,68-stopOsando);
   assert.equal(baseline({budget:'500',genre:'丼'}).length,34-closedHyakumanben);
   assert.equal(baseline({genre:'食べ放題',budget:'1000'}).length,0);
@@ -451,7 +483,7 @@ test('期間外でも白飯の増量は有効。ざるの価格はかけ・ぶ�
 test('500〜800円の実額と注文締切。店数、商品数、800円以下の店舗数を別に確認',()=>{
   const baseline=f=>find(f).filter(p=>!newBaselineIds.has(p.id));
   const items=baseline({}).flatMap(p=>p.items||[]).filter(i=>i.regular!=null);
-  assert.equal(items.length,1000);
+  assert.equal(items.length,1002);
   assert.equal(items.filter(i=>i.regular>=500&&i.regular<=800).length,362);
   const cost=(id,day,time)=>total(matchingMeal(shop(id),{mealDay:day,mealTime:time}),{round:0});
   assert.equal(cost('akky',3,'14:29'),700);
@@ -488,7 +520,7 @@ test('同一条件の通常ラーメンを比較し、別商品の学割を差�
 test('参考額は希望時の予算検索に限定し、最低額・旧価格は除く',()=>{
   const baseline=f=>find(f).filter(p=>!newBaselineIds.has(p.id));
   const meals=baseline({});
-  for(const [budget,count] of [['500',89-closedHyakumanben],['800',376-stopOsando-closedHyakumanben-Number(today()>='2026-12-28')+openRon+openElfa+openKoeto+openHamac+openFucho+openSoba],['1000',733-stopOsando-3*stopChojiro-2*(1-openSatoDaigo)-closedHyakumanben-Number(today()>='2026-12-28')+2*openRon+openSatoDaigo+openElfa+openTerrsa+openKendo+openOnn+openKoeto+openIkkei+openHamac+openFucho+openSoba],['unknown',96]]){
+  for(const [budget,count] of [['500',89-closedHyakumanben],['800',376-stopPia-stopOsando-closedHyakumanben-Number(today()>='2026-12-28')+openRon+openElfa+openKoeto+openHamac+openFucho+openSoba],['1000',734-stopOike-stopPia-stopOsando-3*stopChojiro-2*(1-openSatoDaigo)-closedHyakumanben-Number(today()>='2026-12-28')+2*openRon+openSatoDaigo+openElfa+openTerrsa+openKendo+openOnn+openKoeto+openIkkei+openHamac+openFucho+openSoba],['unknown',95]]){
     assert.equal(baseline({budget,includeReference:true}).length,count);
   }
   assert.equal(baseline({find:'松屋',budget:'500',includeReference:true}).length,7);
@@ -497,7 +529,7 @@ test('参考額は希望時の予算検索に限定し、最低額・旧価格�
   assert.equal(baseline({budget:'500',genre:'丼',includeReference:true}).length,44-closedHyakumanben);
   assert.equal(baseline({find:'サイゼリヤ',budget:'500',includeReference:true}).length,0);
   assert.equal(baseline({find:'ハイカラ',budget:'800',includeReference:true}).length,0);
-  assert.deepEqual(['verified','reference','past','conditional','unknown','outside'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[861-stopOsando-3*stopChojiro-5*(1-openSatoDaigo)-closedHyakumanben-Number(today()>='2026-12-28')+2*openRon+openSatoDaigo+openElfa+openTerrsa+openKendo+openOnn+openKoeto+openIkkei+openHamac+openFucho+openSoba,26,22,20,28,13+stopOsando+3*stopChojiro+5*(1-openSatoDaigo)+closedHyakumanben+Number(today()>='2026-12-28')-2*openRon-openSatoDaigo-openElfa-openTerrsa-openKendo-openOnn-openKoeto-openIkkei-openHamac-openFucho-openSoba]);
+  assert.deepEqual(['verified','reference','past','conditional','unknown','outside'].map(k=>meals.filter(p=>priceInfo(p).kind===k).length),[862-stopOike-stopPia-stopOsando-3*stopChojiro-5*(1-openSatoDaigo)-closedHyakumanben-Number(today()>='2026-12-28')+2*openRon+openSatoDaigo+openElfa+openTerrsa+openKendo+openOnn+openKoeto+openIkkei+openHamac+openFucho+openSoba,26,22,19,28,13+stopOike+stopPia+stopOsando+3*stopChojiro+5*(1-openSatoDaigo)+closedHyakumanben+Number(today()>='2026-12-28')-2*openRon-openSatoDaigo-openElfa-openTerrsa-openKendo-openOnn-openKoeto-openIkkei-openHamac-openFucho-openSoba]);
   for(const p of meals.filter(p=>p.reference||p.historical)){
     assert.equal(budgetPrice(p),null);
     const mock={...p,price:480,regular:480,surcharge:0,meal:true};
@@ -545,8 +577,8 @@ test('同じ店舗でも注文商品・学割条件を分ける',()=>{
 test('範囲・料理・商品名を同じ一食に適用する',()=>{
   const baseline=f=>find(f).filter(p=>!newBaselineIds.has(p.id));
   const range={budget:'500to800'};
-  assert.equal(baseline(range).length,294-stopOsando-Number(today()>='2026-12-28')+openRon+openElfa+openKoeto+openHamac+openFucho+openSoba);
-  assert.equal(baseline({...range,includeReference:true}).length,304-stopOsando-Number(today()>='2026-12-28')+openRon+openElfa+openKoeto+openHamac+openFucho+openSoba);
+  assert.equal(baseline(range).length,294-stopPia-stopOsando-Number(today()>='2026-12-28')+openRon+openElfa+openKoeto+openHamac+openFucho+openSoba);
+  assert.equal(baseline({...range,includeReference:true}).length,304-stopPia-stopOsando-Number(today()>='2026-12-28')+openRon+openElfa+openKoeto+openHamac+openFucho+openSoba);
   assert.equal(baseline({...range,find:'のり弁当'}).length,11); // しゃけのり弁当は範囲内
   assert.equal(baseline({...range,find:'釜玉うどん'}).length,2); // 明太釜玉うどん
   assert.equal(baseline({...range,find:'ぶっかけ'}).length,3);
@@ -848,8 +880,8 @@ test('市場・東九条・岡崎・西陣の価格更新は旧店舗、限定�
 });
 
 test('清水五条の食事予算・公式アクセスと未成年向け保留の独立性を確認する',()=>{
-  assert.deepEqual(shops58.map(p=>mealPrice(selectMeal(all.find(a=>a.id===p.id),'meal'))),[700,1000,1300,1100,850,1150,1050,1100,880]);
-  assert.ok(find({find:'河原町正面',budget:'800'}).some(p=>p.id==='food-pia-hitomachi'));
+  assert.deepEqual(shops58.map(p=>mealPrice(selectMeal(all.find(a=>a.id===p.id),'meal'))),[stopPia?null:700,1000,1300,1100,850,1150,1050,1100,880]);
+  assert.equal(find({find:'河原町正面',budget:'800'}).some(p=>p.id==='food-pia-hitomachi'),!stopPia);
   assert.ok(find({find:'清水五条駅',budget:'1000'}).some(p=>p.id==='food-kitagaki-chikara'));
   assert.ok(!all.some(p=>['food-daichu-fushimi','food-kiyomi-market'].includes(p.id)));
 });
@@ -1188,7 +1220,7 @@ test('今熊野・東福寺: 一般食堂の昼価格、市バス停と鉄道駅
 });
 
 test('烏丸御池の5店は改札内と駅外を区別し、実店舗の一食価格で検索',()=>{
-  assert.deepEqual(shops98.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[480,990,630,1190,1300]);
+  assert.deepEqual(shops98.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[480,stopOike?null:990,630,1190,1300]);
   assert.ok(shops98.every(p=>foodTransit[p.id].stop==='烏丸御池'));
   assert.match(shop('sizuya-karasuma-oike').conditions,/改札の外からそのまま買えるとは扱わない/);
   assert.match(shop('sukiya-oshikoji').conditions,/7%加算/);
@@ -1481,7 +1513,7 @@ test('京大食堂の所属指定は両入口で任意に折りたたみ、既�
 });
 
 test('Kyoto daily meals and the limited reference amount retain their separate treatment',()=>{
- assert.deepEqual(shops147.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[850,980,1000,979,979,480,690,759,650,null,null,660]);
+ assert.deepEqual(shops147.map(p=>mealPrice(selectMeal(all.find(x=>x.id===p.id),'meal'))),[850,980,1000,979,979,480,690,759,stopKamo?null:650,null,null,660]);
 });
 
 test('京大の略称は施設名を上位にし、曖昧部分一致を候補からは消さない',()=>{

@@ -651,8 +651,9 @@ const mealEstimates=[
   ['購入例・税込要確認',['petit-chambord-shugakuin','moulin-sumizome']],
   ['2025年の取材例',['asahi-bento-yamashina']],
   ['店頭メニューの掲載例',['deli-tamago-kpu']],
-  ['表示額・税込要確認',['kazato-tofukuji','kirakira-lighthouse','lighthouse-wakuwaku-suzaku',
+  ['表示額・税込要確認',['pia-hitomachi','kazato-tofukuji','kirakira-lighthouse','lighthouse-wakuwaku-suzaku',
     'matuchan-mukaijima','kiramekinotori-honten','kirameki-yokoji']],
+  ['改定表と品名相違・店頭要確認',['beans-goody-kinugasa']],
   ['標準額・店舗差あり',['rairaitei-jujo','rairaitei-katsuragawa']],
 ];
 for(const [priceCaption,keys,coverNote] of mealEstimates){

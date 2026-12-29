@@ -1,4 +1,5 @@
 // © OpenStreetMap contributors (ODbL)　代表点。入口・徒歩経路は未確認。
+import {confirmed} from './food-04.js';
 const checked='2026-12-26';
 export const shops08=[], prices08={};
 function add(key,area,name,[osmId,lat,lng],address,access,hours,source,foodType,unit,conditions,other={}){
@@ -122,11 +123,13 @@ add('nakau-hakubaicho','ima','なか卯 北野白梅町店',['n1532496522',35.02
 
 // Batch 4: 叡山電鉄市街地寄り（出町柳・元田中・茶山/京都芸術大学・北白川）個人店
 const tonryu='https://tonryu.net/menutonryu/';
+const tonryuHours=[{days:[0,1,4,5,6],opens:690,closes:870},{days:[0,1,4,5,6],opens:1080,closes:1290}];
 add('tonryu-kitashirakawa','demachi','東龍 北白川本店',['n2259924914',35.0316815,135.7916795],
-  '京都市左京区北白川上別当町1 第2青山荘1F','白川通沿い、叡山電鉄（叡電）茶山・京都芸術大学駅・元田中駅圏',null,
+  '京都市左京区北白川上別当町1 第2青山荘1F','白川通沿い、叡山電鉄（叡電）茶山・京都芸術大学駅・元田中駅圏','通常11:30〜14:30、18:00〜21:30。火・水曜休。',
   'https://tonryu.net/shop/',['ラーメン'],
-  '東龍そば','公式お品書き掲載額（中華そば同額1,000円）。税区分・最新営業時間は店頭確認が必要。',
-  {basis:'店のメニュー・税区分未確認',evidence:{kind:'shop',source:tonryu,asOf:checked,amount:1000,genre:'ラーメン',more:[['中華そば',1000,'ラーメン']]}});
+  '東龍そば','2026年5月改定後の店舗公式税込額。',
+  confirmed(tonryu,'2026年5月改定後の店舗公式税込額。大盛・追加の玉子・替え玉は別。年末年始の営業は店舗に確認。',
+    [['meal','東龍そば',1000,'ラーメン',tonryuHours],['chuka','中華そば',1000,'ラーメン',tonryuHours]],'2026-12-29'));
 
 add('hiraganakan','demachi','ひらがな館',['n13465377301',35.0334229,135.7838342],
   '京都市左京区田中西樋ノ口町44','御蔭通沿い、京都大学農学部北側、叡山電鉄（叡電）元田中駅徒歩圏','平日11:30〜15:00、17:30〜21:30／土日11:30〜16:00、17:30〜21:30。火曜休',

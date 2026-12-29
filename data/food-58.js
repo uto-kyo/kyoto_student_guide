@@ -1,7 +1,7 @@
 import {confirmed} from './food-04.js';
 const checked='2026-12-27';
 const rows=[
-["pia-hitomachi","kiyomizu-gojo","喫茶 ぴあ ひと・まち","カレー",34.993494667878494,135.76500771024254,"京都市下京区梅湊町83-1 ひと・まち交流館 京都1F","https://hitomachi-kyoto.jp/about/floor/kissa","https://hitomachi-kyoto.jp/images/hitomachi_cafe_kakaku_2025.12.28.pdf","10:00〜16:45、食事15:00まで。第3火曜、第1・3・5日曜、年末年始は休。","カレーライス",700,4,"河原町正面",null,"会館が公開する現行メニューの税込店頭表示。会館の一般利用可。京阪清水五条から徒歩8分（会館案内）。","https://tabelog.com/kyoto/A2601/260201/26012223/dtlmap/"],
+["pia-hitomachi","kiyomizu-gojo","喫茶 ぴあ ひと・まち","カレー",34.993494667878494,135.76500771024254,"京都市下京区梅湊町83-1 ひと・まち交流館 京都1F","https://hitomachi-kyoto.jp/about/floor/kissa","https://hitomachi-kyoto.jp/images/hitomachi_cafe_kakaku_2025.12.28.pdf","10:00〜16:45、食事15:00まで。第3火曜、第1・3・5日曜、年末年始は休。","カレーライス",700,4,"河原町正面",null,"会館掲示のカレー単品。税込額は店頭で要確認。会館の一般利用可。京阪清水五条から徒歩8分（会館案内）。","https://tabelog.com/kyoto/A2601/260201/26012223/dtlmap/"],
 ["kitagaki-chikara","kiyomizu-gojo","力餅食堂 北垣商店","定食",34.99888137882407,135.77010784607077,"京都市東山区宮川筋5丁目345","https://tabelog.com/kyoto/A2601/260201/26019956/","https://tabelog.com/kyoto/A2601/260201/26019956/","昼営業。閉店時刻・不定休は店の案内を確認。","日替わり定食（昼）",1000,"keihanMain","清水五条",6,"2026年更新の店舗情報に現行メニュー1種・1000円と明記。旧中華そばは比較に含めない。","https://tabelog.com/kyoto/A2601/260201/26019956/dtlmap/","2026年更新の現行店頭税込メニュー"],
 ["sanshiki-kiyomizu","kiyomizu-gojo","讃式（SANSHIKI）","うどん",34.995577137073624,135.7707214790978,"京都市東山区五条橋東2丁目9-4","https://tabelog.com/kyoto/A2601/260301/26023919/","https://kyotopi.jp/articles/udon-sanshiki","昼営業。臨休・売切は店舗案内を確認。","ちく玉とかしわ天ぶっかけ（中盛）",1300,"keihanMain","清水五条",3,"2026年9月の税込実食。中盛を含む支払額は1300円。過去の単品価格と分ける。","https://tabelog.com/kyoto/A2601/260301/26023919/dtlmap/","2026年9月の税込実食"],
 ["january-tofukuji","foodarea-imakumano","Cafe January（カフェ ジャニュアリー）","軽食",34.98023913788818,135.7689904801059,"京都市東山区福稲柿本町10-6","https://tabelog.com/kyoto/A2601/260304/26030609/","https://tabelog.com/kyoto/A2601/260304/26030609/dtlrvwlst/B523305329/","朝から営業。朝食メニューの終了時刻と休日は店舗案内で確認。","モーニング（朝）",1100,"jrNara","東福寺",3,"2026年2月の現地支払額。飲料や追加品の会計は別記されている。","https://tabelog.com/kyoto/A2601/260304/26030609/dtlmap/","2026年の税込実食支払額"],
@@ -12,6 +12,8 @@ const rows=[
 ["chobochobo-kujo","foodarea-kujo-east","ちょぼちょぼ","お好み焼き",34.976019737887334,135.75792480007098,"京都市南区東九条西明田町22","https://chobochobo.jp/","https://chobochobo.jp/","公式では火・水・金のみ昼11:30〜14:00、月〜土の夜17:30〜22:30（L.O.22:00）。日曜・第3月曜休。年末年始は別途確認。","豚焼そば（並・店内）",880,"karasuma","九条",5,"公式現行の店内税込。焼そば・焼うどんの豚などが公式通常メニューの同額最安。大は1,100円、モダン焼・追加・配達は別。旧掲載の並715円ではない。","https://tabelog.com/kyoto/A2601/A260101/26006236/dtlmap/","公式の通常税込店内メニュー"]
 ];
 export const shops58=rows.map(([key,area,name,genre,lat,lng,address,source,priceSource,hours,meal,yen,service,stop,minutes,conditions,positionSource])=>({
+  ...(key==='pia-hitomachi'?{closure:{from:'2026-12-29',through:'2027-01-04',label:'ひと・まち交流館の年末年始休館',source:'https://hitomachi-kyoto.jp/access'},
+    opening:[{days:[0,1,2,3,4,5,6],opens:600,closes:900}],uncertainDays:[0,2]}:{}),
   id:'food-'+key,area,name,category:'食事',type:genre,foodType:[genre],lat,lng,located:checked,address,source,hours,
   positionSource,position:'店舗住所と照合した地図上の店の代表点。入口の実測ではありません。',
   access:stop+(service==='kita8'?'（市バス北8号系統）':typeof service==='number'?'（市バス'+service+'号系統）':'駅')+(minutes==null?'。徒歩分数は未確認。':'から徒歩約'+minutes+'分（店舗掲載）。'),walk:null,
